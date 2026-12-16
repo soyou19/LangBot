@@ -26,6 +26,7 @@ Commands:
         - [--ws-control-port]: The port for control connection
         - [--ws-control-host]: The bind address for control connection, default is 127.0.0.1
         - [--ws-debug-port]: The port for debug connection
+        - [--ws-debug-host]: The bind address for debug connection, default is 127.0.0.1
     box: Run the sandbox box runtime
         - [--host]: Bind address, default is 127.0.0.1
         - [--stdio-control]: Use stdio for control connection
@@ -134,6 +135,11 @@ def main():
     )
     rt_parser.add_argument(
         "--ws-debug-port", type=int, help="The port for debug connection", default=5401
+    )
+    rt_parser.add_argument(
+        "--ws-debug-host",
+        default="127.0.0.1",
+        help="The bind address for the debug WebSocket (default: 127.0.0.1)",
     )
     rt_parser.add_argument(
         "--debug-only", action="store_true", help="Only run the debug server"

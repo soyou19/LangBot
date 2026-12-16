@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from fnmatch import fnmatchcase
 from pathlib import Path
 
@@ -56,6 +57,30 @@ def test_dockerignore_excludes_local_data_and_compose_secrets():
         'sdk/src/langbot_plugin/assets/templates/.gitignore.example',
     ):
         assert not _dockerignored(path), f'{path} must stay in the Docker build context'
+
+
+def _git_check_ignore(path: str) -> bool:
+    result = subprocess.run(
+        ['git', '-C', str(ROOT), 'check-ignore', '--no-index', '-q', '--', path],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode not in (0, 1):
+        raise AssertionError(f'git check-ignore failed for {path}: {result.stderr.strip()}')
+    return result.returncode == 0
+
+
+def test_gitignore_excludes_local_env_files_but_not_templates():
+    for path in ('.env', 'docker/.env', 'sdk/.env', 'plugins/Runner/.env', 'web/.env'):
+        assert _git_check_ignore(path), f'{path} must be ignored by git'
+    for path in (
+        '.env.example',
+        'docker/.env.example',
+        'web/.env.example',
+        'sdk/src/langbot_plugin/assets/templates/.env.example.example',
+    ):
+        assert not _git_check_ignore(path), f'{path} must stay available as a checked-in template'
 
 
 def test_config_template_defaults_to_sqlite_and_ships_no_postgres_password():

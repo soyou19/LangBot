@@ -10,6 +10,7 @@ import asyncio
 import datetime
 import json
 import logging
+import math
 import uuid
 import hmac
 import hashlib
@@ -29,7 +30,11 @@ from .websocket_chat import create_scoped_duplex_tasks, wait_for_duplex_tasks
 
 logger = logging.getLogger(__name__)
 _AUTH_TIMEOUT_SECONDS = 10.0
+_SESSION_TOKEN_TTL_SECONDS = 86400.0
+_SESSION_TOKEN_FUTURE_SKEW_SECONDS = 300.0
 _EMBED_AUTH_NOT_CONFIGURED_CODE = 'embed_auth_not_configured'
+_EMBED_AUTH_REQUIRED_CODE = 'embed_auth_required'
+_EMBED_SESSION_EXPIRED_CODE = 'embed_session_expired'
 _EMBED_AUTH_NOT_CONFIGURED_MESSAGE = (
     'Embed chat is unavailable: Cloudflare Turnstile is not configured. '
     'Ask an administrator to set both Turnstile Site Key and Turnstile Secret Key '
@@ -104,31 +109,44 @@ class EmbedRouterGroup(group.RouterGroup):
     def _embed_auth_not_configured(self):
         return self.http_status(503, _EMBED_AUTH_NOT_CONFIGURED_CODE, t(_EMBED_AUTH_NOT_CONFIGURED_MESSAGE))
 
-    def _verify_session_token_value(self, token: str, runtime_bot) -> bool:
+    def _get_session_token_timestamp(self, token: str, runtime_bot) -> float | None:
+        """Validate a session token and return its issued-at timestamp."""
         site_key, secret = self._get_turnstile_keys(runtime_bot)
         if not site_key or not secret:
             # Fail closed unless both keys are configured. Legacy tokens from
             # the old "*.dummy" fallback must never authenticate embed requests.
-            return False
+            return None
         try:
             if not isinstance(token, str) or not token:
-                return False
+                return None
             # Issued timestamps are floats, so the MAC follows the final dot.
             ts_str, mac = token.rsplit('.', 1)
             ts = float(ts_str)
-            if time.time() - ts > 86400:
-                return False
+            if not math.isfinite(ts):
+                return None
+            now = time.time()
+            # Tolerate only a small clock skew for newly issued tokens; reject
+            # expired and far-future timestamps alike.
+            if ts - now > _SESSION_TOKEN_FUTURE_SKEW_SECONDS:
+                return None
+            if now - ts > _SESSION_TOKEN_TTL_SECONDS:
+                return None
             expected_mac = hmac.new(secret.encode(), f'{ts_str}'.encode(), hashlib.sha256).hexdigest()
-            return hmac.compare_digest(mac, expected_mac)
+            if not hmac.compare_digest(mac, expected_mac):
+                return None
+            return ts
         except Exception:
-            return False
+            return None
+
+    def _verify_session_token_value(self, token: str, runtime_bot) -> bool:
+        return self._get_session_token_timestamp(token, runtime_bot) is not None
 
     async def _verify_session_token(self, request, runtime_bot) -> bool:
         auth_header = request.headers.get('Authorization', '')
         token = auth_header[7:] if auth_header.startswith('Bearer ') else ''
         return self._verify_session_token_value(token, runtime_bot)
 
-    async def _authenticate_websocket(self, runtime_bot) -> None:
+    async def _authenticate_websocket(self, runtime_bot) -> str:
         """Require the embed session token as the first WebSocket frame."""
 
         raw_message = await asyncio.wait_for(quart.websocket.receive(), timeout=_AUTH_TIMEOUT_SECONDS)
@@ -136,8 +154,9 @@ class EmbedRouterGroup(group.RouterGroup):
         if not isinstance(payload, dict) or payload.get('type') != 'authenticate':
             raise ValueError('Authentication is required')
         token = str(payload.get('token') or '')
-        if not self._verify_session_token_value(token, runtime_bot):
+        if self._get_session_token_timestamp(token, runtime_bot) is None:
             raise ValueError('Authentication is required')
+        return token
 
     async def _assert_execution_active(self, runtime_bot) -> None:
         context = runtime_bot.execution_context
@@ -393,15 +412,29 @@ class EmbedRouterGroup(group.RouterGroup):
 
             if not self._is_turnstile_configured(runtime_bot):
                 await quart.websocket.send(
-                    json.dumps({'type': 'error', 'message': t(_EMBED_AUTH_NOT_CONFIGURED_MESSAGE)})
+                    json.dumps(
+                        {
+                            'type': 'error',
+                            'code': _EMBED_AUTH_NOT_CONFIGURED_CODE,
+                            'message': t(_EMBED_AUTH_NOT_CONFIGURED_MESSAGE),
+                        }
+                    )
                 )
                 return
 
             try:
-                await self._authenticate_websocket(runtime_bot)
+                session_token = await self._authenticate_websocket(runtime_bot)
                 await self._assert_execution_active(runtime_bot)
             except Exception:
-                await quart.websocket.send(json.dumps({'type': 'error', 'message': t('Unauthorized')}))
+                await quart.websocket.send(
+                    json.dumps(
+                        {
+                            'type': 'error',
+                            'code': _EMBED_AUTH_REQUIRED_CODE,
+                            'message': t('Unauthorized'),
+                        }
+                    )
+                )
                 return
             try:
                 proxy_bot = await self.ap.platform_mgr.get_websocket_proxy_bot(runtime_bot.execution_context)
@@ -418,7 +451,13 @@ class EmbedRouterGroup(group.RouterGroup):
                     pipeline_uuid=pipeline_uuid,
                     session_type=session_type,
                     session_id=session_id,
-                    metadata={'user_agent': quart.websocket.headers.get('User-Agent', '')},
+                    metadata={
+                        'user_agent': quart.websocket.headers.get('User-Agent', ''),
+                        # Keep the authenticated capability so every later message
+                        # can re-check key configuration, key rotation and expiry.
+                        'embed_session_token': session_token,
+                        'embed_turnstile_site_key': self._get_turnstile_keys(runtime_bot)[0],
+                    },
                     send_queue_size=(
                         self.ap.instance_config.data.get('system', {})
                         .get('websocket_retention', {})
@@ -498,6 +537,29 @@ class EmbedRouterGroup(group.RouterGroup):
                             current_bot = await self._resolve_connected_bot(owner_bot, pipeline_uuid)
                         except Exception:
                             await connection.send_queue.put({'type': 'error', 'message': t('Bot is unavailable')})
+                            break
+                        if not self._is_turnstile_configured(current_bot):
+                            await connection.send_queue.put(
+                                {
+                                    'type': 'error',
+                                    'code': _EMBED_AUTH_NOT_CONFIGURED_CODE,
+                                    'message': t(_EMBED_AUTH_NOT_CONFIGURED_MESSAGE),
+                                }
+                            )
+                            break
+                        current_site_key, _ = self._get_turnstile_keys(current_bot)
+                        current_token = connection.metadata.get('embed_session_token', '')
+                        if (
+                            connection.metadata.get('embed_turnstile_site_key') != current_site_key
+                            or self._get_session_token_timestamp(current_token, current_bot) is None
+                        ):
+                            await connection.send_queue.put(
+                                {
+                                    'type': 'error',
+                                    'code': _EMBED_SESSION_EXPIRED_CODE,
+                                    'message': t('Unauthorized or session expired'),
+                                }
+                            )
                             break
                         await websocket_adapter.handle_websocket_message(connection, data, owner_bot=current_bot)
                     elif message_type == 'disconnect':

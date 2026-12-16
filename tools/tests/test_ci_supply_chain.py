@@ -106,6 +106,31 @@ class ActionPinningTests(unittest.TestCase):
                 for ref in refs:
                     self.assertRegex(ref, PINNED_ACTION, f'{name}: unpinned action {ref!r}')
 
+    def test_every_setup_uv_step_pins_the_uv_version(self):
+        seen = 0
+        for path in _yaml_files():
+
+            def walk(node):
+                nonlocal seen
+                if isinstance(node, dict):
+                    uses = node.get('uses')
+                    if isinstance(uses, str) and uses.startswith('astral-sh/setup-uv@'):
+                        seen += 1
+                        with self.subTest(path=path.relative_to(ROOT)):
+                            self.assertEqual(
+                                (node.get('with') or {}).get('version'),
+                                '0.13.5',
+                                f'{path}: setup-uv step must pin version 0.13.5',
+                            )
+                    for value in node.values():
+                        walk(value)
+                elif isinstance(node, list):
+                    for item in node:
+                        walk(item)
+
+            walk(_document(path))
+        self.assertGreaterEqual(seen, 50)
+
     def test_dependabot_covers_actions_docker_and_npm(self):
         config = _document(GITHUB / 'dependabot.yml')
         entries = config['updates']
@@ -114,12 +139,14 @@ class ActionPinningTests(unittest.TestCase):
             directories = entry.get('directories') or [entry['directory']]
             pairs.update((entry['package-ecosystem'], directory) for directory in directories)
         required = {
-            ('pip', '/'),
+            ('uv', '/'),
+            ('uv', '/plugins/Runner'),
+            ('uv', '/plugins/Runner/LocalAgent'),
             ('github-actions', '/'),
             ('github-actions', '/.github/actions/*/'),
             ('docker', '/'),
             ('docker', '/renderer'),
-            ('docker', '/docker'),
+            ('docker-compose', '/docker'),
             ('npm', '/web'),
             ('npm', '/docs'),
             ('npm', '/desktop'),
@@ -132,6 +159,38 @@ class ActionPinningTests(unittest.TestCase):
             self.assertIn(entry['schedule']['interval'], {'daily', 'weekly', 'monthly'})
         pip_entries = [entry for entry in entries if entry['package-ecosystem'] == 'pip']
         self.assertTrue(all('allow' not in entry for entry in pip_entries))
+
+    def test_dependabot_entries_point_to_matching_manifests(self):
+        entries = _document(GITHUB / 'dependabot.yml')['updates']
+        for entry in entries:
+            ecosystem = entry['package-ecosystem']
+            directories = entry.get('directories') or [entry['directory']]
+            for directory in directories:
+                with self.subTest(ecosystem=ecosystem, directory=directory):
+                    if ecosystem == 'github-actions':
+                        if directory == '/':
+                            matches = list((GITHUB / 'workflows').glob('*.y*ml'))
+                        else:
+                            matches = list(ROOT.glob(f'{directory.strip("/")}/action.y*ml'))
+                        self.assertTrue(matches, f'{directory} has no GitHub Actions workflow/action file')
+                        continue
+
+                    base = ROOT / directory.lstrip('/')
+                    self.assertTrue(base.is_dir(), f'{directory} does not exist')
+                    if ecosystem == 'uv':
+                        matched = all((base / name).is_file() for name in ('pyproject.toml', 'uv.lock'))
+                    elif ecosystem == 'docker':
+                        matched = (base / 'Dockerfile').is_file()
+                    elif ecosystem == 'docker-compose':
+                        matched = any(
+                            (base / name).is_file()
+                            for name in ('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml')
+                        )
+                    elif ecosystem == 'npm':
+                        matched = (base / 'package.json').is_file()
+                    else:
+                        self.fail(f'unexpected Dependabot ecosystem: {ecosystem}')
+                    self.assertTrue(matched, f'{directory} has no manifest for {ecosystem}')
 
     def test_fnos_uv_downloads_are_verified_against_official_checksums(self):
         script = (ROOT / 'packaging/fnos/build.sh').read_text(encoding='utf-8')

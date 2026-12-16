@@ -61,6 +61,8 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+        with:
+          version: "0.13.5"
 
       - name: Install Core dependencies
         run: uv sync --dev --frozen
@@ -99,6 +101,8 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+        with:
+          version: "0.13.5"
 
       - name: Install Core dependencies
         run: uv sync --dev --frozen
@@ -137,6 +141,8 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+        with:
+          version: "0.13.5"
 
       - name: Install locked SeekDB extra
         run: uv sync --dev --extra seekdb --frozen

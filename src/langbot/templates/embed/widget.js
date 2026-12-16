@@ -414,6 +414,7 @@
     sessionToken: null,
     sessionId: getOrCreateSessionId(),
     reconnectAttempts: 0,
+    authFailed: false,
     heartbeatTimer: null,
     messages: [],
     nextLocalId: 1,
@@ -590,7 +591,6 @@
     }
 
     state.ws.onopen = function () {
-      state.reconnectAttempts = 0;
       state.ws.send(
         JSON.stringify({
           type: "authenticate",
@@ -615,6 +615,12 @@
       updateSendBtn();
       stopHeartbeat();
 
+      // Auth/session errors must not loop with the same stale token. The next
+      // user action will run Turnstile verification again.
+      if (state.authFailed) {
+        state.authFailed = false;
+        return;
+      }
       if (state.reconnectAttempts < CONFIG.maxReconnectAttempts) {
         state.reconnectAttempts++;
         setTimeout(wsConnect, CONFIG.reconnectDelay * state.reconnectAttempts);
@@ -631,6 +637,7 @@
   function handleWsMessage(data) {
     switch (data.type) {
       case "connected":
+        state.reconnectAttempts = 0;
         clearActivity();
         state.isConnected = true;
         state.connectionId = data.connection_id;
@@ -666,9 +673,23 @@
       case "pong":
         break;
 
-      case "error":
-        showError(data.message || "Unknown error");
+      case "error": {
+        var errorCode = data && data.code;
+        if (
+          errorCode === "embed_auth_not_configured" ||
+          errorCode === "embed_session_expired" ||
+          errorCode === "embed_auth_required"
+        ) {
+          state.sessionToken = null;
+          state.authFailed = true;
+        }
+        showError(
+          errorCode === "embed_auth_not_configured"
+            ? t("embedAuthNotConfigured")
+            : data.message || "Unknown error",
+        );
         break;
+      }
     }
   }
 

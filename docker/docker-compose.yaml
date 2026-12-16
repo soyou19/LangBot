@@ -34,7 +34,9 @@ services:
       - LANGBOT_BLOCKING_EXECUTOR_MAX_INFLIGHT_PER_SCOPE=${LANGBOT_BLOCKING_EXECUTOR_MAX_INFLIGHT_PER_SCOPE:-4}
     # Containers must listen on the bridge interface so Core can reach them.
     # The control listener refuses non-loopback binds without a strong token.
-    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "rt", "--ws-control-host", "0.0.0.0"]
+    # Keep the published debug port reachable too; debug connections still
+    # require Workspace-scoped debug keys.
+    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "rt", "--ws-control-host", "0.0.0.0", "--ws-debug-host", "0.0.0.0"]
     # The control WebSocket port also serves an unauthenticated GET /healthz
     # (see langbot_plugin runtime/io/controllers/ws/server.py). curl is removed
     # from the image, so probe with the always-present python.

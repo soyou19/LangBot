@@ -42,6 +42,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: "0.13.5"
       - name: Prepare real FUSE and disposable storage services
         env:
           GH_TOKEN: ${{ github.token }}

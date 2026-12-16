@@ -116,8 +116,12 @@ class RuntimeApplication:
 
         # The plugin WebSocket serves explicit debug clients and Windows
         # Runtime-managed children, with separate authentication credentials.
+        debug_host = (
+            str(getattr(self.args, "ws_debug_host", "") or "").strip() or "127.0.0.1"
+        )
         self.context.ws_debug_server = ws_controller_server.WebSocketServerController(
             self.args.ws_debug_port,
+            host=debug_host,
             request_authenticator=self._authenticate_plugin_request,
             health_snapshot_provider=self._health_snapshot,
         )

@@ -92,7 +92,7 @@ class WebSocketConnection(pydantic.BaseModel):
     is_active: bool = True
     """连接是否活跃"""
 
-    metadata: dict = pydantic.Field(default_factory=dict)
+    metadata: dict = pydantic.Field(default_factory=dict, repr=False)
     """连接元数据（可存储额外信息）"""
 
     trigger_principal: PrincipalContext | None = None

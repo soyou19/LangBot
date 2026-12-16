@@ -67,6 +67,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install locked Core and verify in-tree SDK
         run: |

@@ -53,6 +53,7 @@ Plugin Runtime accepts the following parameters:
 
 - `--debug-only`: Do not start plugins in the `data/plugins` directory, only allow loading plugins through debug connections.
 - `--ws-debug-port`: Debug port to listen on, default is `5401`.
+- `--ws-debug-host`: Bind address for the debug WebSocket, default is `127.0.0.1`. Loopback listeners also reject cross-site browser requests; see the debug section below.
 - `--ws-control-port`: Control port to listen on (for LangBot main program connection), default is `5400`.
 - `--ws-control-host`: Bind address for the control WebSocket, default is `127.0.0.1`. Binding to a non-loopback address requires `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`.
 - `-s`: Use `stdio` to accept control connections. **Use only in production environment**.
@@ -92,6 +93,8 @@ python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
 Start LangBot with the same `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`; it sends the token in the control WebSocket handshake. Once the Runtime configures a token, it rejects clients without the same value; a value shorter than 32 characters or containing whitespace is rejected by both sides. Docker Compose requires both control tokens before startup; see [Docker deployment](/en/deploy/langbot/docker). Do not commit the real secret to configuration files or Git.
 
 ### Debug a plugin with `lbp run`
+
+The debug WebSocket binds to `127.0.0.1` by default (`--ws-debug-host`). When bound to a loopback address, Runtime also rejects browser requests to that listener whose `Origin` is not a loopback origin or whose `Host` does not match the loopback listener, blocking cross-site and DNS-rebinding pages. Non-browser clients may omit `Origin` but must still present a valid Workspace debug key. This browser-header guard applies only to loopback listeners. For container or remote debugging, bind explicitly with `--ws-debug-host 0.0.0.0`; the Docker Compose and Kubernetes manifests do this so the published `5401` port stays reachable. Restrict port `5401` to trusted networks/TLS and retain debug-key authentication.
 
 Multi-Workspace versions no longer allow a debug plugin to join the Runtime merely by reaching port `5401`. Every Workspace has a separate expiring debug key:
 

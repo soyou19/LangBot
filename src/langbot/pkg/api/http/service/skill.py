@@ -9,7 +9,7 @@ import stat
 import tempfile
 import zipfile
 from typing import Optional
-from urllib.parse import quote, unquote, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 import httpx
 from langbot_plugin.skill_store import SkillStore
@@ -42,6 +42,7 @@ _GITHUB_ASSET_HOSTS = {
     'github.com',
     'api.github.com',
     'objects.githubusercontent.com',
+    'release-assets.githubusercontent.com',
     'githubusercontent.com',
     'raw.githubusercontent.com',
     'codeload.github.com',
@@ -52,6 +53,28 @@ _MAX_SKILL_ARCHIVE_FILES = 1024
 _MAX_SKILL_FILE_BYTES = 10 * 1024 * 1024
 _MAX_SKILL_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
 _MAX_SKILL_COMPRESSION_RATIO = 200
+_MAX_GITHUB_DOWNLOAD_REDIRECTS = 5
+_HTTP_REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
+
+
+def _fully_decoded_github_path(path: str) -> str | None:
+    """Decode a URL path until stable so encoded traversal cannot hide."""
+
+    decoded = path
+    for _ in range(5):
+        next_decoded = unquote(decoded)
+        if next_decoded == decoded:
+            break
+        decoded = next_decoded
+    else:
+        return None
+    if '\\' in decoded or any(ord(char) < 0x20 or ord(char) == 0x7F for char in decoded):
+        return None
+    return decoded
+
+
+def _contains_dot_path_segment(path: str) -> bool:
+    return any(segment in {'.', '..'} for segment in path.split('/'))
 
 
 class SkillService:
@@ -425,34 +448,113 @@ class SkillService:
 
     async def _download_github_asset(self, asset_url: str) -> bytes:
         async with httpx.AsyncClient(
-            follow_redirects=True,
+            follow_redirects=False,
             timeout=120,
             event_hooks=httpclient.httpx_response_limit_hooks(_MAX_GITHUB_ARCHIVE_BYTES),
         ) as client:
-            async with client.stream('GET', asset_url) as resp:
-                resp.raise_for_status()
-                content_length = resp.headers.get('content-length')
-                if content_length is not None:
-                    try:
-                        if int(content_length) > _MAX_GITHUB_ARCHIVE_BYTES:
+            current_url = str(asset_url)
+            for redirect_count in range(_MAX_GITHUB_DOWNLOAD_REDIRECTS + 1):
+                self._validate_github_download_url(current_url)
+                async with client.stream('GET', current_url) as resp:
+                    if resp.status_code in _HTTP_REDIRECT_STATUSES:
+                        location = resp.headers.get('location')
+                        if not location:
+                            raise ValueError('GitHub skill download redirect is missing a location')
+                        if redirect_count >= _MAX_GITHUB_DOWNLOAD_REDIRECTS:
+                            raise ValueError('GitHub skill download exceeded the redirect limit')
+                        current_url = urljoin(current_url, location)
+                        continue
+                    resp.raise_for_status()
+                    content_length = resp.headers.get('content-length')
+                    if content_length is not None:
+                        try:
+                            if int(content_length) > _MAX_GITHUB_ARCHIVE_BYTES:
+                                raise ValueError('GitHub skill archive exceeds the compressed size limit')
+                        except ValueError as exc:
+                            if 'exceeds' in str(exc):
+                                raise
+                    content = bytearray()
+                    async for chunk in resp.aiter_bytes():
+                        content.extend(chunk)
+                        if len(content) > _MAX_GITHUB_ARCHIVE_BYTES:
                             raise ValueError('GitHub skill archive exceeds the compressed size limit')
-                    except ValueError as exc:
-                        if 'exceeds' in str(exc):
-                            raise
-                content = bytearray()
-                async for chunk in resp.aiter_bytes():
-                    content.extend(chunk)
-                    if len(content) > _MAX_GITHUB_ARCHIVE_BYTES:
-                        raise ValueError('GitHub skill archive exceeds the compressed size limit')
-                return bytes(content)
+                    return bytes(content)
+            raise ValueError('GitHub skill download exceeded the redirect limit')
+
+    @staticmethod
+    def _validate_github_download_url(url: str) -> None:
+        """Allow downloads and redirects only to trusted GitHub-owned hosts."""
+
+        try:
+            parsed = urlparse(str(url))
+            hostname = parsed.hostname
+            port = parsed.port
+        except ValueError as exc:
+            raise ValueError('GitHub skill download URL has an invalid host') from exc
+        if (
+            parsed.scheme != 'https'
+            or hostname is None
+            or hostname.lower() not in _GITHUB_ASSET_HOSTS
+            or parsed.username is not None
+            or parsed.password is not None
+            or port not in (None, 443)
+            or parsed.fragment
+        ):
+            raise ValueError('GitHub skill download redirected to an untrusted host')
+        if not parsed.path or parsed.path == '/':
+            raise ValueError('GitHub skill download URL has no path')
+        decoded_path = _fully_decoded_github_path(parsed.path)
+        if decoded_path is None or _contains_dot_path_segment(decoded_path):
+            raise ValueError('GitHub skill download URL contains an unsafe path')
+
+        try:
+            normalized = httpx.URL(str(url))
+        except Exception as exc:
+            raise ValueError('GitHub skill download URL is invalid') from exc
+        if (
+            normalized.scheme != 'https'
+            or (normalized.host or '').lower() not in _GITHUB_ASSET_HOSTS
+            or normalized.userinfo
+            or normalized.port not in (None, 443)
+        ):
+            raise ValueError('GitHub skill download redirected to an untrusted host')
+        normalized_decoded = _fully_decoded_github_path(normalized.path or '/')
+        if normalized_decoded is None or _contains_dot_path_segment(normalized_decoded):
+            raise ValueError('GitHub skill download URL contains an unsafe path')
 
     async def _download_github_skill_directory_as_zip(
         self, asset_url: str, *, owner: str, repo: str
     ) -> tuple[bytes, str, str]:
         info = self._parse_github_skill_md_url(asset_url, owner=owner, repo=repo)
-        archive_url = f'https://codeload.github.com/{owner}/{repo}/zip/{quote(info["ref"], safe="/")}'
+        ref = info['ref']
+        archive_url = f'https://codeload.github.com/{owner}/{repo}/zip/{quote(ref, safe="")}'
+        self._validate_github_archive_url(archive_url, owner=owner, repo=repo, ref=ref)
         archive_bytes = await self._download_github_asset(archive_url)
         return await asyncio.to_thread(self._build_github_skill_directory_zip, archive_bytes, info)
+
+    @staticmethod
+    def _validate_github_archive_url(archive_url: str, *, owner: str, repo: str, ref: str) -> None:
+        """Re-check the constructed codeload URL after decoding and httpx normalization."""
+
+        SkillService._validate_github_download_url(archive_url)
+        try:
+            parsed = urlparse(archive_url)
+            normalized = httpx.URL(archive_url)
+        except Exception as exc:
+            raise ValueError('GitHub SKILL.md archive URL is invalid') from exc
+        if (
+            parsed.hostname != 'codeload.github.com'
+            or (normalized.host or '').lower() != 'codeload.github.com'
+            or parsed.query
+            or parsed.fragment
+            or normalized.query
+        ):
+            raise ValueError('GitHub SKILL.md archive URL is invalid')
+        expected_path = f'/{owner}/{repo}/zip/{ref}'
+        for path in (parsed.path or '/', normalized.path or '/'):
+            decoded = _fully_decoded_github_path(path)
+            if decoded is None or _contains_dot_path_segment(decoded) or decoded != expected_path:
+                raise ValueError('GitHub SKILL.md archive URL does not match the requested repository and ref')
 
     def _build_github_skill_directory_zip(
         self,
@@ -576,11 +678,32 @@ class SkillService:
 
     def _parse_github_skill_md_url(self, asset_url: str, *, owner: str, repo: str) -> dict:
         parsed = urlparse(str(asset_url or '').strip())
-        if parsed.scheme != 'https' or not parsed.netloc:
+        try:
+            hostname = parsed.hostname
+            port = parsed.port
+        except ValueError as exc:
+            raise ValueError('asset_url must be a valid HTTPS GitHub SKILL.md URL') from exc
+        if (
+            parsed.scheme != 'https'
+            or hostname is None
+            or parsed.username is not None
+            or parsed.password is not None
+            or port not in (None, 443)
+        ):
             raise ValueError('asset_url must be a valid HTTPS GitHub SKILL.md URL')
 
-        host = parsed.netloc.lower()
-        path_parts = [unquote(part) for part in (parsed.path or '').split('/') if part]
+        path_parts: list[str] = []
+        for raw_part in (parsed.path or '').split('/'):
+            if not raw_part:
+                continue
+            part = _fully_decoded_github_path(raw_part)
+            if part is None or '/' in part or '\\' in part:
+                raise ValueError('GitHub SKILL.md URL contains an unsafe path segment')
+            if part in {'.', '..'}:
+                raise ValueError('GitHub SKILL.md URL must not contain dot path segments')
+            path_parts.append(part)
+
+        host = hostname.lower()
         if host == 'github.com':
             if (
                 len(path_parts) < 5
@@ -602,6 +725,11 @@ class SkillService:
             file_path = '/'.join(path_parts[3:])
         else:
             raise ValueError('asset_url must point to a GitHub SKILL.md file')
+
+        # Refs become one codeload path segment; a decoded slash or dot-dot can
+        # otherwise move the archive request to another repository or ref.
+        if not ref or '..' in ref or '/' in ref or '\\' in ref:
+            raise ValueError('GitHub SKILL.md URL has an invalid ref')
 
         normalized_file_path = posixpath.normpath(file_path)
         normalized_file_path_lower = normalized_file_path.lower()
@@ -626,22 +754,58 @@ class SkillService:
     @staticmethod
     def _validate_github_asset_url(asset_url: str, *, owner: str, repo: str, release_tag: str) -> str:
         parsed = urlparse(str(asset_url).strip())
-        if parsed.scheme != 'https' or not parsed.netloc:
+        try:
+            hostname = parsed.hostname
+            port = parsed.port
+        except ValueError as exc:
+            raise ValueError('asset_url must be a valid HTTPS GitHub asset URL') from exc
+        if (
+            parsed.scheme != 'https'
+            or hostname is None
+            or parsed.username is not None
+            or parsed.password is not None
+            or port not in (None, 443)
+        ):
             raise ValueError('asset_url must be a valid HTTPS GitHub asset URL')
 
-        host = parsed.netloc.lower()
+        host = hostname.lower()
         if host not in _GITHUB_ASSET_HOSTS:
             raise ValueError('asset_url must point to a GitHub-hosted release asset or archive')
 
-        normalized_path = posixpath.normpath(parsed.path or '/')
         allowed_prefixes = [
             f'/repos/{owner}/{repo}/',
             f'/{owner}/{repo}/',
         ]
+        decoded_path = _fully_decoded_github_path(parsed.path or '/')
+        if decoded_path is None or _contains_dot_path_segment(decoded_path):
+            raise ValueError('asset_url must not contain dot path segments')
+        normalized_path = posixpath.normpath(decoded_path)
         if not any(normalized_path.startswith(prefix) for prefix in allowed_prefixes):
             raise ValueError('asset_url does not match the requested owner/repo')
 
-        if release_tag and release_tag not in parsed.path and release_tag not in parsed.query:
+        decoded_query = unquote(parsed.query)
+        if release_tag and release_tag not in decoded_path and release_tag not in decoded_query:
+            raise ValueError('asset_url does not match the requested release_tag')
+
+        try:
+            normalized = httpx.URL(parsed.geturl())
+        except Exception as exc:
+            raise ValueError('asset_url is not a valid URL') from exc
+        if (
+            normalized.scheme != 'https'
+            or (normalized.host or '').lower() not in _GITHUB_ASSET_HOSTS
+            or normalized.userinfo
+            or normalized.port not in (None, 443)
+        ):
+            raise ValueError('asset_url must point to a GitHub-hosted release asset or archive')
+        normalized_decoded = _fully_decoded_github_path(normalized.path or '/')
+        if normalized_decoded is None or _contains_dot_path_segment(normalized_decoded):
+            raise ValueError('asset_url must not contain dot path segments')
+        normalized_path = posixpath.normpath(normalized_decoded)
+        if not any(normalized_path.startswith(prefix) for prefix in allowed_prefixes):
+            raise ValueError('asset_url does not match the requested owner/repo')
+        normalized_query = unquote((normalized.query or b'').decode('utf-8', 'replace'))
+        if release_tag and release_tag not in normalized_decoded and release_tag not in normalized_query:
             raise ValueError('asset_url does not match the requested release_tag')
 
         return parsed.geturl()

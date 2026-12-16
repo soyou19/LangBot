@@ -160,6 +160,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install locked dependencies
         run: uv sync --dev --frozen
@@ -469,6 +470,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install locked dependencies
         run: uv sync --dev --frozen
@@ -622,6 +624,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install locked dependencies
         run: uv sync --dev --frozen
@@ -761,6 +764,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install locked dependencies
         run: uv sync --dev --frozen
@@ -1232,6 +1236,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install locked Runner dependencies
         run: uv sync --dev --frozen
@@ -1332,6 +1337,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
+          version: "0.13.5"
           enable-cache: true
       - name: Install Runner dependencies
         run: uv sync --dev --frozen
@@ -1390,6 +1396,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+        with:
+          version: "0.13.5"
       - name: Install Core and prefetch locked plugin dependencies
         run: |
           uv sync --dev --frozen

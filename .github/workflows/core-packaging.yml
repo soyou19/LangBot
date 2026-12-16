@@ -63,6 +63,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          version: "0.13.5"
       - name: Check repository release boundaries
         run: |
           uv run --no-project --with pyyaml python plugins/scripts/test_repository.py
@@ -197,6 +199,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+        with:
+          version: "0.13.5"
         if: inputs.production_acceptance
       - name: Install locked upgrade test dependencies
         if: inputs.production_acceptance

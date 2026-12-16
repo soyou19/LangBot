@@ -53,6 +53,7 @@ python -m langbot_plugin.cli.__init__ rt
 
 - `--debug-only`: `data/plugins`ディレクトリのプラグインを起動せず、デバッグ接続を通じたプラグインの読み込みのみを許可します。
 - `--ws-debug-port`: リッスンするデバッグポート、デフォルトは`5401`です。
+- `--ws-debug-host`: デバッグ WebSocket のバインドアドレス、デフォルトは `127.0.0.1` です。ループバックリスナーではクロスサイトのブラウザー要求も拒否します（下のデバッグ節を参照）。
 - `--ws-control-port`: リッスンする制御ポート(LangBotメインプログラム接続用)、デフォルトは`5400`です。
 - `--ws-control-host`: 制御 WebSocket のバインドアドレス、デフォルトは `127.0.0.1` です。非ループバックアドレスにバインドするには `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` の設定が必要です。
 - `-s`: `stdio`を使用して制御接続を受け入れます。**本番環境でのみ使用してください**。
@@ -92,6 +93,8 @@ python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
 LangBot を起動する際にも同じ `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` を設定すると、制御 WebSocket のハンドシェイクで token が送信されます。Runtime 側に token を設定した場合、同じ値を送信しないクライアントは拒否されます。32 文字未満または空白を含む値は両側で拒否されます。Docker Compose では起動前に 2 つの制御 token の設定が必須です。[Docker デプロイ](/ja/deploy/langbot/docker) を参照してください。実際のシークレットを設定ファイルや Git にコミットしないでください。
 
 ### `lbp run` でプラグインをデバッグする
+
+デバッグ WebSocket は既定で `127.0.0.1` にのみバインドされます（`--ws-debug-host`）。ループバックアドレスにバインドされている場合、Runtime は `Origin` がループバックでない、または `Host` がそのループバックリスナーと一致しないブラウザー要求を拒否し、クロスサイト要求や DNS リバインディングを防止します。非ブラウザーのクライアントは `Origin` を省略できますが、有効な Workspace デバッグキーは引き続き必要です。このブラウザー向けヘッダー検証はループバックリスナーにのみ適用されます。コンテナやリモートでのデバッグでは `--ws-debug-host 0.0.0.0` を明示的に指定します。このリポジトリの Docker Compose と Kubernetes マニフェストは、公開済みの `5401` ポートを維持するためにそう設定しています。`5401` は信頼できるネットワーク/TLS 内に制限し、デバッグキー認証を維持してください。
 
 Multi-Workspace 版では、デバッグプラグインは `5401` ポートへ到達できるだけでは Runtime に接続できません。Workspace ごとに、有効期限付きの個別デバッグキーが必要です：
 

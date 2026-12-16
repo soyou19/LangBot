@@ -54,6 +54,11 @@ Standalone `lbp rt` and `lbp box` bind their control listener to `127.0.0.1`
 by default and need no control token on loopback; `lbp box -s` still binds its
 relay listener, so it is tokenless only while that listener stays on loopback
 too. Any non-loopback bind requires the corresponding strong control token.
+`lbp rt` also binds its plugin debug WebSocket to `127.0.0.1` by default
+(`--ws-debug-host`); loopback debug listeners reject non-loopback browser
+Origins and mismatched Host headers, while debug clients still need a
+Workspace debug key. Compose and Kubernetes pass `--ws-debug-host 0.0.0.0` so
+the published `5401` debug port stays reachable; keep it behind TLS/firewall.
 Kubernetes wires both tokens from required Secrets and passes explicit
 all-interface bind flags; see `docker/kubernetes.yaml` and the
 `langbot-plugin-runtime-control` / `langbot-box-control` Secrets.

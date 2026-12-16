@@ -430,9 +430,9 @@ export const PLATFORMS = [
     network: "webhook",
     streaming: false,
     creds: {
-      en: "Nothing from a third party. Optionally a Cloudflare Turnstile site key and secret key for anti-abuse.",
-      zh: "不需要第三方凭据。可选：用于防刷的 Cloudflare Turnstile Site Key 和 Secret Key。",
-      ja: "外部サービスの認証情報は不要です。任意で、不正利用対策の Cloudflare Turnstile のサイトキーとシークレットキー。",
+      en: "Nothing from a third party except the required Cloudflare Turnstile site key and secret key for the embedded chat widget.",
+      zh: "除嵌入式聊天必需的 Cloudflare Turnstile Site Key 和 Secret Key 外，不需要第三方凭据。",
+      ja: "埋め込みチャットに必須の Cloudflare Turnstile のサイトキーとシークレットキー以外、外部サービスの認証情報は不要です。",
     },
     setup: {
       en: ["Create a bot with the **Web Page Bot** adapter and bind a Chat.", "Copy the embed code into your site and replace `localhost:5300` with LangBot's public address."],

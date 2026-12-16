@@ -4,6 +4,10 @@ import httpx
 import pytest
 
 from langbot.pkg.plugin import connector as connector_module
+from langbot.pkg.plugin.github import (
+    validate_github_plugin_install_info,
+    validate_github_release_asset_url,
+)
 
 from .test_connector_methods import create_mock_connector
 
@@ -172,3 +176,95 @@ async def test_github_asset_id_download_allows_github_object_redirect(monkeypatc
     )
 
     assert package == b'package'
+
+
+ASSET_BASE = 'https://github.com/langbot-app/demo-plugin/releases/download/v1.0.0/'
+
+
+def test_validate_github_release_asset_url_accepts_normal_asset_urls():
+    for url in (
+        ASSET_BASE + 'demo.lbpkg',
+        ASSET_BASE + 'demo%20file.lbpkg',
+        ASSET_BASE + 'demo%2Bfile.lbpkg',
+        ASSET_BASE + '%E4%B8%AD%E6%96%87.lbpkg',
+        ASSET_BASE + 'sub/demo.lbpkg',
+        ASSET_BASE + 'demo..lbpkg',
+    ):
+        assert (
+            validate_github_release_asset_url(url, owner='langbot-app', repo='demo-plugin', release_tag='v1.0.0') == url
+        )
+
+
+@pytest.mark.parametrize(
+    'suffix',
+    [
+        '../../other.lbpkg',
+        'demo/../../other.lbpkg',
+        'sub/../demo.lbpkg',
+        './demo.lbpkg',
+        '%2e%2e/%2e%2e/other.lbpkg',
+        '%2E%2E/%2E%2E/other.lbpkg',
+        '%252e%252e/%252e%252e/other.lbpkg',
+        '..%2f..%2fother.lbpkg',
+        '%2e%2e%2fother.lbpkg',
+        '..%5c..%5cother.lbpkg',
+        'demo.lbpkg?x=1',
+        'demo.lbpkg?',
+        'demo.lbpkg#fragment',
+    ],
+)
+def test_validate_github_release_asset_url_rejects_traversal_and_query(suffix):
+    with pytest.raises(ValueError):
+        validate_github_release_asset_url(
+            ASSET_BASE + suffix,
+            owner='langbot-app',
+            repo='demo-plugin',
+            release_tag='v1.0.0',
+        )
+
+
+@pytest.mark.parametrize('suffix', ['../../other.lbpkg', '%2e%2e/%2e%2e/other.lbpkg', 'demo.lbpkg?x=1'])
+def test_install_info_rejects_github_asset_url_traversal_and_query(suffix):
+    with pytest.raises(ValueError):
+        validate_github_plugin_install_info(
+            {
+                'owner': 'langbot-app',
+                'repo': 'demo-plugin',
+                'release_tag': 'v1.0.0',
+                'asset_url': ASSET_BASE + suffix,
+            }
+        )
+
+
+@pytest.mark.asyncio
+async def test_direct_github_asset_download_survives_blocking_capacity_during_metadata(monkeypatch):
+    connector = create_mock_connector()
+    asset_url = ASSET_BASE + 'demo.lbpkg'
+    seen_hosts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_hosts.append(request.url.host)
+        if request.url.host == 'github.com':
+            return httpx.Response(200, content=b'package')
+        if request.url.host == 'api.github.com':
+            return httpx.Response(200, json={'assets': []})
+        raise AssertionError(f'unexpected request: {request.url}')
+
+    def saturated(_response):
+        raise connector_module.bounded_executor.BlockingWorkCapacityError('blocking worker budget exhausted')
+
+    _patch_client(monkeypatch, handler)
+    monkeypatch.setattr(connector_module.httpclient, 'parse_json_response', saturated)
+
+    package = await connector._download_github_package(
+        {
+            'owner': 'langbot-app',
+            'repo': 'demo-plugin',
+            'release_tag': 'v1.0.0',
+            'asset_url': asset_url,
+        },
+        None,
+    )
+
+    assert package == b'package'
+    assert 'github.com' in seen_hosts and 'api.github.com' in seen_hosts

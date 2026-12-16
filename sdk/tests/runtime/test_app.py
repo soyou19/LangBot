@@ -132,6 +132,7 @@ def _args(**overrides):
         "pypi_index_url": "",
         "pypi_trusted_host": "",
         "ws_debug_port": 5401,
+        "ws_debug_host": "127.0.0.1",
         "stdio_control": True,
         "ws_control_port": 5400,
         "ws_control_host": "127.0.0.1",
@@ -190,6 +191,7 @@ def test_runtime_application_initializes_stdio_control_mode(monkeypatch):
     assert isinstance(app.context.stdio_server, FakeServerController)
     assert app.context.ws_control_server is None
     assert app.context.ws_debug_server.port == 5401
+    assert app.context.ws_debug_server.kwargs["host"] == "127.0.0.1"
     authenticator = app.context.ws_debug_server.kwargs["request_authenticator"]
     assert not authenticator({PLUGIN_DEBUG_KEY_HEADER: "legacy-static-key"})
     assert authenticator(
@@ -234,6 +236,30 @@ def test_runtime_application_initializes_websocket_control_mode(monkeypatch):
     assert health_snapshot["resources"]["event_loop"]["running"] is False
     assert "plugin_debug_key" not in str(health_snapshot)
     assert app.context.ws_debug_server.port == 5501
+    assert app.context.ws_debug_server.kwargs["host"] == "127.0.0.1"
+
+
+def test_runtime_application_enables_loopback_browser_guard_on_control_and_debug(
+    monkeypatch,
+):
+    monkeypatch.setattr(runtime_app.plugin_mgr_cls, "PluginManager", FakePluginManager)
+
+    app = runtime_app.RuntimeApplication(_args(stdio_control=False))
+
+    assert app.context.ws_control_server.host == "127.0.0.1"
+    assert app.context.ws_control_server.protect_loopback_browser_requests is True
+    assert app.context.ws_debug_server.host == "127.0.0.1"
+    assert app.context.ws_debug_server.protect_loopback_browser_requests is True
+
+
+def test_runtime_application_passes_explicit_debug_host(monkeypatch):
+    _stub_ws_controllers(monkeypatch)
+
+    app = runtime_app.RuntimeApplication(
+        _args(stdio_control=False, ws_debug_host="0.0.0.0")
+    )
+
+    assert app.context.ws_debug_server.kwargs["host"] == "0.0.0.0"
 
 
 def _stub_ws_controllers(monkeypatch):

@@ -153,6 +153,7 @@ def test_deployed_control_servers_explicitly_bind_all_interfaces():
     ]
     for command in runtime_commands:
         assert _command_flag_value(command, '--ws-control-host') == '0.0.0.0'
+        assert _command_flag_value(command, '--ws-debug-host') == '0.0.0.0'
     for command in box_commands:
         assert _command_flag_value(command, '--host') == '0.0.0.0'
 

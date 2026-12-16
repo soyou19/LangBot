@@ -8,6 +8,7 @@ Run: uv run pytest tests/integration/api/test_embed.py -q
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 import json
@@ -378,6 +379,14 @@ class TestEmbedTurnstileVerifyEndpoint:
             assert router._verify_session_token_value(VALID_SESSION_TOKEN, runtime_bot) is False
 
     @pytest.mark.asyncio
+    async def test_session_token_validation_allows_small_future_clock_skew(self, fake_embed_app):
+        import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
+
+        router = embed.EmbedRouterGroup(fake_embed_app, None)
+        runtime_bot = fake_embed_app.platform_mgr.resolve_public_bot.side_effect('a1b2c3d4-5678-90ab-cdef-123456789abc')
+        assert router._verify_session_token_value(_mint_session_token(timestamp=time.time() + 60), runtime_bot) is True
+
+    @pytest.mark.asyncio
     async def test_turnstile_verify_invalid_uuid(self, quart_test_client):
         """POST turnstile verify with invalid UUID returns 400."""
         response = await quart_test_client.post(
@@ -460,6 +469,9 @@ class TestEmbedMessagesEndpoint:
             '1234567890.dummy',
             _mint_session_token(timestamp=time.time() - 86401),
             _mint_session_token(secret='wrong-secret'),
+            _mint_session_token(timestamp=float('nan')),
+            _mint_session_token(timestamp=float('inf')),
+            _mint_session_token(timestamp=time.time() + 3600),
         ],
     )
     async def test_get_messages_rejects_invalid_or_expired_tokens(self, quart_test_client, fake_embed_app, token):
@@ -672,8 +684,9 @@ class TestEmbedWebSocketEndpoint:
 
         async def authenticate(router, runtime_bot):
             nonlocal authenticated
-            await original_authenticate(router, runtime_bot)
+            token = await original_authenticate(router, runtime_bot)
             authenticated = True
+            return token
 
         async def get_proxy(*_args, **_kwargs):
             assert authenticated, 'Runtime lookup must follow successful authentication'
@@ -713,7 +726,7 @@ class TestEmbedWebSocketEndpoint:
         ) as websocket:
             await websocket.send(json.dumps({'type': 'message', 'message': []}))
             response = json.loads(await websocket.receive())
-            assert response == {'type': 'error', 'message': 'Unauthorized'}
+            assert response == {'type': 'error', 'code': 'embed_auth_required', 'message': 'Unauthorized'}
 
         fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
 
@@ -728,7 +741,7 @@ class TestEmbedWebSocketEndpoint:
         ) as websocket:
             await websocket.send(json.dumps({'type': 'authenticate', 'token': 'invalid'}))
             response = json.loads(await websocket.receive())
-            assert response == {'type': 'error', 'message': 'Unauthorized'}
+            assert response == {'type': 'error', 'code': 'embed_auth_required', 'message': 'Unauthorized'}
 
         fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
 
@@ -750,6 +763,7 @@ class TestEmbedWebSocketEndpoint:
         ) as websocket:
             response = json.loads(await websocket.receive())
             assert response['type'] == 'error'
+            assert response['code'] == 'embed_auth_not_configured'
             assert 'Turnstile' in response['message']
 
         fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
@@ -774,5 +788,120 @@ class TestEmbedWebSocketEndpoint:
                 assert response == {'type': 'error', 'message': 'Bot is unavailable'}
             finally:
                 runtime_bot.bot_entity.enable = True
+
+        adapter.handle_websocket_message.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_processes_message_while_keys_and_token_are_valid(self, quart_test_client, fake_embed_app):
+        adapter = fake_embed_app.platform_mgr.get_websocket_proxy_bot.return_value.adapter
+        adapter.handle_websocket_message.reset_mock()
+
+        async with quart_test_client.websocket(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
+            f'?session_type=person&session_id={SESSION_ID}',
+            headers={'Origin': 'http://localhost'},
+        ) as websocket:
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': VALID_SESSION_TOKEN}))
+            assert json.loads(await websocket.receive())['type'] == 'connected'
+            import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
+
+            connection = next(
+                connection
+                for connection in embed.ws_connection_manager.connections.values()
+                if connection.session_id == SESSION_ID and connection.session_type == 'person'
+            )
+            assert VALID_SESSION_TOKEN not in repr(connection)
+            await websocket.send(json.dumps({'type': 'message', 'message': [{'type': 'text', 'text': 'hi'}]}))
+            for _ in range(100):
+                if adapter.handle_websocket_message.await_count:
+                    break
+                await asyncio.sleep(0.01)
+            adapter.handle_websocket_message.assert_awaited_once()
+            await websocket.send(json.dumps({'type': 'disconnect'}))
+
+    @pytest.mark.asyncio
+    async def test_rejects_message_when_turnstile_keys_cleared_after_connect(
+        self, quart_test_client, fake_embed_app, monkeypatch
+    ):
+        runtime_bot = fake_embed_app.platform_mgr.resolve_public_bot.side_effect('a1b2c3d4-5678-90ab-cdef-123456789abc')
+        config = runtime_bot.bot_entity.adapter_config
+        adapter = fake_embed_app.platform_mgr.get_websocket_proxy_bot.return_value.adapter
+        adapter.handle_websocket_message.reset_mock()
+
+        async with quart_test_client.websocket(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
+            f'?session_type=person&session_id={SESSION_ID}',
+            headers={'Origin': 'http://localhost'},
+        ) as websocket:
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': VALID_SESSION_TOKEN}))
+            assert json.loads(await websocket.receive())['type'] == 'connected'
+            with monkeypatch.context() as patch:
+                patch.setitem(config, 'turnstile_secret_key', '')
+                await websocket.send(json.dumps({'type': 'message', 'message': [{'type': 'text', 'text': 'hi'}]}))
+                response = json.loads(await websocket.receive())
+            assert response['type'] == 'error'
+            assert response['code'] == 'embed_auth_not_configured'
+            assert 'Turnstile' in response['message']
+
+        adapter.handle_websocket_message.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ('key', 'rotated_value'),
+        [
+            ('turnstile_site_key', 'rotated-site-key'),
+            ('turnstile_secret_key', 'rotated-secret'),
+        ],
+    )
+    async def test_rejects_message_after_turnstile_key_rotation(
+        self, quart_test_client, fake_embed_app, monkeypatch, key, rotated_value
+    ):
+        runtime_bot = fake_embed_app.platform_mgr.resolve_public_bot.side_effect('a1b2c3d4-5678-90ab-cdef-123456789abc')
+        config = runtime_bot.bot_entity.adapter_config
+        adapter = fake_embed_app.platform_mgr.get_websocket_proxy_bot.return_value.adapter
+        adapter.handle_websocket_message.reset_mock()
+
+        async with quart_test_client.websocket(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
+            f'?session_type=person&session_id={SESSION_ID}',
+            headers={'Origin': 'http://localhost'},
+        ) as websocket:
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': VALID_SESSION_TOKEN}))
+            assert json.loads(await websocket.receive())['type'] == 'connected'
+            with monkeypatch.context() as patch:
+                patch.setitem(config, key, rotated_value)
+                await websocket.send(json.dumps({'type': 'message', 'message': [{'type': 'text', 'text': 'hi'}]}))
+                response = json.loads(await websocket.receive())
+            assert response['type'] == 'error'
+            assert response['code'] == 'embed_session_expired'
+            assert 'session expired' in response['message'].lower()
+
+        adapter.handle_websocket_message.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_rejects_message_when_connection_token_expires(self, quart_test_client, fake_embed_app):
+        import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
+
+        adapter = fake_embed_app.platform_mgr.get_websocket_proxy_bot.return_value.adapter
+        adapter.handle_websocket_message.reset_mock()
+
+        async with quart_test_client.websocket(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
+            f'?session_type=person&session_id={SESSION_ID}',
+            headers={'Origin': 'http://localhost'},
+        ) as websocket:
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': VALID_SESSION_TOKEN}))
+            assert json.loads(await websocket.receive())['type'] == 'connected'
+            connection = next(
+                connection
+                for connection in embed.ws_connection_manager.connections.values()
+                if connection.session_id == SESSION_ID and connection.session_type == 'person'
+            )
+            connection.metadata['embed_session_token'] = _mint_session_token(timestamp=time.time() - 86401)
+            await websocket.send(json.dumps({'type': 'message', 'message': [{'type': 'text', 'text': 'hi'}]}))
+            response = json.loads(await websocket.receive())
+            assert response['type'] == 'error'
+            assert response['code'] == 'embed_session_expired'
+            assert 'session expired' in response['message'].lower()
 
         adapter.handle_websocket_message.assert_not_awaited()

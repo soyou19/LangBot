@@ -46,6 +46,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: "0.13.5"
       - if: needs.scope.outputs.sdk_suite == 'true'
         run: uv run --python 3.12 pytest -qs tests/box/test_windows_host_backend.py
         working-directory: sdk
@@ -110,6 +112,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
+          version: "0.13.5"
           enable-cache: true
           cache-dependency-glob: sdk/pyproject.toml
       - name: Run tests with coverage
@@ -157,6 +160,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
+          version: "0.13.5"
           enable-cache: true
           cache-dependency-glob: sdk/pyproject.toml
       - id: install

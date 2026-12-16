@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import socket
 from http import HTTPStatus
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -573,3 +574,268 @@ async def test_websocket_server_controller_wraps_new_connections():
     await controller.handle_connection(FakeWebSocket())
 
     assert isinstance(captured["connection"], WebSocketConnection)
+
+
+class _HandshakeConnection:
+    def respond(self, status, text):
+        return status, text
+
+
+async def _loopback_process_request(
+    monkeypatch, controller, headers, *, path="/control/ws"
+):
+    fake_server = FakeServer()
+    captured = {}
+
+    async def fake_serve(handler, host, port, **kwargs):
+        captured.update(kwargs)
+        return fake_server
+
+    monkeypatch.setattr(ws_server.websockets, "serve", fake_serve)
+    await controller.run(lambda connection: None)
+    request = SimpleNamespace(headers=headers, path=path)
+    return await captured["process_request"](_HandshakeConnection(), request)
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "https://evil.example",
+        "http://evil.example:9000",
+        "null",
+        "file:///tmp/test.html",
+        "ws://localhost:3000",
+        "http://localhost.evil.example:3000",
+        "http://user@localhost:3000",
+        "http://localhost@evil.example:3000",
+        "http://localhost:3000/path",
+        "http://localhost:3000?x=1",
+        "http://localhost:3000#fragment",
+    ],
+)
+async def test_loopback_websocket_server_rejects_untrusted_origin(monkeypatch, origin):
+    controller = ws_server.WebSocketServerController(port=9000, host="127.0.0.1")
+
+    response = await _loopback_process_request(
+        monkeypatch,
+        controller,
+        {"Host": "127.0.0.1:9000", "Origin": origin},
+    )
+
+    assert response[0] is HTTPStatus.FORBIDDEN
+    assert response[1] == "Forbidden"
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "http://localhost",
+        "http://localhost:3000",
+        "https://127.0.0.1:8443",
+        "http://127.0.0.2:3000/",
+        "http://[::1]:5173",
+        "https://LOCALHOST:3000",
+    ],
+)
+async def test_loopback_websocket_server_accepts_loopback_origin(monkeypatch, origin):
+    controller = ws_server.WebSocketServerController(port=9000, host="127.0.0.1")
+
+    response = await _loopback_process_request(
+        monkeypatch,
+        controller,
+        {"Host": "127.0.0.1:9000", "Origin": origin},
+    )
+
+    assert response is None
+
+
+@pytest.mark.parametrize(
+    "host_header",
+    [
+        "evil.example:9000",
+        "127.0.0.1:9999",
+        "127.0.0.1",
+        "localhost",
+        "127.0.0.1:9000.evil.example",
+        "evil.example@127.0.0.1:9000",
+        "127.0.0.1:9000/path",
+        "127.0.0.1:9000?x=1",
+        "127.0.0.1:not-a-port",
+        "[::1]",
+    ],
+)
+async def test_loopback_websocket_server_rejects_untrusted_host(
+    monkeypatch, host_header
+):
+    controller = ws_server.WebSocketServerController(port=9000, host="127.0.0.1")
+
+    response = await _loopback_process_request(
+        monkeypatch, controller, {"Host": host_header}
+    )
+
+    assert response[0] is HTTPStatus.FORBIDDEN
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        {},
+        {"Host": "127.0.0.1:9000"},
+        {"Host": "localhost:9000"},
+        {"Host": "127.0.0.2:9000"},
+        {"Host": "[::1]:9000"},
+    ],
+)
+async def test_loopback_websocket_server_allows_non_browser_clients(
+    monkeypatch, headers
+):
+    controller = ws_server.WebSocketServerController(port=9000, host="127.0.0.1")
+
+    response = await _loopback_process_request(monkeypatch, controller, headers)
+
+    assert response is None
+
+
+def test_loopback_host_header_accepts_missing_port_only_for_default_ports():
+    assert ws_server._is_loopback_host_header("127.0.0.1", port=80) is True
+    assert ws_server._is_loopback_host_header("localhost", port=443) is True
+    assert ws_server._is_loopback_host_header("127.0.0.1", port=9000) is False
+    assert ws_server._is_loopback_host_header("127.0.0.1:443", port=9000) is False
+
+
+async def test_loopback_websocket_server_keeps_token_and_origin_checks(monkeypatch):
+    controller = ws_server.WebSocketServerController(
+        port=9000,
+        host="127.0.0.1",
+        expected_headers={"X-Control-Token": "s" * 48},
+    )
+    valid_origin = {"Host": "127.0.0.1:9000", "Origin": "http://localhost:3000"}
+
+    denied = await _loopback_process_request(
+        monkeypatch,
+        controller,
+        {
+            "Host": "127.0.0.1:9000",
+            "Origin": "https://evil.example",
+            "X-Control-Token": "s" * 48,
+        },
+    )
+    assert denied[0] is HTTPStatus.FORBIDDEN
+
+    unauthorized = await _loopback_process_request(
+        monkeypatch, controller, {**valid_origin, "X-Control-Token": "wrong"}
+    )
+    assert unauthorized[0] is HTTPStatus.UNAUTHORIZED
+
+    assert (
+        await _loopback_process_request(
+            monkeypatch, controller, {**valid_origin, "X-Control-Token": "s" * 48}
+        )
+        is None
+    )
+
+
+async def test_non_loopback_websocket_server_keeps_origin_behaviour(monkeypatch):
+    controller = ws_server.WebSocketServerController(port=9000, host="0.0.0.0")
+
+    response = await _loopback_process_request(
+        monkeypatch,
+        controller,
+        {"Host": "evil.example:9000", "Origin": "https://evil.example"},
+    )
+
+    assert response is None
+    assert controller.protect_loopback_browser_requests is False
+
+
+async def test_loopback_websocket_health_rejects_cross_site_origin(monkeypatch):
+    controller = ws_server.WebSocketServerController(port=9000, host="127.0.0.1")
+
+    denied = await _loopback_process_request(
+        monkeypatch,
+        controller,
+        {"Host": "127.0.0.1:9000", "Origin": "https://evil.example"},
+        path="/healthz",
+    )
+    allowed = await _loopback_process_request(
+        monkeypatch,
+        controller,
+        {"Host": "127.0.0.1:9000", "Origin": "http://localhost:3000"},
+        path="/healthz",
+    )
+
+    assert denied[0] is HTTPStatus.FORBIDDEN
+    assert allowed[0] is HTTPStatus.OK
+
+
+async def test_loopback_websocket_server_rejects_cross_site_origin_over_real_socket(
+    monkeypatch,
+):
+    real_serve = ws_server.websockets.serve
+    servers = []
+
+    async def capturing_serve(*args, **kwargs):
+        server = await real_serve(*args, **kwargs)
+        servers.append(server)
+        return server
+
+    monkeypatch.setattr(ws_server.websockets, "serve", capturing_serve)
+    with socket.socket() as reserved:
+        reserved.bind(("127.0.0.1", 0))
+        port = reserved.getsockname()[1]
+    controller = ws_server.WebSocketServerController(port=port, host="127.0.0.1")
+
+    async def callback(connection):
+        return None
+
+    async def handshake_status(extra_headers: dict[str, str]) -> str:
+        reader, writer = await asyncio.open_connection("127.0.0.1", port)
+        try:
+            lines = [
+                "GET /control/ws HTTP/1.1",
+                "Host: " + extra_headers.get("Host", f"127.0.0.1:{port}"),
+                "Upgrade: websocket",
+                "Connection: Upgrade",
+                "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==",
+                "Sec-WebSocket-Version: 13",
+            ]
+            if "Origin" in extra_headers:
+                lines.append("Origin: " + extra_headers["Origin"])
+            writer.write(("\r\n".join(lines) + "\r\n\r\n").encode("ascii"))
+            await writer.drain()
+            status = (await asyncio.wait_for(reader.readline(), 2)).decode("ascii")
+            if " 101 " not in status:
+                try:
+                    await asyncio.wait_for(reader.read(), 1)
+                except TimeoutError:
+                    pass
+            return status.strip()
+        finally:
+            writer.close()
+            await writer.wait_closed()
+
+    task = asyncio.create_task(controller.run(callback))
+    try:
+        for _ in range(200):
+            if servers:
+                break
+            await asyncio.sleep(0.01)
+        assert servers, "loopback websocket server did not start"
+        assert servers[0].sockets[0].getsockname()[1] == port
+        assert (await handshake_status({})).startswith("HTTP/1.1 101")
+        assert (await handshake_status({"Origin": "http://localhost:3000"})).startswith(
+            "HTTP/1.1 101"
+        )
+        assert (await handshake_status({"Origin": "https://evil.example"})).startswith(
+            "HTTP/1.1 403"
+        )
+        assert (await handshake_status({"Host": f"evil.example:{port}"})).startswith(
+            "HTTP/1.1 403"
+        )
+        assert (await handshake_status({"Host": f"127.0.0.1:{port + 1}"})).startswith(
+            "HTTP/1.1 403"
+        )
+    finally:
+        if servers:
+            servers[0].close()
+        await asyncio.wait_for(task, timeout=5)

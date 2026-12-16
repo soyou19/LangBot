@@ -2439,7 +2439,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
                         asset = await self._fetch_github_release_asset_metadata(
                             client, owner, repo, release_tag, asset_url
                         )
-                    except (httpx.HTTPError, ValueError):
+                    except (httpx.HTTPError, ValueError, bounded_executor.BlockingWorkCapacityError):
                         raise direct_error from None
                 # Mirrors are only an alternate transport for content pinned by
                 # a valid sha256 digest in the official GitHub API metadata.
@@ -2464,7 +2464,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
             if asset is None:
                 try:
                     asset = await self._fetch_github_release_asset_metadata(client, owner, repo, release_tag, asset_url)
-                except (httpx.HTTPError, ValueError):
+                except (httpx.HTTPError, ValueError, bounded_executor.BlockingWorkCapacityError):
                     # The direct download already came from an allowlisted GitHub
                     # host over TLS. Without API metadata there is no digest to
                     # compare, and no mirror is consulted.

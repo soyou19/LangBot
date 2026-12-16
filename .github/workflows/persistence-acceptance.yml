@@ -49,6 +49,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+        with:
+          version: "0.13.5"
       - name: Install Core with the in-tree SDK
         run: |
           uv sync --dev --frozen

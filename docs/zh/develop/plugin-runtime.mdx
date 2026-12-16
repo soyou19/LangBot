@@ -53,6 +53,7 @@ Plugin Runtime 接受以下参数：
 
 - `--debug-only`: 不启动`data/plugins`目录下的插件，仅允许通过调试连接加载插件。
 - `--ws-debug-port`: 监听的调试端口，默认是`5401`。
+- `--ws-debug-host`：调试 WebSocket 的绑定地址，默认是 `127.0.0.1`。回环监听时还会拒绝跨站浏览器请求，详见下文调试章节。
 - `--ws-control-port`: 监听的控制端口（供 LangBot 主程序连接），默认是`5400`。
 - `--ws-control-host`：控制 WebSocket 的绑定地址，默认是 `127.0.0.1`。绑定到非回环地址时必须配置 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`。
 - `-s`: 使用`stdio`接受控制连接。**仅在生产环境使用**。
@@ -92,6 +93,8 @@ python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
 启动 LangBot 时设置相同的 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`，它会在控制 WebSocket 握手中发送该 token。Runtime 配置 token 后，会拒绝未携带相同值的客户端；显式配置但不足 32 位或包含空白的值会被两端拒绝。Docker Compose 会在启动前要求设置两个控制 token，详见 [Docker 部署](/zh/deploy/langbot/docker)。不要把真实密钥提交到配置文件或 Git。
 
 ### 使用 `lbp run` 调试插件
+
+调试 WebSocket 默认绑定 `127.0.0.1`（`--ws-debug-host`）。绑定到回环地址时，Runtime 还会拒绝 `Origin` 不是回环来源、或 `Host` 不匹配该回环监听地址的浏览器请求，以阻止跨站请求和 DNS 重绑定页面。非浏览器客户端可以不带 `Origin`，但仍须提供有效的 Workspace 调试密钥。这项浏览器请求头校验仅适用于回环监听。容器或远程调试时应显式绑定 `--ws-debug-host 0.0.0.0`；本仓的 Docker Compose 与 Kubernetes 清单已这样配置，以保持已发布的 `5401` 端口可达。请将 `5401` 限制在可信网络/TLS 之内，并保留调试密钥认证。
 
 多 Workspace 版本不再允许调试插件仅凭 `5401` 端口接入 Runtime。每个 Workspace 都有独立且会过期的调试密钥：
 

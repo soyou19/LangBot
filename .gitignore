@@ -32,6 +32,10 @@ bard.json
 !components.yaml
 !/docker-compose.yaml
 docker/data
+# Local env files may contain secrets; keep checked-in *.env.example templates.
+.env
+**/.env
+docker/.env
 data/labels/instance_id.json
 .DS_Store
 /data

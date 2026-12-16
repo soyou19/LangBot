@@ -4,9 +4,34 @@ import re
 from typing import Any
 from urllib.parse import unquote, urlparse
 
+import httpx
+
 
 _GITHUB_OWNER_PATTERN = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$')
 _GITHUB_REPO_PATTERN = re.compile(r'^[A-Za-z0-9._-]{1,100}$')
+
+
+def _fully_decoded_path(path: str) -> str | None:
+    """Decode a URL path until stable so encoded dot segments cannot hide."""
+
+    decoded = path
+    for _ in range(5):
+        next_decoded = unquote(decoded)
+        if next_decoded == decoded:
+            break
+        decoded = next_decoded
+    else:
+        return None
+    if '\\' in decoded or any(ord(char) < 0x20 or ord(char) == 0x7F for char in decoded):
+        return None
+    return decoded
+
+
+def _validate_release_asset_path(decoded_path: str, expected_prefix: str) -> None:
+    if decoded_path == expected_prefix or decoded_path.endswith('/'):
+        raise ValueError('asset_url must identify a GitHub release asset')
+    if any(segment in {'.', '..'} for segment in decoded_path.split('/')):
+        raise ValueError('asset_url must not contain dot path segments')
 
 
 def _positive_github_id(value: object, field_name: str) -> int:
@@ -43,16 +68,44 @@ def validate_github_release_asset_url(
         or parsed.password is not None
         or port not in {None, 443}
         or parsed.fragment
+        or parsed.query
+        or '?' in normalized_url
+        or '#' in normalized_url
     ):
         raise ValueError('asset_url must be an HTTPS GitHub release asset URL')
-    decoded_path = unquote(parsed.path)
     expected_prefix = f'/{owner}/{repo}/releases/download/{release_tag}/'
+    decoded_path = _fully_decoded_path(parsed.path)
+    if decoded_path is None:
+        raise ValueError('asset_url has an invalid path encoding')
     if not decoded_path.casefold().startswith(
         f'/{owner}/{repo}/releases/download/'.casefold()
     ) or not decoded_path.startswith(expected_prefix):
         raise ValueError('asset_url does not match the requested GitHub release')
-    if decoded_path == expected_prefix or decoded_path.endswith('/'):
-        raise ValueError('asset_url must identify a GitHub release asset')
+    _validate_release_asset_path(decoded_path, expected_prefix)
+
+    # Re-check the URL after httpx's normalisation: literal dot segments are
+    # collapsed by httpx and servers before the request is routed, so checking
+    # only the raw string would let an asset URL resolve to another repo.
+    try:
+        normalized = httpx.URL(normalized_url)
+    except Exception as exc:
+        raise ValueError('asset_url is not a valid URL') from exc
+    if (
+        normalized.scheme != 'https'
+        or (normalized.host or '').lower() != 'github.com'
+        or normalized.userinfo
+        or normalized.port not in {None, 443}
+        or normalized.query
+    ):
+        raise ValueError('asset_url must be an HTTPS GitHub release asset URL')
+    normalized_path = _fully_decoded_path(normalized.path)
+    if normalized_path is None:
+        raise ValueError('asset_url has an invalid path encoding')
+    if not normalized_path.casefold().startswith(
+        f'/{owner}/{repo}/releases/download/'.casefold()
+    ) or not normalized_path.startswith(expected_prefix):
+        raise ValueError('asset_url does not match the requested GitHub release')
+    _validate_release_asset_path(normalized_path, expected_prefix)
     return normalized_url
 
 

@@ -184,6 +184,196 @@ class TestGithubSkillArchiveLimits:
                 )
 
 
+class TestGithubSkillUrlHardening:
+    @staticmethod
+    def _service() -> SkillService:
+        return SkillService(SimpleNamespace())
+
+    @pytest.mark.parametrize(
+        ('url', 'ref', 'file_path'),
+        [
+            (
+                'https://github.com/langbot-app/LangBot/blob/master/skills/skills/langbot-mcp-ops/SKILL.md',
+                'master',
+                'skills/skills/langbot-mcp-ops/SKILL.md',
+            ),
+            (
+                'https://raw.githubusercontent.com/langbot-app/LangBot/master/skills/skills/langbot-mcp-ops/SKILL.md',
+                'master',
+                'skills/skills/langbot-mcp-ops/SKILL.md',
+            ),
+            (
+                'https://github.com/langbot-app/LangBot/blob/v1.2.3/%E4%B8%AD%E6%96%87/SKILL.md',
+                'v1.2.3',
+                '中文/SKILL.md',
+            ),
+        ],
+    )
+    def test_parse_github_skill_md_url_accepts_normal_urls(self, url, ref, file_path):
+        info = self._service()._parse_github_skill_md_url(url, owner='langbot-app', repo='LangBot')
+
+        assert info['ref'] == ref
+        assert info['file_path'] == file_path
+
+    @pytest.mark.parametrize(
+        'url',
+        [
+            'https://github.com/langbot-app/LangBot/blob/master/%2e%2e/%2e%2e/other/SKILL.md',
+            'https://github.com/langbot-app/LangBot/blob/master/%2E%2E/%2E%2E/other/SKILL.md',
+            'https://github.com/langbot-app/LangBot/blob/master/%252e%252e/%252e%252e/other/SKILL.md',
+            'https://github.com/langbot-app/LangBot/blob/master/../other/SKILL.md',
+            'https://github.com/langbot-app/LangBot/blob/master%2F..%2F..%2Fother/SKILL.md',
+            'https://github.com/langbot-app/LangBot/blob/master/..%2F..%2Fother/SKILL.md',
+            'https://github.com/langbot-app/LangBot/blob/master/%2e%2e%2fSKILL.md',
+            'https://raw.githubusercontent.com/langbot-app/LangBot/main%2F..%2F..%2Fother/SKILL.md',
+        ],
+    )
+    def test_parse_github_skill_md_url_rejects_encoded_traversal(self, url):
+        with pytest.raises(ValueError):
+            self._service()._parse_github_skill_md_url(url, owner='langbot-app', repo='LangBot')
+
+    def test_parse_github_skill_md_url_rejects_wrong_repo(self):
+        with pytest.raises(ValueError, match='requested owner/repo'):
+            self._service()._parse_github_skill_md_url(
+                'https://github.com/attacker/LangBot/blob/master/SKILL.md',
+                owner='langbot-app',
+                repo='LangBot',
+            )
+
+    @pytest.mark.parametrize(
+        'url',
+        [
+            'https://github.com/langbot-app/LangBot/releases/download/v1.0.0/demo.zip',
+            'https://github.com/langbot-app/LangBot/releases/download/v1.0.0/demo%20file.zip',
+            'https://github.com/langbot-app/LangBot/archive/refs/tags/v1.0.0.zip',
+            'https://codeload.github.com/langbot-app/LangBot/zip/refs/tags/v1.0.0',
+        ],
+    )
+    def test_validate_github_asset_url_accepts_normal_urls(self, url):
+        assert (
+            self._service()._validate_github_asset_url(url, owner='langbot-app', repo='LangBot', release_tag='v1.0.0')
+            == url
+        )
+
+    @pytest.mark.parametrize(
+        'suffix',
+        [
+            '%2e%2e/%2e%2e/other/repo/releases/download/v1.0.0/file.zip',
+            '%2E%2E/%2E%2E/other/file.zip',
+            '%252e%252e/%252e%252e/other/file.zip',
+            '../other/file.zip',
+            '..%2Fother/file.zip',
+            '%2e%2e%2fother%2ffile.zip',
+            'sub/../file.zip',
+        ],
+    )
+    def test_validate_github_asset_url_rejects_encoded_traversal(self, suffix):
+        with pytest.raises(ValueError, match='dot path segments'):
+            self._service()._validate_github_asset_url(
+                'https://github.com/langbot-app/LangBot/releases/download/v1.0.0/' + suffix,
+                owner='langbot-app',
+                repo='LangBot',
+                release_tag='v1.0.0',
+            )
+
+    @pytest.mark.parametrize(
+        'url',
+        [
+            'https://github.com/langbot-app/Other/releases/download/v1.0.0/demo.zip',
+            'https://github.com/other/LangBot/releases/download/v1.0.0/demo.zip',
+            'https://github.com/evil.example/langbot-app/LangBot/demo.zip',
+            'https://evil.example/langbot-app/LangBot/releases/download/v1.0.0/demo.zip',
+            'https://github.com@evil.example/langbot-app/LangBot/releases/download/v1.0.0/demo.zip',
+            'http://github.com/langbot-app/LangBot/releases/download/v1.0.0/demo.zip',
+        ],
+    )
+    def test_validate_github_asset_url_rejects_wrong_repo_host_or_scheme(self, url):
+        with pytest.raises(ValueError):
+            self._service()._validate_github_asset_url(url, owner='langbot-app', repo='LangBot', release_tag='v1.0.0')
+
+    def test_validate_github_asset_url_rejects_wrong_release_tag(self):
+        with pytest.raises(ValueError, match='release_tag'):
+            self._service()._validate_github_asset_url(
+                'https://github.com/langbot-app/LangBot/releases/download/v2.0.0/demo.zip',
+                owner='langbot-app',
+                repo='LangBot',
+                release_tag='v1.0.0',
+            )
+
+    def test_validate_github_archive_url_rejects_traversal_and_accepts_normal_ref(self):
+        service = self._service()
+        service._validate_github_archive_url(
+            'https://codeload.github.com/langbot-app/LangBot/zip/v1.0.0',
+            owner='langbot-app',
+            repo='LangBot',
+            ref='v1.0.0',
+        )
+        with pytest.raises(ValueError):
+            service._validate_github_archive_url(
+                'https://codeload.github.com/langbot-app/LangBot/zip/main%2F..%2F..%2Fevil',
+                owner='langbot-app',
+                repo='LangBot',
+                ref='main/../../evil',
+            )
+
+    @staticmethod
+    def _patch_http(monkeypatch, handler):
+        import langbot.pkg.api.http.service.skill as skill_module
+
+        real_client = httpx.AsyncClient
+        monkeypatch.setattr(
+            skill_module.httpx,
+            'AsyncClient',
+            lambda **_kwargs: real_client(transport=httpx.MockTransport(handler)),
+        )
+
+    @pytest.mark.asyncio
+    async def test_download_rejects_redirect_to_untrusted_host_before_request(self, monkeypatch):
+        seen_hosts = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_hosts.append(request.url.host)
+            if request.url.host == 'github.com':
+                return httpx.Response(
+                    302,
+                    headers={'location': 'https://evil.example/archive.zip'},
+                    request=request,
+                )
+            raise AssertionError(f'must not request untrusted host: {request.url}')
+
+        self._patch_http(monkeypatch, handler)
+        with pytest.raises(ValueError, match='untrusted host'):
+            await self._service()._download_github_asset(
+                'https://github.com/langbot-app/LangBot/archive/refs/heads/master.zip'
+            )
+        assert seen_hosts == ['github.com']
+
+    @pytest.mark.asyncio
+    async def test_download_follows_allowed_github_release_asset_redirect(self, monkeypatch):
+        seen_hosts = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen_hosts.append(request.url.host)
+            if request.url.host == 'github.com':
+                return httpx.Response(
+                    302,
+                    headers={
+                        'location': 'https://release-assets.githubusercontent.com/github-production-release-asset/demo'
+                    },
+                    request=request,
+                )
+            if request.url.host == 'release-assets.githubusercontent.com':
+                return httpx.Response(200, content=b'archive-bytes', request=request)
+            raise AssertionError(f'unexpected request: {request.url}')
+
+        self._patch_http(monkeypatch, handler)
+        data = await self._service()._download_github_asset(
+            'https://github.com/langbot-app/LangBot/releases/download/v1.0.0/demo.zip'
+        )
+        assert data == b'archive-bytes'
+        assert seen_hosts == ['github.com', 'release-assets.githubusercontent.com']
+
+
 @pytest.fixture
 def upload_service(tmp_path):
     ap = SimpleNamespace(

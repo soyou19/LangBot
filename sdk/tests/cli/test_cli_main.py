@@ -180,6 +180,7 @@ def test_rt_dispatches(monkeypatch):
 
     assert captured["args"].ws_control_port == 1234
     assert captured["args"].ws_control_host == "127.0.0.1"
+    assert captured["args"].ws_debug_host == "127.0.0.1"
 
 
 def test_rt_dispatches_explicit_control_host(monkeypatch):
@@ -196,6 +197,19 @@ def test_rt_dispatches_explicit_control_host(monkeypatch):
 
     assert captured["args"].ws_control_host == "0.0.0.0"
     assert captured["args"].ws_control_port == 1235
+
+
+def test_rt_dispatches_explicit_debug_host(monkeypatch):
+    captured: dict = {}
+    monkeypatch.setattr(
+        "langbot_plugin.runtime.app.main",
+        lambda args: captured.setdefault("args", args),
+    )
+
+    _run(monkeypatch, ["rt", "--ws-debug-host", "0.0.0.0", "--ws-debug-port", "5501"])
+
+    assert captured["args"].ws_debug_host == "0.0.0.0"
+    assert captured["args"].ws_debug_port == 5501
 
 
 def test_box_dispatches(monkeypatch):

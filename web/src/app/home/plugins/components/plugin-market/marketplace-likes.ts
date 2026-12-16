@@ -12,6 +12,7 @@ export interface MarketplaceLikeChange {
 
 let anonymousIdFallback: string | undefined;
 let likedKeysFallback: Set<string> | undefined;
+let likedKeysStorageDirty = false;
 
 export function marketplaceExtensionKey(
   type: string | undefined,
@@ -85,6 +86,11 @@ function getMarketplaceAnonymousId(): string {
 }
 
 function loadLikedKeys(): Set<string> {
+  // A failed write leaves localStorage stale; keep the in-memory set until a
+  // later write succeeds instead of letting the old storage overwrite it.
+  if (likedKeysStorageDirty && likedKeysFallback) {
+    return likedKeysFallback;
+  }
   const storage = getStorage();
   if (storage) {
     try {
@@ -107,14 +113,19 @@ function loadLikedKeys(): Set<string> {
 function saveLikedKeys(keys: Set<string>): void {
   likedKeysFallback = keys;
   const storage = getStorage();
-  if (!storage) return;
+  if (!storage) {
+    likedKeysStorageDirty = true;
+    return;
+  }
   try {
     storage.setItem(
       MARKETPLACE_LIKED_KEYS_STORAGE_KEY,
       JSON.stringify(Array.from(keys)),
     );
+    likedKeysStorageDirty = false;
   } catch {
-    // The in-memory set still reflects the successful like request.
+    // Keep the in-memory set authoritative for this page session.
+    likedKeysStorageDirty = true;
   }
 }
 

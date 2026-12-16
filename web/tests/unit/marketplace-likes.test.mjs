@@ -288,6 +288,68 @@ test('a failed like request leaves local liked state unchanged', async () => {
   assert.equal(storage.getItem(ANONYMOUS_ID_KEY), 'anonymous-1');
 });
 
+test('keeps in-memory liked state when localStorage writes fail', async () => {
+  const values = new Map();
+  const storage = {
+    getItem: (key) => (values.has(key) ? values.get(key) : null),
+    setItem: () => {
+      throw new Error('QuotaExceededError');
+    },
+    removeItem: (key) => {
+      values.delete(key);
+    },
+  };
+  const calls = [];
+  const client = createLikesClient(calls);
+  const random = { count: 0 };
+  const api = load(
+    'app/home/plugins/components/plugin-market/marketplace-likes.ts',
+    {
+      '@/app/infra/http': { getCloudServiceClient: async () => client },
+    },
+    {
+      window: createWindow(storage),
+      CustomEvent,
+      crypto: cryptoStub(random),
+    },
+  );
+
+  const first = await api.toggleMarketplaceExtensionLike(
+    'plugin',
+    'qa',
+    'first',
+    true,
+  );
+  assert.equal(first.liked, true);
+  assert.equal(
+    await api.getMarketplaceExtensionLiked('plugin', 'qa', 'first'),
+    true,
+  );
+
+  await api.toggleMarketplaceExtensionLike('plugin', 'qa', 'second', true);
+  assert.equal(
+    await api.getMarketplaceExtensionLiked('plugin', 'qa', 'first'),
+    true,
+  );
+  assert.equal(
+    await api.getMarketplaceExtensionLiked('plugin', 'qa', 'second'),
+    true,
+  );
+
+  await api.toggleMarketplaceExtensionLike('plugin', 'qa', 'first', false);
+  assert.equal(
+    await api.getMarketplaceExtensionLiked('plugin', 'qa', 'first'),
+    false,
+  );
+  assert.equal(
+    await api.getMarketplaceExtensionLiked('plugin', 'qa', 'second'),
+    true,
+  );
+  assert.equal(random.count, 1);
+  assert.equal(calls[0][4], calls[2][4]);
+  assert.equal(values.size, 0);
+});
+
 test('legacy marketplace search converts hot sorting while preserving filters', async () => {
   const calls = [];
   class BaseHttpClient {
