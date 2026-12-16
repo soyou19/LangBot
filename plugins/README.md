@@ -1,8 +1,8 @@
-# LangBot Plugins
+# 公安监管智能体 Plugins
 
-Official and example plugins, maintained in the `plugins/` directory of [LangBot](https://github.com/langbot-app/LangBot).
+Official and example plugins, maintained in the `plugins/` directory of [公安监管智能体](https://github.com/langbot-app/LangBot).
 
-Each plugin is an independent package with its own `manifest.yaml`, dependencies, and README. Install plugins from [LangBot Space](https://space.langbot.app/market?type=plugin), or run `lbp build` inside a plugin directory.
+Each plugin is an independent package with its own `manifest.yaml`, dependencies, and README. Install plugins from [公安监管智能体 Space](https://space.langbot.app/market?type=plugin), or run `lbp build` inside a plugin directory.
 
 ## Directory layout
 
@@ -106,6 +106,6 @@ plugin is claimed certified or live-accepted there.
 
 Use a plugin directory as the working directory when building or running it; the repository root is not a plugin. Runner development and tests are documented in [Runner/README.md](Runner/README.md).
 
-The complete official plugin catalog now lives in LangBot. See [MIGRATION.md](MIGRATION.md) for provenance and release boundaries. The previous demo repository was renamed in place. External runner, LocalAgent, and LangRAG source histories were imported with Git subtree; existing plugin IDs and authors are unchanged.
+The complete official plugin catalog now lives in 公安监管智能体. See [MIGRATION.md](MIGRATION.md) for provenance and release boundaries. The previous demo repository was renamed in place. External runner, LocalAgent, and LangRAG source histories were imported with Git subtree; existing plugin IDs and authors are unchanged.
 
 [Plugin documentation](https://docs.langbot.app)

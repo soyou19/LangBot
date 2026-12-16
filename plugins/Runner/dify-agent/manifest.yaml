@@ -18,14 +18,14 @@ metadata:
     es_ES: Agente Dify
     ru_RU: Агент Dify
   description:
-    en_US: Run a Dify application as a LangBot Runner.
-    zh_Hans: 将 Dify 应用作为 LangBot 运行器运行。
-    zh_Hant: 將 Dify 應用程式作為 LangBot 運行器執行。
-    ja_JP: Dify アプリを LangBot Runner として実行します。
-    th_TH: เรียกใช้แอป Dify เป็น LangBot Runner
-    vi_VN: Chạy ứng dụng Dify dưới dạng LangBot Runner.
-    es_ES: Ejecuta una aplicación de Dify como LangBot Runner.
-    ru_RU: Запускает приложение Dify как LangBot Runner.
+    en_US: Run a Dify application as a 公安监管智能体 Runner.
+    zh_Hans: 将 Dify 应用作为 公安监管智能体 运行器运行。
+    zh_Hant: 將 Dify 應用程式作為 公安监管智能体 運行器執行。
+    ja_JP: Dify アプリを 公安监管智能体 Runner として実行します。
+    th_TH: เรียกใช้แอป Dify เป็น 公安监管智能体 Runner
+    vi_VN: Chạy ứng dụng Dify dưới dạng 公安监管智能体 Runner.
+    es_ES: Ejecuta una aplicación de Dify como 公安监管智能体 Runner.
+    ru_RU: Запускает приложение Dify как 公安监管智能体 Runner.
   icon: assets/icon.svg
 spec:
   permissions:

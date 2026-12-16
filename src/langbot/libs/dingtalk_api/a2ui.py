@@ -36,7 +36,7 @@ def brand_components() -> list[dict[str, typing.Any]]:
         {
             'id': 'langbot-brand-link',
             'component': 'Text',
-            'text': 'LangBot',
+            'text': '公安监管智能体',
             'variant': 'caption',
             'icon': {'url': LANGBOT_LOGO_URL},
             'onLinkClick': {'functionCall': {'call': 'openUrl', 'args': {'url': LANGBOT_CARD_URL}}},

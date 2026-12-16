@@ -161,7 +161,7 @@ def runner_langbot_process(
     runner_e2e_tmpdir,
     runner_runtime_process,
 ):
-    """Start real LangBot with plugin runtime enabled."""
+    """Start real 公安监管智能体 with plugin runtime enabled."""
     project_root = find_project_root()
     proc = LangBotProcess(
         project_root=project_root,
@@ -176,7 +176,7 @@ def runner_langbot_process(
     success = proc.start()
     if not success:
         stdout, stderr = proc.get_logs()
-        pytest.fail(f'LangBot failed to start with Runner plugin runtime:\nstdout: {stdout}\nstderr: {stderr}')
+        pytest.fail(f'公安监管智能体 failed to start with Runner plugin runtime:\nstdout: {stdout}\nstderr: {stderr}')
 
     yield proc
 

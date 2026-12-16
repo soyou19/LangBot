@@ -1,6 +1,6 @@
 """What product telemetry learns about workflows.
 
-Only codes LangBot defines itself leave these functions: step types, operation
+Only codes 公安监管智能体 defines itself leave these functions: step types, operation
 ids, outcomes, size buckets and counts. Names, texts, arguments, results, ids of
 resources and error messages never do, and anything unknown becomes ``other``.
 Telemetry must never change what it observes, so every entry point is safe.
@@ -51,7 +51,7 @@ def step_type(kind) -> str:
 
 
 def step_detail(kind, config) -> str:
-    """Which of LangBot's own variants a step uses; '' for steps without any."""
+    """Which of 公安监管智能体's own variants a step uses; '' for steps without any."""
     if kind == 'platform':
         # Importing the Agent package loads the whole application.
         from ....agent.runner.platform_tools import PLATFORM_TOOLS_BY_NAME

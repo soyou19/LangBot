@@ -56,7 +56,7 @@ for (const invitation of [false, true]) {
     );
     await page.goto(invitation ? '/login?invitation=1' : '/login');
     await page
-      .getByRole('button', { name: 'Login with LangBot Account', exact: true })
+      .getByRole('button', { name: 'Login with 公安监管智能体 Account', exact: true })
       .click();
     await expect(page).toHaveURL(/\/oauth-provider$/);
     expect(redirectUri).toBe(new URL('/auth/space/callback', page.url()).href);
@@ -72,12 +72,12 @@ for (const [code, title, message] of [
   [
     'space_account_not_registered',
     'Account not registered',
-    'No local account is registered for this LangBot Account email. Ask the Workspace owner for an invitation.',
+    'No local account is registered for this 公安监管智能体 Account email. Ask the Workspace owner for an invitation.',
   ],
   [
     'space_account_binding_required',
-    'LangBot Account connection required',
-    'This local account must connect a LangBot Account from Account settings before using LangBot Account login.',
+    '公安监管智能体 Account connection required',
+    'This local account must connect a 公安监管智能体 Account from Account settings before using 公安监管智能体 Account login.',
   ],
 ]) {
   test(`OAuth callback explains ${code}`, async ({ page }) => {

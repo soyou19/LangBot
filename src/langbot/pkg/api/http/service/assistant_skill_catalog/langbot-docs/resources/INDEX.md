@@ -1,6 +1,6 @@
-# LangBot Documentation Resources
+# 公安监管智能体 Documentation Resources
 
-Plain-text snapshot of the LangBot product documentation (English only).
+Plain-text snapshot of the 公安监管智能体 product documentation (English only).
 Images and image links were removed; no binary files are included.
 
 Read the section you need below, then open the page with
@@ -32,20 +32,20 @@ resources/
 - `articles/connect-deepseek-to-wechat.txt` — How to Connect DeepSeek R1 to WeChat, Discord & Telegram in 5 Minutes (FREE)
 - `articles/deploy-ai-bot-in-5-minutes.txt` — Deploy Your Own AI Bot to Discord, Telegram & WeChat in 5 Minutes
 - `articles/dify-agent-discord-telegram-slack.txt` — Finally Got My Dify Agent Working in Discord, Telegram and Slack
-- `articles/dify-langbot-github-release-briefing.txt` — Turn GitHub Releases into Telegram Briefings with Dify and LangBot
-- `articles/dify-langbot-rag-knowledge-base.txt` — LangBot 4.6.0 External Knowledge Base Tutorial: Integrating Dify with LangBot for RAG-powered Conversations
-- `articles/dify-langbot-support-triage.txt` — Route Support Questions in Discord and LINE with Dify and LangBot
-- `articles/dify-langbot-writing-assistant.txt` — A Dify Writing Assistant for Discord and Telegram with GPT-6 Astra and LangBot
-- `articles/index.txt` — LangBot Articles
-- `articles/langbot-cloud-multi-user-workspaces.txt` — The new LangBot Cloud is here — and multi-user Workspaces are now in open source
-- `articles/langbot-plugin-system-deep-dive.txt` — Deep Dive into the LangBot Plugin System: Process Isolation, Event-Driven Hooks, and Component Architecture
-- `articles/langbot-v4100-sandbox-skills.txt` — LangBot v4.10.0: Agentic Sandbox & Skills — Letting Your Agent Work Like a Developer
-- `articles/langbot-v411-event-driven-agents.txt` — LangBot 4.11: Event-Driven Agents, Plugin Runners, and a Workspace Assistant
-- `articles/langbot-v490-rag-plugin-architecture.txt` — LangBot v4.9.0: Full RAG Plugin Architecture — Knowledge Without Borders
+- `articles/dify-langbot-github-release-briefing.txt` — Turn GitHub Releases into Telegram Briefings with Dify and 公安监管智能体
+- `articles/dify-langbot-rag-knowledge-base.txt` — 公安监管智能体 4.6.0 External Knowledge Base Tutorial: Integrating Dify with 公安监管智能体 for RAG-powered Conversations
+- `articles/dify-langbot-support-triage.txt` — Route Support Questions in Discord and LINE with Dify and 公安监管智能体
+- `articles/dify-langbot-writing-assistant.txt` — A Dify Writing Assistant for Discord and Telegram with GPT-6 Astra and 公安监管智能体
+- `articles/index.txt` — 公安监管智能体 Articles
+- `articles/langbot-cloud-multi-user-workspaces.txt` — The new 公安监管智能体 Cloud is here — and multi-user Workspaces are now in open source
+- `articles/langbot-plugin-system-deep-dive.txt` — Deep Dive into the 公安监管智能体 Plugin System: Process Isolation, Event-Driven Hooks, and Component Architecture
+- `articles/langbot-v4100-sandbox-skills.txt` — 公安监管智能体 v4.10.0: Agentic Sandbox & Skills — Letting Your Agent Work Like a Developer
+- `articles/langbot-v411-event-driven-agents.txt` — 公安监管智能体 4.11: Event-Driven Agents, Plugin Runners, and a Workspace Assistant
+- `articles/langbot-v490-rag-plugin-architecture.txt` — 公安监管智能体 v4.9.0: Full RAG Plugin Architecture — Knowledge Without Borders
 - `articles/langflow-drag-and-drop-ai-bot.txt` — How I Built a Multi-Platform AI Bot with Langflow's Drag-and-Drop Workflows
 - `articles/langtars-remote-pc-control-dify-n8n.txt` — LangTARS: Open-Source AI Agent for Remote PC Control — Works with Dify, n8n & 10+ Messaging Platforms
-- `articles/n8n-multi-platform-ai-chatbot.txt` — How I Built a Multi-Platform AI Chatbot with n8n and LangBot
-- `articles/welcome.txt` — Introducing the LangBot Blog
+- `articles/n8n-multi-platform-ai-chatbot.txt` — How I Built a Multi-Platform AI Chatbot with n8n and 公安监管智能体
+- `articles/welcome.txt` — Introducing the 公安监管智能体 Blog
 
 ## deploy
 
@@ -58,11 +58,11 @@ resources/
 - `deploy/langbot/one-click/bt.txt` — aaPanel Deployment
 - `deploy/langbot/one-line.txt` — One-Line Install (Recommended)
 - `deploy/langbot/package.txt` — Deploy with Package Manager
-- `deploy/lbctl.txt` — Manage LangBot with lbctl
+- `deploy/lbctl.txt` — Manage 公安监管智能体 with lbctl
 - `deploy/mcp-server.txt` — MCP server
 - `deploy/settings.txt` — System Environment Settings
 - `deploy/system-commands.txt` — System commands
-- `deploy/update.txt` — Update LangBot
+- `deploy/update.txt` — Update 公安监管智能体
 
 ## develop
 
@@ -84,7 +84,7 @@ resources/
 - `insight/community.txt` — Community Resources
 - `insight/data-collection-policy.txt` — Data Collection Policy
 - `insight/features.txt` — Features
-- `insight/guide.txt` — LangBot Documentation
+- `insight/guide.txt` — 公安监管智能体 Documentation
 - `insight/platform-features.txt` — Platform Feature Support
 - `insight/troubleshooting.txt` — Troubleshooting
 
@@ -93,7 +93,7 @@ resources/
 - `plugin/certified-plugins.txt` — Certified plugins and shared runtime
 - `plugin/compatibility.txt` — System Compatibility
 - `plugin/dev/apis/agent-run.txt` — Context APIs
-- `plugin/dev/apis/common.txt` — LangBot API
+- `plugin/dev/apis/common.txt` — 公安监管智能体 API
 - `plugin/dev/apis/llm-requests.txt` — LLM request configuration
 - `plugin/dev/apis/messages.txt` — Message Platform Entities
 - `plugin/dev/apis/pipeline-events.txt` — Message Lifecycle Events and APIs
@@ -118,7 +118,7 @@ resources/
 - `plugin/dev/publish/market.txt` — Publish to Plugin Marketplace
 - `plugin/dev/style.txt` — Code Style Guide
 - `plugin/dev/tutor.txt` — Plugin Development Tutorial
-- `plugin/plugin-intro.txt` — LangBot Plugins
+- `plugin/plugin-intro.txt` — 公安监管智能体 Plugins
 
 ## recipes
 
@@ -270,12 +270,12 @@ resources/
 - `usage/mcp/readme.txt` — MCP Server
 - `usage/models/readme.txt` — Models
 - `usage/pipelines/coze.txt` — Integrating Coze API
-- `usage/pipelines/deerflow.txt` — Using DeerFlow with LangBot
-- `usage/pipelines/dify.txt` — Using Dify with LangBot
-- `usage/pipelines/langflow.txt` — Using Langflow with LangBot
-- `usage/pipelines/n8n.txt` — Using n8n with LangBot
+- `usage/pipelines/deerflow.txt` — Using DeerFlow with 公安监管智能体
+- `usage/pipelines/dify.txt` — Using Dify with 公安监管智能体
+- `usage/pipelines/langflow.txt` — Using Langflow with 公安监管智能体
+- `usage/pipelines/n8n.txt` — Using n8n with 公安监管智能体
 - `usage/pipelines/readme.txt` — Chat
-- `usage/pipelines/weknora.txt` — Using WeKnora with LangBot
+- `usage/pipelines/weknora.txt` — Using WeKnora with 公安监管智能体
 - `usage/platforms/dingtalk.txt` — DingTalk
 - `usage/platforms/discord.txt` — Discord
 - `usage/platforms/http-bot.txt` — HTTP Bot
@@ -313,6 +313,6 @@ resources/
 - `workshop/impl-platform-adapter.txt` — Implementing a Message Platform Adapter
 - `workshop/mcp-details.txt` — MCP Ecosystem Details
 - `workshop/network-details.txt` — Network Configuration Details
-- `workshop/newapi-integration.txt` — Integrating LangBot with New API
+- `workshop/newapi-integration.txt` — Integrating 公安监管智能体 with New API
 - `workshop/ppio-integration.txt` — Integrating Models with PPIO Cloud API
-- `workshop/production/proxy-and-ssl.txt` — Configure HTTP Reverse Proxy or Access LangBot Through Gateway
+- `workshop/production/proxy-and-ssl.txt` — Configure HTTP Reverse Proxy or Access 公安监管智能体 Through Gateway

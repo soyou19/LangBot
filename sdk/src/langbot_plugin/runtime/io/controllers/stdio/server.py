@@ -1,4 +1,4 @@
-# Stdio server for LangBot control connection
+# Stdio server for 公安监管智能体 control connection
 from __future__ import annotations
 
 from typing import Any, BinaryIO, Callable, Coroutine

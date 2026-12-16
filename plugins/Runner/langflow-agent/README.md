@@ -1,12 +1,12 @@
 # Langflow Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 Tweaks must be a JSON object (a JSON string or an object). Missing, null, empty, or whitespace-only input means no overrides. Invalid JSON and other values fail with `langflow.config_invalid` without logging the payload. Whitespace-only input is a plugin convenience; native Langflow rejected it. Conversation history remains persistent through `external.session_id`; migration does not restore the native fresh-session-per-request behavior.
 
-Run a Langflow flow as a LangBot Runner.
+Run a Langflow flow as a 公安监管智能体 Runner.
 
 ## Files in a conversation
 
@@ -29,18 +29,18 @@ File return is enabled by default when the Host grants it for the run. Set `outp
 | input-type | string | no | chat | Input type |
 | output-type | string | no | chat | Output type |
 | tweaks | json | no | {} | Flow tweaks |
-| langbot-assets-enabled | boolean | no | false | Register a short-lived LangBot asset token for each run and inject it into the flow via a tweak |
-| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local LangBot Asset Gateway |
-| langbot-assets-gateway-port | integer | no | 8765 | Port for the local LangBot Asset Gateway |
+| langbot-assets-enabled | boolean | no | false | Register a short-lived 公安监管智能体 asset token for each run and inject it into the flow via a tweak |
+| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local 公安监管智能体 Asset Gateway |
+| langbot-assets-gateway-port | integer | no | 8765 | Port for the local 公安监管智能体 Asset Gateway |
 | langbot-assets-gateway-request-timeout | integer | no | 60 | Timeout for individual gateway tool calls |
 | langbot-assets-token-ttl | integer | no | 3600 | Lifetime of each run token in seconds |
 | langbot-assets-input-name | string | no | langbot_asset_run_token | Flow component (name/id) whose `input_value` receives the run token |
 
-## LangBot Asset Callback Through Langflow MCP Tools
+## 公安监管智能体 Asset Callback Through Langflow MCP Tools
 
-Langflow can call back into LangBot assets through the SDK Asset Gateway, the same
+Langflow can call back into 公安监管智能体 assets through the SDK Asset Gateway, the same
 mechanism the Dify runner uses. The gateway is a run-token-authorized MCP server
-(`POST /mcp`, JSON-RPC) exposing the run-authorized LangBot tools:
+(`POST /mcp`, JSON-RPC) exposing the run-authorized 公安监管智能体 tools:
 `langbot_list_assets`, `langbot_get_current_event`, `langbot_history_page`,
 `langbot_retrieve_knowledge`, `langbot_get_tool_detail`, and `langbot_call_tool`.
 
@@ -51,7 +51,7 @@ mechanism the Dify runner uses. The gateway is a run-token-authorized MCP server
    tweak: it sets the `input_value` of the component named by
    `langbot-assets-input-name` (default `langbot_asset_run_token`) to the token.
 2. The flow's Agent reads that value and passes it as the `run_token` argument on
-   every LangBot MCP tool call.
+   every 公安监管智能体 MCP tool call.
 3. The runner removes the token when the run ends. Tool calls without a valid
    token are rejected by the gateway.
 
@@ -67,16 +67,16 @@ The gateway accepts the token via an `Authorization: Bearer` header or via a
    - Transport: streamable HTTP.
    - URL: the public URL routing to the gateway `/mcp`, e.g. `https://example.com/mcp`.
 3. Add an **Agent** component, attach the MCP Tools, and wire the token component
-   into the Agent so its instructions pass `run_token` on every LangBot tool call,
+   into the Agent so its instructions pass `run_token` on every 公安监管智能体 tool call,
    for example:
 
    ```text
-   For every LangBot MCP tool call, set run_token exactly to the provided
-   LangBot run token. Call langbot_list_assets first to discover available
-   LangBot assets for the current run.
+   For every 公安监管智能体 MCP tool call, set run_token exactly to the provided
+   公安监管智能体 run token. Call langbot_list_assets first to discover available
+   公安监管智能体 assets for the current run.
    ```
 
-### Configure LangBot
+### Configure 公安监管智能体
 
 Select the Langflow runner and set:
 
@@ -109,7 +109,7 @@ does not create or update the flow's MCP component.
 
 ## Legacy Runner
 
-Migrated from `langflow-api` in LangBot.
+Migrated from `langflow-api` in 公安监管智能体.
 
 
 ## Dedicated runtime placement

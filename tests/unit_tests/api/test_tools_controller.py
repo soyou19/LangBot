@@ -272,7 +272,7 @@ async def test_global_builtin_tool_detail_includes_nullable_source_id():
                     'human_desc': 'Execute',
                     'parameters': {'type': 'object'},
                     'source': 'builtin',
-                    'source_name': 'LangBot',
+                    'source_name': '公安监管智能体',
                 }
             ]
         )

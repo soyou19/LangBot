@@ -5,14 +5,14 @@ Date: 2026-07-24
 Status: `FOUNDATION AND CONTROL PLANE VERIFIED — PRODUCTION ACTIVATION REMAINS GATED`
 
 This report records the implementation and verification evidence for one
-logical LangBot instance serving multiple Workspace tenants. It covers the
+logical 公安监管智能体 instance serving multiple Workspace tenants. It covers the
 open-source Core, the shared Plugin/Box runtimes, the closed Space adapter, and
 the Space Cloud v2 modular-monolith control plane. It does not claim that the
 production Cloud deployment may enable `CLOUD_V2_ENABLED` yet.
 
 ## Repository refs and scope
 
-- LangBot Core: branch `feat/multi-tenants`, commit
+- 公安监管智能体 Core: branch `feat/multi-tenants`, commit
   `e8a09b7537ef285a967f24add05fdb9bb557b97e`
 - langbot-plugin-sdk: branch `feat/multi-tenants`, head
   `ca545d079ca1657a5d4efb4e31bfeafe1a374a46`
@@ -113,7 +113,7 @@ Runtime per tenant. Legacy Space Pods remain a compatibility surface only.
 
 ## Automated verification
 
-### LangBot Core
+### 公安监管智能体 Core
 
 ```text
 uv run --no-sync pytest -q
@@ -194,7 +194,7 @@ constraints, and repeatable reruns.
 Using an isolated Space PostgreSQL database and a migrated Core PostgreSQL
 database:
 
-1. Space issued a signed manifest for the fixed LangBot instance.
+1. Space issued a signed manifest for the fixed 公安监管智能体 instance.
 2. Space returned a directory snapshot at cursor 5 containing two Workspaces,
    two projected Accounts, and owner/admin memberships.
 3. Core verified the signature, instance, release, validity window, and

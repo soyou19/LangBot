@@ -1,4 +1,4 @@
-"""How workflow steps reach LangBot: every capability goes through the Execution API.
+"""How workflow steps reach 公安监管智能体: every capability goes through the Execution API.
 
 The API layer binds ``runtime.api`` to a run; steps never hold the managers behind it.
 """

@@ -12,7 +12,7 @@ title: "プラグイン開発チュートリアル"
 
 <img width="600" src="/images/zh/plugin/dev/plugin_system_arch.png" />
 
-Plugin Runtimeは、プラグインのライフサイクルを管理し、LangBotとプラグイン間の相互作用を調整するために使用されます。`stdio`と`websocket`の2つの動作モードがあります。LangBotがユーザーによって直接起動される場合(コンテナ内で実行されていない場合)、`stdio`モードを使用します。これは個人ユーザーや軽量環境で一般的です。LangBotがコンテナ内で実行される場合、`websocket`モードを使用します。これは本番環境専用に設計されています。
+Plugin Runtimeは、プラグインのライフサイクルを管理し、公安监管智能体とプラグイン間の相互作用を調整するために使用されます。`stdio`と`websocket`の2つの動作モードがあります。公安监管智能体がユーザーによって直接起動される場合(コンテナ内で実行されていない場合)、`stdio`モードを使用します。これは個人ユーザーや軽量環境で一般的です。公安监管智能体がコンテナ内で実行される場合、`websocket`モードを使用します。これは本番環境専用に設計されています。
 
 Plugin Runtimeは、インストールされた各プラグインを自動的に起動し、stdioを通じて相互作用します。プラグイン開発シナリオでは、開発者は`lbp`コマンドラインツールを使用してプラグインを起動し、WebSocketを介して実行中のRuntimeに接続してデバッグできます。
 
@@ -50,7 +50,7 @@ Plugin Runtimeは、インストールされた各プラグインを自動的に
         └── release.yml  # GitHub Actions ワークフロー、バージョン変更をプッシュすると自動的にビルドして Release を公開
 ```
 
-main.pyのプラグインクラスは各プラグインの共通コードで、プラグイン起動時に初期化され、コンテキスト情報(設定など)が渡されます。ここでプラグインの初期化とシャットダウンロジックを実装できます。プラグインクラスは`langbot_plugin.api.definition.plugin.BasePlugin`を継承し、[LangBotグローバルAPI](/en/plugin/dev/apis/common)を提供します。
+main.pyのプラグインクラスは各プラグインの共通コードで、プラグイン起動時に初期化され、コンテキスト情報(設定など)が渡されます。ここでプラグインの初期化とシャットダウンロジックを実装できます。プラグインクラスは`langbot_plugin.api.definition.plugin.BasePlugin`を継承し、[公安监管智能体グローバルAPI](/en/plugin/dev/apis/common)を提供します。
 
 各コンポーネントはプラグインのコア機能モジュールであり、必要に応じて[追加および削除](/en/plugin/dev/components/add)できます。異なるコンポーネントは異なる状況で呼び出され、後でプラグイン機能を簡単に拡張できます。各コンポーネントは`langbot_plugin.api.definition.components`パッケージ下のさまざまなコンポーネント基底クラスから直接継承し、`plugin: BasePlugin`オブジェクトを含み、プラグインのAPIを直接呼び出すことができます。
 
@@ -70,7 +70,7 @@ main.pyのプラグインクラスは各プラグインの共通コードで、�
 
 Python 3.10以上がインストールされており、[uvパッケージマネージャー](https://docs.astral.sh/uv/)がインストールされていることを確認してください。
 
-任意の空のディレクトリで次のコマンドを実行して、LangBot CLIとSDKをインストールします:
+任意の空のディレクトリで次のコマンドを実行して、公安监管智能体 CLIとSDKをインストールします:
 
 ```bash
 pip install -U langbot_plugin
@@ -107,22 +107,22 @@ cd HelloPlugin
 
 ## デバッグモードの開始
 
-まずLangBotをデプロイして起動し、Plugin Runtimeが実行されてポート`5401`をリッスンしていることを確認する必要があります。
+まず公安监管智能体をデプロイして起動し、Plugin Runtimeが実行されてポート`5401`をリッスンしていることを確認する必要があります。
 
 <Info title="Runtimeには2つの起動モードがあります:">
 
-- `Stdio`モード: 起動パラメータ`--standalone-runtime`なしでソースコードを使用してLangBotを起動すると、LangBotは自動的にPlugin Runtimeをサブプロセスとして起動し、`stdio`(標準入出力ストリーム)を通じてPlugin Runtimeと通信します。この場合、RuntimeはLangBotルートディレクトリの`data/plugins`ディレクトリからプラグインをロードし、LangBotホストのポート`5401`をデバッグポートとしてリッスンします。
+- `Stdio`モード: 起動パラメータ`--standalone-runtime`なしでソースコードを使用して公安监管智能体を起動すると、公安监管智能体は自動的にPlugin Runtimeをサブプロセスとして起動し、`stdio`(標準入出力ストリーム)を通じてPlugin Runtimeと通信します。この場合、Runtimeは公安监管智能体ルートディレクトリの`data/plugins`ディレクトリからプラグインをロードし、公安监管智能体ホストのポート`5401`をデバッグポートとしてリッスンします。
 
 - `WebSocket`モード:
-    - 本番環境: 公式の`docker-compose.yaml`を使用してLangBotを起動すると、Plugin Runtimeは別のコンテナで実行され、起動パラメータ`--standalone-runtime`のためにLangBotはWebSocketモードでPlugin Runtimeと通信します。Runtimeコンテナの5401ポートはデフォルトでホストの5401ポートにマッピングされます。
-    - 開発環境: 起動パラメータ`--standalone-runtime`を使用してソースコードでLangBotを起動すると、LangBotは`data/config.yaml`で設定された`plugin.runtime_ws_url`アドレス(ポートは通常5400)に従って既に起動されているPlugin Runtimeに接続します。スタンドアロンのPlugin Runtimeを自分で起動する必要があります。[Plugin Runtimeの開発](/en/develop/plugin-runtime)を参照してください。
+    - 本番環境: 公式の`docker-compose.yaml`を使用して公安监管智能体を起動すると、Plugin Runtimeは別のコンテナで実行され、起動パラメータ`--standalone-runtime`のために公安监管智能体はWebSocketモードでPlugin Runtimeと通信します。Runtimeコンテナの5401ポートはデフォルトでホストの5401ポートにマッピングされます。
+    - 開発環境: 起動パラメータ`--standalone-runtime`を使用してソースコードで公安监管智能体を起動すると、公安监管智能体は`data/config.yaml`で設定された`plugin.runtime_ws_url`アドレス(ポートは通常5400)に従って既に起動されているPlugin Runtimeに接続します。スタンドアロンのPlugin Runtimeを自分で起動する必要があります。[Plugin Runtimeの開発](/en/develop/plugin-runtime)を参照してください。
 
 `stdio`または`websocket`モードのいずれの場合でも、Plugin Runtimeはそのホストのポート`5401`をプラグインデバッグ接続のデバッグポートとしてリッスンします。
 
-プラグインを開発する際は、[開発設定](/en/develop/dev-config)方法に従ってLangBotを起動することをお勧めします。これによりPlugin RuntimeがStdioモードで起動され、プラグイン開発が容易になります。
+プラグインを開発する際は、[開発設定](/en/develop/dev-config)方法に従って公安监管智能体を起動することをお勧めします。これによりPlugin RuntimeがStdioモードで起動され、プラグイン開発が容易になります。
 </Info>
 
-`.env.example` を `.env` にコピーします。LangBot WebUI の **拡張機能 → デバッグ情報** を開き、現在の Workspace のデバッグ URL とデバッグキーを `DEBUG_RUNTIME_WS_URL` と `PLUGIN_DEBUG_KEY` に設定します。キーは Workspace ごとに異なり、2 時間ごとにローテーションするため、期限切れ後は再度コピーしてください。
+`.env.example` を `.env` にコピーします。公安监管智能体 WebUI の **拡張機能 → デバッグ情報** を開き、現在の Workspace のデバッグ URL とデバッグキーを `DEBUG_RUNTIME_WS_URL` と `PLUGIN_DEBUG_KEY` に設定します。キーは Workspace ごとに異なり、2 時間ごとにローテーションするため、期限切れ後は再度コピーしてください。
 
 ```bash
 cp .env.example .env
@@ -136,7 +136,7 @@ lbp run
 
 <img width="600" src="/images/zh/plugin/dev/launch_debug_plugin.png" />
 
-そして、LangBotのWebUIでこのプラグインがロードされたことを確認できます。
+そして、公安监管智能体のWebUIでこのプラグインがロードされたことを確認できます。
 
 <img width="600" src="/images/zh/plugin/dev/debug_plugin_loaded.png" />
 

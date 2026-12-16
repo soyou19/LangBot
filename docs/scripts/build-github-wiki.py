@@ -164,7 +164,7 @@ def render_page_items(
 def build_sidebar(root: Path, titles: dict[str, str]) -> str:
     navigation_path = root / "docs.json"
     if not navigation_path.is_file():
-        lines = ["## LangBot Documentation", ""]
+        lines = ["## 公安监管智能体 Documentation", ""]
         for language, label in LANGUAGES.items():
             lines.extend((f"### {label}", ""))
             lines.extend(
@@ -181,7 +181,7 @@ def build_sidebar(root: Path, titles: dict[str, str]) -> str:
         for item in navigation
         if item.get("language") in NAVIGATION_LANGUAGE_CODES
     }
-    lines = ["## LangBot Documentation", "", "[Home](Home)", ""]
+    lines = ["## 公安监管智能体 Documentation", "", "[Home](Home)", ""]
     for language, label in LANGUAGES.items():
         language_nav = nav_by_language.get(language, {})
         open_attribute = " open" if language == "zh" else ""
@@ -233,7 +233,7 @@ def build(root: Path, output: Path) -> int:
         index[source.parts[0]].append((name, title))
         titles[source.with_suffix("").as_posix()] = title
     home = [
-        "# LangBot Documentation",
+        "# 公安监管智能体 Documentation",
         "",
         "This GitHub Wiki is automatically synchronized from [LangBot/docs](https://github.com/langbot-app/LangBot/tree/master/docs).",
         "",

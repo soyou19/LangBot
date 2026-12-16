@@ -2,7 +2,7 @@
 
 ## 概覽
 
-將 Claude Code CLI 作為 LangBot 運行器執行。
+將 Claude Code CLI 作為 公安监管智能体 運行器執行。
 
 ## 套件資訊
 
@@ -49,14 +49,14 @@
 
 ## 安裝與使用
 
-1. 從 LangBot 外掛市場安裝此外掛。
+1. 從 公安监管智能体 外掛市場安裝此外掛。
 2. 在 Pipeline 的運行器選擇器中選取下方運行器 ID。
 3. 依照設定表填入連線資訊；密鑰欄位請使用管理介面保存。
 
 ## 安全與限制
 
-- 運行器只能使用本次執行授權的 LangBot 資源。
-- LangBot 尚未提供互動式審批流程，因此 Claude Code 預設使用 `--dangerously-skip-permissions`。請只在可信工作區及受限制的系統帳號下使用；設為 false 可恢復 Claude Code 的正常權限檢查。
+- 運行器只能使用本次執行授權的 公安监管智能体 資源。
+- 公安监管智能体 尚未提供互動式審批流程，因此 Claude Code 預設使用 `--dangerously-skip-permissions`。請只在可信工作區及受限制的系統帳號下使用；設為 false 可恢復 Claude Code 的正常權限檢查。
 - 外部服務的可用性、模型能力與速率限制由對應平台決定。
 - 完整行為、進階設定與產品特定限制請參閱根目錄中文 README 或英文 README_en_US.md。
 

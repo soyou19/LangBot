@@ -1,6 +1,6 @@
 # Plugin log buffer: captures a plugin subprocess's stderr (where Python
 # `logging` output is emitted) into a bounded in-memory ring buffer so that
-# LangBot can display per-plugin logs on the plugin detail page.
+# 公安监管智能体 can display per-plugin logs on the plugin detail page.
 
 from __future__ import annotations
 

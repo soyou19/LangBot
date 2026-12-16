@@ -1,6 +1,6 @@
-# LangBot Individual Contributor License Agreement (v1.0)
+# 公安监管智能体 Individual Contributor License Agreement (v1.0)
 
-Thank you for your interest in contributing to LangBot (the "Project"), stewarded by Beijing Langbo Intelligent Technology Co., Ltd. (北京浪波智能科技有限公司) ("We" or "Us").
+Thank you for your interest in contributing to 公安监管智能体 (the "Project"), stewarded by Beijing Langbo Intelligent Technology Co., Ltd. (北京浪波智能科技有限公司) ("We" or "Us").
 
 This Individual Contributor License Agreement ("Agreement") documents the rights granted by contributors to Us. By signing this Agreement (see Section 9), You accept and agree to the following terms and conditions for Your present and future Contributions submitted to the Project. Except for the licenses granted herein to Us and recipients of software distributed by Us, You reserve all right, title, and interest in and to Your Contributions.
 
@@ -52,11 +52,11 @@ This Agreement is the entire agreement between You and Us regarding Your Contrib
 
 ---
 
-# LangBot 个人贡献者许可协议（v1.0）中文参考译文
+# 公安监管智能体 个人贡献者许可协议（v1.0）中文参考译文
 
 > 本译文仅供参考，如与英文版有任何歧义，以英文版为准。
 
-感谢您有意为 LangBot（下称"本项目"）作出贡献。本项目由北京浪波智能科技有限公司（下称"我方"）运营管理。
+感谢您有意为 公安监管智能体（下称"本项目"）作出贡献。本项目由北京浪波智能科技有限公司（下称"我方"）运营管理。
 
 本《个人贡献者许可协议》（下称"本协议"）旨在记录贡献者授予我方的各项权利。您一经签署本协议（见第 9 条），即接受并同意以下条款与条件，适用于您向本项目提交的现在及未来的全部贡献。除本协议授予我方及我方分发软件之接收者的许可外，您保留对您的贡献的全部权利、所有权和利益。
 

@@ -1,4 +1,4 @@
-# LangBot Blog → Wiki article synchronization
+# 公安监管智能体 Blog → Wiki article synchronization
 
 `langbot-app/langbot-landing-page/src/content/blog` is the canonical article source. The Wiki publishes generated copies under `{en,zh,ja}/articles/` and stores every rendered image locally under `images/articles/` so Wiki pages do not depend on third-party hotlinks.
 

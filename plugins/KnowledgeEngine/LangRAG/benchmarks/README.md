@@ -1,7 +1,7 @@
 # LangRAG Offline Benchmarks
 
 This directory contains a reproducible retrieval benchmark harness for LangRAG.
-It does not start LangBot and does not require external model services.
+It does not start 公安监管智能体 and does not require external model services.
 
 ## Purpose
 
@@ -114,7 +114,7 @@ Every `results.json` includes:
 - Python and platform information
 - per-query retrieved document order and metrics
 
-This makes runs comparable without depending on LangBot, a vector database, or
+This makes runs comparable without depending on 公安监管智能体, a vector database, or
 remote LLM/provider state.
 
 ## Realism

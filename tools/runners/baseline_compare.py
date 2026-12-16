@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare two LangBot golden baseline directories."""
+"""Compare two 公安监管智能体 golden baseline directories."""
 
 from __future__ import annotations
 import argparse

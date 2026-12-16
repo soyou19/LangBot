@@ -386,7 +386,7 @@ def configure_bounded_default_executor(
     if existing is not None:
         raise RuntimeError(
             "The event loop default executor was initialized before "
-            "LangBot resource limits"
+            "公安监管智能体 resource limits"
         )
 
     executor = BoundedThreadPoolExecutor(

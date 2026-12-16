@@ -92,7 +92,7 @@ MCP_LIST_RESOURCES_SCHEMA: dict[str, typing.Any] = {
     'properties': {
         'server_name': {
             'type': 'string',
-            'description': 'MCP server name as configured in LangBot (see admin / pipeline bindings).',
+            'description': 'MCP server name as configured in 公安监管智能体 (see admin / pipeline bindings).',
         }
     },
     'required': ['server_name'],
@@ -103,7 +103,7 @@ MCP_READ_RESOURCE_SCHEMA: dict[str, typing.Any] = {
     'properties': {
         'server_name': {
             'type': 'string',
-            'description': 'MCP server name as configured in LangBot.',
+            'description': 'MCP server name as configured in 公安监管智能体.',
         },
         'uri': {
             'type': 'string',
@@ -2468,7 +2468,7 @@ class MCPLoader(loader.ToolLoader):
                 description=(
                     'Lists resources and resource templates exposed by an MCP server. '
                     'Call langbot_mcp_read_resource with a listed resource URI or a URI constructed from a listed template. '
-                    'Use the server name from LangBot pipeline MCP bindings or admin configuration.'
+                    'Use the server name from 公安监管智能体 pipeline MCP bindings or admin configuration.'
                 ),
                 parameters=MCP_LIST_RESOURCES_SCHEMA,
                 func=_mcp_resource_tool_placeholder,
@@ -2583,7 +2583,7 @@ class MCPLoader(loader.ToolLoader):
             return [provider_message.ContentElement.from_text(json.dumps(envelope, ensure_ascii=False, indent=2))]
         suffix = ''
         if envelope.get('truncated'):
-            suffix = '\n\n[LangBot: resource content was truncated by configured byte/token limits.]'
+            suffix = '\n\n[公安监管智能体: resource content was truncated by configured byte/token limits.]'
         return [provider_message.ContentElement.from_text('\n\n'.join(out_chunks) + suffix)]
 
     async def get_tools(

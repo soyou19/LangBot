@@ -1,4 +1,4 @@
-"""Exercise the extracted helper boundaries without a LangBot installation."""
+"""Exercise the extracted helper boundaries without a 公安监管智能体 installation."""
 
 from contextlib import closing
 from pathlib import Path

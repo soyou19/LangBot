@@ -38,7 +38,7 @@ _EMBED_SESSION_EXPIRED_CODE = 'embed_session_expired'
 _EMBED_AUTH_NOT_CONFIGURED_MESSAGE = (
     'Embed chat is unavailable: Cloudflare Turnstile is not configured. '
     'Ask an administrator to set both Turnstile Site Key and Turnstile Secret Key '
-    'for this Web Page Bot in LangBot WebUI > Bots, then save and retry.'
+    'for this Web Page Bot in 公安监管智能体 WebUI > Bots, then save and retry.'
 )
 
 # Cache the widget template content
@@ -271,7 +271,7 @@ class EmbedRouterGroup(group.RouterGroup):
 
         @self.route('/logo', methods=['GET'], auth_type=group.AuthType.NONE)
         async def serve_logo() -> quart.Response:
-            """Serve the LangBot logo for the embed widget."""
+            """Serve the 公安监管智能体 logo for the embed widget."""
             try:
                 logo_data = _get_logo_bytes()
             except FileNotFoundError:

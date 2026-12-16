@@ -4,7 +4,7 @@
         "items": [
             {
                 "type": "tips",
-                "helpText": "LangBot 依赖 Node.js v22 运行 Box 沙箱和 npx MCP。请先在应用中心安装 Node.js v22。"
+                "helpText": "公安监管智能体 依赖 Node.js v22 运行 Box 沙箱和 npx MCP。请先在应用中心安装 Node.js v22。"
             },
             {
                 "type": "select",
@@ -40,7 +40,7 @@
         "items": [
             {
                 "type": "tips",
-                "helpText": "安装完成后，LangBot 首次启动约需 5-10 分钟完成依赖部署与初始化，部署完成后即可打开网页端使用。"
+                "helpText": "安装完成后，公安监管智能体 首次启动约需 5-10 分钟完成依赖部署与初始化，部署完成后即可打开网页端使用。"
             }
         ]
     }

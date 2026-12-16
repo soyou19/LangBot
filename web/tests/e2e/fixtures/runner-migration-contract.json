@@ -603,14 +603,14 @@
             "ru_RU": "Агент Dify"
           },
           "description": {
-            "en_US": "Run a Dify application as a LangBot Runner.",
-            "zh_Hans": "将 Dify 应用作为 LangBot 运行器运行。",
-            "zh_Hant": "將 Dify 應用程式作為 LangBot 運行器執行。",
-            "ja_JP": "Dify アプリを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้แอป Dify เป็น LangBot Runner",
-            "vi_VN": "Chạy ứng dụng Dify dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta una aplicación de Dify como LangBot Runner.",
-            "ru_RU": "Запускает приложение Dify как LangBot Runner."
+            "en_US": "Run a Dify application as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 Dify 应用作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將 Dify 應用程式作為 公安监管智能体 運行器執行。",
+            "ja_JP": "Dify アプリを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้แอป Dify เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy ứng dụng Dify dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta una aplicación de Dify como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает приложение Dify как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.svg"
         },
@@ -646,8 +646,8 @@
             "zh_Hans": "Dify"
           },
           "description": {
-            "en_US": "Run a Dify application as a LangBot Runner.",
-            "zh_Hans": "将 Dify 应用作为 LangBot 运行器运行。"
+            "en_US": "Run a Dify application as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 Dify 应用作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -721,8 +721,8 @@
               },
               "type": "text",
               "description": {
-                "en_US": "Fallback instruction when LangBot input is empty, for example when only a file is sent.",
-                "zh_Hans": "LangBot 文本输入为空时使用的回退指令，例如仅发送文件时。"
+                "en_US": "Fallback instruction when 公安监管智能体 input is empty, for example when only a file is sent.",
+                "zh_Hans": "公安监管智能体 文本输入为空时使用的回退指令，例如仅发送文件时。"
               },
               "required": true,
               "default": "When the file content is readable, please read the content of this file. When the file is an image, describe the content of this image.",
@@ -831,13 +831,13 @@
             {
               "name": "langbot-assets-enabled",
               "label": {
-                "en_US": "Enable LangBot Assets",
-                "zh_Hans": "启用 LangBot 资产"
+                "en_US": "Enable 公安监管智能体 Assets",
+                "zh_Hans": "启用 公安监管智能体 资产"
               },
               "type": "boolean",
               "description": {
-                "en_US": "Advanced. Expose run-scoped LangBot assets to Dify through a temporary token gateway.",
-                "zh_Hans": "高级选项。通过临时令牌网关向 Dify 暴露本次运行范围内的 LangBot 资产。"
+                "en_US": "Advanced. Expose run-scoped 公安监管智能体 assets to Dify through a temporary token gateway.",
+                "zh_Hans": "高级选项。通过临时令牌网关向 Dify 暴露本次运行范围内的 公安监管智能体 资产。"
               },
               "required": false,
               "default": false
@@ -845,8 +845,8 @@
             {
               "name": "langbot-assets-gateway-host",
               "label": {
-                "en_US": "LangBot Asset Gateway Host",
-                "zh_Hans": "LangBot 资产网关监听地址"
+                "en_US": "公安监管智能体 Asset Gateway Host",
+                "zh_Hans": "公安监管智能体 资产网关监听地址"
               },
               "type": "string",
               "required": false,
@@ -860,8 +860,8 @@
             {
               "name": "langbot-assets-gateway-port",
               "label": {
-                "en_US": "LangBot Asset Gateway Port",
-                "zh_Hans": "LangBot 资产网关端口"
+                "en_US": "公安监管智能体 Asset Gateway Port",
+                "zh_Hans": "公安监管智能体 资产网关端口"
               },
               "type": "integer",
               "required": false,
@@ -875,8 +875,8 @@
             {
               "name": "langbot-assets-gateway-request-timeout",
               "label": {
-                "en_US": "LangBot Asset Gateway Request Timeout",
-                "zh_Hans": "LangBot 资产网关请求超时"
+                "en_US": "公安监管智能体 Asset Gateway Request Timeout",
+                "zh_Hans": "公安监管智能体 资产网关请求超时"
               },
               "type": "integer",
               "required": false,
@@ -890,8 +890,8 @@
             {
               "name": "langbot-assets-token-ttl",
               "label": {
-                "en_US": "LangBot Asset Token TTL",
-                "zh_Hans": "LangBot 资产令牌有效期"
+                "en_US": "公安监管智能体 Asset Token TTL",
+                "zh_Hans": "公安监管智能体 资产令牌有效期"
               },
               "type": "integer",
               "required": false,
@@ -905,8 +905,8 @@
             {
               "name": "langbot-assets-input-name",
               "label": {
-                "en_US": "LangBot Asset Token Input Name",
-                "zh_Hans": "LangBot 资产令牌输入变量名"
+                "en_US": "公安监管智能体 Asset Token Input Name",
+                "zh_Hans": "公安监管智能体 资产令牌输入变量名"
               },
               "type": "string",
               "required": false,
@@ -975,14 +975,14 @@
             "ru_RU": "Агент Coze"
           },
           "description": {
-            "en_US": "Run a Coze bot as a LangBot Runner.",
-            "zh_Hans": "将扣子机器人作为 LangBot 运行器运行。",
-            "zh_Hant": "將 Coze 機器人作為 LangBot 運行器執行。",
-            "ja_JP": "Coze ボットを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้บอต Coze เป็น LangBot Runner",
-            "vi_VN": "Chạy bot Coze dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta un bot de Coze como LangBot Runner.",
-            "ru_RU": "Запускает бота Coze как LangBot Runner."
+            "en_US": "Run a Coze bot as a 公安监管智能体 Runner.",
+            "zh_Hans": "将扣子机器人作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將 Coze 機器人作為 公安监管智能体 運行器執行。",
+            "ja_JP": "Coze ボットを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้บอต Coze เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy bot Coze dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta un bot de Coze como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает бота Coze как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.svg"
         },
@@ -1018,8 +1018,8 @@
             "zh_Hans": "扣子"
           },
           "description": {
-            "en_US": "Run a Coze bot as a LangBot Runner.",
-            "zh_Hans": "将扣子机器人作为 LangBot 运行器运行。"
+            "en_US": "Run a Coze bot as a 公安监管智能体 Runner.",
+            "zh_Hans": "将扣子机器人作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -1152,8 +1152,8 @@
             {
               "name": "langbot-assets-enabled",
               "label": {
-                "en_US": "Enable LangBot Assets",
-                "zh_Hans": "启用 LangBot 资产"
+                "en_US": "Enable 公安监管智能体 Assets",
+                "zh_Hans": "启用 公安监管智能体 资产"
               },
               "type": "boolean",
               "required": false,
@@ -1162,8 +1162,8 @@
             {
               "name": "langbot-assets-gateway-host",
               "label": {
-                "en_US": "LangBot Asset Gateway Host",
-                "zh_Hans": "LangBot 资产网关监听地址"
+                "en_US": "公安监管智能体 Asset Gateway Host",
+                "zh_Hans": "公安监管智能体 资产网关监听地址"
               },
               "type": "string",
               "required": false,
@@ -1177,8 +1177,8 @@
             {
               "name": "langbot-assets-gateway-port",
               "label": {
-                "en_US": "LangBot Asset Gateway Port",
-                "zh_Hans": "LangBot 资产网关端口"
+                "en_US": "公安监管智能体 Asset Gateway Port",
+                "zh_Hans": "公安监管智能体 资产网关端口"
               },
               "type": "integer",
               "required": false,
@@ -1192,8 +1192,8 @@
             {
               "name": "langbot-assets-gateway-request-timeout",
               "label": {
-                "en_US": "LangBot Asset Gateway Request Timeout",
-                "zh_Hans": "LangBot 资产网关请求超时"
+                "en_US": "公安监管智能体 Asset Gateway Request Timeout",
+                "zh_Hans": "公安监管智能体 资产网关请求超时"
               },
               "type": "integer",
               "required": false,
@@ -1207,8 +1207,8 @@
             {
               "name": "langbot-assets-token-ttl",
               "label": {
-                "en_US": "LangBot Asset Token TTL",
-                "zh_Hans": "LangBot 资产令牌有效期"
+                "en_US": "公安监管智能体 Asset Token TTL",
+                "zh_Hans": "公安监管智能体 资产令牌有效期"
               },
               "type": "integer",
               "required": false,
@@ -1222,8 +1222,8 @@
             {
               "name": "langbot-assets-input-name",
               "label": {
-                "en_US": "LangBot Asset Token Input Name",
-                "zh_Hans": "LangBot 资产令牌输入变量名"
+                "en_US": "公安监管智能体 Asset Token Input Name",
+                "zh_Hans": "公安监管智能体 资产令牌输入变量名"
               },
               "type": "string",
               "required": false,
@@ -1288,14 +1288,14 @@
             "ru_RU": "Агент DashScope"
           },
           "description": {
-            "en_US": "Run an Aliyun DashScope application as a LangBot Runner.",
-            "zh_Hans": "将阿里云百炼应用作为 LangBot 运行器运行。",
-            "zh_Hant": "將阿里雲 DashScope 應用程式作為 LangBot 運行器執行。",
-            "ja_JP": "Alibaba Cloud DashScope アプリを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้แอป Aliyun DashScope เป็น LangBot Runner",
-            "vi_VN": "Chạy ứng dụng Aliyun DashScope dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta una aplicación de Aliyun DashScope como LangBot Runner.",
-            "ru_RU": "Запускает приложение Aliyun DashScope как LangBot Runner."
+            "en_US": "Run an Aliyun DashScope application as a 公安监管智能体 Runner.",
+            "zh_Hans": "将阿里云百炼应用作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將阿里雲 DashScope 應用程式作為 公安监管智能体 運行器執行。",
+            "ja_JP": "Alibaba Cloud DashScope アプリを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้แอป Aliyun DashScope เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy ứng dụng Aliyun DashScope dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta una aplicación de Aliyun DashScope como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает приложение Aliyun DashScope как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.png"
         },
@@ -1331,8 +1331,8 @@
             "zh_Hans": "百炼"
           },
           "description": {
-            "en_US": "Run an Aliyun DashScope application as a LangBot Runner.",
-            "zh_Hans": "将阿里云百炼应用作为 LangBot 运行器运行。"
+            "en_US": "Run an Aliyun DashScope application as a 公安监管智能体 Runner.",
+            "zh_Hans": "将阿里云百炼应用作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -1447,8 +1447,8 @@
             {
               "name": "langbot-assets-enabled",
               "label": {
-                "en_US": "Enable LangBot Assets",
-                "zh_Hans": "启用 LangBot 资产"
+                "en_US": "Enable 公安监管智能体 Assets",
+                "zh_Hans": "启用 公安监管智能体 资产"
               },
               "type": "boolean",
               "required": false,
@@ -1457,8 +1457,8 @@
             {
               "name": "langbot-assets-gateway-host",
               "label": {
-                "en_US": "LangBot Asset Gateway Host",
-                "zh_Hans": "LangBot 资产网关监听地址"
+                "en_US": "公安监管智能体 Asset Gateway Host",
+                "zh_Hans": "公安监管智能体 资产网关监听地址"
               },
               "type": "string",
               "required": false,
@@ -1472,8 +1472,8 @@
             {
               "name": "langbot-assets-gateway-port",
               "label": {
-                "en_US": "LangBot Asset Gateway Port",
-                "zh_Hans": "LangBot 资产网关端口"
+                "en_US": "公安监管智能体 Asset Gateway Port",
+                "zh_Hans": "公安监管智能体 资产网关端口"
               },
               "type": "integer",
               "required": false,
@@ -1487,8 +1487,8 @@
             {
               "name": "langbot-assets-gateway-request-timeout",
               "label": {
-                "en_US": "LangBot Asset Gateway Request Timeout",
-                "zh_Hans": "LangBot 资产网关请求超时"
+                "en_US": "公安监管智能体 Asset Gateway Request Timeout",
+                "zh_Hans": "公安监管智能体 资产网关请求超时"
               },
               "type": "integer",
               "required": false,
@@ -1502,8 +1502,8 @@
             {
               "name": "langbot-assets-token-ttl",
               "label": {
-                "en_US": "LangBot Asset Token TTL",
-                "zh_Hans": "LangBot 资产令牌有效期"
+                "en_US": "公安监管智能体 Asset Token TTL",
+                "zh_Hans": "公安监管智能体 资产令牌有效期"
               },
               "type": "integer",
               "required": false,
@@ -1517,8 +1517,8 @@
             {
               "name": "langbot-assets-input-name",
               "label": {
-                "en_US": "LangBot Asset Token Input Name",
-                "zh_Hans": "LangBot 资产令牌输入变量名"
+                "en_US": "公安监管智能体 Asset Token Input Name",
+                "zh_Hans": "公安监管智能体 资产令牌输入变量名"
               },
               "type": "string",
               "required": false,
@@ -1583,14 +1583,14 @@
             "ru_RU": "Агент рабочих процессов n8n"
           },
           "description": {
-            "en_US": "Run an n8n workflow webhook as a LangBot Runner.",
-            "zh_Hans": "将 n8n 工作流 webhook 作为 LangBot 运行器运行。",
-            "zh_Hant": "將 n8n 工作流程 Webhook 作為 LangBot 運行器執行。",
-            "ja_JP": "n8n ワークフローの Webhook を LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้เว็บฮุกเวิร์กโฟลว์ n8n เป็น LangBot Runner",
-            "vi_VN": "Chạy webhook quy trình n8n dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta un webhook de flujo de n8n como LangBot Runner.",
-            "ru_RU": "Запускает webhook рабочего процесса n8n как LangBot Runner."
+            "en_US": "Run an n8n workflow webhook as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 n8n 工作流 webhook 作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將 n8n 工作流程 Webhook 作為 公安监管智能体 運行器執行。",
+            "ja_JP": "n8n ワークフローの Webhook を 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้เว็บฮุกเวิร์กโฟลว์ n8n เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy webhook quy trình n8n dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta un webhook de flujo de n8n como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает webhook рабочего процесса n8n как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.svg"
         },
@@ -1626,8 +1626,8 @@
             "zh_Hans": "n8n"
           },
           "description": {
-            "en_US": "Run an n8n workflow webhook as a LangBot Runner.",
-            "zh_Hans": "将 n8n 工作流 webhook 作为 LangBot 运行器运行。"
+            "en_US": "Run an n8n workflow webhook as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 n8n 工作流 webhook 作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -1925,8 +1925,8 @@
             {
               "name": "langbot-assets-enabled",
               "label": {
-                "en_US": "Enable LangBot Assets",
-                "zh_Hans": "启用 LangBot 资产"
+                "en_US": "Enable 公安监管智能体 Assets",
+                "zh_Hans": "启用 公安监管智能体 资产"
               },
               "type": "boolean",
               "required": false,
@@ -1935,8 +1935,8 @@
             {
               "name": "langbot-assets-gateway-host",
               "label": {
-                "en_US": "LangBot Asset Gateway Host",
-                "zh_Hans": "LangBot 资产网关监听地址"
+                "en_US": "公安监管智能体 Asset Gateway Host",
+                "zh_Hans": "公安监管智能体 资产网关监听地址"
               },
               "type": "string",
               "required": false,
@@ -1950,8 +1950,8 @@
             {
               "name": "langbot-assets-gateway-port",
               "label": {
-                "en_US": "LangBot Asset Gateway Port",
-                "zh_Hans": "LangBot 资产网关端口"
+                "en_US": "公安监管智能体 Asset Gateway Port",
+                "zh_Hans": "公安监管智能体 资产网关端口"
               },
               "type": "integer",
               "required": false,
@@ -1965,8 +1965,8 @@
             {
               "name": "langbot-assets-gateway-request-timeout",
               "label": {
-                "en_US": "LangBot Asset Gateway Request Timeout",
-                "zh_Hans": "LangBot 资产网关请求超时"
+                "en_US": "公安监管智能体 Asset Gateway Request Timeout",
+                "zh_Hans": "公安监管智能体 资产网关请求超时"
               },
               "type": "integer",
               "required": false,
@@ -1980,8 +1980,8 @@
             {
               "name": "langbot-assets-token-ttl",
               "label": {
-                "en_US": "LangBot Asset Token TTL",
-                "zh_Hans": "LangBot 资产令牌有效期"
+                "en_US": "公安监管智能体 Asset Token TTL",
+                "zh_Hans": "公安监管智能体 资产令牌有效期"
               },
               "type": "integer",
               "required": false,
@@ -1995,8 +1995,8 @@
             {
               "name": "langbot-assets-input-name",
               "label": {
-                "en_US": "LangBot Asset Token Input Name",
-                "zh_Hans": "LangBot 资产令牌输入变量名"
+                "en_US": "公安监管智能体 Asset Token Input Name",
+                "zh_Hans": "公安监管智能体 资产令牌输入变量名"
               },
               "type": "string",
               "required": false,
@@ -2061,14 +2061,14 @@
             "ru_RU": "Агент Langflow"
           },
           "description": {
-            "en_US": "Run a Langflow flow as a LangBot Runner.",
-            "zh_Hans": "将 Langflow 流程作为 LangBot 运行器运行。",
-            "zh_Hant": "將 Langflow 流程作為 LangBot 運行器執行。",
-            "ja_JP": "Langflow フローを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้โฟลว์ Langflow เป็น LangBot Runner",
-            "vi_VN": "Chạy luồng Langflow dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta un flujo de Langflow como LangBot Runner.",
-            "ru_RU": "Запускает поток Langflow как LangBot Runner."
+            "en_US": "Run a Langflow flow as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 Langflow 流程作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將 Langflow 流程作為 公安监管智能体 運行器執行。",
+            "ja_JP": "Langflow フローを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้โฟลว์ Langflow เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy luồng Langflow dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta un flujo de Langflow como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает поток Langflow как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.svg"
         },
@@ -2104,8 +2104,8 @@
             "zh_Hans": "Langflow"
           },
           "description": {
-            "en_US": "Run a Langflow flow as a LangBot Runner.",
-            "zh_Hans": "将 Langflow 流程作为 LangBot 运行器运行。"
+            "en_US": "Run a Langflow flow as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 Langflow 流程作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -2205,8 +2205,8 @@
             {
               "name": "langbot-assets-enabled",
               "label": {
-                "en_US": "Enable LangBot Assets",
-                "zh_Hans": "启用 LangBot 资产"
+                "en_US": "Enable 公安监管智能体 Assets",
+                "zh_Hans": "启用 公安监管智能体 资产"
               },
               "type": "boolean",
               "required": false,
@@ -2215,8 +2215,8 @@
             {
               "name": "langbot-assets-gateway-host",
               "label": {
-                "en_US": "LangBot Asset Gateway Host",
-                "zh_Hans": "LangBot 资产网关监听地址"
+                "en_US": "公安监管智能体 Asset Gateway Host",
+                "zh_Hans": "公安监管智能体 资产网关监听地址"
               },
               "type": "string",
               "required": false,
@@ -2230,8 +2230,8 @@
             {
               "name": "langbot-assets-gateway-port",
               "label": {
-                "en_US": "LangBot Asset Gateway Port",
-                "zh_Hans": "LangBot 资产网关端口"
+                "en_US": "公安监管智能体 Asset Gateway Port",
+                "zh_Hans": "公安监管智能体 资产网关端口"
               },
               "type": "integer",
               "required": false,
@@ -2245,8 +2245,8 @@
             {
               "name": "langbot-assets-gateway-request-timeout",
               "label": {
-                "en_US": "LangBot Asset Gateway Request Timeout",
-                "zh_Hans": "LangBot 资产网关请求超时"
+                "en_US": "公安监管智能体 Asset Gateway Request Timeout",
+                "zh_Hans": "公安监管智能体 资产网关请求超时"
               },
               "type": "integer",
               "required": false,
@@ -2260,8 +2260,8 @@
             {
               "name": "langbot-assets-token-ttl",
               "label": {
-                "en_US": "LangBot Asset Token TTL",
-                "zh_Hans": "LangBot 资产令牌有效期"
+                "en_US": "公安监管智能体 Asset Token TTL",
+                "zh_Hans": "公安监管智能体 资产令牌有效期"
               },
               "type": "integer",
               "required": false,
@@ -2275,8 +2275,8 @@
             {
               "name": "langbot-assets-input-name",
               "label": {
-                "en_US": "LangBot Asset Token Input Name",
-                "zh_Hans": "LangBot 资产令牌输入组件名"
+                "en_US": "公安监管智能体 Asset Token Input Name",
+                "zh_Hans": "公安监管智能体 资产令牌输入组件名"
               },
               "type": "string",
               "required": false,
@@ -2341,14 +2341,14 @@
             "ru_RU": "Агент DeerFlow"
           },
           "description": {
-            "en_US": "Run a DeerFlow LangGraph agent as a LangBot Runner.",
-            "zh_Hans": "将 DeerFlow LangGraph 智能体作为 LangBot 运行器运行。",
-            "zh_Hant": "將 DeerFlow LangGraph 代理作為 LangBot 運行器執行。",
-            "ja_JP": "DeerFlow LangGraph エージェントを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้เอเจนต์ DeerFlow LangGraph เป็น LangBot Runner",
-            "vi_VN": "Chạy tác nhân DeerFlow LangGraph dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta un agente DeerFlow LangGraph como LangBot Runner.",
-            "ru_RU": "Запускает агент DeerFlow LangGraph как LangBot Runner."
+            "en_US": "Run a DeerFlow LangGraph agent as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 DeerFlow LangGraph 智能体作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將 DeerFlow LangGraph 代理作為 公安监管智能体 運行器執行。",
+            "ja_JP": "DeerFlow LangGraph エージェントを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้เอเจนต์ DeerFlow LangGraph เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy tác nhân DeerFlow LangGraph dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta un agente DeerFlow LangGraph como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает агент DeerFlow LangGraph как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.svg"
         },
@@ -2384,8 +2384,8 @@
             "zh_Hans": "DeerFlow"
           },
           "description": {
-            "en_US": "Run a DeerFlow LangGraph agent as a LangBot Runner.",
-            "zh_Hans": "将 DeerFlow LangGraph 智能体作为 LangBot 运行器运行。"
+            "en_US": "Run a DeerFlow LangGraph agent as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 DeerFlow LangGraph 智能体作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -2625,14 +2625,14 @@
             "ru_RU": "Агент Tbox"
           },
           "description": {
-            "en_US": "Run an Ant Tbox application as a LangBot Runner.",
-            "zh_Hans": "将蚂蚁百宝箱应用作为 LangBot 运行器运行。",
-            "zh_Hant": "將螞蟻 Tbox 應用程式作為 LangBot 運行器執行。",
-            "ja_JP": "Ant Tbox アプリを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้แอป Ant Tbox เป็น LangBot Runner",
-            "vi_VN": "Chạy ứng dụng Ant Tbox dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta una aplicación Ant Tbox como LangBot Runner.",
-            "ru_RU": "Запускает приложение Ant Tbox как LangBot Runner."
+            "en_US": "Run an Ant Tbox application as a 公安监管智能体 Runner.",
+            "zh_Hans": "将蚂蚁百宝箱应用作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將螞蟻 Tbox 應用程式作為 公安监管智能体 運行器執行。",
+            "ja_JP": "Ant Tbox アプリを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้แอป Ant Tbox เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy ứng dụng Ant Tbox dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta una aplicación Ant Tbox como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает приложение Ant Tbox как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.png"
         },
@@ -2668,8 +2668,8 @@
             "zh_Hans": "百宝箱"
           },
           "description": {
-            "en_US": "Run an Ant Tbox application as a LangBot Runner.",
-            "zh_Hans": "将蚂蚁百宝箱应用作为 LangBot 运行器运行。"
+            "en_US": "Run an Ant Tbox application as a 公安监管智能体 Runner.",
+            "zh_Hans": "将蚂蚁百宝箱应用作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -2795,14 +2795,14 @@
             "ru_RU": "Агент WeKnora"
           },
           "description": {
-            "en_US": "Run a WeKnora agent or knowledge-base chat app as a LangBot Runner.",
-            "zh_Hans": "将 WeKnora 智能体或知识库问答应用作为 LangBot 运行器运行。",
-            "zh_Hant": "將 WeKnora 代理或知識庫聊天應用程式作為 LangBot 運行器執行。",
-            "ja_JP": "WeKnora エージェントまたはナレッジベースチャットを LangBot Runner として実行します。",
-            "th_TH": "เรียกใช้เอเจนต์ WeKnora หรือแอปแชตฐานความรู้เป็น LangBot Runner",
-            "vi_VN": "Chạy tác nhân WeKnora hoặc ứng dụng trò chuyện kho tri thức dưới dạng LangBot Runner.",
-            "es_ES": "Ejecuta un agente WeKnora o una aplicación de chat con base de conocimiento como LangBot Runner.",
-            "ru_RU": "Запускает агент WeKnora или чат с базой знаний как LangBot Runner."
+            "en_US": "Run a WeKnora agent or knowledge-base chat app as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 WeKnora 智能体或知识库问答应用作为 公安监管智能体 运行器运行。",
+            "zh_Hant": "將 WeKnora 代理或知識庫聊天應用程式作為 公安监管智能体 運行器執行。",
+            "ja_JP": "WeKnora エージェントまたはナレッジベースチャットを 公安监管智能体 Runner として実行します。",
+            "th_TH": "เรียกใช้เอเจนต์ WeKnora หรือแอปแชตฐานความรู้เป็น 公安监管智能体 Runner",
+            "vi_VN": "Chạy tác nhân WeKnora hoặc ứng dụng trò chuyện kho tri thức dưới dạng 公安监管智能体 Runner.",
+            "es_ES": "Ejecuta un agente WeKnora o una aplicación de chat con base de conocimiento como 公安监管智能体 Runner.",
+            "ru_RU": "Запускает агент WeKnora или чат с базой знаний как 公安监管智能体 Runner."
           },
           "icon": "assets/icon.svg"
         },
@@ -2838,8 +2838,8 @@
             "zh_Hans": "WeKnora"
           },
           "description": {
-            "en_US": "Run a WeKnora agent or knowledge-base chat app as a LangBot Runner.",
-            "zh_Hans": "将 WeKnora 智能体或知识库问答应用作为 LangBot 运行器运行。"
+            "en_US": "Run a WeKnora agent or knowledge-base chat app as a 公安监管智能体 Runner.",
+            "zh_Hans": "将 WeKnora 智能体或知识库问答应用作为 公安监管智能体 运行器运行。"
           }
         },
         "spec": {
@@ -2921,8 +2921,8 @@
                 "zh_Hans": "知识库 ID 列表"
               },
               "description": {
-                "en_US": "Remote WeKnora knowledge base IDs used in both modes, not LangBot knowledge base UUIDs. Values and order are preserved.",
-                "zh_Hans": "两种模式均可使用的远端 WeKnora 知识库 ID，不是 LangBot 知识库 UUID。保留原值和顺序。"
+                "en_US": "Remote WeKnora knowledge base IDs used in both modes, not 公安监管智能体 knowledge base UUIDs. Values and order are preserved.",
+                "zh_Hans": "两种模式均可使用的远端 WeKnora 知识库 ID，不是 公安监管智能体 知识库 UUID。保留原值和顺序。"
               },
               "type": "array[string]",
               "required": false,

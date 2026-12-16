@@ -36,7 +36,7 @@ async function getFreePort() {
   const address = server.address();
   const port = typeof address === "object" && address ? address.port : 0;
   await new Promise((resolvePromise) => server.close(resolvePromise));
-  if (!port) throw new Error("Could not allocate an isolated LangBot port.");
+  if (!port) throw new Error("Could not allocate an isolated 公安监管智能体 port.");
   return port;
 }
 
@@ -112,9 +112,9 @@ export async function startIsolatedLangBotInstance({ evidenceDir }) {
     dirname(fileURLToPath(import.meta.url)),
     "../prepare-isolated-langbot-config.py",
   );
-  if (!(await pathExists(python))) throw new Error(`LangBot virtualenv Python is missing: ${python}`);
+  if (!(await pathExists(python))) throw new Error(`公安监管智能体 virtualenv Python is missing: ${python}`);
   if (!(await pathExists(join(webRepo, "node_modules")))) {
-    throw new Error(`LangBot frontend dependencies are missing: ${join(webRepo, "node_modules")}`);
+    throw new Error(`公安监管智能体 frontend dependencies are missing: ${join(webRepo, "node_modules")}`);
   }
 
   const [backendPort, frontendPort, pluginDebugPort] = await Promise.all([
@@ -166,11 +166,11 @@ export async function startIsolatedLangBotInstance({ evidenceDir }) {
       },
       logPath: backendLog,
     });
-    await waitForHttp(`${backendUrl}/api/v1/system/info`, backend, 180_000, "Isolated LangBot backend");
+    await waitForHttp(`${backendUrl}/api/v1/system/info`, backend, 180_000, "Isolated 公安监管智能体 backend");
 
     const configText = await readFile(join(instanceRoot, "data", "config.yaml"), "utf8");
     const recoveryKey = configText.match(/^\s*recovery_key:\s*['"]?([^'"\s#]+)['"]?\s*$/m)?.[1] || "";
-    if (!recoveryKey) throw new Error("Isolated LangBot did not generate a recovery key.");
+    if (!recoveryKey) throw new Error("Isolated 公安监管智能体 did not generate a recovery key.");
     await initializeUser(backendUrl, user, password);
 
     frontend = spawnLogged(
@@ -182,7 +182,7 @@ export async function startIsolatedLangBotInstance({ evidenceDir }) {
         logPath: frontendLog,
       },
     );
-    await waitForHttp(frontendUrl, frontend, 60_000, "Isolated LangBot frontend");
+    await waitForHttp(frontendUrl, frontend, 60_000, "Isolated 公安监管智能体 frontend");
 
     return {
       backendUrl,

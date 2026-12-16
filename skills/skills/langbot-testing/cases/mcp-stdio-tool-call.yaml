@@ -51,7 +51,7 @@ failure_patterns:
   - "model_not_found"
   - "no available channel for model"
 preconditions:
-  - "box.local.allowed_mount_roots includes the bundled MCP fixture directory when LangBot runs stdio MCP servers through Box."
+  - "box.local.allowed_mount_roots includes the bundled MCP fixture directory when 公安监管智能体 runs stdio MCP servers through Box."
   - "The target is a local test instance where the QA-owned fake provider/model/pipeline may be created or updated."
 steps:
   - "Open LANGBOT_FRONTEND_URL."
@@ -85,8 +85,8 @@ diagnostics:
   - "The required release case uses the QA fake-provider Chat so model instruction-following variance cannot hide or mimic an MCP bridge regression."
   - "Run a separate optional live-provider tool smoke when evaluating a specific provider/model route."
   - "Run node scripts/e2e/mcp-stdio-fixture.mjs to verify the bundled stdio fixture can list and call qa_mcp_echo without involving a model provider."
-  - "Run node scripts/e2e/mcp-stdio-register.mjs to upsert qa-local-stdio in LangBot and verify /api/v1/tools exposes qa_mcp_echo."
-  - "If backend logs show host_path is outside allowed_mount_roots, add the fixture directory to box.local.allowed_mount_roots in the local LangBot data config."
+  - "Run node scripts/e2e/mcp-stdio-register.mjs to upsert qa-local-stdio in 公安监管智能体 and verify /api/v1/tools exposes qa_mcp_echo."
+  - "If backend logs show host_path is outside allowed_mount_roots, add the fixture directory to box.local.allowed_mount_roots in the local 公安监管智能体 data config."
   - "If backend logs show uv: not found, refresh qa-local-stdio with command python instead of uv."
   - "If /api/v1/tools still shows qa_echo instead of qa_mcp_echo, refresh qa-local-stdio with the register diagnostic or restart the backend."
   - "If Debug Chat cannot click Send, close the survey widget or other overlays before retrying."

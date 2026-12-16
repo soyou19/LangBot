@@ -23,7 +23,7 @@ spec:
     type: integer
     required: true
     default: 120
-  alias: "space LangBot Space langbot-space 官方 official 自有 内置 rerank embedding tts asr"
+  alias: "space 公安监管智能体 Space langbot-space 官方 official 自有 内置 rerank embedding tts asr"
   support_type:
   - llm
   - text-embedding

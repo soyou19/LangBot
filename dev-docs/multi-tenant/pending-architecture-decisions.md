@@ -11,7 +11,7 @@
 
 ## 0. 已确认的 SaaS 拓扑前提
 
-1. SaaS 只有一个逻辑 LangBot 实例，全部 Workspace 都是该实例内的租户。
+1. SaaS 只有一个逻辑 公安监管智能体 实例，全部 Workspace 都是该实例内的租户。
 2. 产品和领域模型中不引入 Cell 内多个 CloudInstance、Workspace Placement 或 Workspace 到 CloudInstance 的路由。
 3. 当前不实现分布式，但同一个逻辑实例未来可以运行多个 Core、Plugin Runtime 和 Box Runtime replica，
    也可以增加 PostgreSQL shard；这些只是内部实现，不成为新的租户或产品实体。
@@ -19,9 +19,9 @@
 5. `workspace_uuid` 始终是数据、任务和运行时的租户键，也是未来内部路由与分片的候选键。
 6. generation/epoch 的语义是执行所有权、故障转移和任务撤销，不代表 Workspace 在多个 CloudInstance 之间 Placement。
 7. 注册 Account 时自动创建 Workspace，但只新增目录记录和业务行，不创建租户专属部署、数据库、队列或 Runtime。
-8. OSS 仍是单租户 LangBot 实例，但允许该 Workspace 内存在多个用户；只有 SaaS 开启多 Workspace 租户模式。
+8. OSS 仍是单租户 公安监管智能体 实例，但允许该 Workspace 内存在多个用户；只有 SaaS 开启多 Workspace 租户模式。
 
-“单个 LangBot 实例”表示单个逻辑服务和安全域，不等于永远只有一个 OS 进程或一个 Kubernetes replica。
+“单个 公安监管智能体 实例”表示单个逻辑服务和安全域，不等于永远只有一个 OS 进程或一个 Kubernetes replica。
 当前代码字段 `placement_generation` 在完成架构迁移前继续兼容，目标语义和候选命名是 `execution_generation`。
 
 ### 0.1 本轮确认的首期决策
@@ -58,7 +58,7 @@ Workspace 的具体创建、释放、数据导出和单 Workspace 恢复机制�
 
 ```mermaid
 flowchart LR
-    Traffic["SaaS traffic"] --> Core["One logical LangBot instance<br/>1 Core replica in MVP"]
+    Traffic["SaaS traffic"] --> Core["One logical 公安监管智能体 instance<br/>1 Core replica in MVP"]
     Core --> PluginRuntime["Shared Plugin Runtime<br/>trusted supervisor"]
     Core --> BoxRuntime["Shared Box Runtime<br/>nsjail backend"]
     PluginRuntime --> PA["Workspace A / installation 1<br/>isolated nsjail process"]
@@ -74,7 +74,7 @@ flowchart LR
 | M1. 同逻辑实例内部横向扩展 | Core、Plugin Runtime、Box Runtime 按容量增加 replica；运行所有权由内部 lease 和 generation fence 决定；PostgreSQL 可增加共享 shard                          | 不创建 Workspace 专属部署     | 出现容量或可用性证据后   |
 | M2. Dedicated 资源档位     | 特定 workload 使用独享 worker pool、sandbox class 或 PostgreSQL shard，但沿用相同身份、协议、schema 和控制面                                                | 仅由购买 dedicated 的客户承担 | 合规、数据驻留或超大负载 |
 
-M1 是 M0 的透明扩容，M2 是相同架构下的资源等级；两者都不是新的 LangBot 实例、Cell 或 CloudInstance。
+M1 是 M0 的透明扩容，M2 是相同架构下的资源等级；两者都不是新的 公安监管智能体 实例、Cell 或 CloudInstance。
 外部 API 只认识稳定的 `instance_uuid` 和 `workspace_uuid`，不认识 replica、worker、pool 或 shard。
 
 Plugin Runtime 与 Core 在 M0 使用独立容器和 security context，Core 不能继承 Plugin Runtime 所需的
@@ -159,7 +159,7 @@ data/plugin-runtime/
 
 ### 3.5 统一资源上限与配置
 
-首期资源规格完全由 LangBot 实例配置决定，manifest 不能声明、放宽或覆盖资源。以下数值是建议默认值，
+首期资源规格完全由 公安监管智能体 实例配置决定，manifest 不能声明、放宽或覆盖资源。以下数值是建议默认值，
 最终仍由同一实例的 `data/config.yaml` 统一配置：
 
 ```yaml
@@ -256,7 +256,7 @@ v1 connection 的兼容期限，以及进入多 replica 后的 lease TTL、fenci
 }
 ```
 
-- `box.enabled` 只表示当前 LangBot 实例是否部署了 Box Runtime，不能替代 Workspace entitlement。
+- `box.enabled` 只表示当前 公安监管智能体 实例是否部署了 Box Runtime，不能替代 Workspace entitlement。
 - 工具发现层根据 entitlement 隐藏/禁用托管 sandbox。Core 校验 Control Plane 的 entitlement 后，
   通过受认证控制连接向 Box Runtime 下发短期 `SandboxAdmissionGrant`，绑定
   `instance_uuid + workspace_uuid + execution_generation + entitlement_revision + expires_at + max_sessions + max_managed_processes`。

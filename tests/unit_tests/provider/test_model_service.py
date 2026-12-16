@@ -114,7 +114,7 @@ async def test_model_manager_initialize_skips_space_sync_after_timeout():
 
     mgr.load_models_from_db.assert_awaited_once()
     mgr.sync_new_models_from_space.assert_awaited_once()
-    ap.logger.warning.assert_any_call('LangBot Space model sync timed out after 0.01s, skipping startup sync.')
+    ap.logger.warning.assert_any_call('公安监管智能体 Space model sync timed out after 0.01s, skipping startup sync.')
 
 
 @pytest.mark.asyncio

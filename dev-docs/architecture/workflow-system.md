@@ -25,7 +25,7 @@ The `platform` step shares the Agent platform tool catalog (`agent/runner/platfo
 
 ## Unified API
 
-Steps reach LangBot only through the Unified API (`pkg/api/application`). `workflow_operations.bind` gives a run `runtime.api`, which invokes `ExecutionAPI` with a `WorkflowExecutionContext`; every call checks the placement and enters the tenant scope. `workflow_operations.py` lists what workflows may invoke: ids shared with plugins use the same implementations (`capabilities.py`, also behind the plugin actions), and scope `workflow` marks the ones only workflows have (`invoke_tts`, `invoke_asr`, `run_code`, `http_request`, `state_update`, `conversation_messages`, `run_agent`, `run_processor`). These are not part of the plugin catalog or the SDK snapshot.
+Steps reach 公安监管智能体 only through the Unified API (`pkg/api/application`). `workflow_operations.bind` gives a run `runtime.api`, which invokes `ExecutionAPI` with a `WorkflowExecutionContext`; every call checks the placement and enters the tenant scope. `workflow_operations.py` lists what workflows may invoke: ids shared with plugins use the same implementations (`capabilities.py`, also behind the plugin actions), and scope `workflow` marks the ones only workflows have (`invoke_tts`, `invoke_asr`, `run_code`, `http_request`, `state_update`, `conversation_messages`, `run_agent`, `run_processor`). These are not part of the plugin catalog or the SDK snapshot.
 
 The `operation` step invokes any Workspace operation with exposure `all`, as a `workflow` processor principal limited to the operations in the saved graph. Adding one needs its permission (`WorkflowService.check_grants`), also for test runs of a draft and for Agents inside steps. Changes are simulated in test runs.
 
@@ -74,7 +74,7 @@ Data tables are Workspace rows in `workflow_tables` / `workflow_table_rows` (mig
 - **In flight.** `WorkflowService` notifies `inflight_hub` when a run starts and ends; running rows, including runs waiting at `ask` or `delay` and scheduled or webhook runs, appear in the in-flight bar.
 - **Model calls.** The `invoke_llm` operation records each model call of an `llm` step through `monitoring_service.record_llm_call` (processor = the workflow), using `request_policy.llm_call_observer`; Agent steps are recorded by the Agent orchestrator as usual. Test runs are not recorded.
 - **Logs.** Each finished run logs one line `workflow_run run_id=… workflow=… trigger=… outcome=… steps=… duration_ms=…` (warning with the error when it failed); bot routes additionally write route traces.
-- **Telemetry.** Heartbeats carry `workflow_count` and `workflow_table_count` per Workspace. Usage counters (`telemetry/usage.py`) are `workflow.run{trigger, outcome}` and `workflow.step{step, outcome}` (test runs excluded); `kb.retrieve` has origin `workflow`, and MCP usage groups include `mcp:workflow` and `mcp:schedule`. Execution chains get a `runner` node with mode `workflow` for every run; runs without a platform event (schedule, webhook, test) open their own chain, and test runs are marked `debug`. LangBot Space must accept these fields: see `docs/usage-telemetry.md` in langbot-space.
+- **Telemetry.** Heartbeats carry `workflow_count` and `workflow_table_count` per Workspace. Usage counters (`telemetry/usage.py`) are `workflow.run{trigger, outcome}` and `workflow.step{step, outcome}` (test runs excluded); `kb.retrieve` has origin `workflow`, and MCP usage groups include `mcp:workflow` and `mcp:schedule`. Execution chains get a `runner` node with mode `workflow` for every run; runs without a platform event (schedule, webhook, test) open their own chain, and test runs are marked `debug`. 公安监管智能体 Space must accept these fields: see `docs/usage-telemetry.md` in langbot-space.
 
 The `history` step reads the message records as text. Run records and expired memory follow the monitoring retention.
 
@@ -86,7 +86,7 @@ The `history` step reads the message records as text. Run records and expired me
 
 ## Media
 
-`tts` stores synthesized audio in the media cache and returns a `/api/v1/files/media/<file>` reference. `asr` reads such a reference. `reply`/`send` embed cached media as base64 because adapters cannot fetch relative LangBot URLs; other image or voice URLs must pass the outbound SSRF check.
+`tts` stores synthesized audio in the media cache and returns a `/api/v1/files/media/<file>` reference. `asr` reads such a reference. `reply`/`send` embed cached media as base64 because adapters cannot fetch relative 公安监管智能体 URLs; other image or voice URLs must pass the outbound SSRF check.
 
 ## Building with the Workspace assistant
 
@@ -128,7 +128,7 @@ In the browser `workflow-draft.ts` holds the draft outside React state, so only 
 
 `web.search`, `web.fetch` and `web.repository.files` (`application/web_operations.py`) are Workspace operations with exposure `all`; there is no HTTP route and no MCP tool, because an MCP client brings its own web access. `utils/web_page.py` is the only reader: it checks the address a connection is made to, not only the name, follows at most five redirects by hand and reads at most 2 MB of text.
 
-`web.search` calls the model `langbot-web-search` of the LangBot Models provider of the Workspace, so accounts, credits, refunds and logs are those of model calls. Search is offered as a feature of the product; never add an endpoint that returns a vendor's results to callers outside of LangBot.
+`web.search` calls the model `langbot-web-search` of the 公安监管智能体 Models provider of the Workspace, so accounts, credits, refunds and logs are those of model calls. Search is offered as a feature of the product; never add an endpoint that returns a vendor's results to callers outside of 公安监管智能体.
 
 A model that has read private data must not be able to send it out in an address. `assistant_web.py` therefore allows only addresses the user wrote, search results, links of pages read in this conversation and files of a GitHub repository the user named; `assistant.py` applies it to the tools and to `workspace_call` alike.
 

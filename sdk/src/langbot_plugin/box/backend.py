@@ -427,7 +427,7 @@ class CLISandboxBackend(BaseSandboxBackend):
         args.extend([spec.image, "sh", "-lc", "while true; do sleep 3600; done"])
 
         self.logger.info(
-            f"LangBot Box backend start_session: backend={self.name} "
+            f"公安监管智能体 Box backend start_session: backend={self.name} "
             f"session_id={spec.session_id} container_name={container_name} "
             f"image={spec.image} network={spec.network.value} "
             f"host_path={spec.host_path} host_path_mode={spec.host_path_mode.value} mount_path={spec.mount_path} "
@@ -576,7 +576,7 @@ class CLISandboxBackend(BaseSandboxBackend):
         if len(cmd_preview) > 400:
             cmd_preview = f"{cmd_preview[:397]}..."
         self.logger.info(
-            f"LangBot Box backend exec: backend={self.name} "
+            f"公安监管智能体 Box backend exec: backend={self.name} "
             f"session_id={session.session_id} container_name={session.backend_session_id} "
             f"workdir={spec.workdir} timeout_sec={spec.timeout_sec} "
             f"env_keys={sorted(spec.env.keys())} cmd={cmd_preview}"
@@ -638,7 +638,7 @@ class CLISandboxBackend(BaseSandboxBackend):
 
     async def stop_session(self, session: BoxSessionInfo):
         self.logger.info(
-            f"LangBot Box backend stop_session: backend={self.name} "
+            f"公安监管智能体 Box backend stop_session: backend={self.name} "
             f"session_id={session.session_id} container_name={session.backend_session_id}"
         )
         if (
@@ -1095,7 +1095,7 @@ class CLISandboxBackend(BaseSandboxBackend):
         )
 
         self.logger.info(
-            f"LangBot Box backend start_managed_process: backend={self.name} "
+            f"公安监管智能体 Box backend start_managed_process: backend={self.name} "
             f"session_id={session.session_id} container_name={session.backend_session_id} "
             f"cwd={spec.cwd} env_keys={sorted(spec.env.keys())} command={spec.command} args={spec.args}"
         )

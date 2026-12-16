@@ -21,7 +21,7 @@ async def checkpoint_after_migration(engine):
                 raise RuntimeError(
                     'SQLite startup WAL checkpoint did not complete: '
                     f'busy={busy}, frames={frames}, checkpointed={checkpointed}. '
-                    'Stop other database users and restart LangBot to retry.'
+                    'Stop other database users and restart 公安监管智能体 to retry.'
                 )
         finally:
             await connection.exec_driver_sql(f'PRAGMA busy_timeout={timeout}')

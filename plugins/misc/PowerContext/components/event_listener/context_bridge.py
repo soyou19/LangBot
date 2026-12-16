@@ -157,7 +157,7 @@ class ContextBridge(EventListener):
                 capture = await client.capture_content(
                     scope_id=resolved.scope_id,
                     source_id=source_id,
-                    content=f"LangBot user message from {speaker}:\n{query}",
+                    content=f"公安监管智能体 user message from {speaker}:\n{query}",
                     metadata={
                         "integration": "langbot",
                         "event": "PromptPreProcessing",

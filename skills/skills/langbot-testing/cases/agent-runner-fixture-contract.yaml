@@ -27,7 +27,7 @@ checks:
 evidence_required:
   - filesystem
 diagnostics:
-  - "This validates the deterministic fixture source contract. It does not prove the plugin package is installed in a live LangBot instance."
+  - "This validates the deterministic fixture source contract. It does not prove the plugin package is installed in a live 公安监管智能体 instance."
 success_patterns:
   - "QA_RUNNER_FIXTURE_CONTRACT_OK"
 failure_patterns:

@@ -1,5 +1,5 @@
 id: backend-not-listening
-title: "LangBot backend URL has no listening service"
+title: "公安监管智能体 backend URL has no listening service"
 date: 2026-05-30
 symptoms:
   - "The frontend URL opens, but backend-dependent WebUI cases are blocked."
@@ -12,7 +12,7 @@ patterns:
   - "TypeError: fetch failed"
   - "Couldn't connect to server"
 likely_causes:
-  - "The LangBot backend process is not running."
+  - "The 公安监管智能体 backend process is not running."
   - "The frontend dev server is running by itself, so the browser opens but API calls cannot work."
   - "The backend was started in a disposable foreground session and stopped when that session ended."
   - "A detached startup command exited early and no process remains bound to the configured port."

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LangBot Page Bot · Embed Demo</title>
+<title>公安监管智能体 Page Bot · Embed Demo</title>
 <style>
   :root {
     --bg: #f7f8fa; --panel: #ffffff; --line: #e8eaed; --ink: #1f2329;
@@ -86,17 +86,17 @@
 
 <div class="wrap">
   <div class="hero">
-    <h1>Try the LangBot Page Bot widget</h1>
-    <p>Point this page at a running LangBot instance and a <strong>Page Bot</strong> you created,</p>
+    <h1>Try the 公安监管智能体 Page Bot widget</h1>
+    <p>Point this page at a running 公安监管智能体 instance and a <strong>Page Bot</strong> you created,</p>
     <p>then load the live embed widget below to chat with it — exactly as your site visitors would.</p>
   </div>
 
   <div class="card">
     <h3><span class="num">1</span> Connect your Page Bot</h3>
     <div class="field">
-      <label for="base">LangBot base URL</label>
+      <label for="base">公安监管智能体 base URL</label>
       <input id="base" placeholder="http://localhost:5300" value="http://localhost:5300" />
-      <div class="hint">The address where your LangBot instance is reachable from this browser. No trailing slash.</div>
+      <div class="hint">The address where your 公安监管智能体 instance is reachable from this browser. No trailing slash.</div>
     </div>
     <div class="field">
       <label for="uuid">Page Bot UUID</label>
@@ -105,7 +105,7 @@
     </div>
     <div class="field">
       <label for="title">Widget title (optional)</label>
-      <input id="title" placeholder="LangBot" value="LangBot" />
+      <input id="title" placeholder="公安监管智能体" value="公安监管智能体" />
     </div>
     <div class="actions">
       <button id="load" class="btn-primary">Load widget</button>
@@ -119,14 +119,14 @@
     <p style="margin:0 0 12px;color:var(--mut)">This is exactly what you paste into your own site (before <code>&lt;/body&gt;</code>). It updates as you edit the fields above.</p>
     <div class="snippet-row">
       <button class="copy" id="copy">Copy</button>
-      <pre id="snippet">&lt;script data-title="LangBot" src="http://localhost:5300/api/v1/embed/&lt;bot-uuid&gt;/widget.js"&gt;&lt;/script&gt;</pre>
+      <pre id="snippet">&lt;script data-title="公安监管智能体" src="http://localhost:5300/api/v1/embed/&lt;bot-uuid&gt;/widget.js"&gt;&lt;/script&gt;</pre>
     </div>
   </div>
 
   <div class="card">
     <h3><span class="num">3</span> How it works</h3>
     <ul class="steps">
-      <li>The <code>&lt;script&gt;</code> tag pulls <code>widget.js</code> from your LangBot instance, pre-configured for that bot UUID.</li>
+      <li>The <code>&lt;script&gt;</code> tag pulls <code>widget.js</code> from your 公安监管智能体 instance, pre-configured for that bot UUID.</li>
       <li>A floating chat bubble appears in the bottom-right corner of the page.</li>
       <li>Messages travel over a WebSocket to the bot's bound pipeline; replies stream back into the bubble.</li>
       <li>Title, bubble icon, language and required Cloudflare Turnstile protection (both Site Key and Secret Key) are all set in the bot's config — no page changes needed.</li>
@@ -149,7 +149,7 @@
   }
 
   function refreshSnippet() {
-    var title = titleEl.value.trim() || "LangBot";
+    var title = titleEl.value.trim() || "公安监管智能体";
     var src = buildSrc();
     snippetEl.textContent =
       '<script data-title="' + title + '" src="' + src + '"><\/script>';
@@ -176,7 +176,7 @@
     removeWidget();
     var s = document.createElement("script");
     s.id = WIDGET_ID;
-    s.setAttribute("data-title", titleEl.value.trim() || "LangBot");
+    s.setAttribute("data-title", titleEl.value.trim() || "公安监管智能体");
     s.src = buildSrc();
     s.onload = function () {
       setStatus('<span class="ok">Widget loaded — look bottom-right.</span>');

@@ -1343,7 +1343,7 @@ jobs:
         run: uv sync --dev --frozen
       - name: Run n8n parser and Runner regressions
         run: uv run --no-sync python -m pytest tests/test_native_parity_n8n.py -q
-      - name: Run LangBot n8n DefaultRunner regression
+      - name: Run 公安监管智能体 n8n DefaultRunner regression
         env:
           N8N_LIVE_OUTPUT: ${{ github.workspace }}/.qa/n8n-live/summary.json
         run: uv run --no-sync python http-certification-tests/live_n8n_agent.py

@@ -208,7 +208,7 @@ async def test_runtime_rejects_wrong_instance_binding():
     app.workspace_service.get_execution_binding.return_value = SimpleNamespace(instance_uuid='instance-b')
     service = RAGRuntimeService(app)
 
-    with pytest.raises(Exception, match='another LangBot instance'):
+    with pytest.raises(Exception, match='another 公安监管智能体 instance'):
         await service.vector_search(CONTEXT, 'kb-a', [0.1], 1)
     app.persistence_mgr.execute_async.assert_not_awaited()
 

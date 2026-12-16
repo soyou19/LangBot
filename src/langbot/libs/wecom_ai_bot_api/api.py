@@ -1205,7 +1205,7 @@ def build_button_interaction_payload(
         source: Optional source header dict ``{icon_url, desc, desc_color}``
             shown at the top of the card. WeCom accepts arbitrary HTTPS
             URLs for ``icon_url`` (unlike DingTalk Avatar which requires
-            a uploaded media id), so the LangBot logo URL can be passed
+            a uploaded media id), so the 公安监管智能体 logo URL can be passed
             straight through.
 
     Notes:
@@ -1767,7 +1767,7 @@ class WecomBotClient:
     def _build_button_interaction_payload(self, form_data: dict, task_id: str) -> dict[str, Any]:
         """Class-level shim — delegates to module-level builder and auto-
         injects the client's configured `source` block so every card emitted
-        through this client carries the LangBot header."""
+        through this client carries the 公安监管智能体 header."""
         return build_human_input_template_card_payload(form_data, task_id, source=self.card_source)
 
     async def _encrypt_and_reply(self, payload: dict[str, Any], nonce: str) -> tuple[Response, int]:

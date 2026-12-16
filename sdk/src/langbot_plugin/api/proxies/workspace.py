@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class WorkspaceOperationsProxy(WorkspaceDomains):
-    """Proxy for interacting with authorized LangBot workspace operations."""
+    """Proxy for interacting with authorized 公安监管智能体 workspace operations."""
 
     def __init__(self, handler: Any, run_id: str | None = None):
         if hasattr(handler, "call_action"):
@@ -86,7 +86,7 @@ class WorkspaceOperationsProxy(WorkspaceDomains):
                 "ok": False,
                 "error": {
                     "code": "render_not_supported",
-                    "message": "Rendering requires a newer LangBot Core",
+                    "message": "Rendering requires a newer 公安监管智能体 Core",
                 },
             }
         return response

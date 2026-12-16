@@ -26,7 +26,7 @@ Environment: Windows, Vite :3000, Core :5300, standalone Plugin Runtime :5400/:5
 
 ## External configuration observations
 
-`gpt-4.1-mini` under LangBot Models returned no available channel; NewAPI rockchin returned invalid token. These are reported by the trace; tests continued with working `claude-opus-4-8` and `deepseek-v4-flash` models. The test Agent now uses the latter. No credentials were changed.
+`gpt-4.1-mini` under 公安监管智能体 Models returned no available channel; NewAPI rockchin returned invalid token. These are reported by the trace; tests continued with working `claude-opus-4-8` and `deepseek-v4-flash` models. The test Agent now uses the latter. No credentials were changed.
 
 ## Results
 

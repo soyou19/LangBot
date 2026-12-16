@@ -1,4 +1,4 @@
-"""Localization support for LangBot Plugin CLI"""
+"""Localization support for 公安监管智能体 Plugin CLI"""
 
 from . import en_US, zh_Hans, zh_Hant, ja_JP, th_TH, vi_VN, es_ES
 

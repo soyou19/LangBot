@@ -18,14 +18,14 @@ metadata:
     es_ES: Agente Coze
     ru_RU: Агент Coze
   description:
-    en_US: Run a Coze bot as a LangBot Runner.
-    zh_Hans: 将扣子机器人作为 LangBot 运行器运行。
-    zh_Hant: 將 Coze 機器人作為 LangBot 運行器執行。
-    ja_JP: Coze ボットを LangBot Runner として実行します。
-    th_TH: เรียกใช้บอต Coze เป็น LangBot Runner
-    vi_VN: Chạy bot Coze dưới dạng LangBot Runner.
-    es_ES: Ejecuta un bot de Coze como LangBot Runner.
-    ru_RU: Запускает бота Coze как LangBot Runner.
+    en_US: Run a Coze bot as a 公安监管智能体 Runner.
+    zh_Hans: 将扣子机器人作为 公安监管智能体 运行器运行。
+    zh_Hant: 將 Coze 機器人作為 公安监管智能体 運行器執行。
+    ja_JP: Coze ボットを 公安监管智能体 Runner として実行します。
+    th_TH: เรียกใช้บอต Coze เป็น 公安监管智能体 Runner
+    vi_VN: Chạy bot Coze dưới dạng 公安监管智能体 Runner.
+    es_ES: Ejecuta un bot de Coze como 公安监管智能体 Runner.
+    ru_RU: Запускает бота Coze как 公安监管智能体 Runner.
   icon: assets/icon.svg
 spec:
   permissions:

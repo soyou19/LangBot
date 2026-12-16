@@ -246,7 +246,7 @@ class NativeToolLoader(loader.ToolLoader):
     async def _run_workspace_file_script(self, script: str, query: pipeline_query.Query) -> dict:
         # Box file tools need Python 3 (f-strings, etc.). Prefer `python3` and
         # never fall back to unversioned `python`, which may still be Python 2
-        # on host-rootfs nsjail mounts (LangBot #2603). Missing python3 yields a
+        # on host-rootfs nsjail mounts (公安监管智能体 #2603). Missing python3 yields a
         # clear JSON error instead of a SyntaxError tool result.
         command = (
             'PYTHON_BIN=$(command -v python3 || true); '

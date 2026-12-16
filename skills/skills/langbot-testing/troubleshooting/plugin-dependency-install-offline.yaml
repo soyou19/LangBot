@@ -10,15 +10,15 @@ patterns:
   - "ERROR: No matching distribution found for PyMuPDF"
   - "Installing langbot-team-GeneralParsers"
 likely_causes:
-  - "The LangBot plugin runtime is started without a working network path to PyPI or the configured package index."
+  - "The 公安监管智能体 plugin runtime is started without a working network path to PyPI or the configured package index."
   - "The backend was started with proxy variables unset to avoid SOCKS-related HTTP client errors, so plugin dependency installation cannot download uncached packages."
-  - "The dependency is available in another local venv or cache, but not in the active LangBot master venv used by the plugin runtime."
+  - "The dependency is available in another local venv or cache, but not in the active 公安监管智能体 master venv used by the plugin runtime."
 fix_steps:
-  - "Confirm the active runtime venv: use the same LangBot master .venv that starts the backend."
+  - "Confirm the active runtime venv: use the same 公安监管智能体 master .venv that starts the backend."
   - "Before retrying local plugin install, verify required dependencies with python -m pip install --dry-run '<requirement>'."
-  - "If the environment is offline, install from an existing local wheel/cache or another trusted local venv into the active LangBot master venv."
+  - "If the environment is offline, install from an existing local wheel/cache or another trusted local venv into the active 公安监管智能体 master venv."
   - "Retry the UI Upload Local install and wait for Plugin installed successfully."
-  - "For GeneralParsers, confirm import fitz works in the active LangBot master venv before retrying."
+  - "For GeneralParsers, confirm import fitz works in the active 公安监管智能体 master venv before retrying."
 verification: "Installed Plugins shows the local plugin initialized, and backend logs include Plugin langbot-team/GeneralParsers initialized."
 related_cases:
   - langrag-parser-golden-e2e

@@ -1,7 +1,7 @@
 """Dedicated-environment (edition=cloud on OSS persistence) Space provider coverage.
 
 A dedicated environment runs the OSS runtime with ``system.edition = cloud``. The
-process-level ``LangBot Models`` compatibility provider is part of the OSS
+process-level ``公安监管智能体 Models`` compatibility provider is part of the OSS
 single-Workspace contract, so gating its creation on ``edition == 'community'``
 left dedicated Cores without the row and broke Space OAuth login with
 "Provider not found".

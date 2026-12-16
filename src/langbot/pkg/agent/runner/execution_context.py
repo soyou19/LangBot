@@ -61,7 +61,7 @@ async def build_mcp_resource_context_addition(
         return ''
 
     addition = (
-        '\n\nMCP resource context selected by LangBot host:\n'
+        '\n\nMCP resource context selected by 公安监管智能体 host:\n'
         f'{resource_context}\n\n'
         'Use this context as read-only reference material. If it conflicts with the user message, '
         'ask for clarification before taking external actions.'

@@ -1,6 +1,6 @@
 # Backend regression runbook
 
-Run these commands from the repository root on the Linux test host. For the harness layout and a command by test type, see [LangBot quality tools](../README.md). For check selection and evidence requirements, see [CI tiers](../../dev-docs/CROSS_COMPONENT_TESTING.md#ci-tiers-and-evidence).
+Run these commands from the repository root on the Linux test host. For the harness layout and a command by test type, see [公安监管智能体 quality tools](../README.md). For check selection and evidence requirements, see [CI tiers](../../dev-docs/CROSS_COMPONENT_TESTING.md#ci-tiers-and-evidence).
 
 ## Diagnose a slow mixed request
 
@@ -181,7 +181,7 @@ API credentials or third-party dependencies:
 python3 -m tools.runners.mock_llm --port 18080 --record /tmp/langbot-mock-requests.jsonl
 ```
 
-In LangBot, create an `openai-chat-completions` Provider whose base URL is
+In 公安监管智能体, create an `openai-chat-completions` Provider whose base URL is
 `http://127.0.0.1:18080/v1` and whose API key is any test-only value. Use a model
 from `GET /v1/models`. The loopback address works when Core and this tool run on
 the same host; containers must use an address reachable from their own network.
@@ -234,7 +234,7 @@ Run the focused HTTP checks on the Linux test host:
 python3 -m unittest discover -s tools/tests -p test_mock_llm.py -v
 ```
 
-These checks validate the mock server. A LangBot regression must additionally
+These checks validate the mock server. A 公安监管智能体 regression must additionally
 verify real tool outputs and retrieved document IDs/content. Token usage is
 synthetic, and this endpoint does not evaluate answer quality or embedding models.
 
@@ -536,7 +536,7 @@ Release and select the suite and plugin input directory. The job runs this chain
 Both generation and embedding use our mock backend, with no external model
 service or real model credentials. Plugin archives, the pinned Core image,
 `lbctl`, Docker and Compose v2 are Job inputs/prerequisites. This wrapper uses
-PyYAML, already included in LangBot's dependencies, to verify the CLI's deployment
+PyYAML, already included in 公安监管智能体's dependencies, to verify the CLI's deployment
 record and recover ownership after an interrupted install.
 
 Run on a Linux host with Docker access and permission to inspect the selected

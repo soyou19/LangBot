@@ -1,8 +1,8 @@
 # MCBotPlugin
 
-為 Minecraft 伺服器群提供服務的 LangBot 外掛：將伺服器綁定到聊天群、查詢伺服器即時狀態與線上玩家、統計每位玩家的線上時長。
+為 Minecraft 伺服器群提供服務的 公安监管智能体 外掛：將伺服器綁定到聊天群、查詢伺服器即時狀態與線上玩家、統計每位玩家的線上時長。
 
-> 這是舊版 [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin)（基於 QChatGPT）遷移到新版 LangBot 外掛 SDK 的版本。儲存由 MongoDB 改為外掛內建 KV 儲存（無需任何外部資料庫），Minecraft 狀態查詢由同步 `mctools` 改為非同步 `mcstatus`，背景時長取樣由執行緒改為 asyncio 任務。
+> 這是舊版 [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin)（基於 QChatGPT）遷移到新版 公安监管智能体 外掛 SDK 的版本。儲存由 MongoDB 改為外掛內建 KV 儲存（無需任何外部資料庫），Minecraft 狀態查詢由同步 `mctools` 改為非同步 `mcstatus`，背景時長取樣由執行緒改為 asyncio 任務。
 
 ## 功能
 
@@ -20,7 +20,7 @@
 | `!mcbot status` | 檢視伺服器狀態與線上玩家 | 所有人 |
 | `!mcbot time [分鐘]` | 檢視線上時長統計（預設 1440 分鐘 = 24 小時） | 所有人 |
 
-> 管理員由 LangBot 的 `admins` 設定（`{launcher_type}_{launcher_id}`）決定。
+> 管理員由 公安监管智能体 的 `admins` 設定（`{launcher_type}_{launcher_id}`）決定。
 
 ## 設定項
 
@@ -35,4 +35,4 @@
 
 ## 資料儲存
 
-綁定關係與線上記錄儲存在 LangBot 外掛內建 KV 儲存中，無需 MongoDB。線上記錄預設保留 14 天。
+綁定關係與線上記錄儲存在 公安监管智能体 外掛內建 KV 儲存中，無需 MongoDB。線上記錄預設保留 14 天。

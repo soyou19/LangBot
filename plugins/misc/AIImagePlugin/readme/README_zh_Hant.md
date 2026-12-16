@@ -44,7 +44,7 @@
 
 ## 安裝步驟
 
-1.從LangBot插件管理頁面安裝此外掛
+1.從公安监管智能体插件管理頁面安裝此外掛
 2. 取得您的API金鑰：[https://api.qhaigc.net/console/token](https://api.qhaigc.net/console/token)
 3.在插件配置中填寫API Key
 4.（可選）配置API端點、模型名稱和預設映像大小

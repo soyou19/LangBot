@@ -54,12 +54,12 @@ def _decode_gateway_message(message: str | bytes) -> dict:
 
 
 class KookMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
-    """Convert between LangBot MessageChain and KOOK message format"""
+    """Convert between 公安监管智能体 MessageChain and KOOK message format"""
 
     @staticmethod
     async def yiri2target(message_chain: platform_message.MessageChain) -> tuple[str, int]:
         """
-        Convert LangBot MessageChain to KOOK message format
+        Convert 公安监管智能体 MessageChain to KOOK message format
 
         Returns:
             tuple: (content, message_type)
@@ -98,7 +98,7 @@ class KookMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
     @staticmethod
     async def target2yiri(kook_message: dict, bot_account_id: str = '') -> platform_message.MessageChain:
         """
-        Convert KOOK message format to LangBot MessageChain
+        Convert KOOK message format to 公安监管智能体 MessageChain
 
         Args:
             kook_message: KOOK message event data dict
@@ -192,17 +192,17 @@ class KookMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
 
 
 class KookEventConverter(abstract_platform_adapter.AbstractEventConverter):
-    """Convert between LangBot events and KOOK events"""
+    """Convert between 公安监管智能体 events and KOOK events"""
 
     @staticmethod
     async def yiri2target(event: platform_events.MessageEvent):
-        """Convert LangBot event to KOOK event (not implemented)"""
+        """Convert 公安监管智能体 event to KOOK event (not implemented)"""
         pass
 
     @staticmethod
     async def target2yiri(kook_event: dict, bot_account_id: str = '') -> platform_events.MessageEvent:
         """
-        Convert KOOK event to LangBot MessageEvent
+        Convert KOOK event to 公安监管智能体 MessageEvent
 
         Args:
             kook_event: KOOK event data dict containing channel_type, type, etc.
@@ -277,7 +277,7 @@ class KookEventConverter(abstract_platform_adapter.AbstractEventConverter):
 
 
 class KookAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
-    """KOOK platform adapter for LangBot"""
+    """KOOK platform adapter for 公安监管智能体"""
 
     config: dict
     message_converter: KookMessageConverter = KookMessageConverter()
@@ -379,7 +379,7 @@ class KookAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
         # Only process text messages (type 1, 2, 4, 8, 9, 10) in GROUP or PERSON channels
         if event_type in [1, 2, 4, 8, 9, 10] and channel_type in ['GROUP', 'PERSON']:
             try:
-                # Convert to LangBot event
+                # Convert to 公安监管智能体 event
                 lb_event = await self.event_converter.target2yiri(data, self.bot_account_id)
 
                 # Call registered listener

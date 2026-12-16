@@ -83,7 +83,7 @@ async def _download_content(blob_api: typing.Any, message_id: str) -> bytes:
 
 
 class LineMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
-    """Convert between LangBot message chains and LINE Messaging API messages."""
+    """Convert between 公安监管智能体 message chains and LINE Messaging API messages."""
 
     @staticmethod
     async def yiri2target(message_chain: platform_message.MessageChain) -> list[typing.Any]:
@@ -124,7 +124,7 @@ class LineMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
         blob_api: typing.Any = None,
         bot_account_id: str = '',
     ) -> platform_message.MessageChain:
-        """Build a LangBot message chain from a LINE message event."""
+        """Build a 公安监管智能体 message chain from a LINE message event."""
         message = event.message
         components: list[platform_message.MessageComponent] = [
             platform_message.Source(

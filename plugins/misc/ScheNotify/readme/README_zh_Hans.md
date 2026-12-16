@@ -4,7 +4,7 @@
 
 ## 功能介绍
 
-ScheNotify 是一个 LangBot 插件，允许用户通过自然语言与 LLM 交互来设置定时提醒。
+ScheNotify 是一个 公安监管智能体 插件，允许用户通过自然语言与 LLM 交互来设置定时提醒。
 
 ### 主要功能
 
@@ -127,8 +127,8 @@ LLM 会自动：
 
 - 作者：RockChinQ
 - 版本：0.2.0
-- 插件类型：LangBot Plugin v1
+- 插件类型：公安监管智能体 Plugin v1
 
 ## License
 
-Part of the LangBot plugin ecosystem.
+Part of the 公安监管智能体 plugin ecosystem.

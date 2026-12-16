@@ -1,5 +1,5 @@
 // Deep links that must survive the login / Workspace selection redirects
-// (LANG-787: "use this prompt" links from LangBot Space; LANG-816: "use this
+// (LANG-787: "use this prompt" links from 公安监管智能体 Space; LANG-816: "use this
 // workflow" links). Stored per tab.
 
 const KEY = 'langbot_pending_deep_link';

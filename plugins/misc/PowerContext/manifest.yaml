@@ -15,14 +15,14 @@ metadata:
     es_ES: PowerContext
     ru_RU: PowerContext
   description:
-    en_US: Connect LangBot to a PowerContext Server for scoped context recall, source capture, and explicit memory tools.
-    zh_Hans: 将 LangBot 连接到 PowerContext Server，提供隔离的上下文召回、来源捕获和显式记忆工具。
-    zh_Hant: 將 LangBot 連接到 PowerContext Server，提供隔離的上下文召回、來源擷取與明確記憶工具。
-    ja_JP: LangBot を PowerContext Server に接続し、スコープ付きコンテキスト検索、ソース取得、明示的なメモリーツールを提供します。
-    th_TH: เชื่อมต่อ LangBot กับ PowerContext Server เพื่อเรียกคืนบริบทแบบแยกขอบเขต จับแหล่งข้อมูล และใช้เครื่องมือหน่วยความจำ
-    vi_VN: Kết nối LangBot với PowerContext Server để truy hồi ngữ cảnh theo phạm vi, thu thập nguồn và dùng công cụ bộ nhớ.
-    es_ES: Conecta LangBot con PowerContext Server para recuperación contextual aislada, captura de fuentes y herramientas de memoria explícita.
-    ru_RU: Подключает LangBot к PowerContext Server для изолированного поиска контекста, фиксации источников и явных операций с памятью.
+    en_US: Connect 公安监管智能体 to a PowerContext Server for scoped context recall, source capture, and explicit memory tools.
+    zh_Hans: 将 公安监管智能体 连接到 PowerContext Server，提供隔离的上下文召回、来源捕获和显式记忆工具。
+    zh_Hant: 將 公安监管智能体 連接到 PowerContext Server，提供隔離的上下文召回、來源擷取與明確記憶工具。
+    ja_JP: 公安监管智能体 を PowerContext Server に接続し、スコープ付きコンテキスト検索、ソース取得、明示的なメモリーツールを提供します。
+    th_TH: เชื่อมต่อ 公安监管智能体 กับ PowerContext Server เพื่อเรียกคืนบริบทแบบแยกขอบเขต จับแหล่งข้อมูล และใช้เครื่องมือหน่วยความจำ
+    vi_VN: Kết nối 公安监管智能体 với PowerContext Server để truy hồi ngữ cảnh theo phạm vi, thu thập nguồn và dùng công cụ bộ nhớ.
+    es_ES: Conecta 公安监管智能体 con PowerContext Server para recuperación contextual aislada, captura de fuentes y herramientas de memoria explícita.
+    ru_RU: Подключает 公安监管智能体 к PowerContext Server для изолированного поиска контекста, фиксации источников и явных операций с памятью.
   icon: assets/icon.svg
 spec:
   permissions:
@@ -77,8 +77,8 @@ spec:
         en_US: Explicit Scope ID
         zh_Hans: 固定 Scope ID
       description:
-        en_US: Optional fixed Scope. When empty, the current LangBot identity binding is resolved.
-        zh_Hans: 可选固定 Scope。留空时解析当前 LangBot 身份的绑定。
+        en_US: Optional fixed Scope. When empty, the current 公安监管智能体 identity binding is resolved.
+        zh_Hans: 可选固定 Scope。留空时解析当前 公安监管智能体 身份的绑定。
     - name: scope_mode
       type: select
       required: true
@@ -101,7 +101,7 @@ spec:
         zh_Hans: Scope 绑定模式
       description:
         en_US: Host identity used to resolve a durable PowerContext Scope binding.
-        zh_Hans: 用于解析 PowerContext 持久 Scope 绑定的 LangBot 身份维度。
+        zh_Hans: 用于解析 PowerContext 持久 Scope 绑定的 公安监管智能体 身份维度。
     - name: allow_default_scope
       type: boolean
       required: false

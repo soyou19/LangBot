@@ -1,4 +1,4 @@
-# LangBot retrieval benchmark with public BEIR SciFact
+# 公安监管智能体 retrieval benchmark with public BEIR SciFact
 
 This suite uploads published scientific abstracts via Core's Artifact API and
 indexes them through GeneralParsers and LangRAG. Test claims go through Core's

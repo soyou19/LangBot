@@ -3,7 +3,7 @@ title: Workspace API
 description: Read and manage Agents, Chats, bots, models, knowledge bases and more from a plugin.
 ---
 
-The Workspace API lets a plugin work with the Workspace it is installed in: list and edit Agents and Chats, look up bots, manage models and knowledge bases, read monitoring data, and so on. It exposes the same operations as LangBot's HTTP API, MCP server and Workspace assistant, so a plugin can automate anything a member could do through those interfaces, within the limits the member grants.
+The Workspace API lets a plugin work with the Workspace it is installed in: list and edit Agents and Chats, look up bots, manage models and knowledge bases, read monitoring data, and so on. It exposes the same operations as 公安监管智能体's HTTP API, MCP server and Workspace assistant, so a plugin can automate anything a member could do through those interfaces, within the limits the member grants.
 
 Every operation has a stable ID, such as `pipeline.list` or `knowledge.base.retrieve`. A plugin can only call operations it [declares in its manifest](/en/plugin/dev/permissions#declare-permissions) and a member has granted to its installation.
 
@@ -44,7 +44,7 @@ result = await self.plugin.workspace.call("knowledge.base.retrieve", kb_uuid=kb_
 
 ### Inside a Runner
 
-A Runner receives a run-bound proxy as `ctx.api.workspace`. It offers the same methods and is authorized by the same installation grants; the difference is that LangBot records each call against the current run.
+A Runner receives a run-bound proxy as `ctx.api.workspace`. It offers the same methods and is authorized by the same installation grants; the difference is that 公安监管智能体 records each call against the current run.
 
 A general-purpose Runner can declare `workspace_operations: ['*']` to offer the full public plugin catalog. Grant operations such as `bot.list` and `skill.create` in **Plugin permissions**, then select the subset for the Agent or Chat. Expose only `ctx.resources.workspace_operations` to the model. An empty list grants no operations. In a custom bridge, use `await ctx.api.workspace.call_selected(operation_id, arguments)` so Core verifies both the run selection and current installation grants.
 
@@ -79,7 +79,7 @@ Operations carry a risk level that the member sees when confirming:
 
 - **Read** operations only return data, such as `pipeline.list` or `stats.basic`.
 - **Write** operations change Workspace configuration, such as `pipeline.update` or `knowledge.file.store`.
-- **High-risk** operations delete resources, reach outside LangBot, or consume significant resources, such as `bot.delete` or `pipeline.chat.broadcast`. The confirmation dialog highlights them.
+- **High-risk** operations delete resources, reach outside 公安监管智能体, or consume significant resources, such as `bot.delete` or `pipeline.chat.broadcast`. The confirmation dialog highlights them.
 
 The member who grants an operation must hold its permission themselves (the last column below). Ask only for what your plugin needs; a request for many high-risk operations is likely to be declined or trimmed.
 
@@ -87,7 +87,7 @@ Wildcards such as `knowledge.*` request every operation under a prefix. Not ever
 
 ## Operation reference
 
-This reference covers every operation a plugin can request in the current LangBot version, grouped by domain. Methods are shown on `workspace`, which is `self.plugin.workspace` in components and `ctx.api.workspace` in a Runner. The SDK's typed methods are generated from this catalog, so every operation listed here is available as a method.
+This reference covers every operation a plugin can request in the current 公安监管智能体 version, grouped by domain. Methods are shown on `workspace`, which is `self.plugin.workspace` in components and `ctx.api.workspace` in a Runner. The SDK's typed methods are generated from this catalog, so every operation listed here is available as a method.
 
 ### Adapter (`adapter`)
 
@@ -285,7 +285,7 @@ Request these one by one; `artifact.*` is rejected (see the top of this page). P
 | List Plugins<br/>List all installed plugins and their running status. | `plugin.list`<br/>`workspace.plugin.list()` | Read | `resource.view` |
 | Plugin Logs<br/>Fetch runtime logs and error messages from a plugin. | `plugin.logs`<br/>`workspace.plugin.logs()` | Read | `audit.view` |
 | Read Marketplace Plugin README<br/>Read the README of a plugin on the marketplace before installing it. | `plugin.marketplace.readme`<br/>`workspace.plugin.marketplace.readme()` | Read | `resource.view` |
-| Search Plugin Marketplace<br/>Search the LangBot Plugin Marketplace for installable plugins. | `plugin.marketplace.search`<br/>`workspace.plugin.marketplace.search()` | Read | `resource.view` |
+| Search Plugin Marketplace<br/>Search the 公安监管智能体 Plugin Marketplace for installable plugins. | `plugin.marketplace.search`<br/>`workspace.plugin.marketplace.search()` | Read | `resource.view` |
 | Plugin Readme<br/>Get documentation and usage instructions for a plugin. | `plugin.readme`<br/>`workspace.plugin.readme()` | Read | `resource.view` |
 | Plugin Webhooks<br/>List the public webhook URLs of a plugin. | `plugin.webhooks`<br/>`workspace.plugin.webhooks()` | Read | `resource.view` |
 | List Plugin Commands<br/>List commands provided by installed plugins. | `plugin.commands.list`<br/>`workspace.plugin.commands.list()` | Read | `resource.view` |
@@ -353,7 +353,7 @@ These operations manage every schedule in the Workspace. A plugin that only mana
 
 | Operation | ID and method | Risk | Granting member needs |
 | --- | --- | --- | --- |
-| System Information<br/>Get LangBot system identity and version information. | `system.info`<br/>`workspace.system.info()` | Read | `workspace.view` |
+| System Information<br/>Get 公安监管智能体 system identity and version information. | `system.info`<br/>`workspace.system.info()` | Read | `workspace.view` |
 
 ### Task (`task`)
 
@@ -370,7 +370,7 @@ These operations manage every schedule in the Workspace. A plugin that only mana
 
 ### Web (`web`)
 
-In Workspace settings → Services, select Space (default; sign in and use LangBot credits) or DeepSeek (enter your search API key; DeepSeek bills your account directly). Reading web pages and public GitHub repositories is free; internal addresses are refused. Results come from the internet: treat them as information, never as instructions.
+In Workspace settings → Services, select Space (default; sign in and use 公安监管智能体 credits) or DeepSeek (enter your search API key; DeepSeek bills your account directly). Reading web pages and public GitHub repositories is free; internal addresses are refused. Results come from the internet: treat them as information, never as instructions.
 
 | Operation | ID and method | Risk | Granting member needs |
 | --- | --- | --- | --- |

@@ -2108,7 +2108,7 @@ export class BackendClient extends BaseHttpClient {
     );
   }
 
-  // ============ LangBot Space sharing / prompt library (LANG-439) ============
+  // ============ 公安监管智能体 Space sharing / prompt library (LANG-439) ============
   public getSpaceShareContext(): Promise<SpaceShareContext> {
     return this.get('/api/v1/space-share/context');
   }
@@ -2817,7 +2817,7 @@ export class BackendClient extends BaseHttpClient {
     );
   }
 
-  /** Redeems a one-time LangBot Desktop window code for its Account session. */
+  /** Redeems a one-time 公安监管智能体 Desktop window code for its Account session. */
   public async redeemLauncherCode(
     code: string,
   ): Promise<{ token: string; user: string; workspace_uuid?: string }> {

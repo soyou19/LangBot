@@ -817,7 +817,7 @@ class DingTalkClient:
             is_group=is_group,
             a2ui_messages=create_text_card_messages(surface_id),
             flow_status='PROCESSING',
-            summary='LangBot is replying',
+            summary='公安监管智能体 is replying',
         )
         return {'surface_id': surface_id}, out_track_id
 
@@ -992,7 +992,7 @@ class DingTalkClient:
             try:
                 # open_connection performs blocking network I/O in the DingTalk SDK.
                 # Run it off the event loop so connection stalls do not block the
-                # LangBot HTTP server and other async tasks.
+                # 公安监管智能体 HTTP server and other async tasks.
                 connection = await asyncio.to_thread(self.client.open_connection)
 
                 if not connection:

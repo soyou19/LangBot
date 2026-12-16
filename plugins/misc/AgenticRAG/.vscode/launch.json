@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "LangBot Plugin Debug",
+      "name": "公安监管智能体 Plugin Debug",
       "type": "debugpy",
       "request": "launch",
       "program": "/usr/bin/lbp",

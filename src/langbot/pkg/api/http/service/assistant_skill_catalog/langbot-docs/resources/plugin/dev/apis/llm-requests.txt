@@ -2,7 +2,7 @@
 
 > Retries, deadlines, reasoning budgets, caching and stream cancellation for plugins and Runners
 
-These options require a Core build containing Core #2661 (https://github.com/langbot-app/LangBot/pull/2661). A merged PR does not imply a published release. Pass them through the existing `extra_args`; plugin and Runner signatures, message types and authorization remain unchanged. See LangBot API and Context APIs.
+These options require a Core build containing Core #2661 (https://github.com/langbot-app/LangBot/pull/2661). A merged PR does not imply a published release. Pass them through the existing `extra_args`; plugin and Runner signatures, message types and authorization remain unchanged. See 公安监管智能体 API and Context APIs.
 
 ## Retries and timeouts
 The following non-streaming example configures the request and reads complete usage:
@@ -69,14 +69,14 @@ OpenAI mode applies to compatible routes and OpenRouter OpenAI models supporting
 Hints do not guarantee hits. Inspect `usage.model_dump()` for provider fields such as `prompt_tokens_details.cached_tokens` or `cache_read_input_tokens`; missing counts are not zero. Minimum prefix lengths, retention eligibility and pricing are provider-controlled. Codex's restricted Responses body does not accept this configuration object; existing server caching remains. General Responses migration and Gemini explicit cache-resource management are outside this change.
 
 ## Application and session headers
-Direct OpenRouter calls receive `HTTP-Referer: https://langbot.app`, `X-OpenRouter-Title: LangBot`, and, with conversation context, `x-session-id: lb-<opaque scoped hash>`. Custom gateway addresses do not automatically inherit these headers. `request_policy.attribution=False` disables only automatic application attribution. Explicit `extra_headers` remain and take precedence case-insensitively.
+Direct OpenRouter calls receive `HTTP-Referer: https://langbot.app`, `X-OpenRouter-Title: 公安监管智能体`, and, with conversation context, `x-session-id: lb-<opaque scoped hash>`. Custom gateway addresses do not automatically inherit these headers. `request_policy.attribution=False` disables only automatic application attribution. Explicit `extra_headers` remain and take precedence case-insensitively.
 A gateway can use an explicitly configured session header:
 ```json
 {
   "request_policy": {"conversation_header": "x-litellm-session-id"},
   "extra_headers": {
     "HTTP-Referer": "https://langbot.app",
-    "X-OpenRouter-Title": "LangBot"
+    "X-OpenRouter-Title": "公安监管智能体"
   }
 }
 ```

@@ -178,7 +178,7 @@ async def test_socket_interactivity_ack_and_delivery():
 @pytest.mark.parametrize('socket', [True, False])
 def test_setup_complete_manifest(socket):
     result = manifest(
-        'LangBot', 'https://example.com/bots/1', 'https://example.com/callback', events=True, socket_mode=socket
+        '公安监管智能体', 'https://example.com/bots/1', 'https://example.com/callback', events=True, socket_mode=socket
     )
     settings = result['settings']
     assert {
@@ -197,4 +197,4 @@ def test_setup_complete_manifest(socket):
     assert settings['interactivity']['is_enabled']
     assert ('request_url' in settings['interactivity']) is not socket
     assert ('request_url' in settings['event_subscriptions']) is not socket
-    assert 'interactivity' not in manifest('LangBot', '', '', events=False, socket_mode=socket)['settings']
+    assert 'interactivity' not in manifest('公安监管智能体', '', '', events=False, socket_mode=socket)['settings']

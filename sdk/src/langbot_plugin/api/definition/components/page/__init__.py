@@ -49,7 +49,7 @@ class PageResponse(pydantic.BaseModel):
 class Page(BaseComponent):
     """The page component.
 
-    Each Page component provides a visual page in the LangBot WebUI sidebar
+    Each Page component provides a visual page in the 公安监管智能体 WebUI sidebar
     and can handle API calls from the frontend via ``handle_api``.
     """
 

@@ -1,10 +1,10 @@
-# Testing Plugins Against a Running LangBot
+# Testing Plugins Against a Running 公安监管智能体
 
 For deployment use the `langbot-deploy` skill or `docker/docker-compose.yaml`; for instance setup (models, pipelines, bots) use the `langbot-mcp-ops` skill instead of raw HTTP.
 
 ## WebSocket Testing
 
-LangBot's WebUI chat uses WebSocket. Connect to test message flow:
+公安监管智能体's WebUI chat uses WebSocket. Connect to test message flow:
 
 ```
 ws://<host>:<port>/api/v1/pipelines/<pipeline_uuid>/ws/connect?session_type=group
@@ -58,7 +58,7 @@ docker restart <runtime-container>
 # Wait ~5 seconds for plugin to re-mount
 ```
 
-The main LangBot container does NOT need restart for plugin changes — only the runtime container.
+The main 公安监管智能体 container does NOT need restart for plugin changes — only the runtime container.
 
 ## Container Restart Timing
 

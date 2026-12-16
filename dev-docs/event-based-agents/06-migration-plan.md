@@ -2,13 +2,13 @@
 
 > Implementation update (2026-09-08): the EventListener observer-broadcast proposal below is superseded by [Event processors](09-event-processors.md). Legacy EventListener hooks run only inside Pipeline. New EBA handlers use explicitly created and bound Runner instances, a third peer processor type alongside Agent and Pipeline.
 
-> 更新：2026-09-05。P0–P4 的主要实现已落入 `dev/4.11.x`，P5 仍需按当前版本验收；下文工作项用于维护实现边界，不表示全部待开发。文件名沿用早期设计，但这里的“迁移”仅指代码架构逐步接入 EBA，不代表 LangBot 3.x 数据库或配置升级。当前提交、定向测试及发布缺口见 [STATUS.md](../agent-runner-pluginization/STATUS.md)。
+> 更新：2026-09-05。P0–P4 的主要实现已落入 `dev/4.11.x`，P5 仍需按当前版本验收；下文工作项用于维护实现边界，不表示全部待开发。文件名沿用早期设计，但这里的“迁移”仅指代码架构逐步接入 EBA，不代表 公安监管智能体 3.x 数据库或配置升级。当前提交、定向测试及发布缺口见 [STATUS.md](../agent-runner-pluginization/STATUS.md)。
 
 ## 1. 发布边界
 
-EBA 跨越 SDK、平台适配器、LangBot Host、WebUI 与插件生态，按可验证阶段落地。当前发布遵守以下硬边界：
+EBA 跨越 SDK、平台适配器、公安监管智能体 Host、WebUI 与插件生态，按可验证阶段落地。当前发布遵守以下硬边界：
 
-- LangBot 4.x 不支持从 3.x 数据库或配置升级；不保留 legacy migration chain、旧 JSON 模板或旧 Runner 字段读取。
+- 公安监管智能体 4.x 不支持从 3.x 数据库或配置升级；不保留 legacy migration chain、旧 JSON 模板或旧 Runner 字段读取。
 - Pipeline 与 Agent 平级且长期并存，分别保留持久化模型与执行链。
 - 现有 Pipeline 不迁移为 Agent，Pipeline 内的 runner config 不复制到 Agent。
 - 用户需要 Agent 时新建独立 Agent并选择已安装的 Runner。
@@ -20,11 +20,11 @@ EBA 跨越 SDK、平台适配器、LangBot Host、WebUI 与插件生态，按可
 | 阶段 | 目标 | 主要仓库 | 完成条件 |
 | --- | --- | --- | --- |
 | P0 | SDK 事件、能力与 Runner 协议 | SDK（`sdk/`） | typed entities、manifest、proxy、runtime action 通过测试 |
-| P1 | 平台适配器 EBA 化 | LangBot + SDK | 事件转换、能力声明、通用/透传 API 通过 adapter checklist |
-| P2 | Host 观察者与响应者路由 | LangBot backend | observer 广播 + Pipeline/Agent/discard 单目标仲裁可运行 |
-| P3 | 独立 Agent 与 Runner 注册 | LangBot backend + plugins | Agent CRUD、registry、run authorization、delivery 可运行 |
-| P4 | WebUI 处理器与事件编排 | LangBot web | Agent/Pipeline 聚合入口和 Bot binding 编辑器可用 |
-| P5 | 发布门禁与文档 | LangBot skills/docs + runner plugins | 单测、UI E2E、真实 adapter smoke 和插件预检通过 |
+| P1 | 平台适配器 EBA 化 | 公安监管智能体 + SDK | 事件转换、能力声明、通用/透传 API 通过 adapter checklist |
+| P2 | Host 观察者与响应者路由 | 公安监管智能体 backend | observer 广播 + Pipeline/Agent/discard 单目标仲裁可运行 |
+| P3 | 独立 Agent 与 Runner 注册 | 公安监管智能体 backend + plugins | Agent CRUD、registry、run authorization、delivery 可运行 |
+| P4 | WebUI 处理器与事件编排 | 公安监管智能体 web | Agent/Pipeline 聚合入口和 Bot binding 编辑器可用 |
+| P5 | 发布门禁与文档 | 公安监管智能体 skills/docs + runner plugins | 单测、UI E2E、真实 adapter smoke 和插件预检通过 |
 
 ## 3. P0：SDK 契约
 
@@ -124,7 +124,7 @@ adapter event
 
 ### 自动化
 
-- LangBot backend unit/integration tests 与 Ruff。
+- 公安监管智能体 backend unit/integration tests 与 Ruff。
 - SDK Runner/proxy/MCP bridge tests。
 - Web lint/build 与关键 Playwright cases。
 - `skills/bin/lbs validate`、`skills/bin/lbs index --check`。

@@ -1,14 +1,14 @@
 # DifyDatasetsConnector
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 Recupere conocimientos o almacene archivos en las bases de conocimientos de Dify utilizando la API de Dify.
 
 ## Configuración
 
-Agregue una base de conocimientos externa en LangBot y seleccione "DifyDatasetsConnector" como tipo de recuperador de conocimientos.
+Agregue una base de conocimientos externa en 公安监管智能体 y seleccione "DifyDatasetsConnector" como tipo de recuperador de conocimientos.
 
 ### Configuración de creación (establecida al crear una base de conocimientos)
 
@@ -50,7 +50,7 @@ Agregue una base de conocimientos externa en LangBot y seleccione "DifyDatasetsC
 1. En la consola Dify, vaya a la configuración de su conjunto de datos.
 2. Habilite la reclasificación y seleccione un modelo de reclasificación (por ejemplo,`cohere/rerank-v3.5`)
 3. Guarde la configuración
-4. En LangBot, habilite la opción "Habilitar reclasificación": el complemento utilizará automáticamente el modelo configurado en Dify.
+4. En 公安监管智能体, habilite la opción "Habilitar reclasificación": el complemento utilizará automáticamente el modelo configurado en Dify.
 
 ## Referencia de API
 

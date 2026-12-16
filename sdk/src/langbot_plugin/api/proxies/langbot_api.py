@@ -95,7 +95,7 @@ class LangBotAPIProxy:
             raise ValueError("Unsupported reasoning level")
         if "llm.reasoning_level" not in await self._host_features():
             raise RuntimeError(
-                "This LangBot Host does not support reasoning_level; upgrade LangBot or omit the parameter."
+                "This 公安监管智能体 Host does not support reasoning_level; upgrade 公安监管智能体 or omit the parameter."
             )
         return {"reasoning_level": level}
 
@@ -885,7 +885,7 @@ class LangBotAPIProxy:
 
     @run_scoped
     async def list_knowledge_bases(self) -> list[dict[str, Any]]:
-        """List all knowledge bases available in the LangBot instance.
+        """List all knowledge bases available in the 公安监管智能体 instance.
 
         Unlike query-based ``list_pipeline_knowledge_bases``, this API is
         globally available and not restricted to a specific pipeline's

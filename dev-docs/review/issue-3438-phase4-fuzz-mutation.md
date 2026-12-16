@@ -116,7 +116,7 @@ The unadapted requested pytest command stalled in this restricted environment.
 A standalone delayed `asyncio.to_thread` operation also stalled during loop
 completion/shutdown; limiting selector blocking resolved both that reproducer and
 the actual HTTP/SQLite tests. Thread-to-loop socket wakeups are the suspected
-sandbox interaction, not a confirmed LangBot defect.
+sandbox interaction, not a confirmed 公安监管智能体 defect.
 
 For verification only, `/tmp/issue-3438-phase4-env/sitecustomize.py` contained:
 

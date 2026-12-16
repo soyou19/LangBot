@@ -1,16 +1,16 @@
 # Web Page Bot
 
-> Embed a LangBot AI chatbot on your web page. Add an LLM-powered chat widget to any website.
+> Embed a 公安监管智能体 AI chatbot on your web page. Add an LLM-powered chat widget to any website.
 
-Embed a LangBot chat widget into any website with a single script tag.
+Embed a 公安监管智能体 chat widget into any website with a single script tag.
 
 ## Create Bot
-Open LangBot WebUI, go to **Bots > Create Bot**, enter a bot name, and select `Web Page Bot` as the platform/adapter.
+Open 公安监管智能体 WebUI, go to **Bots > Create Bot**, enter a bot name, and select `Web Page Bot` as the platform/adapter.
 
 ## Configuration
 | Option | Description |
 |--------|-------------|
-| Component Title | Title displayed at the top of the chat widget, defaults to LangBot |
+| Component Title | Title displayed at the top of the chat widget, defaults to 公安监管智能体 |
 | Bubble Icon | Icon displayed on the floating chat bubble |
 | Component Language | Display language for the chat widget (Simplified Chinese, English, etc.) |
 | Turnstile Site Key | Cloudflare Turnstile site key. Required for the embedded chat widget; configure it together with the secret key |
@@ -20,23 +20,23 @@ Open LangBot WebUI, go to **Bots > Create Bot**, enter a bot name, and select `W
 After creating and saving the bot, an auto-generated `<script>` tag will appear in the **Embed Code** section of the bot configuration page.
 Copy this code and paste it into your website HTML (typically before `</body>`). A chat bubble will appear at the bottom-right corner of the page, allowing visitors to chat with your bot.
 ```html
-<script data-title="LangBot" src="http://localhost:5300/api/v1/embed/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></script>
+<script data-title="公安监管智能体" src="http://localhost:5300/api/v1/embed/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></script>
 ```
-The embed code URL defaults to `localhost`. If your LangBot is deployed on a server, replace `localhost:5300` with your actual address.
+The embed code URL defaults to `localhost`. If your 公安监管智能体 is deployed on a server, replace `localhost:5300` with your actual address.
 
 ## Cloudflare Turnstile (Required)
 Embedded chat requires Cloudflare Turnstile. Until both the **Turnstile Site Key** and **Turnstile Secret Key** are configured, the widget shows a configuration message and embed session, history, reset, feedback and verification endpoints reject requests.
 1. Go to Cloudflare Turnstile (https://dash.cloudflare.com/) > Add Site
 2. Get the **Site Key** and **Secret Key**
-3. Fill both into the **Turnstile Site Key** and **Turnstile Secret Key** fields in the LangBot Web Page Bot configuration
+3. Fill both into the **Turnstile Site Key** and **Turnstile Secret Key** fields in the 公安监管智能体 Web Page Bot configuration
 4. Save and reload the page that embeds the widget
 Keep the secret key on the server. Do not expose it in frontend code or commit it to source control.
 
 ## Local Preview / Demo
-Want to try the embed widget before wiring it into your own site? The LangBot
+Want to try the embed widget before wiring it into your own site? The 公安监管智能体
 main repo ships a self-contained single-file demo page `index.html` under
 `examples/web-page-bot/` (https://github.com/langbot-app/LangBot/tree/master/examples/web-page-bot):
-open it in a browser, fill in your LangBot address and Page Bot UUID, and it
+open it in a browser, fill in your 公安监管智能体 address and Page Bot UUID, and it
 loads the live embed widget so you can chat with the bot just like a site
 visitor — and generates the exact `<script>` snippet to paste into your own site.
 ```bash

@@ -1,4 +1,4 @@
-name: Sync LangBot Blog articles
+name: Sync 公安监管智能体 Blog articles
 
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
           cache: npm
           cache-dependency-path: docs/package-lock.json
       - run: npm ci
-      - name: Check out LangBot landing page
+      - name: Check out 公安监管智能体 landing page
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: langbot-app/langbot-landing-page
@@ -53,10 +53,10 @@ jobs:
         run: |
           git add docs.json en/articles zh/articles ja/articles images/articles scripts/blog-articles-manifest.json
           if git diff --cached --quiet; then
-            echo 'LangBot Blog articles are already synchronized.'
+            echo '公安监管智能体 Blog articles are already synchronized.'
             exit 0
           fi
           git config user.name 'langbot-docs-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git commit -m 'docs(articles): sync LangBot Blog'
+          git commit -m 'docs(articles): sync 公安监管智能体 Blog'
           git push origin HEAD:master

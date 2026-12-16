@@ -612,7 +612,7 @@ class Handler(BaseHTTPRequestHandler):
                 if record is not None:
                     entry['response'] = {
                         'error': {
-                            'message': f'LangBot fake provider injected HTTP {status}',
+                            'message': f'公安监管智能体 fake provider injected HTTP {status}',
                             'type': 'fake_provider_fault',
                             'code': 'fake_provider_fault',
                         }
@@ -783,7 +783,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not chunked:
                         error = {
                             'error': {
-                                'message': 'LangBot fake provider injected a mid-stream error event',
+                                'message': '公安监管智能体 fake provider injected a mid-stream error event',
                                 'type': 'fake_provider_stream_fault',
                                 'code': 'fake_provider_stream_fault',
                             }

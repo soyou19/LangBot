@@ -5,7 +5,7 @@ import { httpClient } from '@/app/infra/http/HttpClient';
 import type { ShareFinding } from '@/app/infra/entities/space-share';
 import ShareToSpaceDialog from './ShareToSpaceDialog';
 
-/** Share an installed/created Skill to LangBot Space for review. */
+/** Share an installed/created Skill to 公安监管智能体 Space for review. */
 export default function ShareSkillDialog({
   open,
   onOpenChange,

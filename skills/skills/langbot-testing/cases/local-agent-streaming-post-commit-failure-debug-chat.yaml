@@ -41,7 +41,7 @@ automation_debug_chat_load_stream: "true"
 automation_debug_chat_load_reset: "true"
 automation_debug_chat_load_fail_on_final_mismatch: "true"
 automation_debug_chat_load_provider_model_thresholds_json: '{"qa-post-commit-primary":{"min":1},"qa-post-commit-fallback":{"max":0}}'
-automation_fake_provider_pipeline_name: "LangBot QA Post Commit Failure Debug Chat"
+automation_fake_provider_pipeline_name: "公安监管智能体 QA Post Commit Failure Debug Chat"
 automation_fake_provider_model_name: "qa-post-commit-primary"
 automation_fake_provider_fallback_model_names: "qa-post-commit-fallback"
 automation_fake_provider_fail_models: ""

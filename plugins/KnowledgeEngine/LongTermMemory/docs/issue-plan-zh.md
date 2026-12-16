@@ -2,8 +2,8 @@
 
 本文档记录 `langbot-longterm-memory` 插件后续优化计划。当前阶段的原则是：
 
-- 不要求修改 LangBot core 或 langbot-plugin-sdk。
-- 保持 LongTermMemory 作为插件实现，而不是把 memory 变成 LangBot 内置业务功能。
+- 不要求修改 公安监管智能体 core 或 langbot-plugin-sdk。
+- 保持 LongTermMemory 作为插件实现，而不是把 memory 变成 公安监管智能体 内置业务功能。
 - 保留当前 L1/L2 两层架构，不急于引入 L0 goals、L3 procedural memory 等新事实层。
 - 优先补齐生产可用性：写入策略、召回质量、治理、审计、整合、透明性。
 
@@ -101,7 +101,7 @@ L2 episode 保存有时间语义、历史价值或上下文价值的事件：
 ### Non-goals
 
 - 不引入自动记忆提取。
-- 不修改 LangBot core 或 SDK。
+- 不修改 公安监管智能体 core 或 SDK。
 
 ## Issue 2: Add memory KB health check
 
@@ -147,7 +147,7 @@ L2 依赖 metadata filter 做隔离。README 已说明 Milvus / pgvector 等固�
 
 ### Non-goals
 
-- 不要求 LangBot core 暴露 vector backend capability API。
+- 不要求 公安监管智能体 core 暴露 vector backend capability API。
 - 不强制阻止用户使用不兼容后端，但要给出明确风险提示。
 
 ## Issue 3: Improve episodic recall with hybrid search and exact-match fallback
@@ -158,7 +158,7 @@ Priority: P1
 
 当前 L2 recall 主要依赖 vector similarity，再叠加 recency、importance、speaker、update signal。中文群聊、人名、ID、短标签、episode_id 等场景下，纯向量召回可能不稳定。
 
-LangBot 的 vector API 已支持 `search_type`、`query_text`、`vector_weight`。Chroma 和 SeekDB 已有 hybrid / full-text 能力，插件可以优先使用，不需要改 core。
+公安监管智能体 的 vector API 已支持 `search_type`、`query_text`、`vector_weight`。Chroma 和 SeekDB 已有 hybrid / full-text 能力，插件可以优先使用，不需要改 core。
 
 ### Goal
 
@@ -517,7 +517,7 @@ candidate_max_per_turn: 3
 
 ### Non-goals
 
-- 不要求修改 LangBot core 增加 TurnCompleted event。
+- 不要求修改 公安监管智能体 core 增加 TurnCompleted event。
 - 第一版可以基于现有 `NormalMessageResponded` 事件或命令触发。
 
 ## Issue 10: Add richer memory management commands
@@ -599,8 +599,8 @@ Priority: P2 design only
 
 ## What not to do yet
 
-- Do not move memory implementation into LangBot core.
-- Do not require LangBot SDK changes as a prerequisite.
+- Do not move memory implementation into 公安监管智能体 core.
+- Do not require 公安监管智能体 SDK changes as a prerequisite.
 - Do not add active goals into this plugin in the first phase.
 - Do not add procedural memory as a first-class layer yet.
 - Do not automatically delete old memories by default.

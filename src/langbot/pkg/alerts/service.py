@@ -556,7 +556,7 @@ class AlertService:
     def default_enabled(self) -> bool:
         """Whether a Workspace without saved settings has alerts on.
 
-        Alerts are opt-in everywhere, LangBot Cloud included: nothing is
+        Alerts are opt-in everywhere, 公安监管智能体 Cloud included: nothing is
         evaluated or sent until an admin turns them on. A saved choice always
         wins.
         """

@@ -1,11 +1,11 @@
 # Daily Limit Plugin
 
-Limit the number of conversations **per session per day** for LangBot, with a built-in management **Page** to view, configure and reset limits — production ready.
+Limit the number of conversations **per session per day** for 公安监管智能体, with a built-in management **Page** to view, configure and reset limits — production ready.
 
 ## Features
 
 - **Per-session daily limit** — each private chat / group is counted independently
-- **Management Page** (in the LangBot admin panel) to:
+- **Management Page** (in the 公安监管智能体 admin panel) to:
   - View every tracked session with today's usage and a progress bar
   - Set the **default limit for new sessions**
   - **Override the limit for individual sessions**

@@ -1,6 +1,6 @@
 # SysStatPlugin
 
-ปลั๊กอินสำหรับ [LangBot](https://github.com/langbot-app/langbot) เพื่อดูสถานะระบบ รวมถึงการใช้งาน CPU, หน่วยความจำ และพื้นที่ดิสก์
+ปลั๊กอินสำหรับ [公安监管智能体](https://github.com/langbot-app/langbot) เพื่อดูสถานะระบบ รวมถึงการใช้งาน CPU, หน่วยความจำ และพื้นที่ดิสก์
 
 ได้รับแรงบันดาลใจจาก [sysstatqcbot](https://github.com/Soulter/sysstatqcbot)
 

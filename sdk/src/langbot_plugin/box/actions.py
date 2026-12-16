@@ -6,7 +6,7 @@ from langbot_plugin.entities.io.actions.enums import ActionType
 
 
 class LangBotToBoxAction(ActionType):
-    """Actions sent from LangBot to the Box runtime."""
+    """Actions sent from 公安监管智能体 to the Box runtime."""
 
     INIT = "box_init"  # Initialize with full box config (highest priority)
     UPSERT_SANDBOX_ADMISSION_GRANT = "box_upsert_sandbox_admission_grant"

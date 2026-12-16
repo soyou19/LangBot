@@ -3,25 +3,25 @@ title: "调试插件运行时、CLI、SDK"
 ---
 
 <Info>
-  插件运行时、CLI、SDK 开源在 LangBot 仓库的 `sdk/` 目录：https://github.com/langbot-app/LangBot/tree/master/sdk ，以 `langbot-plugin` 包发布到 PyPI。
+  插件运行时、CLI、SDK 开源在 公安监管智能体 仓库的 `sdk/` 目录：https://github.com/langbot-app/LangBot/tree/master/sdk ，以 `langbot-plugin` 包发布到 PyPI。
 </Info>
 
-克隆 LangBot 仓库即可同时获得主程序与 SDK 源码，无需再单独克隆 SDK 仓库：
+克隆 公安监管智能体 仓库即可同时获得主程序与 SDK 源码，无需再单独克隆 SDK 仓库：
 
 ```bash
 git clone https://github.com/langbot-app/LangBot
 ```
 
 ```text
-LangBot
-├── src/langbot   # LangBot 主程序
+公安监管智能体
+├── src/langbot   # 公安监管智能体 主程序
 └── sdk           # 插件 SDK、CLI（lbp）、插件运行时、Box 运行时
 ```
 
-进入 LangBot 目录，安装依赖：
+进入 公安监管智能体 目录，安装依赖：
 
 ```bash
-cd LangBot
+cd 公安监管智能体
 uv sync --dev
 ```
 
@@ -54,14 +54,14 @@ Plugin Runtime 接受以下参数：
 - `--debug-only`: 不启动`data/plugins`目录下的插件，仅允许通过调试连接加载插件。
 - `--ws-debug-port`: 监听的调试端口，默认是`5401`。
 - `--ws-debug-host`：调试 WebSocket 的绑定地址，默认是 `127.0.0.1`。回环监听时还会拒绝跨站浏览器请求，详见下文调试章节。
-- `--ws-control-port`: 监听的控制端口（供 LangBot 主程序连接），默认是`5400`。
+- `--ws-control-port`: 监听的控制端口（供 公安监管智能体 主程序连接），默认是`5400`。
 - `--ws-control-host`：控制 WebSocket 的绑定地址，默认是 `127.0.0.1`。绑定到非回环地址时必须配置 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`。
 - `-s`: 使用`stdio`接受控制连接。**仅在生产环境使用**。
 - `--skip-deps-check`: 为了确保插件依赖均已安装，Runtime 会在每次启动时检查并安装所有已安装插件的依赖。携带此参数可禁用此检查。
 
-### 使 LangBot 使用您本地修改过的 SDK
+### 使 公安监管智能体 使用您本地修改过的 SDK
 
-在 LangBot 仓库根目录执行 `uv sync`，会自动从同仓 `sdk/` 以可编辑方式安装 SDK。修改消息实体或插件数据定义后，Core 会直接使用这些源码，无需另行安装或等待 SDK 发包。
+在 公安监管智能体 仓库根目录执行 `uv sync`，会自动从同仓 `sdk/` 以可编辑方式安装 SDK。修改消息实体或插件数据定义后，Core 会直接使用这些源码，无需另行安装或等待 SDK 发包。
 
 ```bash
 uv sync --dev
@@ -70,27 +70,27 @@ uv run main.py --standalone-runtime
 
 独立部署的 Runtime 需使用配套的仓库源码或已发布 SDK；Core 的安装不会自动升级其他 Runtime。单独从 PyPI 安装 Core 时，仍使用其声明的已发布 SDK 版本。
 
-### 使 LangBot 连接到此运行时
+### 使 公安监管智能体 连接到此运行时
 
-在 LangBot 的`data/config.yaml`中配置`plugin.runtime_ws_url`为`ws://localhost:5400/control/ws`。
+在 公安监管智能体 的`data/config.yaml`中配置`plugin.runtime_ws_url`为`ws://localhost:5400/control/ws`。
 
 ```yaml
 plugin:
   runtime_ws_url: ws://localhost:5400/control/ws
 ```
 
-在 LangBot 仓库根目录运行 `uv run main.py --standalone-runtime`。重启 LangBot 后，将使用 WebSocket 连接到此运行时。
+在 公安监管智能体 仓库根目录运行 `uv run main.py --standalone-runtime`。重启 公安监管智能体 后，将使用 WebSocket 连接到此运行时。
 
-WebSocket 模式下，控制服务默认只绑定 `127.0.0.1`，本地开发无需配置 token。未设置 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` 时，如果 `--ws-control-host` 指向非回环地址，Runtime 会拒绝启动，因此控制通道不会在无鉴权的情况下暴露。对于 Plugin Runtime，LangBot 在本地自动拉起的插件使用 stdio 控制传输（`-s`），不经过 WebSocket 控制监听，因此不需要控制 token。
+WebSocket 模式下，控制服务默认只绑定 `127.0.0.1`，本地开发无需配置 token。未设置 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` 时，如果 `--ws-control-host` 指向非回环地址，Runtime 会拒绝启动，因此控制通道不会在无鉴权的情况下暴露。对于 Plugin Runtime，公安监管智能体 在本地自动拉起的插件使用 stdio 控制传输（`-s`），不经过 WebSocket 控制监听，因此不需要控制 token。
 
-如需让另一台主机或容器中的 LangBot 连接此 Runtime，请先在两端配置相同的高熵值（至少 32 位且不含空白），并让 Runtime 显式监听可访问的地址：
+如需让另一台主机或容器中的 公安监管智能体 连接此 Runtime，请先在两端配置相同的高熵值（至少 32 位且不含空白），并让 Runtime 显式监听可访问的地址：
 
 ```bash
 export LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN='<两端相同的高熵密钥>'
 python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
 ```
 
-启动 LangBot 时设置相同的 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`，它会在控制 WebSocket 握手中发送该 token。Runtime 配置 token 后，会拒绝未携带相同值的客户端；显式配置但不足 32 位或包含空白的值会被两端拒绝。Docker Compose 会在启动前要求设置两个控制 token，详见 [Docker 部署](/zh/deploy/langbot/docker)。不要把真实密钥提交到配置文件或 Git。
+启动 公安监管智能体 时设置相同的 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`，它会在控制 WebSocket 握手中发送该 token。Runtime 配置 token 后，会拒绝未携带相同值的客户端；显式配置但不足 32 位或包含空白的值会被两端拒绝。Docker Compose 会在启动前要求设置两个控制 token，详见 [Docker 部署](/zh/deploy/langbot/docker)。不要把真实密钥提交到配置文件或 Git。
 
 ### 使用 `lbp run` 调试插件
 
@@ -98,8 +98,8 @@ python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
 
 多 Workspace 版本不再允许调试插件仅凭 `5401` 端口接入 Runtime。每个 Workspace 都有独立且会过期的调试密钥：
 
-1. 确认 LangBot 与 Plugin Runtime 已按上文启动并连接成功。
-2. 在 LangBot WebUI 的“插件”页面点击“调试信息”，复制调试 URL 和调试密钥。该操作需要当前 Workspace 的资源管理权限。
+1. 确认 公安监管智能体 与 Plugin Runtime 已按上文启动并连接成功。
+2. 在 公安监管智能体 WebUI 的“插件”页面点击“调试信息”，复制调试 URL 和调试密钥。该操作需要当前 Workspace 的资源管理权限。
 3. 在插件项目的 `.env` 中配置：
 
 ```bash
@@ -120,11 +120,11 @@ python -m langbot_plugin.cli.__init__ run
 `lbp box` 的控制 WebSocket 默认只绑定 `127.0.0.1`，本地 standalone 开发无需配置 token。未设置 `LANGBOT_BOX_CONTROL_TOKEN` 时，如果 `--host` 指向非回环地址，Box Runtime 会拒绝启动，因此 5410 端口不会在无鉴权的情况下暴露。下面的本地示例无需 token：
 
 ```bash
-# 终端 1：LangBot 目录（已激活虚拟环境）
+# 终端 1：公安监管智能体 目录（已激活虚拟环境）
 python -m langbot_plugin.cli.__init__ box
 ```
 
-LangBot 的 `data/config.yaml` 使用本地 Box 地址：
+公安监管智能体 的 `data/config.yaml` 使用本地 Box 地址：
 
 ```yaml
 box:
@@ -135,7 +135,7 @@ box:
 ```
 
 ```bash
-# 终端 2：LangBot 目录
+# 终端 2：公安监管智能体 目录
 python main.py --standalone-runtime --standalone-box
 ```
 
@@ -146,7 +146,7 @@ export LANGBOT_BOX_CONTROL_TOKEN='<两端完全相同的高熵密钥>'
 python -m langbot_plugin.cli.__init__ box --host 0.0.0.0
 ```
 
-Box Runtime 端一旦配置 token，就会拒绝未携带相同 token 的 LangBot。只在 LangBot 端设置不会启用 Box Runtime 端认证；显式配置但不足 32 位或包含空白的值仍会被两端拒绝。通过 WebSocket 使用 `host` 后端时，即使只绑定回环地址也必须配置 token；本地 stdio Box Runtime 仅在中继监听保持默认回环地址（`127.0.0.1`）时不需要配置 token，显式绑定非回环 `--host` 时仍必须配置 `LANGBOT_BOX_CONTROL_TOKEN`。Docker Compose 会在启动前要求设置两个控制 token，详见 [Docker 部署](/zh/deploy/langbot/docker)。不要把真实密钥提交到配置文件或 Git。
+Box Runtime 端一旦配置 token，就会拒绝未携带相同 token 的 公安监管智能体。只在 公安监管智能体 端设置不会启用 Box Runtime 端认证；显式配置但不足 32 位或包含空白的值仍会被两端拒绝。通过 WebSocket 使用 `host` 后端时，即使只绑定回环地址也必须配置 token；本地 stdio Box Runtime 仅在中继监听保持默认回环地址（`127.0.0.1`）时不需要配置 token，显式绑定非回环 `--host` 时仍必须配置 `LANGBOT_BOX_CONTROL_TOKEN`。Docker Compose 会在启动前要求设置两个控制 token，详见 [Docker 部署](/zh/deploy/langbot/docker)。不要把真实密钥提交到配置文件或 Git。
 
 Core 与 Box 始终通过认证后的 Box 连接传输附件、Skill 包/草稿与导出产物，无需共享宿主机目录。文件字节使用分块 RPC 传输；小型沙箱命令负责准备产物快照和确认清理，支持导出 `/workspace` 之外的文件。临时产物快照需要可写工作目录空间（`offline_readonly` 不支持导出）。E2B 的工作区文件保留在沙箱中，不与宿主目录镜像。
 

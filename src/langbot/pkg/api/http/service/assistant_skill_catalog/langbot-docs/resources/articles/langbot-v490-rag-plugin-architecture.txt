@@ -1,22 +1,22 @@
-# LangBot v4.9.0: Full RAG Plugin Architecture — Knowledge Without Borders
+# 公安监管智能体 v4.9.0: Full RAG Plugin Architecture — Knowledge Without Borders
 
-> LangBot v4.9.0 refactors the entire knowledge base system from a built-in implementation to a plugin-driven architecture, introducing KnowledgeEngine and Parser component types for boundless extensibility.
+> 公安监管智能体 v4.9.0 refactors the entire knowledge base system from a built-in implementation to a plugin-driven architecture, introducing KnowledgeEngine and Parser component types for boundless extensibility.
 
-This article is synchronized from the LangBot Blog. Read the canonical version (https://langbot.app/en/blog/langbot-v490-rag-plugin-architecture).
-Published 2026-03-10 · Author: LangBot Team
-LangBot v4.9.0, codenamed **"Knowledge Without Borders,"** does exactly what the name says: **the entire knowledge base capability has been refactored from a built-in implementation to a plugin-driven architecture.**
-This isn't a minor tweak — it redefines what "knowledge" means in LangBot.
+This article is synchronized from the 公安监管智能体 Blog. Read the canonical version (https://langbot.app/en/blog/langbot-v490-rag-plugin-architecture).
+Published 2026-03-10 · Author: 公安监管智能体 Team
+公安监管智能体 v4.9.0, codenamed **"Knowledge Without Borders,"** does exactly what the name says: **the entire knowledge base capability has been refactored from a built-in implementation to a plugin-driven architecture.**
+This isn't a minor tweak — it redefines what "knowledge" means in 公安监管智能体.
 
 ## The Problem with the Old Approach
-Before v4.9.0, LangBot's knowledge base was split into two separate systems:
-- **Built-in Knowledge Base**: Used Chroma as the vector database, with embedding models managed by LangBot directly. Document parsing, chunking, and indexing were all hardcoded.
+Before v4.9.0, 公安监管智能体's knowledge base was split into two separate systems:
+- **Built-in Knowledge Base**: Used Chroma as the vector database, with embedding models managed by 公安监管智能体 directly. Document parsing, chunking, and indexing were all hardcoded.
 - **External Knowledge Base**: Bridged services like Dify, RAGFlow, and FastGPT through the `KnowledgeRetriever` plugin component — retrieval only, no document ingestion.
 These two systems lived behind separate UI tabs, with completely different data models and management flows.
 **Why this was painful:**
 1. **Poor extensibility**: Want a different vector database? A custom chunking strategy? Sorry, that's hardcoded.
-2. **High maintenance cost**: Every RAG improvement required changes to LangBot's core code and a new release.
+2. **High maintenance cost**: Every RAG improvement required changes to 公安监管智能体's core code and a new release.
 3. **Fragmented UX**: Two completely different knowledge base management flows meant a steep learning curve.
-v4.9.0 solves this decisively: **extract RAG capabilities from LangBot's core and hand them to plugins.**
+v4.9.0 solves this decisively: **extract RAG capabilities from 公安监管智能体's core and hand them to plugins.**
 
 ## What Changed
 
@@ -37,7 +37,7 @@ Document parsing has been extracted into its own plugin component type. A Parser
 If a RAG engine declares `DOC_PARSING` capability, it can handle parsing internally and skip the external Parser.
 
 ### 4. Host RAG API
-LangBot's core no longer executes RAG operations directly, but it still provides essential infrastructure through `RAGRuntimeService`, accessible to plugins via RPC:
+公安监管智能体's core no longer executes RAG operations directly, but it still provides essential infrastructure through `RAGRuntimeService`, accessible to plugins via RPC:
 - **Embedding invocation**: `invoke_embedding()` — plugins don't need to manage model connections
 - **Vector database operations**: `vector_upsert()` / `vector_search()` / `vector_delete()`
 - **File access**: `get_knowledge_file_stream()` — read raw files from storage
@@ -78,7 +78,7 @@ spec:
       type: float
       default: 0.5
 ```
-LangBot **dynamically renders** creation and retrieval forms based on these schemas — different engines show different configuration fields.
+公安监管智能体 **dynamically renders** creation and retrieval forms based on these schemas — different engines show different configuration fields.
 
 ### Declare Capabilities
 ```python
@@ -205,8 +205,8 @@ result = await self.plugin.invoke_parser(
 - Browse the Plugin Marketplace (https://space.langbot.app/market?category=KnowledgeEngine) for available RAG engine plugins.
 
 ## The Bigger Picture
-v4.9.0's knowledge base refactoring is the latest step in LangBot's plugin-first evolution. From event handlers and tools in v4.0, to knowledge retrievers, to now full RAG engines and parsers — LangBot's core capabilities are progressively moving from "built-in" to "pluggable."
-The endgame: **LangBot's core provides pipeline orchestration and infrastructure; all business capabilities are plugin-driven.**
+v4.9.0's knowledge base refactoring is the latest step in 公安监管智能体's plugin-first evolution. From event handlers and tools in v4.0, to knowledge retrievers, to now full RAG engines and parsers — 公安监管智能体's core capabilities are progressively moving from "built-in" to "pluggable."
+The endgame: **公安监管智能体's core provides pipeline orchestration and infrastructure; all business capabilities are plugin-driven.**
 Custom chunking strategy? Write a KnowledgeEngine plugin. PDF parsing? Write a Parser plugin. Bridge your company's internal knowledge service? Also a plugin.
 Knowledge, without borders.
 ---
@@ -215,4 +215,4 @@ Knowledge, without borders.
 - KnowledgeEngine Development Guide (https://langbot.app/docs/en/plugin/dev/components/knowledge-engine)
 - Parser Development Guide (https://langbot.app/docs/en/plugin/dev/components/parser)
 - Plugin Marketplace (https://space.langbot.app/market)
-- LangBot Cloud (https://space.langbot.app/cloud)
+- 公安监管智能体 Cloud (https://space.langbot.app/cloud)

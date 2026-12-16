@@ -48,7 +48,7 @@ export function buildToolSourceGroups(
     const source = normalizeToolSource(tool);
     const providerName =
       tool.source_name ||
-      (source === 'builtin' ? 'LangBot' : sourceLabels[source] || source);
+      (source === 'builtin' ? '公安监管智能体' : sourceLabels[source] || source);
     const providerKey = `${source}:${tool.source_id || providerName}`;
 
     if (!sourceGroups.has(source)) {

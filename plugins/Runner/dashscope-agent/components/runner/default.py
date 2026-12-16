@@ -232,10 +232,10 @@ class DefaultRunner(Runner):
         ctx: RunnerContext,
         config: dict[str, typing.Any],
     ):
-        """Register a run-scoped LangBot asset token in the shared MCP gateway.
+        """Register a run-scoped 公安监管智能体 asset token in the shared MCP gateway.
 
         The token is injected into DashScope ``biz_params`` so the 百炼 app can
-        reference it and pass it as the ``run_token`` argument on LangBot Asset
+        reference it and pass it as the ``run_token`` argument on 公安监管智能体 Asset
         Gateway MCP tool calls. The registration must be stopped when the run ends.
         """
         return await register_assets(self, self.get_run_api(ctx), ctx, config, workflow_outputs=True)
@@ -287,9 +287,9 @@ class DefaultRunner(Runner):
         session_id = self._get_session_id(ctx)
         app_type = config["app_type"]
 
-        # Optionally register a run-scoped LangBot asset token and pass it to the
+        # Optionally register a run-scoped 公安监管智能体 asset token and pass it to the
         # 百炼 app through biz_params. The app references it (e.g. ${biz_params.X})
-        # and passes it as the run_token argument on LangBot Asset Gateway MCP
+        # and passes it as the run_token argument on 公安监管智能体 Asset Gateway MCP
         # tool calls. The token is stopped in finally when the run ends.
         asset_registration = None
         asset_biz_params: dict[str, typing.Any] = {}
@@ -531,7 +531,7 @@ class DefaultRunner(Runner):
         has_response = False
         provider_completed = False
 
-        # Get business parameters from context, merging the LangBot asset token.
+        # Get business parameters from context, merging the 公安监管智能体 asset token.
         biz_params = self._get_biz_params(ctx)
         if extra_biz_params:
             biz_params = {**biz_params, **extra_biz_params}

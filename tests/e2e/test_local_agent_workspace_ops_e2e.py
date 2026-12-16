@@ -50,7 +50,7 @@ DOMAIN_OVERVIEW_EXPECTATIONS = {
     'plugin': (
         ('插件',),
         (
-            'Discover, install, configure, and inspect LangBot plugins',
+            'Discover, install, configure, and inspect 公安监管智能体 plugins',
             'Discover, install, configure, and inspect workspace extensions',
         ),
     ),

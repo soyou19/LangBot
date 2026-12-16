@@ -69,7 +69,7 @@ def classify_tool_authorization(
                 'kind': 'runner_native_tool_calls',
                 'calls': calls,
                 'reason': (
-                    'External runner tool telemetry is not a LangBot Host tool call; '
+                    'External runner tool telemetry is not a 公安监管智能体 Host tool call; '
                     "the runner's own permission system governs it."
                 ),
             }

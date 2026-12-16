@@ -1,4 +1,4 @@
-# LangBot Makefile
+# 公安监管智能体 Makefile
 # Quick developer commands
 
 .PHONY: test test-quick test-integration-fast test-coverage test-all-local lint

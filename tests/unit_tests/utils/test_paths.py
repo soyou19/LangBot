@@ -16,7 +16,7 @@ class TestCheckIfSourceInstall:
     """Test _check_if_source_install function."""
 
     def test_returns_true_for_source_install(self, tmp_path, monkeypatch):
-        """Should return True when main.py with LangBot marker exists."""
+        """Should return True when main.py with 公安监管智能体 marker exists."""
         main_py = tmp_path / 'main.py'
         main_py.write_text('# LangBot/main.py\n# This is the entry point')
 

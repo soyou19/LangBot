@@ -1,9 +1,9 @@
 ---
-title: "Update LangBot"
-description: "Update LangBot to the latest version. Upgrade your self-hosted AI chatbot platform safely with these steps."
+title: "Update 公安监管智能体"
+description: "Update 公安监管智能体 to the latest version. Upgrade your self-hosted AI chatbot platform safely with these steps."
 ---
 
-At startup, LangBot compares only the first three numeric components of the release and installed versions (major, minor and patch). It announces newer releases within the same major version and skips major upgrades.
+At startup, 公安监管智能体 compares only the first three numeric components of the release and installed versions (major, minor and patch). It announces newer releases within the same major version and skips major upgrades.
 
 ## Using the one-line install (lbctl)
 
@@ -11,23 +11,23 @@ At startup, LangBot compares only the first three numeric components of the rele
 lbctl upgrade --yes
 ```
 
-This backs up your data, upgrades to the latest stable release and restarts LangBot. If the upgrade fails, native deployments are restored automatically and Docker deployments keep the backup for recovery. If you are already on the latest version, lbctl only tells you so and changes nothing.
+This backs up your data, upgrades to the latest stable release and restarts 公安监管智能体. If the upgrade fails, native deployments are restored automatically and Docker deployments keep the backup for recovery. If you are already on the latest version, lbctl only tells you so and changes nothing.
 
 - Preview the plan: `lbctl upgrade --dry-run`
 - Upgrade to a specific release: `lbctl upgrade --version v4.11.8 --yes`
 - Update lbctl itself: `lbctl update`, or run the one-line installer again
 
-See [Manage LangBot with lbctl](/en/deploy/lbctl#upgrade-langbot) for details.
+See [Manage 公安监管智能体 with lbctl](/en/deploy/lbctl#upgrade-langbot) for details.
 
 ## Using Package Manager (uvx)
 
-Please execute in the directory you deployed LangBot again:
+Please execute in the directory you deployed 公安监管智能体 again:
 
 ```bash
 uvx langbot@latest
 ```
 
-This command will download and start the latest version of LangBot.
+This command will download and start the latest version of 公安监管智能体.
 
 ## Using Docker (or one-click deployment based on Docker)
 
@@ -35,7 +35,7 @@ This command will download and start the latest version of LangBot.
 Deployments started with `docker compose` can be [brought under lbctl](/en/deploy/lbctl#bring-an-existing-docker-compose-deployment-under-lbctl). After that, `lbctl upgrade --yes` is all you need, and your data is backed up before every upgrade. The steps below are the manual way without lbctl.
 </Tip>
 
-Please execute in the directory you cloned LangBot:
+Please execute in the directory you cloned 公安监管智能体:
 
 ```bash
 git pull
@@ -49,7 +49,7 @@ Please execute in the `docker/` directory:
 docker compose up --force-recreate --pull always -d
 ```
 
-This command will pull the latest LangBot image and rebuild the container.
+This command will pull the latest 公安监管智能体 image and rebuild the container.
 
 <Info>
 4.3.0 version changed the content and location of the `docker-compose.yaml` file, if you updated from a previous version, please [redploy according to the documentation](/en/deploy/langbot/docker).

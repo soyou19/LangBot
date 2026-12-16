@@ -1,4 +1,4 @@
-"""Run-scoped LangBot tools exposed to external harnesses."""
+"""Run-scoped 公安监管智能体 tools exposed to external harnesses."""
 
 from __future__ import annotations
 
@@ -158,7 +158,7 @@ def _with_optional_run_token(tool: dict[str, typing.Any]) -> dict[str, typing.An
         {
             "type": "string",
             "description": (
-                "Short-lived LangBot run token. Optional when the MCP request "
+                "Short-lived 公安监管智能体 run token. Optional when the MCP request "
                 "already includes an Authorization bearer token."
             ),
         },
@@ -310,7 +310,7 @@ class AgentRunExternalTools:
     ) -> typing.Any:
         tool = self._tools.get(name) if name in self._available_tool_names() else None
         if tool is None:
-            raise ValueError(f"Unknown LangBot external tool: {name}")
+            raise ValueError(f"Unknown 公安监管智能体 external tool: {name}")
         args = tool.spec.args_model.model_validate(arguments or {})
         return await tool.handler(args)
 
@@ -550,7 +550,7 @@ class AgentRunExternalTools:
 
     @agent_tool(
         name="langbot_get_current_event",
-        description="Return the current LangBot event, input, actor, subject, resources, context, state, and runtime snapshot.",
+        description="Return the current 公安监管智能体 event, input, actor, subject, resources, context, state, and runtime snapshot.",
         args_model=EmptyArgs,
         read_only=True,
     )
@@ -596,7 +596,7 @@ class AgentRunExternalTools:
 
     @agent_tool(
         name="langbot_history_page",
-        description="Page through authorized LangBot conversation history for the current run.",
+        description="Page through authorized 公安监管智能体 conversation history for the current run.",
         args_model=HistoryPageArgs,
         read_only=True,
     )
@@ -612,7 +612,7 @@ class AgentRunExternalTools:
 
     @agent_tool(
         name="langbot_retrieve_knowledge",
-        description="Retrieve documents from an authorized LangBot knowledge base for the current run.",
+        description="Retrieve documents from an authorized 公安监管智能体 knowledge base for the current run.",
         args_model=RetrieveKnowledgeArgs,
         read_only=True,
     )
@@ -631,7 +631,7 @@ class AgentRunExternalTools:
 
     @agent_tool(
         name="langbot_get_tool_detail",
-        description="Return the parameter schema and description for an authorized LangBot tool in the current run.",
+        description="Return the parameter schema and description for an authorized 公安监管智能体 tool in the current run.",
         args_model=GetToolDetailArgs,
         read_only=True,
     )
@@ -640,7 +640,7 @@ class AgentRunExternalTools:
 
     @agent_tool(
         name="langbot_call_tool",
-        description="Call an authorized LangBot tool for the current run.",
+        description="Call an authorized 公安监管智能体 tool for the current run.",
         args_model=CallToolArgs,
     )
     async def call_langbot_tool(self, args: CallToolArgs) -> dict[str, typing.Any]:

@@ -156,7 +156,7 @@ async def main():
                                 node_list=[
                                     platform_message.ForwardMessageNode(
                                         sender_id=adapter.bot_account_id or '960164003',
-                                        sender_name='LangBot',
+                                        sender_name='公安监管智能体',
                                         message_chain=platform_message.MessageChain(
                                             [platform_message.Plain(text='forward node 1')]
                                         ),

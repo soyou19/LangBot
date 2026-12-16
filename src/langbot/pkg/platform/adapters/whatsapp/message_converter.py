@@ -188,7 +188,7 @@ def _contacts_summary(contacts: typing.Any) -> str:
 
 
 class WhatsAppMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
-    """Convert between LangBot message chains and WhatsApp Cloud API messages."""
+    """Convert between 公安监管智能体 message chains and WhatsApp Cloud API messages."""
 
     # ---- Inbound ----
 
@@ -200,7 +200,7 @@ class WhatsAppMessageConverter(abstract_platform_adapter.AbstractMessageConverte
         max_media_bytes: int = DEFAULT_MAX_MEDIA_BYTES,
         logger: typing.Any = None,
     ) -> platform_message.MessageChain:
-        """Build a LangBot message chain from one inbound ``messages[]`` entry."""
+        """Build a 公安监管智能体 message chain from one inbound ``messages[]`` entry."""
         components: list[platform_message.MessageComponent] = [
             platform_message.Source(id=str(message.get('id') or ''), time=_timestamp(message))
         ]

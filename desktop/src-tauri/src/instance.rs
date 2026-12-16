@@ -21,7 +21,7 @@ pub struct Record {
     pub uninstalled: bool,
 }
 
-/// lbctl home: `LANGBOT_HOME`, else `%LOCALAPPDATA%\LangBot` on Windows,
+/// lbctl home: `LANGBOT_HOME`, else `%LOCALAPPDATA%\公安监管智能体` on Windows,
 /// else `~/.langbot`.
 pub fn home() -> PathBuf {
     if let Some(value) = std::env::var_os("LANGBOT_HOME").filter(|v| !v.is_empty()) {
@@ -29,7 +29,7 @@ pub fn home() -> PathBuf {
         return std::path::absolute(&path).unwrap_or(path);
     }
     if cfg!(windows) {
-        return dirs::cache_dir().unwrap_or_else(std::env::temp_dir).join("LangBot");
+        return dirs::cache_dir().unwrap_or_else(std::env::temp_dir).join("公安监管智能体");
     }
     dirs::home_dir().unwrap_or_else(std::env::temp_dir).join(".langbot")
 }

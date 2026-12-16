@@ -2,21 +2,21 @@
 title: "Publish to Plugin Marketplace"
 ---
 
-Publish plugins to [LangBot Plugin Marketplace](https://space.langbot.app/market) via CLI.
+Publish plugins to [公安监管智能体 Plugin Marketplace](https://space.langbot.app/market) via CLI.
 
-## Create Account on LangBot Space
+## Create Account on 公安监管智能体 Space
 
-LangBot Space is LangBot's centralized service platform. Please visit [LangBot Space](https://space.langbot.app), click the top-right corner to log in with GitHub and create an account.
+公安监管智能体 Space is 公安监管智能体's centralized service platform. Please visit [公安监管智能体 Space](https://space.langbot.app), click the top-right corner to log in with GitHub and create an account.
 
 <img width="600" src="/images/zh/plugin/dev/login_space.png" />
 
 This will redirect to GitHub authorization page, please complete authorization as prompted.
 
-## Log in to LangBot Space Using CLI
+## Log in to 公安监管智能体 Space Using CLI
 
 ### Option 1: Personal Access Token (Recommended)
 
-1. Log in to [LangBot Space](https://space.langbot.app), click your avatar to open **Account Settings**, find **Personal Access Tokens** under the **Account** tab, and create a new token.
+1. Log in to [公安监管智能体 Space](https://space.langbot.app), click your avatar to open **Account Settings**, find **Personal Access Tokens** under the **Account** tab, and create a new token.
 2. Copy the generated token (shown only once), then run:
 
 ```bash
@@ -34,7 +34,7 @@ Execute command `lbp login` in any directory:
 
 ```bash
 ➜  HelloPlugin > lbp login
-Starting LangBot CLI login process...
+Starting 公安监管智能体 CLI login process...
 Generating device code...
 
 ==================================================
@@ -47,7 +47,7 @@ Device code expires in: 120 seconds
 Waiting for verification...
 ```
 
-Please click `Verification URL` to redirect to LangBot Space, enter `User Code` to complete login.
+Please click `Verification URL` to redirect to 公安监管智能体 Space, enter `User Code` to complete login.
 
 <img width="600" src="/images/zh/plugin/dev/space_device_flow.png" />
 
@@ -76,7 +76,7 @@ Plugin built successfully: dist/tmp/RockChinQ-HelloPlugin-0.1.0.lbpkg
 ✅ Plugin published successfully. You can check it on https://https://space.langbot.app/market
 ```
 
-You can now check your plugin submission task at [LangBot Plugin Marketplace](https://space.langbot.app/market). Please wait for approval, after which you can view your plugin in the marketplace.
+You can now check your plugin submission task at [公安监管智能体 Plugin Marketplace](https://space.langbot.app/market). Please wait for approval, after which you can view your plugin in the marketplace.
 
 <img width="600" src="/images/zh/plugin/dev/plugin_submission.png" />
 
@@ -86,4 +86,4 @@ If you have any questions, you can send an email to `hello@langbot.app` or conta
 
 ## Share a locally installed plugin from the WebUI
 
-Besides plugins being debugged, plugins installed by local upload or from GitHub can be shared with **Share to Space** in the Installed list menu. The installed `.lbpkg` is uploaded as is: author, name and version come from its `manifest.yaml` and cannot be edited in the dialog, and the author must match your LangBot Space creator slug. To change anything, edit the source, bump the version, rebuild and reinstall, then share again.
+Besides plugins being debugged, plugins installed by local upload or from GitHub can be shared with **Share to Space** in the Installed list menu. The installed `.lbpkg` is uploaded as is: author, name and version come from its `manifest.yaml` and cannot be edited in the dialog, and the author must match your 公安监管智能体 Space creator slug. To change anything, edit the source, bump the version, rebuild and reinstall, then share again.

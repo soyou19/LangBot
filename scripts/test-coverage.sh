@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-echo "=== LangBot Coverage Gate ==="
+echo "=== 公安监管智能体 Coverage Gate ==="
 echo ""
 
 # Minimum combined coverage for unit, smoke, and fast integration tests

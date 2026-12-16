@@ -9,7 +9,7 @@ await runPytestProbe({
   pythonPathEnvKeys: ["LANGBOT_PLUGIN_SDK_REPO"],
   defaultPythonPaths: ["../sdk/src"],
   description:
-    "LangBot Runner run ledger claim, lease, authorization, and runtime-admin pytest probe.",
+    "公安监管智能体 Runner run ledger claim, lease, authorization, and runtime-admin pytest probe.",
   testTargets: [
     "tests/unit_tests/agent/test_run_ledger_store.py::test_create_queued_run_claim_renew_release",
     "tests/unit_tests/agent/test_run_ledger_store.py::test_expired_claim_can_be_reclaimed",

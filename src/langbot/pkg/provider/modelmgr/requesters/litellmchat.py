@@ -910,7 +910,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
         model_name: str | None = None,
         pdf_input_declared: bool = False,
     ) -> list[dict]:
-        """Convert LangBot messages to LiteLLM/OpenAI format."""
+        """Convert 公安监管智能体 messages to LiteLLM/OpenAI format."""
         req_messages = []
         for m in messages:
             msg_dict = m.dict(exclude_none=True)
@@ -1342,7 +1342,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
             'insufficient_quota',
             'quota_exceeded',
             'billing_hard_limit_reached',
-            # New API / One API (LangBot Models gateway)
+            # New API / One API (公安监管智能体 Models gateway)
             'insufficient_user_quota',
             'pre_consume_token_quota_failed',
             'token_quota_exhausted',
@@ -1532,7 +1532,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
             if 'http-referer' not in existing:
                 headers['HTTP-Referer'] = 'https://langbot.app'
             if not {'x-title', 'x-openrouter-title'} & existing:
-                headers['X-OpenRouter-Title'] = 'LangBot'
+                headers['X-OpenRouter-Title'] = '公安监管智能体'
         conversation_header = policy.conversation_header or ('x-session-id' if is_openrouter else None)
         if state and state.conversation_id and conversation_header and conversation_header not in existing:
             headers[conversation_header] = state.conversation_id
@@ -1682,7 +1682,7 @@ class LiteLLMRequester(requester.ProviderAPIRequester):
             if tools:
                 args['tools'] = tools
                 args.setdefault('tool_choice', 'auto')
-                # LangBot owns tool discovery and execution. LiteLLM 1.92+
+                # 公安监管智能体 owns tool discovery and execution. LiteLLM 1.92+
                 # otherwise probes its optional MCP gateway for every tool call
                 # and imports proxy-only dependencies such as FastAPI.
                 args['_skip_mcp_handler'] = True

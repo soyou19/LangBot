@@ -8,7 +8,7 @@ platform events automatically.
 ## Scaffold and activate
 
 Run `lbp comp Runner` in a plugin project. Build and install the plugin,
-then create a **Plugin processor** in LangBot's Processors area, select the
+then create a **Plugin processor** in 公安监管智能体's Processors area, select the
 component, configure its parameters and bind a Bot event to that instance.
 Installation and instance creation alone do not activate event subscriptions.
 
@@ -70,7 +70,7 @@ class WelcomeProcessor(Runner):
 - `ctx.config` contains parameters for the selected processor instance. It is
   separate from plugin installation configuration.
 - `ctx.run_id` identifies the invocation. Context operations use `ctx`; platform
-  and LangBot operations use `self.plugin`, as in other components. The current
+  and 公安监管智能体 operations use `self.plugin`, as in other components. The current
   invocation and its grants are attached automatically.
 - `await ctx.log(text, level='info')` records a log entry. Levels are `debug`,
   `info`, `warning` and `error`; a single entry is limited to 65,536 characters.

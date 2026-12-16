@@ -1,8 +1,8 @@
 """User-side daemon for ACP Runner.
 
 The daemon connects outward to the ACP runner plugin. It is useful when the
-LangBot server cannot SSH into the user's workstation. The local ACP process
-talks to a localhost MCP server; that server forwards LangBot asset requests
+公安监管智能体 server cannot SSH into the user's workstation. The local ACP process
+talks to a localhost MCP server; that server forwards 公安监管智能体 asset requests
 over the already-established WebSocket connection.
 """
 
@@ -345,7 +345,7 @@ class RunnerDaemon(AgentRuntimeDaemonClient):
         config: dict[str, typing.Any],
         timeout: float,
     ) -> None:
-        # Older LangBot hosts do not send these keys; the agent defaults then apply.
+        # Older 公安监管智能体 hosts do not send these keys; the agent defaults then apply.
         await apply_session_selection(
             client,
             session_result,
@@ -470,9 +470,9 @@ class RunnerDaemon(AgentRuntimeDaemonClient):
 
 
 def parse_cli_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Connect a local ACP runtime to LangBot ACP Runner.")
+    parser = argparse.ArgumentParser(description="Connect a local ACP runtime to 公安监管智能体 ACP Runner.")
     parser.add_argument("--url", required=True, help="Daemon hub WebSocket URL, for example ws://host:8766")
-    parser.add_argument("--daemon-id", required=True, help="Stable daemon id configured in the LangBot runner.")
+    parser.add_argument("--daemon-id", required=True, help="Stable daemon id configured in the 公安监管智能体 runner.")
     parser.add_argument("--token", default=os.environ.get("LANGBOT_ACP_DAEMON_TOKEN", ""), help="Shared hub token.")
     parser.add_argument("--reconnect-delay", type=float, default=5.0)
     parser.add_argument("--log-level", default="INFO")

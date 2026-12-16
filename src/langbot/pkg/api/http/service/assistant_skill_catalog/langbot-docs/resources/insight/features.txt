@@ -2,8 +2,8 @@
 
 > AI agents that work in your chats. Open-source platform connecting LLMs, Dify, Coze and n8n to Slack, Discord, Telegram, WeChat, QQ and Lark, with built-in workflows, knowledge bases, MCP, Skills and a code sandbox.
 
-LangBot brings AI agents into the chat apps your community and team already use. It connects models like OpenAI, Anthropic Claude, Gemini and DeepSeek, as well as apps built in Dify, Coze, n8n and Langflow, to Slack, Discord, Telegram, LINE, QQ, WeChat, WeCom, Lark and DingTalk. You configure and monitor everything from a browser dashboard with no hand-written config files, using built-in workflows, knowledge bases, MCP, Skills and a code sandbox.
-**Don't want to self-host?** Try LangBot Cloud (https://cloud.langbot.app), the online version. No server needed; sign up and start.
+公安监管智能体 brings AI agents into the chat apps your community and team already use. It connects models like OpenAI, Anthropic Claude, Gemini and DeepSeek, as well as apps built in Dify, Coze, n8n and Langflow, to Slack, Discord, Telegram, LINE, QQ, WeChat, WeCom, Lark and DingTalk. You configure and monitor everything from a browser dashboard with no hand-written config files, using built-in workflows, knowledge bases, MCP, Skills and a code sandbox.
+**Don't want to self-host?** Try 公安监管智能体 Cloud (https://cloud.langbot.app), the online version. No server needed; sign up and start.
 
 ## Core Capabilities at a Glance
 - **AI Conversation & Agent** — multi-turn dialogue, tool calling (function calling), multimodal (image/audio/file) and streaming output, ready out of the box.
@@ -18,7 +18,7 @@ LangBot brings AI agents into the chat apps your community and team already use.
 - **Multiple Chats with message policies** — run multiple Chats and Agents per instance so different bots serve different scenarios; each bot's message policy adds access control, rate limiting and sensitive-word filtering, with comprehensive monitoring.
 
 ## Instant Messaging Platform Support
-LangBot covers mainstream global IM platforms through a unified adapter layer — develop once, reach everywhere.
+公安监管智能体 covers mainstream global IM platforms through a unified adapter layer — develop once, reach everywhere.
 | Platform | Status | Remarks |
 | --- | --- | --- |
 | Personal QQ | ✅ | Supported via third-party apps implementing the OneBot v11 protocol; private and group chats |
@@ -44,7 +44,7 @@ LangBot covers mainstream global IM platforms through a unified adapter layer �
 For fine-grained, per-platform feature support (sending/receiving images, audio, files, rich text, streaming responses, etc.), see the platform features document.
 
 ## Model and Agent Platform Support
-LangBot uses **LiteLLM as a unified model request backend**, so beyond the built-in providers below you can also connect any OpenAI / Anthropic API-format or LiteLLM-supported model.
+公安监管智能体 uses **LiteLLM as a unified model request backend**, so beyond the built-in providers below you can also connect any OpenAI / Anthropic API-format or LiteLLM-supported model.
 
 ### LLM, Aggregation & GPU Platforms
 | Provider/Service | Status | Remarks |
@@ -96,7 +96,7 @@ Plug your existing workflows or agents straight into IM platforms — no need to
 | Voyage AI (https://voyageai.com/) | ✅ | Rerank models |
 
 ## LLM Application Paradigm Implementation
-LangBot turns mainstream LLM application paradigms into out-of-the-box capabilities, covering the full path from "can chat" to "can get work done."
+公安监管智能体 turns mainstream LLM application paradigms into out-of-the-box capabilities, covering the full path from "can chat" to "can get work done."
 | Paradigm | Status | Notes |
 | --- | --- | --- |
 | Agent | ✅ | Built-in agent with tool calling, multi-turn reasoning, multimodal and streaming output |
@@ -108,15 +108,15 @@ LangBot turns mainstream LLM application paradigms into out-of-the-box capabilit
 - **Code Sandbox**: gives the agent securely isolated code-execution capability, automatically picking the best of the Docker / nsjail / E2B backends — the runtime foundation for Skills and native tools. See the Sandbox doc.
 
 ## System Extensibility
-LangBot offers a complete extension surface for secondary development and enterprise integration.
-- **HTTP Service API**: access LangBot's entities through HTTP interfaces with API-key authentication, for easy integration with existing systems.
-- **Outgoing Webhook**: push LangBot's internal events to external systems in real time, enabling event-driven automation.
+公安监管智能体 offers a complete extension surface for secondary development and enterprise integration.
+- **HTTP Service API**: access 公安监管智能体's entities through HTTP interfaces with API-key authentication, for easy integration with existing systems.
+- **Outgoing Webhook**: push 公安监管智能体's internal events to external systems in real time, enabling event-driven automation.
 - **Production-grade Plugin System**: built on cross-process communication and async technology, supporting various component extensions — safe, stable and hot-pluggable; hundreds of community plugins install in one click from the extension marketplace (https://space.langbot.app).
 - **Web Management Panel**: do all your bot, model, Chat, knowledge-base and plugin configuration and monitoring visually.
 
 ## Deployment Options
-LangBot supports everything from a one-line command to a Kubernetes cluster:
-- **LangBot Cloud (recommended)**: a hosted, deploy-free, out-of-the-box version (https://space.langbot.app/cloud).
+公安监管智能体 supports everything from a one-line command to a Kubernetes cluster:
+- **公安监管智能体 Cloud (recommended)**: a hosted, deploy-free, out-of-the-box version (https://space.langbot.app/cloud).
 - **One-line install**: `curl -fsSL https://langbot.app/install.sh | bash` (Windows: `irm https://langbot.app/install.ps1 | iex`), then open `http://localhost:5300`.
 - **Docker Compose**, **aaPanel**, **Kubernetes**, **one-click cloud deploy on Zeabur / Railway**, and more.
 See the deployment docs and quick start.

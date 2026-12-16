@@ -118,7 +118,7 @@ export default function HomeLayout({
   // selector and therefore returns the selected Workspace's wizard metadata.
   useEffect(() => {
     let cancelled = false;
-    // A "use this prompt" link from LangBot Space must survive the login
+    // A "use this prompt" link from 公安监管智能体 Space must survive the login
     // redirect, so remember it until a Workspace is ready (LANG-787).
     rememberDeepLink(location.pathname, location.search);
     // Links in Workspace emails carry ?workspace=<uuid> to open that Workspace.
@@ -269,7 +269,7 @@ function HomeLayoutInner({ children }: { children: React.ReactNode }) {
   // Drive the browser tab title for the /home section. The type-level label
   // prefers the sidebar-provided `title`, falling back to a route-derived key on
   // direct page loads. When a sub-entity (plugin / MCP / pipeline / KB / skill)
-  // is open, its name is prepended: "<entity> · <type> · LangBot".
+  // is open, its name is prepended: "<entity> · <type> · 公安监管智能体".
   useEffect(() => {
     const routeEntry = HOME_TITLE_KEYS.find((e) => e.match(pathname));
     const fallbackType =

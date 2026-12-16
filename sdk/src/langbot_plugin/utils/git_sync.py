@@ -1,4 +1,4 @@
-"""Git synchronisation helper for the "upload plugin to LangBot Space" flow.
+"""Git synchronisation helper for the "upload plugin to 公安监管智能体 Space" flow.
 
 The upload flow optionally mirrors the local plugin directory into a GitHub
 repository. Two credential styles are supported, matching the product decision:
@@ -85,7 +85,7 @@ def _run_git(
     env = dict(os.environ)
     env["GIT_TERMINAL_PROMPT"] = "0"
     # A neutral identity avoids failures on machines without a global git config.
-    env.setdefault("GIT_AUTHOR_NAME", env.get("GIT_AUTHOR_NAME", "LangBot"))
+    env.setdefault("GIT_AUTHOR_NAME", env.get("GIT_AUTHOR_NAME", "公安监管智能体"))
     env.setdefault(
         "GIT_AUTHOR_EMAIL", env.get("GIT_AUTHOR_EMAIL", "noreply@langbot.app")
     )
@@ -185,7 +185,7 @@ def _commit_identity_args(cwd: str) -> list[str]:
 
     args: list[str] = []
     for key, fallback in (
-        ("user.name", "LangBot"),
+        ("user.name", "公安监管智能体"),
         ("user.email", "noreply@langbot.app"),
     ):
         try:
@@ -444,7 +444,7 @@ def sync_plugin_to_github(
 
     commit_sha = ""
     committed = False
-    message = commit_message.strip() or "Upload plugin via LangBot"
+    message = commit_message.strip() or "Upload plugin via 公安监管智能体"
     try:
         _run_git(
             plugin_root,

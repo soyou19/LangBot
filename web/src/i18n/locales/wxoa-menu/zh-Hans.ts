@@ -2,7 +2,7 @@ export default {
   tab: '自定义菜单',
   title: '公众号自定义菜单',
   description:
-    '编辑公众号聊天窗口底部的菜单按钮。接入 LangBot 后，公众平台网页里编辑的菜单会被微信停用，需要在这里发布。',
+    '编辑公众号聊天窗口底部的菜单按钮。接入 公安监管智能体 后，公众平台网页里编辑的菜单会被微信停用，需要在这里发布。',
   status: {
     published: '已发布',
     outOfSync: '有修改未同步',
@@ -107,7 +107,7 @@ export default {
     aiText: '发送给 AI 的话',
     aiTextPlaceholder: '例如：介绍一下你们的产品',
     aiTextHint:
-      '用户点击后，LangBot 会把这句话当作用户发送的消息，交给当前的聊天流水线或 Agent 回复。',
+      '用户点击后，公安监管智能体 会把这句话当作用户发送的消息，交给当前的聊天流水线或 Agent 回复。',
     eventKey: '事件 Key',
     eventKeyPlaceholder: 'ORDER_QUERY',
     eventKeyHint:
@@ -133,18 +133,18 @@ export default {
   importConfirm: {
     title: '用公众平台的菜单覆盖当前菜单？',
     description:
-      '将读取公众号当前的菜单（包括在公众平台网页中编辑、已被停用的菜单），并直接保存到 LangBot，替换这里的菜单。之后点击「保存并同步到公众号」才会发布到微信。',
+      '将读取公众号当前的菜单（包括在公众平台网页中编辑、已被停用的菜单），并直接保存到 公安监管智能体，替换这里的菜单。之后点击「保存并同步到公众号」才会发布到微信。',
     confirm: '导入',
   },
   deleteConfirm: {
     title: '删除公众号上的菜单？',
     description:
-      '公众号聊天窗口底部将不再显示菜单。LangBot 中保存的菜单不会被删除，之后可以重新发布。',
+      '公众号聊天窗口底部将不再显示菜单。公安监管智能体 中保存的菜单不会被删除，之后可以重新发布。',
     confirm: '删除',
   },
   toasts: {
     saved: '菜单已保存',
-    imported: '已导入并保存到 LangBot，检查无误后点击「保存并同步到公众号」',
+    imported: '已导入并保存到 公安监管智能体，检查无误后点击「保存并同步到公众号」',
     importedEmpty: '公众号当前没有菜单',
     importWarnings: '有 {{count}} 个按钮需要调整',
     deleted: '公众号上的菜单已删除',
@@ -152,14 +152,14 @@ export default {
     importFailed: '导入失败',
     deleteFailed: '删除失败',
     savedBotDisabled: '已保存。机器人启用后再点击保存即可同步到公众号。',
-    savedNotSynced: '已保存到 LangBot，但还不能同步到公众号',
+    savedNotSynced: '已保存到 公安监管智能体，但还不能同步到公众号',
     synced: '已保存并同步到公众号',
-    syncFailed: '已保存到 LangBot，但同步到公众号失败',
+    syncFailed: '已保存到 公安监管智能体，但同步到公众号失败',
   },
   wechatErrors: {
     credentials: 'AppID 或 AppSecret 不正确，请检查机器人配置。',
     ipWhitelist:
-      'LangBot 服务器的出网 IP 不在公众号的 IP 白名单中。请在「配置」页复制「IP 白名单」中的地址，添加到微信开发者平台的 API IP 白名单。',
+      '公安监管智能体 服务器的出网 IP 不在公众号的 IP 白名单中。请在「配置」页复制「IP 白名单」中的地址，添加到微信开发者平台的 API IP 白名单。',
     unauthorized:
       '该公众号没有自定义菜单接口权限。未认证的订阅号通常没有此权限，服务号或已认证的订阅号可以使用。',
     url: '网址无效，请检查按钮中的网址。',

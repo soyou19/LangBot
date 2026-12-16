@@ -1,21 +1,21 @@
 ---
 title: "把 Dify 接入钉钉"
-description: "使用 LangBot 把 Dify 应用接入钉钉：Dify 配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 把 Dify 应用接入钉钉：Dify 配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把你的 Dify 应用接到钉钉机器人上。LangBot 接收钉钉消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把你的 Dify 应用接到钉钉机器人上。公安监管智能体 接收钉钉消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。LangBot 通过 Service API 调用你发布的应用，提示词、工具和知识库都留在 Dify 里维护。
+Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。公安监管智能体 通过 Service API 调用你发布的应用，提示词、工具和知识库都留在 Dify 里维护。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- LangBot 能通过网络访问到的 Dify 账号或实例。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 公安监管智能体 能通过网络访问到的 Dify 账号或实例。
 - 钉钉应用机器人（**Client ID** 与 **Client Secret**）。使用一键创建并在手机上授权后会自动填好。
 
 ## 网络要求
 
-Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。
+Stream 模式下由 公安监管智能体 主动连接钉钉，不需要公网回调地址。
 
 ## 1. 准备 Dify
 
@@ -25,7 +25,7 @@ Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [LangBot Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [公安监管智能体 Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -36,7 +36,7 @@ Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。
 ## 3. 创建钉钉机器人
 
 1. 新建机器人，选择 **钉钉** 适配器并使用 **一键创建**，或手动创建机器人后填写凭据。
-2. 消息推送方式选择 **Stream 模式**。需要流式回复时，导入 LangBot 提供的 `dingtalk_stream_card.json` 卡片模板，开启 **使用卡片回复** 并填入卡片模板 ID。
+2. 消息推送方式选择 **Stream 模式**。需要流式回复时，导入 公安监管智能体 提供的 `dingtalk_stream_card.json` 卡片模板，开启 **使用卡片回复** 并填入卡片模板 ID。
 
 ## 4. 绑定并测试
 
@@ -46,7 +46,7 @@ Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。
 
 ## 常见问题排查
 
-- 自部署的 Dify 与 LangBot 在同一台机器的 Docker 中：让两边加入同一个 Docker 网络，用容器地址（例如 `http://dify-nginx/v1`），不要用 `localhost`。
+- 自部署的 Dify 与 公安监管智能体 在同一台机器的 Docker 中：让两边加入同一个 Docker 网络，用容器地址（例如 `http://dify-nginx/v1`），不要用 `localhost`。
 - Chatflow 应用只会返回 “直接回复” 节点输出的内容。
 - 回复不是流式而是纯文本：卡片模板未导入，或没有开启 **使用卡片回复**。
 - 收不到消息：确认应用版本已发布，并在事件订阅中选择了 Stream 模式。
@@ -56,7 +56,7 @@ Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。
 
 ### 接入钉钉需要有公网 IP 的服务器吗？
 
-不需要。Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。
+不需要。Stream 模式下由 公安监管智能体 主动连接钉钉，不需要公网回调地址。
 
 ### 钉钉机器人支持流式回复吗？
 

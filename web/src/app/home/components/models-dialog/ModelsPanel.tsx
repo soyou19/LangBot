@@ -141,7 +141,7 @@ export default function ModelsPanel({
   // Track if providers have been loaded initially
   const [providersLoaded, setProvidersLoaded] = useState(false);
 
-  // Separate LangBot Models provider (hide when models service is disabled)
+  // Separate 公安监管智能体 Models provider (hide when models service is disabled)
   const langbotProvider = systemInfo.disable_models_service
     ? undefined
     : providers.find((p) => p.requester === LANGBOT_MODELS_PROVIDER_REQUESTER);
@@ -162,7 +162,7 @@ export default function ModelsPanel({
     onBlockingChange?.(providerFormOpen);
   }, [providerFormOpen, onBlockingChange]);
 
-  // Auto-expand LangBot Models when no external providers exist
+  // Auto-expand 公安监管智能体 Models when no external providers exist
   useEffect(() => {
     if (providersLoaded && langbotProvider && otherProviders.length === 0) {
       if (!expandedProviders.has(langbotProvider.uuid)) {
@@ -725,7 +725,7 @@ export default function ModelsPanel({
   return (
     <>
       <PanelBody>
-        {/* LangBot Models (Space) provider card is intentionally pinned to the
+        {/* 公安监管智能体 Models (Space) provider card is intentionally pinned to the
             top, above the "add custom provider" action row. */}
         {langbotProvider && renderProviderCard(langbotProvider, true)}
 

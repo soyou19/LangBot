@@ -2,7 +2,7 @@
 
 > 更新日期: 2026-06-02
 > 状态更新: 自部署社区版已具备发布条件（box 可选、降级完善、无迁移欠债）；工具调用循环上限、配额遍历异步化、`host_path` 挂载白名单等已落地。剩余多租户 / 安全硬化项见 [SaaS 阻塞项清单](./box-issues.md)。
-> 分支: `feat/sandbox` (LangBot + langbot-plugin-sdk)
+> 分支: `feat/sandbox` (公安监管智能体 + langbot-plugin-sdk)
 
 ---
 
@@ -143,10 +143,10 @@ connector.initialize()
 
 ```
 Handler ← ABC                              (runtime/io/handler.py)
-  ├── RuntimeConnectionHandler              (Plugin 用, LangBot 侧)
+  ├── RuntimeConnectionHandler              (Plugin 用, 公安监管智能体 侧)
   ├── ControlConnectionHandler              (Plugin 用, SDK 侧)
   ├── BoxServerHandler                      (Box 用, SDK 侧)
-  └── 匿名 Handler 实例                     (Box 用, LangBot 侧)
+  └── 匿名 Handler 实例                     (Box 用, 公安监管智能体 侧)
 
 Connection ← ABC
   ├── StdioConnection    (stdio: 16KB chunks, 应用层分帧协议)

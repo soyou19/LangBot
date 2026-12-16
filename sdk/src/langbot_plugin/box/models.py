@@ -41,7 +41,7 @@ class BoxManagedProcessStatus(str, enum.Enum):
 class SandboxAdmissionGrant(pydantic.BaseModel):
     """Short-lived authority for one Workspace managed sandbox.
 
-    The authenticated LangBot host is the only party allowed to install this
+    The authenticated 公安监管智能体 host is the only party allowed to install this
     grant.  The Box Runtime deliberately understands numeric capabilities,
     not product plan names.
     """

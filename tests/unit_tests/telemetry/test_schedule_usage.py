@@ -106,7 +106,7 @@ async def test_finished_runs_count_action_owner_trigger_outcome_and_buckets(repo
     counts = counted()
     assert counts[('schedule.run', 'agent', 'user', 'schedule', 'ok', '')] == 1
     assert counts[('schedule.run', 'agent', 'user', 'schedule', 'failed', 'agent_not_found')] == 1
-    # A reason that is not one of LangBot's codes never leaves.
+    # A reason that is not one of 公安监管智能体's codes never leaves.
     assert counts[('schedule.run', 'agent', 'user', 'schedule', 'failed', 'other')] == 1
     # Started 30 s after it was due.
     assert counts[('schedule.size', 'agent', '<1s', '<60s')] == 3

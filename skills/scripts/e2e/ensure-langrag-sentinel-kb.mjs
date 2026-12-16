@@ -171,7 +171,7 @@ async function createKnowledgeBase(backendUrl, token, name) {
     token,
     body: {
       name,
-      description: "Automated LangBot agent-runner RAG sentinel knowledge base.",
+      description: "Automated 公安监管智能体 agent-runner RAG sentinel knowledge base.",
       knowledge_engine_plugin_id: enginePluginId,
       creation_settings: {
         embedding_model_uuid: embeddingModelUuid,

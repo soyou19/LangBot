@@ -143,7 +143,7 @@ STEPS: dict[str, tuple[str, str, str, dict]] = {
         {'tool': 'search', 'source': 'plugin', 'source_id': 'author/name', 'params': {'query': '{{ trigger.text }}'}},
     ),
     'operation': (
-        'One operation of LangBot itself: storage, bots, chats, knowledge bases, monitoring.',
+        'One operation of 公安监管智能体 itself: storage, bots, chats, knowledge bases, monitoring.',
         'operation (from topic "operations"), params',
         'text result',
         {
@@ -232,7 +232,7 @@ STEPS: dict[str, tuple[str, str, str, dict]] = {
         {'items': '{{ trigger.text }}', 'limit': 50},
     ),
     'delay': (
-        'Wait before the next step. Test runs do not wait. A restart of LangBot drops a waiting run.',
+        'Wait before the next step. Test runs do not wait. A restart of 公安监管智能体 drops a waiting run.',
         'amount, unit: seconds | minutes | hours (at most 24 hours in total)',
         'waited',
         {'amount': 10, 'unit': 'minutes'},

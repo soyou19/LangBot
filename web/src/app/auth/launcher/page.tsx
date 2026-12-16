@@ -11,8 +11,8 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import langbotIcon from '@/app/assets/langbot-logo.webp';
 
 /**
- * Entry point of the LangBot Desktop window. The launcher signs in with the
- * user's LangBot Account in the system browser, then opens this page with a
+ * Entry point of the 公安监管智能体 Desktop window. The launcher signs in with the
+ * user's 公安监管智能体 Account in the system browser, then opens this page with a
  * one-time code that carries the same Account session into the window.
  */
 export default function DesktopLauncherPage() {
@@ -62,7 +62,7 @@ export default function DesktopLauncherPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-neutral-900">
       <Card className="w-[400px] shadow-lg dark:shadow-white/10">
         <CardContent className="flex flex-col items-center py-12 space-y-4">
-          <img src={langbotIcon} alt="LangBot" className="w-16 h-16" />
+          <img src={langbotIcon} alt="公安监管智能体" className="w-16 h-16" />
           <LoadingSpinner size="lg" text="" />
           <p className="text-sm text-muted-foreground">
             {t('common.desktopLauncherOpening')}

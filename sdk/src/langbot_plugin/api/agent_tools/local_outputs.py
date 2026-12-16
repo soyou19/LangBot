@@ -163,9 +163,9 @@ class LocalOutputs(RunOutputDelivery):
     def instructions(self):
         return (
             "To send a file back to this conversation, write it directly in the output directory below "
-            "and call the LangBot deliver_output_file tool with the filename. Select only requested files. "
+            "and call the 公安监管智能体 deliver_output_file tool with the filename. Select only requested files. "
             "Registration is temporary; delivery happens after successful completion.\n"
-            f"LangBot output directory: {json.dumps(str(self.path), ensure_ascii=False)}"
+            f"公安监管智能体 output directory: {json.dumps(str(self.path), ensure_ascii=False)}"
         )
 
     def _read(self, filename):

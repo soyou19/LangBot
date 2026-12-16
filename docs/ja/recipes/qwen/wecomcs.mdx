@@ -1,32 +1,32 @@
 ---
 title: "Qwen で WeCom カスタマーサービス の AI ボットを作る"
-description: "LangBot で Qwen を使った WeCom カスタマーサービス の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Qwen を使った WeCom カスタマーサービス の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピでは Qwen のモデルを WeCom カスタマーサービス のボットにつなぎます。LangBot が WeCom カスタマーサービス のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピでは Qwen のモデルを WeCom カスタマーサービス のボットにつなぎます。公安监管智能体 が WeCom カスタマーサービス のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Alibaba Cloud Model Studio（DashScope）経由で、LangBot の内蔵エージェントから Qwen モデルを使います。
+Alibaba Cloud Model Studio（DashScope）経由で、公安监管智能体 の内蔵エージェントから Qwen モデルを使います。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot から呼び出せる Qwen のアカウントまたはサーバー。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 から呼び出せる Qwen のアカウントまたはサーバー。
 - API を有効にした WeCom カスタマーサービス（WeChat Kefu）：**企業 ID**、**Secret**、コールバック用 **Token** と **EncodingAESKey**。
 
 ## ネットワーク
 
-カスタマーサービスはコールバック URL にイベントを送るため、LangBot には公開 HTTPS アドレスが必要です。LangBot Cloud には用意されています。
+カスタマーサービスはコールバック URL にイベントを送るため、公安监管智能体 には公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には用意されています。
 
 ## 1. Qwen のモデルを追加する
 
 1. Aliyun Bailian (DashScope) のコンソールで API キーを作成します。
-2. LangBot の **モデル** で LLM モデルを追加し、プロバイダーに Aliyun Bailian (DashScope)、リクエスト URL に `https://dashscope.aliyuncs.com/compatible-mode/v1` を指定して、API キーとモデル ID を入力します。
+2. 公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに Aliyun Bailian (DashScope)、リクエスト URL に `https://dashscope.aliyuncs.com/compatible-mode/v1` を指定して、API キーとモデル ID を入力します。
 3. モデルが関数呼び出しに対応していれば **ツール使用** を有効にします。MCP ツール、Skills、サンドボックスに必要です。
 4. モデル ID は Model Studio に表示される Qwen モデルを使います。
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -56,7 +56,7 @@ WeChat でカスタマーサービスのリンクを開くか QR コードを読
 
 ### WeCom カスタマーサービス には公開 IP のあるサーバーが必要ですか？
 
-必要です。または LangBot Cloud を使えます。カスタマーサービスはコールバック URL にイベントを送るため、LangBot には公開 HTTPS アドレスが必要です。LangBot Cloud には用意されています。
+必要です。または 公安监管智能体 Cloud を使えます。カスタマーサービスはコールバック URL にイベントを送るため、公安监管智能体 には公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には用意されています。
 
 ### WeCom カスタマーサービス のボットはストリーミング返信に対応していますか？
 

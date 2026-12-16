@@ -50,7 +50,7 @@ class MCBotPlugin(BasePlugin):
     Binds a Minecraft server to a chat group, reports live server status and
     online players, and tracks per-player online time via a background poller.
 
-    Migrated from the legacy QChatGPT/LangBot plugin: MongoDB storage is
+    Migrated from the legacy QChatGPT/公安监管智能体 plugin: MongoDB storage is
     replaced by the built-in plugin key-value storage, and the synchronous
     `mctools` ping plus thread-based routine are replaced by async `mcstatus`
     and an asyncio background task.

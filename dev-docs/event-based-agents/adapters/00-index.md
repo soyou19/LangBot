@@ -23,7 +23,7 @@ Current acceptance report: [EBA Adapter Acceptance Report](./acceptance-report.m
 | WeCom | Migrated; private text plugin E2E verified, media/group gaps remain | [WeCom](./wecom.md) |
 | WeComBot | Migrated; private text and outbound/API plugin E2E verified, feedback/group gaps remain | [WeComBot](./wecombot.md) |
 | Official Account | Migrated; private text plugin E2E verified, proactive outbound not supported | [Official Account](./officialaccount.md) |
-| QQ Official API | Migrated; WebSocket inbound reached LangBot, model config blocked reply | [QQ Official API](./qqofficial.md) |
+| QQ Official API | Migrated; WebSocket inbound reached 公安监管智能体, model config blocked reply | [QQ Official API](./qqofficial.md) |
 | Slack | Migrated; private text and outbound/API plugin E2E verified | [Slack](./slack.md) |
 | WeCom Customer Service | Migrated; customer-side UI text plugin E2E verified, inbound media and platform-API live coverage pending | [WeCom Customer Service](./wecomcs.md) |
 | Kook | Migrated; unit/mocked converter and API coverage only, live acceptance pending | [Kook](./kook.md) |

@@ -1608,7 +1608,7 @@ class TestQueryEntrySessionQueryId:
         ap.skill_repository.get_skill.assert_not_awaited()
         assert execution_query.variables['_pipeline_mcp_resource_attachments'][0]['server_uuid'] == 'srv-1'
         assert execution_query.variables['_pipeline_mcp_resource_agent_read_enabled'] is True
-        assert 'MCP resource context selected by LangBot host:' in plugin_connector.contexts[0]['input']['text']
+        assert 'MCP resource context selected by 公安监管智能体 host:' in plugin_connector.contexts[0]['input']['text']
         assert 'Pinned documentation' in plugin_connector.contexts[0]['input']['text']
         assert 'Pinned documentation' in plugin_connector.contexts[0]['input']['contents'][0]['text']
         assert event.input.text == 'hello'

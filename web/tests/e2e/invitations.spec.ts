@@ -189,7 +189,7 @@ test('an OAuth-only OSS instance registers the invited email with a local passwo
 
   await expect(page.getByText('Playwright Workspace')).toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Login with LangBot Account' }),
+    page.getByRole('button', { name: 'Login with 公安监管智能体 Account' }),
   ).toHaveCount(0);
   await expect(page.locator('#invite-email')).toHaveValue('');
   await expect(page.getByTestId('invitation-email-hint')).toContainText(
@@ -212,7 +212,7 @@ test('an OAuth-only OSS instance registers the invited email with a local passwo
     page.getByRole('button', { name: 'I already have an account' }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole('button', { name: 'Login with LangBot Account' }),
+    page.getByRole('button', { name: 'Login with 公安监管智能体 Account' }),
   ).toHaveCount(0);
 
   await page.locator('#invite-password').fill('invite-password-123');

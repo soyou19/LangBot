@@ -1,7 +1,7 @@
 {
     ".url": {
         "langbot.main": {
-            "title": "LangBot",
+            "title": "公安监管智能体",
             "icon": "images/icon-{0}.png",
             "type": "iframe",
             "protocol": "http",

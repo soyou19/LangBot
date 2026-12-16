@@ -1,5 +1,5 @@
-# Kubernetes Deployment for LangBot
-# This file provides Kubernetes deployment manifests for LangBot based on docker-compose.yaml
+# Kubernetes Deployment for 公安监管智能体
+# This file provides Kubernetes deployment manifests for 公安监管智能体 based on docker-compose.yaml
 #
 # Full deployment guide (zh/en/ja): https://langbot.app/docs -> Installation -> Kubernetes
 #
@@ -34,7 +34,7 @@ metadata:
     app: langbot
 
 ---
-# PersistentVolumeClaim for LangBot data
+# PersistentVolumeClaim for 公安监管智能体 data
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -50,7 +50,7 @@ spec:
   # storageClassName: your-storage-class
 
 ---
-# PersistentVolumeClaim for LangBot plugins
+# PersistentVolumeClaim for 公安监管智能体 plugins
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -116,14 +116,14 @@ data:
   LANGBOT_BLOCKING_EXECUTOR_MAX_WORKERS: "8"
   LANGBOT_BLOCKING_EXECUTOR_MAX_PENDING: "128"
   LANGBOT_BLOCKING_EXECUTOR_MAX_INFLIGHT_PER_SCOPE: "4"
-  # Box sandbox runtime endpoint. LangBot connects to the Box runtime over
+  # Box sandbox runtime endpoint. 公安监管智能体 connects to the Box runtime over
   # WebSocket. The hostname MUST match the langbot-box Service name. Note the
   # in-container default ("langbot_box") uses an underscore, which is an
   # invalid Kubernetes DNS name — so the endpoint is always set explicitly here.
   BOX__RUNTIME__ENDPOINT: "ws://langbot-box:5410"
 
 ---
-# Deployment for LangBot Plugin Runtime
+# Deployment for 公安监管智能体 Plugin Runtime
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -219,7 +219,7 @@ spec:
       restartPolicy: Always
 
 ---
-# Service for LangBot Plugin Runtime
+# Service for 公安监管智能体 Plugin Runtime
 apiVersion: v1
 kind: Service
 metadata:
@@ -238,9 +238,9 @@ spec:
     name: runtime
 
 ---
-# Deployment for LangBot Box (sandbox) runtime
+# Deployment for 公安监管智能体 Box (sandbox) runtime
 #
-# The Box runtime backs LangBot's sandbox tools (exec / read / write / edit /
+# The Box runtime backs 公安监管智能体's sandbox tools (exec / read / write / edit /
 # glob / grep), Skill script execution, and stdio-mode MCP servers. Skill
 # activation, resources, and management remain Core-owned without Box. Box is
 # OPTIONAL: if you do not deploy it, set `BOX__ENABLED=false` on
@@ -255,7 +255,7 @@ spec:
 #   must be the SAME absolute path inside the box container, inside every
 #   sandbox container it spawns, AND on the node. That is why this manifest uses
 #   a hostPath at a fixed absolute path (/app/data/box) on the langbot-box pod.
-#   LangBot Core does NOT mount this hostPath and communicates with Box
+#   公安监管智能体 Core does NOT mount this hostPath and communicates with Box
 #   exclusively over authenticated network RPC. A normal PVC will NOT work for
 #   the box container's own data_dir, because the node's dockerd cannot see
 #   paths that exist only inside the pod's mount namespace.
@@ -372,7 +372,7 @@ spec:
       restartPolicy: Always
 
 ---
-# Service for LangBot Box runtime
+# Service for 公安监管智能体 Box runtime
 apiVersion: v1
 kind: Service
 metadata:
@@ -391,7 +391,7 @@ spec:
     name: box-rpc
 
 ---
-# Deployment for LangBot
+# Deployment for 公安监管智能体
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -401,8 +401,8 @@ metadata:
     app: langbot
 spec:
   replicas: 1
-  # Plugin Runtime has a single active LangBot control owner. Recreate avoids
-  # two LangBot pods fighting over that connection during a rolling update.
+  # Plugin Runtime has a single active 公安监管智能体 control owner. Recreate avoids
+  # two 公安监管智能体 pods fighting over that connection during a rolling update.
   strategy:
     type: Recreate
   selector:
@@ -461,7 +461,7 @@ spec:
             configMapKeyRef:
               name: langbot-config
               key: SYSTEM__BLOCKING_EXECUTOR__MAX_INFLIGHT_PER_SCOPE
-        # Box (sandbox) runtime endpoint. Connects LangBot to the langbot-box
+        # Box (sandbox) runtime endpoint. Connects 公安监管智能体 to the langbot-box
         # Service over WebSocket. Remove this (and the langbot-box Deployment)
         # and set BOX__ENABLED=false if you do not want the sandbox.
         - name: BOX__RUNTIME__ENDPOINT
@@ -527,7 +527,7 @@ spec:
       restartPolicy: Always
 
 ---
-# Service for LangBot (ClusterIP for internal access)
+# Service for 公安监管智能体 (ClusterIP for internal access)
 apiVersion: v1
 kind: Service
 metadata:
@@ -591,7 +591,7 @@ spec:
 
 ---
 # Ingress for external access (Optional - requires Ingress Controller)
-# Uncomment and modify the following section if you want to expose LangBot via Ingress
+# Uncomment and modify the following section if you want to expose 公安监管智能体 via Ingress
 # apiVersion: networking.k8s.io/v1
 # kind: Ingress
 # metadata:
@@ -621,8 +621,8 @@ spec:
 #   #   secretName: langbot-tls
 
 ---
-# Service for LangBot with LoadBalancer (Alternative to Ingress)
-# Uncomment the following if you want to expose LangBot directly via LoadBalancer
+# Service for 公安监管智能体 with LoadBalancer (Alternative to Ingress)
+# Uncomment the following if you want to expose 公安监管智能体 directly via LoadBalancer
 # This is useful in cloud environments (AWS, GCP, Azure, etc.)
 # apiVersion: v1
 # kind: Service
@@ -647,8 +647,8 @@ spec:
 #   # Add more webhook ports as needed
 
 ---
-# Service for LangBot with NodePort (Alternative for exposing service)
-# Uncomment if you want to expose LangBot via NodePort
+# Service for 公安监管智能体 with NodePort (Alternative for exposing service)
+# Uncomment if you want to expose 公安监管智能体 via NodePort
 # This is useful for testing or when LoadBalancer is not available
 # apiVersion: v1
 # kind: Service

@@ -213,7 +213,7 @@ def test_platform_action_tools_add_run_scoped_safety_guidance() -> None:
 
     assert message is not None
     assert "event_reply" in message.content
-    assert "targets frozen by LangBot" in message.content
+    assert "targets frozen by 公安监管智能体" in message.content
     assert "never claim an action succeeded" in message.content
 
 
@@ -255,7 +255,7 @@ async def test_assembler_includes_delivery_guidance_in_model_system_prompt(autom
         resources=AgentResources(models=api.get_allowed_models(), tools=tools),
         input_text="hello",
     )
-    # Workspace tools come from the operations LangBot selected for this run.
+    # Workspace tools come from the operations 公安监管智能体 selected for this run.
     ctx.resources = SimpleNamespace(
         **{name: getattr(ctx.resources, name) for name in ("models", "tools", "knowledge_bases", "skills")},
         workspace_operations=[{"id": "bot.list"}] if workspace_mode else [],

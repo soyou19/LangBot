@@ -104,7 +104,7 @@ class VerifiedCloudDeployment:
     def validate(self, expected_instance_uuid: str, *, now: int | None = None) -> None:
         current_time = int(time.time()) if now is None else now
         if not self.instance_uuid or self.instance_uuid != expected_instance_uuid:
-            raise CloudBootstrapError('Verified Cloud Manifest targets another LangBot instance')
+            raise CloudBootstrapError('Verified Cloud Manifest targets another 公安监管智能体 instance')
         if not self.manifest_jti or not self.verification_key_id:
             raise CloudBootstrapError('Verified Cloud Manifest receipt is incomplete')
         if isinstance(self.manifest_generation, bool) or self.manifest_generation <= 0:
@@ -247,7 +247,7 @@ class DeploymentAdmissionGuard:
         with self._lock:
             current = self._deployment
             if not isinstance(current, VerifiedCloudDeployment):
-                raise CloudRuntimeUnavailableError('Deployment mode cannot change while LangBot is running')
+                raise CloudRuntimeUnavailableError('Deployment mode cannot change while 公安监管智能体 is running')
             if deployment.manifest_generation < current.manifest_generation:
                 raise CloudRuntimeUnavailableError('Cloud Manifest generation rolled back')
             if deployment.manifest_generation == current.manifest_generation and self._receipt_identity(

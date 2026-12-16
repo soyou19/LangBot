@@ -2,7 +2,7 @@
 
 ## Overview
 
-Run Claude Code CLI as a LangBot Runner.
+Run Claude Code CLI as a 公安监管智能体 Runner.
 
 ## Scheduled tasks
 
@@ -48,7 +48,7 @@ For a Host scheduler event (`schedule.triggered`), the Runner sends the task and
 
 ## Files in local mode
 
-With LangBot tools enabled and the current run authorized to read attachments, Claude receives paths to the original files in the configured workspace. This also works for an attachment-only message.
+With 公安监管智能体 tools enabled and the current run authorized to read attachments, Claude receives paths to the original files in the configured workspace. This also works for an attachment-only message.
 
 When a run can deliver files, Claude receives a separate output directory and the `deliver_output_file` tool. Ask it to write a file there and select it by filename. Only selected files are returned when the run succeeds. Set `local-output-files-enabled` to false to turn off file return while continuing to receive attachments. These local file features require SDK support and apply to `location=local`.
 
@@ -60,14 +60,14 @@ When a run can deliver files, Claude receives a separate output directory and th
 
 ## Installation and usage
 
-1. Install the plugin from the LangBot plugin marketplace.
+1. Install the plugin from the 公安监管智能体 plugin marketplace.
 2. Select the Runner ID below in the Pipeline Runner selector.
 3. Fill in connection settings from the table and store credentials in secret fields in the admin UI.
 
 ## Security and limitations
 
-- The runner can use only LangBot resources authorized for the current run.
-- By default, Claude Code runs with `--dangerously-skip-permissions` because LangBot does not yet expose an interactive approval flow. Use it only with trusted workspaces and a constrained operating-system account. Set `dangerously-skip-permissions` to false to restore Claude Code's normal permission checks.
+- The runner can use only 公安监管智能体 resources authorized for the current run.
+- By default, Claude Code runs with `--dangerously-skip-permissions` because 公安监管智能体 does not yet expose an interactive approval flow. Use it only with trusted workspaces and a constrained operating-system account. Set `dangerously-skip-permissions` to false to restore Claude Code's normal permission checks.
 - Availability, model abilities, and rate limits depend on the external service.
 - See the localized README files under `readme/` for translated guidance.
 
@@ -80,8 +80,8 @@ When a run can deliver files, Claude receives a separate output directory and th
 ## Structured interactions
 
 The runner exposes a real MCP tool named `ask_user_question` through the
-run-scoped LangBot MCP bridge. Its standard Claude `tool_use` event is converted
-to a single LangBot `request_interaction` call. The call waits for the user's
+run-scoped 公安监管智能体 MCP bridge. Its standard Claude `tool_use` event is converted
+to a single 公安监管智能体 `request_interaction` call. The call waits for the user's
 card submission and returns all form values to the MCP tool in the same AgentRun.
 The CLI process remains active while the interaction is pending.
 

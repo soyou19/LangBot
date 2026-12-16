@@ -44,7 +44,7 @@
 
 ## 安装步骤
 
-1. 在 LangBot 插件管理页面安装本插件
+1. 在 公安监管智能体 插件管理页面安装本插件
 2. 获取 API Key: [https://api.qhaigc.net/console/token](https://api.qhaigc.net/console/token)
 3. 在插件配置中填入 API Key
 4. 配置 API 地址、模型名称和默认图片尺寸（可选）

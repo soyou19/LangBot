@@ -1,8 +1,8 @@
 /**
- * LangBot Plugin Page SDK
+ * 公安监管智能体 Plugin Page SDK
  *
  * This script provides a bridge between plugin pages (running in iframes)
- * and the LangBot host application.
+ * and the 公安监管智能体 host application.
  *
  * Features:
  * - Automatic dark/light theme synchronization
@@ -128,7 +128,7 @@
     });
   }
 
-  // Listen for messages from the parent LangBot page
+  // Listen for messages from the parent 公安监管智能体 page
   window.addEventListener('message', function (event) {
     if (event.source !== window.parent) return;
     var data = event.data;

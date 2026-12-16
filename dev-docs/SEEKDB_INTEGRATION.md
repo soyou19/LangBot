@@ -1,6 +1,6 @@
 # SeekDB Vector Database Integration
 
-This document describes how to use OceanBase SeekDB as the vector database backend for LangBot's knowledge base feature.
+This document describes how to use OceanBase SeekDB as the vector database backend for 公安监管智能体's knowledge base feature.
 
 ## What is SeekDB?
 
@@ -16,10 +16,10 @@ This document describes how to use OceanBase SeekDB as the vector database backe
 
 ## Installation
 
-SeekDB is an optional LangBot feature. A normal LangBot installation uses
+SeekDB is an optional 公安监管智能体 feature. A normal 公安监管智能体 installation uses
 Chroma by default and does not install `pyseekdb` or its native bindings.
 
-Choose the command that matches how you run LangBot:
+Choose the command that matches how you run 公安监管智能体:
 
 ```bash
 # PyPI / uvx
@@ -73,7 +73,7 @@ metadata for the current platform.
 
 ### Embedded Mode (Recommended for Development)
 
-Embedded mode runs SeekDB directly within the LangBot process, storing data locally. This is the simplest setup and requires no external services.
+Embedded mode runs SeekDB directly within the 公安监管智能体 process, storing data locally. This is the simplest setup and requires no external services.
 
 Edit your `config.yaml`:
 
@@ -136,7 +136,7 @@ vdb:
 
 ## Usage
 
-Once configured, SeekDB will be used automatically for all knowledge base operations in LangBot:
+Once configured, SeekDB will be used automatically for all knowledge base operations in 公安监管智能体:
 
 1. **Creating Knowledge Bases**: Vectors will be stored in SeekDB collections
 2. **Adding Documents**: Document embeddings will be indexed in SeekDB
@@ -203,7 +203,7 @@ CPU architecture, Python version, and macOS deployment target.
 
 **Solution**: Use server mode instead:
 1. Deploy SeekDB on a Linux server or VM
-2. Configure LangBot to use server mode:
+2. Configure 公安监管智能体 to use server mode:
 ```yaml
 vdb:
   use: seekdb
@@ -243,7 +243,7 @@ For large datasets:
 - SeekDB GitHub: https://github.com/oceanbase/seekdb
 - pyseekdb SDK: https://github.com/oceanbase/pyseekdb
 - OceanBase Documentation: https://oceanbase.ai
-- LangBot Documentation: https://langbot.app/docs
+- 公安监管智能体 Documentation: https://langbot.app/docs
 
 ## License
 

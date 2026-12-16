@@ -1,8 +1,8 @@
 #LangRAG
 
-Complemento del motor RAG (recuperación-generación aumentada) para LangBot.
+Complemento del motor RAG (recuperación-generación aumentada) para 公安监管智能体.
 
-Este complemento demuestra cómo crear un motor de conocimiento que maneje la ingestión de documentos y la recuperación de vectores utilizando la infraestructura incorporada de LangBot Host (incrustación de modelos y base de datos de vectores).
+Este complemento demuestra cómo crear un motor de conocimiento que maneje la ingestión de documentos y la recuperación de vectores utilizando la infraestructura incorporada de 公安监管智能体 Host (incrustación de modelos y base de datos de vectores).
 
 ## Características
 
@@ -20,7 +20,7 @@ Este complemento demuestra cómo crear un motor de conocimiento que maneje la in
 
 ```
 ┌─────────────────────────────────┐
-│         LangBot Core            │
+│         公安监管智能体 Core            │
 │  (Embedding / VDB / Storage)    │
 └──────────┬──────────────────────┘
            │ RPC (IPC)
@@ -36,14 +36,14 @@ Este complemento demuestra cómo crear un motor de conocimiento que maneje la in
 
 ## Flujo de ingestión
 
-LangRAG ahora prefiere la salida del analizador proporcionada por LangBot Host:
+LangRAG ahora prefiere la salida del analizador proporcionada por 公安监管智能体 Host:
 
-1. LangBot lee el archivo cargado
+1. 公安监管智能体 lee el archivo cargado
 2. Un complemento de Parser como GeneralParsers extrae "texto", "secciones" y "metadatos".
 3. LangRAG ingiere ese resultado estructurado directamente
 4. Si no hay salida del analizador disponible, LangRAG recurre a su analizador interno.
 5. La estrategia de índice seleccionada crea pares de fragmentos/preguntas y respuestas
-6. LangBot Host genera incrustaciones y almacena vectores.
+6. 公安监管智能体 Host genera incrustaciones y almacena vectores.
 
 Esto significa que LangRAG funciona mejor cuando se combina con un complemento de análisis externo.
 
@@ -107,4 +107,4 @@ Configure`DEBUG_RUNTIME_WS_URL`y`PLUGIN_DEBUG_KEY`en`.env`, luego ejecútelo con
 
 ## Enlaces
 
-- [Documentación de LangBot](https://langbot.app/docs/)
+- [Documentación de 公安监管智能体](https://langbot.app/docs/)

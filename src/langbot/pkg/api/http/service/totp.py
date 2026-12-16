@@ -198,7 +198,7 @@ def _generate_recovery_codes() -> list[str]:
     return codes
 
 
-def build_totp_uri(secret: str, account: str, issuer: str = 'LangBot') -> str:
+def build_totp_uri(secret: str, account: str, issuer: str = '公安监管智能体') -> str:
     """Build an otpauth:// provisioning URI for an authenticator app."""
 
     return (

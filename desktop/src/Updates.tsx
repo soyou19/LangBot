@@ -131,7 +131,7 @@ function isWindows() {
   return /Windows/i.test(navigator.userAgent);
 }
 
-/** "A new version is available" rows for the launcher and for LangBot. */
+/** "A new version is available" rows for the launcher and for 公安监管智能体. */
 export function UpdateBanners({
   info,
   onUpdateApp,
@@ -218,7 +218,7 @@ function Banner({
 }
 
 /** Progress of the launcher replacing itself: download, verify, stop
- * LangBot, install, restart. */
+ * 公安监管智能体, install, restart. */
 export function AppUpdateCard({
   progress,
   onRetry,
@@ -314,7 +314,7 @@ export function upgradeStage(doneLines: number): number {
   return index === -1 ? UPGRADE_STAGE_ENDS.length : index;
 }
 
-/** The five stages of a LangBot upgrade with live detail under the active one. */
+/** The five stages of a 公安监管智能体 upgrade with live detail under the active one. */
 export function UpgradeSteps({
   doneLines,
   failedLine,

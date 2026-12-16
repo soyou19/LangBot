@@ -294,7 +294,7 @@ def test_build_button_interaction_update_card_marks_clicked_button():
         },
         task_id='task-1',
         action_id='reject',
-        source={'desc': 'LangBot'},
+        source={'desc': '公安监管智能体'},
     )
 
     assert card['main_title'] == {'title': 'Manual Review'}
@@ -306,7 +306,7 @@ def test_build_button_interaction_update_card_marks_clicked_button():
         'key': 'reject',
         'replace_text': '✅ Reject',
     }
-    assert card['source'] == {'desc': 'LangBot'}
+    assert card['source'] == {'desc': '公安监管智能体'}
 
 
 def test_build_button_interaction_payload_uses_preselected_button_styles_before_click():
@@ -343,12 +343,12 @@ def test_build_payload_uses_multiple_interaction_for_pending_select_field():
             'actions': [{'id': 'yes', 'title': 'Yes'}],
         },
         task_id='task-1',
-        source={'desc': 'LangBot'},
+        source={'desc': '公安监管智能体'},
     )
 
     card = payload['template_card']
     assert card['card_type'] == 'multiple_interaction'
-    assert card['source'] == {'desc': 'LangBot'}
+    assert card['source'] == {'desc': '公安监管智能体'}
     assert card['select_list'] == [
         {
             'question_key': 'choice',

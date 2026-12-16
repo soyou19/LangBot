@@ -1,6 +1,6 @@
 ---
 title: "Bots"
-description: "Connect LangBot to messaging platforms: Discord, Telegram, Slack, WeChat, QQ, Lark, DingTalk, LINE and more."
+description: "Connect 公安监管智能体 to messaging platforms: Discord, Telegram, Slack, WeChat, QQ, Lark, DingTalk, LINE and more."
 ---
 
 Bots receive message events from messaging platforms and hand them to a Chat, an Agent, a [workflow](/en/usage/workflows) or a plugin processor according to the bot's event routing.
@@ -45,7 +45,7 @@ A fixed-height template does not paginate automatically. Pages do not run JavaSc
 
 ### Rendering service
 
-Under Workspace settings → Services, choose a custom renderer, the LangBot Models gateway (Space), or Off. Without a selection, self-hosted Core tries the instance renderer first (`RENDER__URL` or `render.url`), then the linked gateway if the instance cannot be reached. Cloud uses the gateway, not the instance URL.
+Under Workspace settings → Services, choose a custom renderer, the 公安监管智能体 Models gateway (Space), or Off. Without a selection, self-hosted Core tries the instance renderer first (`RENDER__URL` or `render.url`), then the linked gateway if the instance cannot be reached. Cloud uses the gateway, not the instance URL.
 
 For a self-hosted renderer run `docker compose --profile all up -d` and configure its base URL, not `/v1/render`. A custom connection test uses `/healthz`. The gateway uses the Models API key and `space.models_gateway_api_url` plus `/tools/render`; a successful image (including a connection test) costs 0.01 credits. A 402 means insufficient credits; Core does not retry another paid service.
 
@@ -79,5 +79,5 @@ Raw HTML is not split: at scale 1 a size rejection gives the `convert` step the 
 | QQ Official Bot | ✅ | Connects to the QQ Open Platform bot API | [Tutorial](/en/usage/platforms/qq/official_webhook) |
 
 <Tip>
-**Don't want to deal with public IPs and domain setup?** Platforms like Slack, LINE, WeCom, and Lark require webhook callback URLs, meaning you need a public server, domain, and HTTPS certificate. [LangBot Cloud](https://space.langbot.app/cloud) comes with built-in domain resolution and HTTPS — sign up and start using it right away, no network configuration needed.
+**Don't want to deal with public IPs and domain setup?** Platforms like Slack, LINE, WeCom, and Lark require webhook callback URLs, meaning you need a public server, domain, and HTTPS certificate. [公安监管智能体 Cloud](https://space.langbot.app/cloud) comes with built-in domain resolution and HTTPS — sign up and start using it right away, no network configuration needed.
 </Tip>

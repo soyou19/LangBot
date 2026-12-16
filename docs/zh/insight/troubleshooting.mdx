@@ -1,6 +1,6 @@
 ---
 title: "故障排查"
-description: "收集 LangBot 本地部署和使用过程中的常见故障、症状、原因与解决办法；当前包含 Docker 部署问题。"
+description: "收集 公安监管智能体 本地部署和使用过程中的常见故障、症状、原因与解决办法；当前包含 Docker 部署问题。"
 ---
 
 本文用于集中记录常见故障的排查路径。当前先覆盖 Docker 部署时容易遇到的问题，后续可以继续补充模型、机器人适配器、MCP、Skill 等章节。
@@ -61,7 +61,7 @@ Get-NetTCPConnection -LocalPort 5300,5401 | Select-Object LocalPort,OwningProces
 Get-Process -Id <PID>
 ```
 
-如果确认是旧的 LangBot、插件运行时或测试进程，可以停止该进程后重新启动：
+如果确认是旧的 公安监管智能体、插件运行时或测试进程，可以停止该进程后重新启动：
 
 ```bash
 docker compose --profile default up -d
@@ -169,7 +169,7 @@ box:
     profile: network_extended
 ```
 
-然后停止 LangBot 和 Box，删除旧共享沙箱，让新配置生效。
+然后停止 公安监管智能体 和 Box，删除旧共享沙箱，让新配置生效。
 
 Linux/macOS：
 
@@ -206,7 +206,7 @@ docker compose --profile default up -d --force-recreate
 
 #### 处理方式
 
-优先在 LangBot Space 中选择无需密钥或已正确配置密钥的 MCP。对于需要密钥的 MCP，请在安装配置中补齐环境变量、请求头或 URL 参数。
+优先在 公安监管智能体 Space 中选择无需密钥或已正确配置密钥的 MCP。对于需要密钥的 MCP，请在安装配置中补齐环境变量、请求头或 URL 参数。
 
 查看运行时日志：
 
@@ -227,7 +227,7 @@ docker logs langbot_box --tail 200
 
 #### 处理方式
 
-保持三个 LangBot 服务的镜像标签一致，然后重新拉取并重建：
+保持三个 公安监管智能体 服务的镜像标签一致，然后重新拉取并重建：
 
 ```bash
 docker pull rockchin/langbot:latest

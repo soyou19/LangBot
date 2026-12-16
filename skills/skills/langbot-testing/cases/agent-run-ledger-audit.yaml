@@ -17,7 +17,7 @@ automation: scripts/e2e/agent-run-ledger-audit.mjs
 steps:
   - "Set LANGBOT_AGENT_RUN_ID to audit a specific run, or leave it unset to audit the latest persisted Runner run."
   - "For an external runner's own CLI tools, set LANGBOT_AGENT_TOOL_AUTHORIZATION_MODE=runner-native; keep the default strict mode for Host tool calls."
-  - "Read the active LangBot database configuration and inspect the selected run and its ordered events."
+  - "Read the active 公安监管智能体 database configuration and inspect the selected run and its ordered events."
   - "Verify completed terminal state, run.completed, paired tool.call.started/completed events, stable tool names, and monotonic ordering."
   - "Compare called tools with the authorization snapshot and validate each advertised tool has owner/source, description, and parameter schema."
   - "Reject malformed persisted event JSON, unrecovered invalid tool arguments, timeout, forbidden, permission-denied, or unauthorized signals."

@@ -91,7 +91,7 @@ async function runProbe(url, accessToken) {
     "onebot-runtime-probe.py",
   );
   if (!(await pathExists(python))) {
-    throw new Error(`LangBot virtualenv Python is missing: ${python}`);
+    throw new Error(`公安监管智能体 virtualenv Python is missing: ${python}`);
   }
   return await new Promise((resolve, reject) => {
     const child = spawn(python, [script, "--url", url], {

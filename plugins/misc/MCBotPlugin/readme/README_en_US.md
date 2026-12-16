@@ -1,8 +1,8 @@
 # MCBotPlugin
 
-A LangBot plugin for Minecraft server chat groups: bind a Minecraft server to your group, query live server status and online players, and track per-player playtime.
+A 公安监管智能体 plugin for Minecraft server chat groups: bind a Minecraft server to your group, query live server status and online players, and track per-player playtime.
 
-> This is the migration of the legacy [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin) (built for QChatGPT) to the new LangBot plugin SDK. MongoDB storage is replaced by the built-in plugin key-value storage (no external database required), the synchronous `mctools` ping is replaced by async `mcstatus`, and the thread-based playtime routine is replaced by an asyncio background task.
+> This is the migration of the legacy [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin) (built for QChatGPT) to the new 公安监管智能体 plugin SDK. MongoDB storage is replaced by the built-in plugin key-value storage (no external database required), the synchronous `mctools` ping is replaced by async `mcstatus`, and the thread-based playtime routine is replaced by an asyncio background task.
 
 ## Features
 
@@ -20,7 +20,7 @@ A LangBot plugin for Minecraft server chat groups: bind a Minecraft server to yo
 | `!mcbot status` | Show server status and online players | Everyone |
 | `!mcbot time [minutes]` | Show playtime stats (default 1440 min = 24h) | Everyone |
 
-> Admins are determined by LangBot's `admins` config (`{launcher_type}_{launcher_id}`).
+> Admins are determined by 公安监管智能体's `admins` config (`{launcher_type}_{launcher_id}`).
 
 ## Config
 
@@ -35,4 +35,4 @@ A LangBot plugin for Minecraft server chat groups: bind a Minecraft server to yo
 
 ## Storage
 
-Bindings and online records are kept in LangBot's built-in plugin KV storage; no MongoDB needed. Online records are retained for 14 days.
+Bindings and online records are kept in 公安监管智能体's built-in plugin KV storage; no MongoDB needed. Online records are retained for 14 days.

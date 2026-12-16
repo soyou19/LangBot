@@ -1,9 +1,9 @@
 ---
 title: "沙箱配置"
-description: "配置 LangBot Box Runtime，选择 Docker、nsjail、E2B、OpenSandbox，或显式启用不具备隔离能力的 Host 后端。"
+description: "配置 公安监管智能体 Box Runtime，选择 Docker、nsjail、E2B、OpenSandbox，或显式启用不具备隔离能力的 Host 后端。"
 ---
 
-Box 由 LangBot 主进程配置，Box Runtime 负责实际执行。常规部署只需要选择后端、设置工作目录和安全预设。Docker、nsjail、E2B 和 OpenSandbox 提供沙箱环境；Host 后端则直接在 Box Runtime 所在机器上执行命令。
+Box 由 公安监管智能体 主进程配置，Box Runtime 负责实际执行。常规部署只需要选择后端、设置工作目录和安全预设。Docker、nsjail、E2B 和 OpenSandbox 提供沙箱环境；Host 后端则直接在 Box Runtime 所在机器上执行命令。
 
 <Note>
 本页所有 `box.*` 配置都写在 `data/config.yaml` 中。配置文件的位置和加载机制详见[系统环境设置](../../deploy/settings)。
@@ -35,8 +35,8 @@ Skill 管理、激活和只读资源由 Core 提供，不要求 Box；执行脚�
 
 打开**设置 → 执行环境**。点击**重新检测**只会刷新检测结果，不会启用 Box 或保存配置。
 
-- **Box 未启用**。自部署实例的管理员可将 `data/config.yaml` 中的 `box.enabled` 设为 `true`，然后重启 LangBot。
-- **未检测到执行环境**。Box 已启用，请确认 Box 运行时已启动并连接到 LangBot，再重新检测。
+- **Box 未启用**。自部署实例的管理员可将 `data/config.yaml` 中的 `box.enabled` 设为 `true`，然后重启 公安监管智能体。
+- **未检测到执行环境**。Box 已启用，请确认 Box 运行时已启动并连接到 公安监管智能体，再重新检测。
 - **已列出环境但均不可用**。请查看各张卡片上的原因，例如缺少 E2B API 密钥或平台策略限制。
 - **环境检测失败**。请重试。请求失败时无法判断 Box 是否已启用。
 
@@ -109,18 +109,18 @@ box:
 WebUI、Agent 工具和调用方式不变：仍然使用相同的会话作用域、`exec/read/write/edit/glob/grep`、Skills 和 stdio MCP。区别只在执行层：
 
 - `/workspace`、`workdir` 和 Skill 挂载路径会转换为 Box Runtime 主机上的实际路径。
-- 子进程只继承最小的 PATH、语言和终端环境，再叠加请求中显式传入的变量；LangBot / Box 控制密钥不会自动进入子进程环境。这能减少意外泄露，但不构成文件系统隔离。
+- 子进程只继承最小的 PATH、语言和终端环境，再叠加请求中显式传入的变量；公安监管智能体 / Box 控制密钥不会自动进入子进程环境。这能减少意外泄露，但不构成文件系统隔离。
 - `exec` 和托管进程在独立进程组中启动；超时、取消、停止、删除会话和 Runtime 关闭都会终止对应进程树。
 - 空闲回收、托管进程保活和 `persistent` 规则与其他后端一致。
 - 状态接口会返回 `unsafe_direct_execution: true`，便于运维侧识别当前没有沙箱隔离。
 
 <Note>
-Host 指的是 **Box Runtime 所在的环境**。LangBot 直接启动本地 stdio Box Runtime 时，它是当前机器；如果 Box Runtime 本身运行在容器里，命令会直接运行在那个容器中，而不是自动穿透到物理宿主机。
+Host 指的是 **Box Runtime 所在的环境**。公安监管智能体 直接启动本地 stdio Box Runtime 时，它是当前机器；如果 Box Runtime 本身运行在容器里，命令会直接运行在那个容器中，而不是自动穿透到物理宿主机。
 </Note>
 
 Host MVP 支持带 `sh` 的 POSIX 系统（Linux / macOS）。Windows 请先使用 WSL；原生 Windows 进程后端尚未支持。
 
-外部 WebSocket Box Runtime 使用 Host 时，必须在 LangBot 与 Box Runtime 两侧设置相同的强随机 `LANGBOT_BOX_CONTROL_TOKEN`。本地自动管理的 stdio Box Runtime 在默认回环监听下不需要额外配置该令牌；若显式指定非回环 `--host`，仍必须配置 `LANGBOT_BOX_CONTROL_TOKEN`。启用了托管沙箱 admission 的 Cloud 环境仍会按隔离能力和指定后端进行校验，Host 不会绕过这些检查。
+外部 WebSocket Box Runtime 使用 Host 时，必须在 公安监管智能体 与 Box Runtime 两侧设置相同的强随机 `LANGBOT_BOX_CONTROL_TOKEN`。本地自动管理的 stdio Box Runtime 在默认回环监听下不需要额外配置该令牌；若显式指定非回环 `--host`，仍必须配置 `LANGBOT_BOX_CONTROL_TOKEN`。启用了托管沙箱 admission 的 Cloud 环境仍会按隔离能力和指定后端进行校验，Host 不会绕过这些检查。
 
 ## Box 沙箱内存配置
 
@@ -235,7 +235,7 @@ Box 日志中的 `box_provider` 记录各阶段耗时和结果。设置 `LANGBOT
 
 E2B 不需要本机 Docker 或 Nsjail，每次执行都走远程沙箱。
 
-在 LangBot Cloud 的工作区设置中打开「执行环境」，选择 E2B。平台提供托管沙箱时，可在两种来源之间切换，保存后重新获取全局 Box 即可使用新配置。
+在 公安监管智能体 Cloud 的工作区设置中打开「执行环境」，选择 E2B。平台提供托管沙箱时，可在两种来源之间切换，保存后重新获取全局 Box 即可使用新配置。
 
 - **平台沙箱**使用平台凭据，禁止访问外网。「测试连接」只检查连通性，不会启动沙箱或扣费。切换到平台沙箱会保留工作区已保存的自有凭据。
 - **自有 E2B（BYO）**需要 API Key 和公网 HTTPS 地址。API 地址默认为 `https://api.e2b.app`，沙箱代理地址默认为 `https://sandbox.e2b.app`。可改用 CubeSandbox 等兼容服务。更换地址时需重新填写密钥。「测试连接」会创建临时沙箱并执行命令，服务商可能收费。网络权限沿用 `box.local.profile`，`default` 允许联网。
@@ -266,7 +266,7 @@ Core 与 Box 之间仅通过认证后的网络 RPC 传输文件（输入附件�
 
 ## Docker Compose 部署
 
-Docker Compose 部署时，沙箱配置写在 `langbot` 服务上。LangBot 启动后会通过 INIT RPC 把配置下发给 `langbot_box`。`langbot` 自身不再需要挂载 Box 卷；`langbot_box` 仅挂载自己的 `LANGBOT_BOX_DATA_DIR` 和 `docker.sock`。
+Docker Compose 部署时，沙箱配置写在 `langbot` 服务上。公安监管智能体 启动后会通过 INIT RPC 把配置下发给 `langbot_box`。`langbot` 自身不再需要挂载 Box 卷；`langbot_box` 仅挂载自己的 `LANGBOT_BOX_DATA_DIR` 和 `docker.sock`。
 
 ```yaml
 services:
@@ -298,7 +298,7 @@ services:
 `langbot_box` 需要访问 Docker daemon。只在受信任环境中挂载 `docker.sock`；并保持 `LANGBOT_BOX_DATA_DIR` 所在路径在主机和 `langbot_box` 容器内一致。
 </Warning>
 
-如需 LangBot 连接外部 Box Runtime（例如远程主机），用 `box.runtime.endpoint` 指定 URL：
+如需 公安监管智能体 连接外部 Box Runtime（例如远程主机），用 `box.runtime.endpoint` 指定 URL：
 
 ```yaml
 box:
@@ -323,5 +323,5 @@ box:
 | `BOX__E2B__TEMPLATE` | `box.e2b.template` |
 
 <Note>
-不要在 `langbot_box` 服务上设置 `BOX__*` 变量；这些变量不会被 Box Runtime 直接读取——它的配置由 LangBot 通过 INIT RPC 下发。`langbot_box` 自身只使用 `LANGBOT_BOX_DATA_DIR`、`LANGBOT_BOX_INSTANCE_ID` 和 `LANGBOT_BOX_CONTROL_TOKEN`。
+不要在 `langbot_box` 服务上设置 `BOX__*` 变量；这些变量不会被 Box Runtime 直接读取——它的配置由 公安监管智能体 通过 INIT RPC 下发。`langbot_box` 自身只使用 `LANGBOT_BOX_DATA_DIR`、`LANGBOT_BOX_INSTANCE_ID` 和 `LANGBOT_BOX_CONTROL_TOKEN`。
 </Note>

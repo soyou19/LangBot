@@ -48,4 +48,4 @@ plugin treats its own object as a process-wide singleton.
   (binding-less) placement keeps using the legacy keys unchanged.
 - Tests use the installed SDK and a synthetic Host KV that mirrors the real row
   key; they exercise the real `_auto_summarize` binding re-entry with a stubbed
-  summary. They are not a live LLM or LangBot database test.
+  summary. They are not a live LLM or 公安监管智能体 database test.

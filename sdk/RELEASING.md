@@ -1,6 +1,6 @@
 # Releasing the plugin SDK (`langbot-plugin`)
 
-The SDK shares the LangBot repository with Core and the official plugins, but it
+The SDK shares the 公安监管智能体 repository with Core and the official plugins, but it
 has its own version (`sdk/pyproject.toml` and `src/langbot_plugin/version.py`),
 its own CI (`.github/workflows/sdk-*.yml`) and its own PyPI package.
 
@@ -12,7 +12,7 @@ its own CI (`.github/workflows/sdk-*.yml`) and its own PyPI package.
   version is already on PyPI it uploads nothing.
 - **Never create a GitHub Release for the SDK.** Every `release: published`
   event in this repository belongs to Core: Docker `latest`, Core PyPI, release
-  assets, fnOS, Discord and changelog sync listen to it, and LangBot Space's
+  assets, fnOS, Discord and changelog sync listen to it, and 公安监管智能体 Space's
   update check reads this repository's release list. Core release workflows only
   accept `v*` tags, but a SDK release in the list would still hide Core updates
   from deployed instances. Write SDK release notes in the PR that bumps the version.

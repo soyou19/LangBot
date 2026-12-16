@@ -1,21 +1,21 @@
 ---
 title: "把 Dify 接入网页聊天挂件"
-description: "使用 LangBot 把 Dify 应用接入网页聊天挂件：Dify 配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 把 Dify 应用接入网页聊天挂件：Dify 配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把你的 Dify 应用接到网页聊天挂件机器人上。LangBot 接收网页聊天挂件消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把你的 Dify 应用接到网页聊天挂件机器人上。公安监管智能体 接收网页聊天挂件消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。LangBot 通过 Service API 调用你发布的应用，提示词、工具和知识库都留在 Dify 里维护。
+Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。公安监管智能体 通过 Service API 调用你发布的应用，提示词、工具和知识库都留在 Dify 里维护。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- LangBot 能通过网络访问到的 Dify 账号或实例。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 公安监管智能体 能通过网络访问到的 Dify 账号或实例。
 - 除嵌入式聊天必需的 Cloudflare Turnstile Site Key 和 Secret Key 外，不需要第三方凭据。
 
 ## 网络要求
 
-访客的浏览器会直接连接 LangBot，因此 LangBot 需要可公网访问的 HTTPS 地址；LangBot Cloud 自带。
+访客的浏览器会直接连接 公安监管智能体，因此 公安监管智能体 需要可公网访问的 HTTPS 地址；公安监管智能体 Cloud 自带。
 
 ## 1. 准备 Dify
 
@@ -25,7 +25,7 @@ Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。LangBot 通过 S
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [LangBot Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [公安监管智能体 Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -36,7 +36,7 @@ Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。LangBot 通过 S
 ## 3. 创建网页聊天挂件机器人
 
 1. 新建机器人，选择 **网页机器人** 适配器并绑定聊天。
-2. 把嵌入代码放进你的网站，并把其中的 `localhost:5300` 换成 LangBot 的公网地址。
+2. 把嵌入代码放进你的网站，并把其中的 `localhost:5300` 换成 公安监管智能体 的公网地址。
 
 ## 4. 绑定并测试
 
@@ -46,16 +46,16 @@ Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。LangBot 通过 S
 
 ## 常见问题排查
 
-- 自部署的 Dify 与 LangBot 在同一台机器的 Docker 中：让两边加入同一个 Docker 网络，用容器地址（例如 `http://dify-nginx/v1`），不要用 `localhost`。
+- 自部署的 Dify 与 公安监管智能体 在同一台机器的 Docker 中：让两边加入同一个 Docker 网络，用容器地址（例如 `http://dify-nginx/v1`），不要用 `localhost`。
 - Chatflow 应用只会返回 “直接回复” 节点输出的内容。
-- 挂件加载不出来：嵌入代码仍指向 `localhost`，或 LangBot 地址没有使用 HTTPS。
+- 挂件加载不出来：嵌入代码仍指向 `localhost`，或 公安监管智能体 地址没有使用 HTTPS。
 - 在 WebUI 的 **监控** 页面可以看到每条消息、每次聊天运行和错误详情。
 
 ## 常见问题
 
 ### 接入网页聊天挂件需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。访客的浏览器会直接连接 LangBot，因此 LangBot 需要可公网访问的 HTTPS 地址；LangBot Cloud 自带。
+需要，或者直接使用 公安监管智能体 Cloud。访客的浏览器会直接连接 公安监管智能体，因此 公安监管智能体 需要可公网访问的 HTTPS 地址；公安监管智能体 Cloud 自带。
 
 ### 网页聊天挂件机器人支持流式回复吗？
 

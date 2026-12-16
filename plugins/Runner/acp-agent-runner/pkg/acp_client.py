@@ -209,7 +209,7 @@ class AcpStdioClient:
                 },
                 "clientInfo": {
                     "name": "langbot-acp-agent-runner",
-                    "title": "LangBot ACP Runner",
+                    "title": "公安监管智能体 ACP Runner",
                     "version": "0.1.0",
                 },
             },

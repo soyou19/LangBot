@@ -1,6 +1,6 @@
 # ACP Runner
 
-ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 LangBot。它支持在 LangBot 服务器本机、SSH 远端机器或用户侧 daemon 上启动 ACP 进程，并把 LangBot 本次运行授权的工具、知识库和历史能力通过 SDK MCP bridge 暴露给编码 Agent。
+ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 公安监管智能体。它支持在 公安监管智能体 服务器本机、SSH 远端机器或用户侧 daemon 上启动 ACP 进程，并把 公安监管智能体 本次运行授权的工具、知识库和历史能力通过 SDK MCP bridge 暴露给编码 Agent。
 
 ## 定时任务
 
@@ -17,7 +17,7 @@ ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 
 - 支持 ACP session 恢复，并可在会话内复用外部 session。
 - 支持流式文本、工具调用状态和 ACP plan 更新。
 - 根据 ACP runtime 公告的能力转发图片或嵌入文本资源。
-- 通过 SDK MCP bridge 提供授权的 LangBot 工具、知识库和历史。
+- 通过 SDK MCP bridge 提供授权的 公安监管智能体 工具、知识库和历史。
 - 支持运行中的 steering 跟进消息。
 - `!new` 可在任意运行位置重置当前 ACP 绑定；daemon 模式下仅在客户端声明对应 session capability 时额外提供 `!list`、`!sessions`、`!switch` 和 `!delete`；`!stop` 使用 Host 的通用 Runner 取消契约。
 
@@ -33,11 +33,11 @@ ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 
 
 ### SSH
 
-通过 `ssh-target`、`ssh-port` 和可选的 `ssh-identity-file` 在远端启动 ACP 命令。LangBot MCP bridge 使用 SDK 反向隧道能力接入远端进程。
+通过 `ssh-target`、`ssh-port` 和可选的 `ssh-identity-file` 在远端启动 ACP 命令。公安监管智能体 MCP bridge 使用 SDK 反向隧道能力接入远端进程。
 
 ### Daemon
 
-用户侧 daemon 主动连接插件提供的 WebSocket Hub，适合 Agent CLI 和工作区位于开发者电脑、LangBot 运行在服务器的情况。插件级 daemon Hub 配置如下：
+用户侧 daemon 主动连接插件提供的 WebSocket Hub，适合 Agent CLI 和工作区位于开发者电脑、公安监管智能体 运行在服务器的情况。插件级 daemon Hub 配置如下：
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -66,8 +66,8 @@ ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 
 | `streaming` | `boolean` | `true` | 是否输出流式增量 |
 | `env-json` | `text` | `{}` | 传给 ACP 进程的环境变量 JSON |
 | `mcp-servers-json` | `text` | `{}` | 额外 MCP server 配置 |
-| `knowledge-bases` | `knowledge-base-multi-selector` | `[]` | 允许当前 runner 检索的 LangBot 知识库 |
-| `langbot-assets-enabled` | `boolean` | `true` | 是否提供 LangBot 授权资产 |
+| `knowledge-bases` | `knowledge-base-multi-selector` | `[]` | 允许当前 runner 检索的 公安监管智能体 知识库 |
+| `langbot-assets-enabled` | `boolean` | `true` | 是否提供 公安监管智能体 授权资产 |
 | `langbot-assets-mode` | `select` | 自动 | 使用 stdio/代理或网关模式 |
 
 其余 SSH、连接、启动和初始化超时字段用于慢网络或大型 CLI 启动场景，建议先保留默认值，再根据日志调整。
@@ -81,7 +81,7 @@ ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 
 - `langbot-assets-gateway-host`、`langbot-assets-gateway-port`、`langbot-assets-gateway-public-url`、`langbot-assets-token-ttl`：Asset Gateway 地址、端口、公开 URL 和 token TTL。
 - `startup-timeout`、`initialize-timeout`：ACP 进程启动与 initialize 握手超时。
 - `create-session-if-missing`：session 恢复失败时是否自动创建新 session。
-- `append-run-scope-prompt`：默认为 `true`，启用 LangBot 资产时生效。MCP 桥未提供服务端说明，或 ACP Agent 对 MCP 说明的支持尚未确认时，Runner 会在每个 LangBot run 的首条用户消息前添加简短的工具发现和 Box 操作指引。旧版和预发布版 OpenCode 也走这条路径。Claude Code 还会收到一段短提示，要求在前台调用工具、等待结果，并在调用被拒绝时停止并报告。设为 `false` 后，各模式均发送原始用户消息。
+- `append-run-scope-prompt`：默认为 `true`，启用 公安监管智能体 资产时生效。MCP 桥未提供服务端说明，或 ACP Agent 对 MCP 说明的支持尚未确认时，Runner 会在每个 公安监管智能体 run 的首条用户消息前添加简短的工具发现和 Box 操作指引。旧版和预发布版 OpenCode 也走这条路径。Claude Code 还会收到一段短提示，要求在前台调用工具、等待结果，并在调用被拒绝时停止并报告。设为 `false` 后，各模式均发送原始用户消息。
 - `mcp-servers-json`：额外 MCP server JSON 配置。
 
 daemon 的 MCP 桥、SDK Asset Gateway 和支持服务端说明的 SDK 临时桥会在 `initialize.instructions` 中提供工具发现和 Box 操作指引。从 v1.17.10 起，OpenCode 的稳定版本可读取该字段，使用这些连接时会收到原始用户消息。daemon 模式需要同时更新 ACPAgentRunner 插件和宿主机上的 daemon 脚本，才能启用此行为。
@@ -92,7 +92,7 @@ SDK Asset Gateway 的 `tools/list` 会根据 `Authorization` 请求头中的有�
 
 ## 会话恢复
 
-启用 `reuse-session` 后，runner 会保存 ACP session ID，并在后续 LangBot 会话运行中优先调用 ACP session load/resume 能力。若 provider 声称支持恢复但实际恢复失败，runner 会创建新 session，并记录可诊断错误。不同 ACP provider 的恢复质量取决于其自身实现。
+启用 `reuse-session` 后，runner 会保存 ACP session ID，并在后续 公安监管智能体 会话运行中优先调用 ACP session load/resume 能力。若 provider 声称支持恢复但实际恢复失败，runner 会创建新 session，并记录可诊断错误。不同 ACP provider 的恢复质量取决于其自身实现。
 
 ## 会话管理命令
 
@@ -103,12 +103,12 @@ SDK Asset Gateway 的 `tools/list` 会根据 `Authorization` 请求头中的有�
 | `!new` | 清除当前绑定；下一条普通消息创建新 ACP 会话。旧会话保留，可稍后切回 |
 | `!list` / `!sessions` | 列出当前 daemon 工作目录中的 ACP 会话 |
 | `!switch <序号或 session ID>` | 切换到已有 ACP 会话，下一条消息通过 `session/load` 或 `session/resume` 继续 |
-| `!delete [序号\|会话ID]` | 不带参数时删除当前会话，成功后清理 LangBot 绑定和可见上下文；带参数时删除最近一次 `!list` 中的指定会话。成功提示包含标题和 ID。删除非当前会话保留当前绑定并清空列表缓存，再次按序号删除前必须重新 `!list`。 |
+| `!delete [序号\|会话ID]` | 不带参数时删除当前会话，成功后清理 公安监管智能体 绑定和可见上下文；带参数时删除最近一次 `!list` 中的指定会话。成功提示包含标题和 ID。删除非当前会话保留当前绑定并清空列表缓存，再次按序号删除前必须重新 `!list`。 |
 | `!stop` | 停止当前正在运行的任务，但保留 ACP 会话 |
 
-`!delete` 不会物理删除 LangBot 的运行审计记录；它删除 ACP 会话并创建新的 LangBot context generation，因此旧 transcript 不再进入后续上下文。若 ACP 删除失败，当前绑定会保留，避免 LangBot 与 ACP 状态不一致。
+`!delete` 不会物理删除 公安监管智能体 的运行审计记录；它删除 ACP 会话并创建新的 公安监管智能体 context generation，因此旧 transcript 不再进入后续上下文。若 ACP 删除失败，当前绑定会保留，避免 公安监管智能体 与 ACP 状态不一致。
 
-`!stop` 的即时取消需要 LangBot Host 在 session 并发槽之前识别控制命令。较旧的 Host 会把它作为普通命令排队，不能立即停止运行中的任务。
+`!stop` 的即时取消需要 公安监管智能体 Host 在 session 并发槽之前识别控制命令。较旧的 Host 会把它作为普通命令排队，不能立即停止运行中的任务。
 
 群聊中，`!new`、`!switch` 和 `!delete` 仅允许机器人管理员执行；普通成员只能停止自己发起的活动任务，机器人管理员可以停止群内任意活动任务。
 
@@ -123,15 +123,15 @@ runner 会根据 ACP 初始化响应中声明的 prompt capability 决定如何�
 
 使用 `location=local` 时，Runner 按本轮获准的附件引用把普通文档写入 ACP 工作目录，在首条提示中给出实际路径。本地脚本也可以打开超出内嵌提示大小限制的文件。图片和音频沿用原有 ACP 消息格式。
 
-本机文件收发默认开启。要把结果发回原会话，请在提示给出的本轮输出目录生成文件，然后调用 `deliver_output_file` 并传入文件名。Runner 在正常完成后按原会话权限发送选中的文件。回传需要启用 LangBot 资产桥，Core 和 SDK 支持本轮输出，且会话允许回复。请使用可信或独立隔离的 ACP 执行环境。设置 `local-output-files-enabled=false` 可同时关闭本地文档落盘和结果回传；SSH 与 daemon 模式沿用原有的提示输入。
+本机文件收发默认开启。要把结果发回原会话，请在提示给出的本轮输出目录生成文件，然后调用 `deliver_output_file` 并传入文件名。Runner 在正常完成后按原会话权限发送选中的文件。回传需要启用 公安监管智能体 资产桥，Core 和 SDK 支持本轮输出，且会话允许回复。请使用可信或独立隔离的 ACP 执行环境。设置 `local-output-files-enabled=false` 可同时关闭本地文档落盘和结果回传；SSH 与 daemon 模式沿用原有的提示输入。
 
 ## 权限与安全
 
-插件只通过当前运行授权访问 LangBot 工具、知识库、历史和插件存储。远程命令、SSH 目标和工作区路径属于高权限配置，应由管理员控制。不要把长期凭据直接写入命令参数；优先使用受保护的环境变量或 daemon 所在机器的原生认证。
+插件只通过当前运行授权访问 公安监管智能体 工具、知识库、历史和插件存储。远程命令、SSH 目标和工作区路径属于高权限配置，应由管理员控制。不要把长期凭据直接写入命令参数；优先使用受保护的环境变量或 daemon 所在机器的原生认证。
 
 ## Daemon 示例
 
-`location=daemon` 必须启用 Hub 并设置非空共享 token。推荐保持回环监听并经由加密隧道或反向代理接入，例如从开发者电脑转发 LangBot 主机的回环端口：
+`location=daemon` 必须启用 Hub 并设置非空共享 token。推荐保持回环监听并经由加密隧道或反向代理接入，例如从开发者电脑转发 公安监管智能体 主机的回环端口：
 
 ```text
 # 插件配置

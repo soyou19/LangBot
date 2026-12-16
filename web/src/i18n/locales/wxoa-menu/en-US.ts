@@ -2,7 +2,7 @@ export default {
   tab: 'Custom Menu',
   title: 'Official Account Custom Menu',
   description:
-    'Edit the buttons at the bottom of the Official Account chat. After the account is connected to LangBot, WeChat disables menus edited in its web console, so publish them from here.',
+    'Edit the buttons at the bottom of the Official Account chat. After the account is connected to 公安监管智能体, WeChat disables menus edited in its web console, so publish them from here.',
   status: {
     published: 'Published',
     outOfSync: 'Changes not synced',
@@ -116,7 +116,7 @@ export default {
     aiText: 'Message sent to the AI',
     aiTextPlaceholder: 'e.g. Tell me about your products',
     aiTextHint:
-      'LangBot treats this as a message from the user and lets the current chat pipeline or Agent answer it.',
+      '公安监管智能体 treats this as a message from the user and lets the current chat pipeline or Agent answer it.',
     eventKey: 'Event key',
     eventKeyPlaceholder: 'ORDER_QUERY',
     eventKeyHint:
@@ -143,18 +143,18 @@ export default {
     title: 'Replace the current menu with the one from WeChat?',
     confirm: 'Import',
     description:
-      'Reads the menu currently on the Official Account (including one edited in the web console and disabled by WeChat) and saves it to LangBot, replacing the menu here. It reaches WeChat only after you click Save and sync to WeChat.',
+      'Reads the menu currently on the Official Account (including one edited in the web console and disabled by WeChat) and saves it to 公安监管智能体, replacing the menu here. It reaches WeChat only after you click Save and sync to WeChat.',
   },
   deleteConfirm: {
     title: 'Delete the menu on WeChat?',
     description:
-      'The Official Account chat will no longer show a menu. The menu saved in LangBot is kept and can be published again.',
+      'The Official Account chat will no longer show a menu. The menu saved in 公安监管智能体 is kept and can be published again.',
     confirm: 'Delete',
   },
   toasts: {
     saved: 'Menu saved',
     imported:
-      'Imported and saved to LangBot. Review it, then click Save and sync to WeChat.',
+      'Imported and saved to 公安监管智能体. Review it, then click Save and sync to WeChat.',
     importedEmpty: 'The account has no menu right now',
     importWarnings: '{{count}} button(s) need changes',
     deleted: 'The menu on WeChat was deleted',
@@ -163,15 +163,15 @@ export default {
     deleteFailed: 'Delete failed',
     savedBotDisabled:
       'Saved. Enable the bot and save again to sync it to WeChat.',
-    savedNotSynced: 'Saved to LangBot, but it cannot be synced to WeChat yet',
+    savedNotSynced: 'Saved to 公安监管智能体, but it cannot be synced to WeChat yet',
     synced: 'Saved and synced to WeChat',
-    syncFailed: 'Saved to LangBot, but syncing to WeChat failed',
+    syncFailed: 'Saved to 公安监管智能体, but syncing to WeChat failed',
   },
   wechatErrors: {
     credentials:
       'The AppID or AppSecret is wrong. Check the bot configuration.',
     ipWhitelist:
-      'The LangBot server outbound IP is not in the account IP whitelist. Copy the addresses under "IP Whitelist" on the Configuration tab and add them to the API IP whitelist in the WeChat developer platform.',
+      'The 公安监管智能体 server outbound IP is not in the account IP whitelist. Copy the addresses under "IP Whitelist" on the Configuration tab and add them to the API IP whitelist in the WeChat developer platform.',
     unauthorized:
       'This account has no permission for the custom menu API. Unverified subscription accounts usually lack it; service accounts and verified subscription accounts have it.',
     url: 'A URL is invalid. Check the URLs in your buttons.',

@@ -6,9 +6,9 @@ metadata:
   repository: https://github.com/langbot-app/LangBot/tree/master/plugins/KnowledgeEngine/LongTermMemory
   version: 0.2.14
   description:
-    en_US: Long-term memory plugin for LangBot. Dual-layer architecture - L1 
+    en_US: Long-term memory plugin for 公安监管智能体. Dual-layer architecture - L1 
       core profile (system prompt) + L2 episodic memory (RAG via vectorDB).
-    zh_Hans: LangBot 长期记忆插件。双层架构 - L1 核心画像（system prompt）+ L2 情景记忆（向量检索）。
+    zh_Hans: 公安监管智能体 长期记忆插件。双层架构 - L1 核心画像（system prompt）+ L2 情景记忆（向量检索）。
     zh_Hant: 長期記憶插件，為對話提供跨會話的長期記憶能力。
     ja_JP: 長期記憶プラグイン。セッションを超えた長期記憶機能を会話に提供します。
     vi_VN: Plugin bộ nhớ dài hạn, cung cấp khả năng ghi nhớ dài hạn xuyên phiên 

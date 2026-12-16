@@ -1,6 +1,6 @@
 # NapCat
 
-> Connect QQ to LangBot via NapCat (aiocqhttp). Run an AI chatbot in QQ groups and private messages.
+> Connect QQ to 公安监管智能体 via NapCat (aiocqhttp). Run an AI chatbot in QQ groups and private messages.
 
 Connect through the OneBot 11 protocol, you need to select ``OneBot v11`` as the adapter.
 
@@ -14,7 +14,7 @@ Copy the Url to your browser or on Windows 11, press Ctrl and click the Url. Aft
 Click Add Network Configuration, select WebSocket Client, click Enable, then fill in `ws://127.0.0.1:2280/ws` in the Url field and save.
 
 ## NapCat Integration
-Next, open the LangBot configuration page
+Next, open the 公安监管智能体 configuration page
 Click on Bots, then click Add
 Select `OneBot v11` for `Platform/Adapter Selection`
 Note, if you have network connection issues involving multiple docker containers, please refer to Network Configuration Details

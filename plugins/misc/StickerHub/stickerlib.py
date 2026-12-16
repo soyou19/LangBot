@@ -3,7 +3,7 @@
 The storage layer is deliberately dependency-free: every Host call goes
 through a tiny async protocol (``get_plugin_storage`` / ``set_plugin_storage``
 / ``delete_plugin_storage`` / ``get_plugin_storage_keys``) so the whole store can
-be exercised from a stub Host in unit tests without a live LangBot instance.
+be exercised from a stub Host in unit tests without a live 公安监管智能体 instance.
 
 Stickers are content-addressed: the raw bytes live once, under
 ``blob:<sha256>``, and every named sticker is a small metadata row that records
@@ -207,7 +207,7 @@ def filename_for(slug: str, sha256: str, ext: str) -> str:
 
 
 def media_path(filename: str) -> str:
-    """Return the plugin-relative asset path served by LangBot."""
+    """Return the plugin-relative asset path served by 公安监管智能体."""
 
     return f"assets/stickers/{filename}"
 
@@ -221,7 +221,7 @@ def build_media_url(
 ) -> str:
     """Return the stable absolute URL for one served sticker file.
 
-    The LangBot asset route is
+    The 公安监管智能体 asset route is
     ``GET /api/v1/plugins/<author>/<plugin_name>/assets/<path>``. The route
     normalizes the requested path back to ``assets/<path>``, so the URL carries
     ``assets/stickers/<filename>`` and the plugin process resolves it against

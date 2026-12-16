@@ -54,7 +54,7 @@ def ap():
             get_default_model=AsyncMock(return_value=None),
             get_llm_models=AsyncMock(
                 return_value=[
-                    # Listed, but no LangBot account is connected.
+                    # Listed, but no 公安监管智能体 account is connected.
                     {'uuid': 'space', 'abilities': ['func_call'], 'provider': {'requester': builder.LANGBOT_MODELS}},
                     {'uuid': 'm1', 'abilities': ['func_call'], 'provider': {'requester': 'openai'}},
                 ]

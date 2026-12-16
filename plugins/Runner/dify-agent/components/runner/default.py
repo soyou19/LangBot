@@ -52,7 +52,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_LANGBOT_ASSET_TOKEN_INPUT = "langbot_asset_run_token"
 
 # Dify binds every conversation to the end user that created it, while one
-# LangBot conversation can carry several provider users (e.g. runs without a
+# 公安监管智能体 conversation can carry several provider users (e.g. runs without a
 # Host session id, or state written by older versions). Dify conversation
 # ids are therefore kept per provider user.
 LEGACY_CONVERSATION_ID_KEY = "external.conversation_id"
@@ -607,7 +607,7 @@ class DefaultRunner(Runner):
             raise DifyConfigError("user-id-source requires trusted Host identity", code="dify.identity_unavailable")
         shared_group = _shared_group_session(ctx)
         if shared_group:
-            # The whole group shares one LangBot conversation, so it must also
+            # The whole group shares one 公安监管智能体 conversation, so it must also
             # share one Dify conversation; Dify binds conversations to `user`.
             return scoped_identity(self, ctx, shared_group)
         actor = ctx.actor
@@ -636,7 +636,7 @@ class DefaultRunner(Runner):
         if _is_uuid_string(external_conv_id):
             return external_conv_id
 
-        # Host conversation ids are LangBot-local and are not guaranteed to be
+        # Host conversation ids are 公安监管智能体-local and are not guaranteed to be
         # Dify UUIDs. Passing them to Dify makes first-turn Debug Chat fail.
         return ""
 
@@ -1140,7 +1140,7 @@ class DefaultRunner(Runner):
             files = await self._upload_input_files(ctx, client, user)
 
             # Get inputs from params (read-only, do not modify), optionally adding
-            # the run-scoped LangBot asset token expected by Dify MCP tools.
+            # the run-scoped 公安监管智能体 asset token expected by Dify MCP tools.
             asset_registration, inputs = await self._prepare_dify_inputs(ctx, config)
 
             # Get conversation_id from state (not from config!)
@@ -1414,7 +1414,7 @@ class DefaultRunner(Runner):
         - langbot_msg_create_time: adapter params msg_create_time
         """
         # Derive Dify workflow compatibility variables from runner-owned state,
-        # not LangBot's conversation/session ids.
+        # not 公安监管智能体's conversation/session ids.
         session_id, session_created = self._get_or_create_state_id(
             ctx,
             "external.workflow_session_id",

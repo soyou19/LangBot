@@ -37,7 +37,7 @@ def write_manifest(directory, manifest):
 
 
 def fetch(url, limit):
-    request = urllib.request.Request(url, headers={'User-Agent': 'LangBot-regression/1'})
+    request = urllib.request.Request(url, headers={'User-Agent': '公安监管智能体-regression/1'})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             if response.status != 200:

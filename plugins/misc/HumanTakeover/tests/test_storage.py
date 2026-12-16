@@ -1,4 +1,4 @@
-"""Real plugin/SDK API + synthetic Host KV tests (not a live LangBot DB).
+"""Real plugin/SDK API + synthetic Host KV tests (not a live 公安监管智能体 DB).
 Run from HumanTakeover: ../.venv/bin/python -m unittest discover -s tests -v
 """
 

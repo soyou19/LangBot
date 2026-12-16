@@ -1,9 +1,9 @@
 ---
 title: "Sandbox Configuration"
-description: "Configure LangBot Box Runtime with Docker, nsjail, E2B, OpenSandbox, or the explicitly enabled non-isolated Host backend."
+description: "Configure 公安监管智能体 Box Runtime with Docker, nsjail, E2B, OpenSandbox, or the explicitly enabled non-isolated Host backend."
 ---
 
-Box settings are owned by the LangBot main process; Box Runtime performs the actual execution. For most deployments, you only need to choose a backend, set the workspace directory, and pick a security profile. Docker, nsjail, E2B, and OpenSandbox provide sandbox environments; the Host backend runs commands directly on the Box Runtime host.
+Box settings are owned by the 公安监管智能体 main process; Box Runtime performs the actual execution. For most deployments, you only need to choose a backend, set the workspace directory, and pick a security profile. Docker, nsjail, E2B, and OpenSandbox provide sandbox environments; the Host backend runs commands directly on the Box Runtime host.
 
 <Note>
 All `box.*` settings on this page live in `data/config.yaml`. See [System Environment Settings](../../deploy/settings) for the file's location and how it's loaded.
@@ -35,8 +35,8 @@ Core owns Skill management, activation and read-only resources without Box; scri
 
 Open **Settings → Execution environment**. **Check again** refreshes the list without enabling Box or saving changes.
 
-- **Box is disabled**. On a self-hosted instance, an administrator can set `box.enabled` to `true` in `data/config.yaml` and restart LangBot.
-- **No execution environments detected**. Box is enabled. Check that Box Runtime is running and connected to LangBot, then check again.
+- **Box is disabled**. On a self-hosted instance, an administrator can set `box.enabled` to `true` in `data/config.yaml` and restart 公安监管智能体.
+- **No execution environments detected**. Box is enabled. Check that Box Runtime is running and connected to 公安监管智能体, then check again.
 - **Environments are listed but unavailable**. Check the reason on each card, such as missing E2B credentials or a platform restriction.
 - **Failed to check environments**. Retry the request. A failed check does not tell you whether Box is enabled.
 
@@ -109,18 +109,18 @@ box:
 The WebUI, Agent tools, and calling conventions stay the same: session scopes, `exec/read/write/edit/glob/grep`, Skills, and stdio MCP all use the existing Box APIs. Only the execution layer changes:
 
 - `/workspace`, `workdir`, and Skill mount paths are translated to real paths on the Box Runtime host.
-- Child processes inherit only a minimal path, locale, and terminal environment plus variables explicitly supplied by the request. LangBot / Box control secrets are not inherited automatically. This reduces accidental leakage but does not provide filesystem isolation.
+- Child processes inherit only a minimal path, locale, and terminal environment plus variables explicitly supplied by the request. 公安监管智能体 / Box control secrets are not inherited automatically. This reduces accidental leakage but does not provide filesystem isolation.
 - `exec` and managed processes start in separate process groups. Timeouts, cancellation, process stop, session deletion, and Runtime shutdown terminate the corresponding process trees.
 - Idle cleanup, managed-process keepalive, and `persistent` rules match the other backends.
 - Status responses include `unsafe_direct_execution: true` so operators can detect the lack of sandbox isolation.
 
 <Note>
-Host means the environment **where Box Runtime runs**. With LangBot's local stdio-managed Box Runtime, that is the current machine. If Box Runtime itself runs in a container, commands run directly in that container; Host does not automatically break through to the physical host.
+Host means the environment **where Box Runtime runs**. With 公安监管智能体's local stdio-managed Box Runtime, that is the current machine. If Box Runtime itself runs in a container, commands run directly in that container; Host does not automatically break through to the physical host.
 </Note>
 
 The Host MVP supports POSIX systems with `sh` (Linux / macOS). Use WSL on Windows; a native Windows process backend is not yet supported.
 
-When Host is used through an external WebSocket Box Runtime, set the same strong random `LANGBOT_BOX_CONTROL_TOKEN` on both LangBot and Box Runtime. The locally managed stdio Runtime needs no extra token configuration while its relay stays on loopback (the default); binding its `--host` to a non-loopback address still requires `LANGBOT_BOX_CONTROL_TOKEN`. Cloud environments with managed-sandbox admission still validate isolation capabilities and the required backend; Host does not bypass those checks.
+When Host is used through an external WebSocket Box Runtime, set the same strong random `LANGBOT_BOX_CONTROL_TOKEN` on both 公安监管智能体 and Box Runtime. The locally managed stdio Runtime needs no extra token configuration while its relay stays on loopback (the default); binding its `--host` to a non-loopback address still requires `LANGBOT_BOX_CONTROL_TOKEN`. Cloud environments with managed-sandbox admission still validate isolation capabilities and the required backend; Host does not bypass those checks.
 
 ## Box Sandbox Memory Configuration
 
@@ -235,7 +235,7 @@ The read-only template check uses E2B build statuses or the template status retu
 
 E2B doesn't need Docker or Nsjail on the host — every execution goes through the remote sandbox.
 
-In LangBot Cloud, open **Execution environment** in Workspace settings and select E2B. If the platform offers a managed sandbox, choose a credential source, save, then acquire the global Box again.
+In 公安监管智能体 Cloud, open **Execution environment** in Workspace settings and select E2B. If the platform offers a managed sandbox, choose a credential source, save, then acquire the global Box again.
 
 - **Platform sandbox** uses platform credentials and has no internet access. **Test connection** checks connectivity without creating a sandbox or charging credits. Switching to this option keeps your saved E2B credentials.
 - **Custom E2B (BYO)** uses your API key and public HTTPS endpoints. The API and sandbox proxy default to `https://api.e2b.app` and `https://sandbox.e2b.app`. You can use compatible services such as CubeSandbox. Re-enter the key when changing endpoints. **Test connection** creates a temporary sandbox and runs a command, which may incur provider charges. Network access follows `box.local.profile`, with internet access enabled in the `default` profile.
@@ -248,7 +248,7 @@ The Cloud policy `box.admission.max_timeout_sec` defaults to 120 seconds. The se
 
 ### Platform sandbox billing
 
-Before starting a platform sandbox, LangBot checks the Workspace owner's current Space credit balance. A launch is blocked if the balance is below the minimum or cannot be verified. You can still export results from an already bound session.
+Before starting a platform sandbox, 公安监管智能体 checks the Workspace owner's current Space credit balance. A launch is blocked if the balance is below the minimum or cannot be verified. You can still export results from an already bound session.
 
 Box reclaims a standard platform sandbox after 300 idle seconds by default. Unrelated chat messages do not extend this timer. The provider has a later fallback deadline. Paused time is excluded from billing. If the original sandbox has expired, a new run can acquire an empty sandbox. A run bound to the old sandbox will never switch automatically or replay commands. Export files you want to keep before the sandbox expires.
 
@@ -298,7 +298,7 @@ The `langbot_box` command binds all container interfaces so Core can reach it; `
 `langbot_box` needs the Docker daemon. Only mount `docker.sock` in trusted environments, and keep the `LANGBOT_BOX_DATA_DIR` path identical on the host and inside the `langbot_box` container.
 </Warning>
 
-To point LangBot at an externally-managed Box Runtime (e.g. a remote host), use `box.runtime.endpoint`:
+To point 公安监管智能体 at an externally-managed Box Runtime (e.g. a remote host), use `box.runtime.endpoint`:
 
 ```yaml
 box:
@@ -323,5 +323,5 @@ box:
 | `BOX__E2B__TEMPLATE` | `box.e2b.template` |
 
 <Note>
-Don't set `BOX__*` on the `langbot_box` service — Box Runtime doesn't read them directly; its configuration arrives over INIT RPC from LangBot. `langbot_box` itself reads `LANGBOT_BOX_DATA_DIR`, `LANGBOT_BOX_INSTANCE_ID`, and `LANGBOT_BOX_CONTROL_TOKEN`.
+Don't set `BOX__*` on the `langbot_box` service — Box Runtime doesn't read them directly; its configuration arrives over INIT RPC from 公安监管智能体. `langbot_box` itself reads `LANGBOT_BOX_DATA_DIR`, `LANGBOT_BOX_INSTANCE_ID`, and `LANGBOT_BOX_CONTROL_TOKEN`.
 </Note>

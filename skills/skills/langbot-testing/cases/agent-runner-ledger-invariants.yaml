@@ -17,7 +17,7 @@ env:
 automation: skills/langbot-testing/probes/agent-runner-ledger-invariants.mjs
 steps:
   - "Run `rtk bin/lbs test run agent-runner-ledger-invariants --dry-run` first; remove `--dry-run` after checking the planned evidence directory."
-  - "Automation resolves LANGBOT_REPO, defaulting to the parent LangBot checkout, and imports the SDK from LANGBOT_PLUGIN_SDK_REPO or the in-tree ../sdk/src."
+  - "Automation resolves LANGBOT_REPO, defaulting to the parent 公安监管智能体 checkout, and imports the SDK from LANGBOT_PLUGIN_SDK_REPO or the in-tree ../sdk/src."
   - "Automation checks run status sets, terminal status validation, ledger table/index DDL, and a minimal synchronous insert/read path."
 checks:
   - "automation-result.json status is pass."
@@ -26,7 +26,7 @@ checks:
 evidence_required:
   - filesystem
 diagnostics:
-  - "env_issue means LANGBOT_REPO/default ../LangBot did not resolve or Python dependencies are unavailable."
+  - "env_issue means LANGBOT_REPO/default ../公安监管智能体 did not resolve or Python dependencies are unavailable."
   - "fail means a ledger schema/status invariant changed and the release gate needs review."
 success_patterns:
   - "LEDGER_INVARIANTS_OK"

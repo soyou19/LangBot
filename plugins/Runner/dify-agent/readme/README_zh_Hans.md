@@ -4,7 +4,7 @@
 
 `show-citations`（布尔值，默认 `false`）在最终回复末尾附上 Dify 引用的知识库文档（「引用和归属」或知识检索结果），按文档去重，最多 5 条；`citations-title` 设置标题（默认 `引用：`）。Dify 只返回文档名，不提供下载链接。
 
-Dify Agent 将 Dify 的 Chat、Agent、Chatflow 或 Workflow 应用接入 LangBot 运行器。插件负责组装输入、管理 Dify conversation ID、解析阻塞或流式响应，并可通过 SDK Asset Gateway 让 Dify Agent 在当前运行范围内调用 LangBot 工具、知识库和历史。
+Dify Agent 将 Dify 的 Chat、Agent、Chatflow 或 Workflow 应用接入 公安监管智能体 运行器。插件负责组装输入、管理 Dify conversation ID、解析阻塞或流式响应，并可通过 SDK Asset Gateway 让 Dify Agent 在当前运行范围内调用 公安监管智能体 工具、知识库和历史。
 
 ## 文件收发
 
@@ -20,8 +20,8 @@ Dify 聊天或 Agent 应用可通过助手的文件事件把文档、图片发�
 - 支持流式回复。
 - 支持文本与图片输入映射。
 - 在 Host 会话状态中保存合法的 Dify conversation ID。
-- 可向 Dify inputs 注入短期 LangBot 资产 token。
-- 可通过 Dify MCP 工具回调 LangBot 的当前事件、历史、知识库和工具。
+- 可向 Dify inputs 注入短期 公安监管智能体 资产 token。
+- 可通过 Dify MCP 工具回调 公安监管智能体 的当前事件、历史、知识库和工具。
 
 ## 配置
 
@@ -31,11 +31,11 @@ Dify 聊天或 Agent 应用可通过助手的文件事件把文档、图片发�
 | --- | --- | --- | --- | --- |
 | `base-url` | `string` | 是 | `https://api.dify.ai/v1` | Dify Service API 地址，通常保留 `/v1` |
 | `advanced-settings` | `boolean` | 否 | `false` | 展开提示词和超时调优选项 |
-| `base-prompt` | `text` | 是 | 文件处理提示词 | 加在 LangBot 输入前的指令 |
+| `base-prompt` | `text` | 是 | 文件处理提示词 | 加在 公安监管智能体 输入前的指令 |
 | `app-type` | `select` | 是 | `chat` | `chat`、`agent` 或 `workflow` |
 | `api-key` | `secret` | 是 | 空 | 目标 Dify 应用的 Service API key |
 | `timeout` | `integer` | 否 | `30` | 请求超时秒数；长工作流建议至少 `120` |
-| `langbot-assets-enabled` | `boolean` | 否 | `false` | 是否启用 LangBot 资产回调 |
+| `langbot-assets-enabled` | `boolean` | 否 | `false` | 是否启用 公安监管智能体 资产回调 |
 | `langbot-assets-gateway-host` | `string` | 否 | `0.0.0.0` | Asset Gateway 监听地址 |
 | `langbot-assets-gateway-port` | `integer` | 否 | `8765` | Asset Gateway 端口 |
 | `langbot-assets-gateway-request-timeout` | `integer` | 否 | `60` | 单次网关工具调用超时 |
@@ -44,21 +44,21 @@ Dify 聊天或 Agent 应用可通过助手的文件事件把文档、图片发�
 
 ## 会话状态
 
-Dify 的会话归属于创建它的终端用户（`user`），全群共享会话时 runner 以群身份作为 Dify user（见 `user-id-source`），使全群延续同一个 Dify 会话；群内隔离会话和私聊则使用发送者。由于一个 LangBot 会话仍可能出现多个供应商用户（如没有 Host 会话标识的运行，或旧版本写入的状态）， runner 按供应商用户在 `ctx.state.conversation["external.conversation_ids"]` 中分别保存 Dify conversation ID（键为用户标识的哈希，最多保留最近 256 个用户）；该映射尚不存在时才回退读取旧的 `external.conversation_id`。若已保存的 ID 被 Dify 返回 `404 Conversation Not Exists`（已删除或属于其他用户），runner 会自动新建会话重试一次。只有合法的 Dify UUID 才会发送给 Dify；LangBot 自己的 conversation ID 不会直接复用，因为 Dify 会拒绝非 UUID 值。
+Dify 的会话归属于创建它的终端用户（`user`），全群共享会话时 runner 以群身份作为 Dify user（见 `user-id-source`），使全群延续同一个 Dify 会话；群内隔离会话和私聊则使用发送者。由于一个 公安监管智能体 会话仍可能出现多个供应商用户（如没有 Host 会话标识的运行，或旧版本写入的状态）， runner 按供应商用户在 `ctx.state.conversation["external.conversation_ids"]` 中分别保存 Dify conversation ID（键为用户标识的哈希，最多保留最近 256 个用户）；该映射尚不存在时才回退读取旧的 `external.conversation_id`。若已保存的 ID 被 Dify 返回 `404 Conversation Not Exists`（已删除或属于其他用户），runner 会自动新建会话重试一次。只有合法的 Dify UUID 才会发送给 Dify；公安监管智能体 自己的 conversation ID 不会直接复用，因为 Dify 会拒绝非 UUID 值。
 
 Dify 返回新 conversation ID 后，runner 通过会话级 `state.updated` 交给 Host 持久化，下一次运行自动恢复。
 
-## LangBot Asset Gateway
+## 公安监管智能体 Asset Gateway
 
-启用资产回调时，runner 为当前运行注册短期 token，并写入名为 `langbot-assets-input-name` 的 Dify input。Dify Agent 需要提前配置指向网关 `/mcp` 的 MCP provider，并在每次 LangBot MCP 工具调用中把该 input 值作为 `run_token` 参数。
+启用资产回调时，runner 为当前运行注册短期 token，并写入名为 `langbot-assets-input-name` 的 Dify input。Dify Agent 需要提前配置指向网关 `/mcp` 的 MCP provider，并在每次 公安监管智能体 MCP 工具调用中把该 input 值作为 `run_token` 参数。
 
-网关提供的工具包括当前事件、历史分页、知识库检索、工具详情和工具调用。具体可见资源仍由 LangBot 当前运行的授权策略决定。
+网关提供的工具包括当前事件、历史分页、知识库检索、工具详情和工具调用。具体可见资源仍由 公安监管智能体 当前运行的授权策略决定。
 
 ### Dify Cloud 配置要点
 
 1. 在 Dify Tools 中创建 Streamable HTTP MCP provider。
 2. URL 指向可公开访问的 Asset Gateway `/mcp`。
-3. 在目标 Agent 应用中挂载 LangBot MCP 工具。
+3. 在目标 Agent 应用中挂载 公安监管智能体 MCP 工具。
 4. 新增与 `langbot-assets-input-name` 同名的文本 input。
 5. 在 prompt 中要求每次工具调用传入该 input 作为 `run_token`。
 6. 使用支持工具调用且兼容 Dify 工具消息格式的模型。
@@ -73,7 +73,7 @@ Dify 返回新 conversation ID 后，runner 通过会话级 `state.updated` 交�
 
 ## 验证建议
 
-使用 LangBot Debug Chat 发起真实运行，让 Dify Agent 先调用 `langbot_list_assets`，成功后返回固定标记。不要只在 Dify Cloud Preview 中验证，因为 Preview 不会自动收到 LangBot 生成的实时 token。
+使用 公安监管智能体 Debug Chat 发起真实运行，让 Dify Agent 先调用 `langbot_list_assets`，成功后返回固定标记。不要只在 Dify Cloud Preview 中验证，因为 Preview 不会自动收到 公安监管智能体 生成的实时 token。
 
 ## 开发检查
 

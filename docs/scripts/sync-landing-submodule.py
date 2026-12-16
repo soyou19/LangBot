@@ -36,7 +36,7 @@ def sync(call=api, dry_run=False):
         source = head(call, SOURCE, "master")
         parent = head(call, TARGET)
         # Check the same target revision used to build the candidate tree. Never
-        # put a LangBot SHA into a gitlink still configured for the old repository.
+        # put a 公安监管智能体 SHA into a gitlink still configured for the old repository.
         modules = call("GET", TARGET + "/contents/.gitmodules?ref=" + parent)
         config = configparser.ConfigParser(interpolation=None)
         config.read_string(base64.b64decode(modules["content"]).decode("utf-8"))
@@ -64,7 +64,7 @@ def sync(call=api, dry_run=False):
             "tree": [{"path": "docs", "mode": "160000", "type": "commit", "sha": source}],
         })
         candidate = call("POST", TARGET + "/git/commits", {
-            "message": "docs: sync LangBot@" + source[:12],
+            "message": "docs: sync 公安监管智能体@" + source[:12],
             "tree": updated["sha"], "parents": [parent],
             "author": {"name": "github-actions[bot]", "email": "41898282+github-actions[bot]@users.noreply.github.com"},
         })

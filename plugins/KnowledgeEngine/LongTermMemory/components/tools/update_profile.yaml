@@ -94,7 +94,7 @@ spec:
 
     Examples:
     - Private chat L1 speaker profile: "Alice prefers concise technical answers."
-    - Group chat L1 session profile: "This group coordinates the LangBot release."
+    - Group chat L1 session profile: "This group coordinates the 公安监管智能体 release."
     - Correction: if Alice says "Actually I prefer English replies, not Chinese", set the same reply_language fact_key to the new current value and pass the old value as previous_value if known.
     - Not L1: "Alice has a meeting tomorrow at 10." Use remember instead.
 

@@ -1,7 +1,7 @@
 # Backend message language
 
 Workspace settings expose one **Workspace language**, independent of each member's
-WebUI language. It selects LangBot-owned API business errors, model error prefixes,
+WebUI language. It selects 公安监管智能体-owned API business errors, model error prefixes,
 Pipeline default notices and international platform replies. Supported locales are
 `en_US`, `zh_Hans`, `zh_Hant`, `ja_JP`, `es_ES`, `ru_RU`, `th_TH`, `vi_VN` and `pt_BR`.
 Workspaces without a setting default to English. Existing custom messages and
@@ -78,7 +78,7 @@ do not add substring replacement of arbitrary error text.
 China-only adapters, field validation diagnostics, raw provider/plugin errors,
 tracebacks, protocol values and machine-readable status codes are outside this
 translation layer. Their values remain useful for diagnostics and interoperability.
-Model errors translate LangBot's category/prefix while retaining upstream detail.
+Model errors translate 公安监管智能体's category/prefix while retaining upstream detail.
 Plugin-authored content must use the plugin's own localization. System prompts and
 user-authored content are not translated.
 

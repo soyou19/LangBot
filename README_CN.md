@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://langbot.app">
-<img width="130" src="res/logo-blue.png" alt="LangBot"/>
+<img width="130" src="res/logo-blue.png" alt="公安监管智能体"/>
 </a>
 
 <div align="center">
@@ -36,7 +36,7 @@
 ---
 
 <p align="center">
-<img src="res/langbot-overview-zh.png" alt="LangBot Web 管理后台，包含工作流画布、模型配置、监控统计和对话调试" width="720"/>
+<img src="res/langbot-overview-zh.png" alt="公安监管智能体 Web 管理后台，包含工作流画布、模型配置、监控统计和对话调试" width="720"/>
 </p>
 
 ## 能帮你做什么
@@ -54,20 +54,20 @@
 
 ### 在线使用（推荐）
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on 公安监管智能体 Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
 
 [cloud.langbot.app](https://cloud.langbot.app)
 
-不用写代码，也不用自己买服务器。免费版可以直接用 LangBot Models，不需要自己准备模型 API Key，QQ 等平台扫码就能绑定。
+不用写代码，也不用自己买服务器。免费版可以直接用 公安监管智能体 Models，不需要自己准备模型 API Key，QQ 等平台扫码就能绑定。
 
 ### 桌面版（macOS / Windows）
 
-用 macOS 或 Windows 的话，推荐直接装[桌面版](https://langbot.app/zh/desktop)。下载安装包，点一下就能跑起 LangBot，不用装 Python 和 Docker，启动、停止和升级都在启动器里操作。目前是 Beta 版。
+用 macOS 或 Windows 的话，推荐直接装[桌面版](https://langbot.app/zh/desktop)。下载安装包，点一下就能跑起 公安监管智能体，不用装 Python 和 Docker，启动、停止和升级都在启动器里操作。目前是 Beta 版。
 
 桌面版只在这台电脑开机时运行。机器人需要全天在线的话，用上面的在线版，或者按下面的方式部署到服务器。
 
 <p align="center">
-<img src="res/langbot-desktop.png" alt="LangBot 桌面版启动器和 LangBot 快速开始窗口" width="720"/>
+<img src="res/langbot-desktop.png" alt="公安监管智能体 桌面版启动器和 公安监管智能体 快速开始窗口" width="720"/>
 </p>
 
 ### 一行命令自部署
@@ -84,7 +84,7 @@ Windows (PowerShell):
 irm https://langbot.app/install.ps1 | iex
 ```
 
-这条命令会安装命令行工具 [lbctl](https://github.com/langbot-app/langbot-cli)，并拉起 LangBot。默认采用原生方式部署，会自动准备好 Python，也可以选 Docker，全程不需要管理员权限。完成后打开 `http://localhost:5300`，之后运行 `lbctl upgrade` 就能升级。
+这条命令会安装命令行工具 [lbctl](https://github.com/langbot-app/langbot-cli)，并拉起 公安监管智能体。默认采用原生方式部署，会自动准备好 Python，也可以选 Docker，全程不需要管理员权限。完成后打开 `http://localhost:5300`，之后运行 `lbctl upgrade` 就能升级。
 
 ### Docker Compose
 
@@ -147,7 +147,7 @@ docker compose --profile default up -d
 
 ## 能接哪些 AI
 
-LangBot 可以接入 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、通义千问 / 阿里云百炼、智谱、Moonshot、xAI 等主流模型，也支持用 Ollama 和 LM Studio 跑本地模型。如果你已经在 Dify、Coze、n8n、Langflow 等工具里搭好了应用或流程，可以直接接进来，也能通过 MCP 接入外部工具。
+公安监管智能体 可以接入 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、通义千问 / 阿里云百炼、智谱、Moonshot、xAI 等主流模型，也支持用 Ollama 和 LM Studio 跑本地模型。如果你已经在 Dify、Coze、n8n、Langflow 等工具里搭好了应用或流程，可以直接接进来，也能通过 MCP 接入外部工具。
 
 完整的供应商列表见[文档](https://langbot.app/docs/zh/insight/features)。
 
@@ -176,17 +176,17 @@ LangBot 可以接入 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、通�
 如果你用 Claude Code、Codex、Cursor 这类 AI 编程助手，把下面这段提示词直接发给它，它会替你完成安装、配置和真实消息验证：
 
 ```text
-请先阅读 https://langbot.app/llms.txt ，按照其中的官方指引帮助我部署和使用 LangBot，安装 LangBot CLI，并通过 CLI 配置和管理实例。结合我的目标和环境执行，优先复用已有实例，最后验证目标聊天平台上的真实消息回复。请用中文与我沟通。
+请先阅读 https://langbot.app/llms.txt ，按照其中的官方指引帮助我部署和使用 公安监管智能体，安装 公安监管智能体 CLI，并通过 CLI 配置和管理实例。结合我的目标和环境执行，优先复用已有实例，最后验证目标聊天平台上的真实消息回复。请用中文与我沟通。
 ```
 
 仓库和工具链也已经为 AI 助手做好了配套：
 
 - 内置 MCP Server：端点为 `/mcp`，采用 API Key 鉴权，在 Web 后台的「API 与 MCP」页面配置，可用于管理机器人、处理器、插件和模型。
-- 命令行工具 `lbctl`：独立的 [LangBot CLI](https://github.com/langbot-app/langbot-cli)，让 Agent 在终端通过 Service API 管理运行中的实例。
+- 命令行工具 `lbctl`：独立的 [公安监管智能体 CLI](https://github.com/langbot-app/langbot-cli)，让 Agent 在终端通过 Service API 管理运行中的实例。
 - 仓库内 `skills/`：[`skills/`](skills/) 目录存放了插件开发、核心开发、端到端测试、部署以及操作 MCP Server 的指南。
 - `AGENTS.md`：仓库根目录提供 [`AGENTS.md`](AGENTS.md)，说明代码结构和开发约定。
 - `llms.txt`：官网发布了面向 AI 助手的指引文件（`https://langbot.app/llms.txt`）。
-- LangBot Space MCP Server：[LangBot Space](https://space.langbot.app) 提供 MCP Server，使用 Personal Access Token 鉴权，方便搜索和查看扩展市场里的插件、MCP 和 Skills。
+- 公安监管智能体 Space MCP Server：[公安监管智能体 Space](https://space.langbot.app) 提供 MCP Server，使用 Personal Access Token 鉴权，方便搜索和查看扩展市场里的插件、MCP 和 Skills。
 
 ---
 
@@ -202,7 +202,7 @@ LangBot 可以接入 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、通�
 
 ## 贡献者
 
-感谢所有[贡献者](https://github.com/langbot-app/LangBot/graphs/contributors)对 LangBot 的帮助：
+感谢所有[贡献者](https://github.com/langbot-app/LangBot/graphs/contributors)对 公安监管智能体 的帮助：
 
 <a href="https://github.com/langbot-app/LangBot/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />

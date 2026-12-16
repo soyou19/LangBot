@@ -1,5 +1,5 @@
 [Unit]
-Description=PowerContext Server for LangBot
+Description=PowerContext Server for 公安监管智能体
 After=network-online.target
 Wants=network-online.target
 

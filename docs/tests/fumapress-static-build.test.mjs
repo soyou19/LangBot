@@ -506,8 +506,8 @@ test("localized static search shards fit Cloudflare Pages and return localized r
     assert.equal(shard.type, "i18n");
     assert.deepEqual(Object.keys(shard.raw), [locale]);
     const client = flexsearchStaticClient({ locale, from: `/docs/api/search/${locale}.json` });
-    const results = await client.search("LangBot");
-    assert.ok(results.length, `${locale}: expected LangBot search results`);
+    const results = await client.search("公安监管智能体");
+    assert.ok(results.length, `${locale}: expected 公安监管智能体 search results`);
     for (const { url } of results) assert.match(url, new RegExp(`^/${locale}/`));
   }
   assert.deepEqual(requested, locales);

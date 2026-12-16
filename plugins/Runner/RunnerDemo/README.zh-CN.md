@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-一个完整、可重复测试的 **Runner** 示例插件。适用于 LangBot 4.11
+一个完整、可重复测试的 **Runner** 示例插件。适用于 公安监管智能体 4.11
  `dev/4.11.x` 主程序和配套 SDK；旧版 SDK 没有此组件，不能运行。
 无需配置模型，也不依赖任何付费 API。
 
@@ -22,7 +22,7 @@
 ## 安装与页面调试
 
 1. 使用配套 SDK 在此目录执行 `lbp build`。
-2. 在 LangBot「添加扩展」中选择本地安装，上传
+2. 在 公安监管智能体「添加扩展」中选择本地安装，上传
    `dist/langbot-team-RunnerDemo-0.2.1.lbpkg`。
 3. 分别创建「社区助手」「事件观察员」两个插件处理器配置。
 4. 在详情页顶部选择对应组件，在右侧「配置」标签中设置参数并保存。
@@ -96,7 +96,7 @@ python scripts/smoke.py --base-url http://127.0.0.1:5399
 `community.py` 演示类型化事件，`observer.py` 演示通用事件回退。
 同名 YAML 定义组件名称、独立配置、支持事件与权限。`ctx.event` 是平台事件；
 `ctx.config` 是当前处理器的配置；`ctx.log()` 记录日志，`ctx.reply()` 调用平台回复动作。
-`ctx.get_available_tools()` 查询本次可调用的工具。平台和 LangBot API 通过 `self.plugin` 调用，并自动使用当前运行的授权。无需伪造 Pipeline Query，也没有 Agent loop；处理函数返回即结束本次调用。
+`ctx.get_available_tools()` 查询本次可调用的工具。平台和 公安监管智能体 API 通过 `self.plugin` 调用，并自动使用当前运行的授权。无需伪造 Pipeline Query，也没有 Agent loop；处理函数返回即结束本次调用。
 
 ## 完整事件矩阵
 

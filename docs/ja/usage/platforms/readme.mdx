@@ -1,6 +1,6 @@
 ---
 title: "ボット（Bots）"
-description: "LangBot を各メッセージングプラットフォームに接続：Discord・Telegram・Slack・WeChat・QQ・Lark・DingTalk・LINE 等。"
+description: "公安监管智能体 を各メッセージングプラットフォームに接続：Discord・Telegram・Slack・WeChat・QQ・Lark・DingTalk・LINE 等。"
 ---
 
 ボットはメッセージングプラットフォームからメッセージイベントを受信し、ボットの「イベントルーティング」に従ってチャット、Agent、[ワークフロー](/ja/usage/workflows)、プラグイン処理に渡します。
@@ -45,7 +45,7 @@ description: "LangBot を各メッセージングプラットフォームに接�
 
 ### レンダリングサービス
 
-ワークスペース設定 → サービスで、独自 renderer、LangBot Models ゲートウェイ（Space）、または無効を選択します。未選択の場合、セルフホストの Core はインスタンスの URL（`RENDER__URL` または `render.url`）を試し、接続できなければ連携済みのゲートウェイを使います。Cloud はインスタンスの URL ではなくゲートウェイを使います。
+ワークスペース設定 → サービスで、独自 renderer、公安监管智能体 Models ゲートウェイ（Space）、または無効を選択します。未選択の場合、セルフホストの Core はインスタンスの URL（`RENDER__URL` または `render.url`）を試し、接続できなければ連携済みのゲートウェイを使います。Cloud はインスタンスの URL ではなくゲートウェイを使います。
 
 セルフホストには `docker compose --profile all up -d` を実行し、`/v1/render` を含まないベース URL を設定します。独自サービスの接続確認には `/healthz` を使います。ゲートウェイは Models API キーを使用し、`space.models_gateway_api_url` の末尾に `/tools/render` を加えます。接続テストを含め、画像生成の成功ごとに 0.01 クレジットかかります。402 は残高不足を示し、他の有料サービスへの再試行はしません。
 
@@ -79,5 +79,5 @@ description: "LangBot を各メッセージングプラットフォームに接�
 | QQ Official Bot | ✅ | QQ Open Platform ボット API に接続します | [チュートリアル](/ja/usage/platforms/qq/official_webhook) |
 
 <Tip>
-**パブリック IP やドメインの設定が面倒ですか？** Slack、LINE、WeCom、Lark などのプラットフォームでは Webhook コールバック URL が必要で、パブリックサーバー、ドメイン、HTTPS 証明書が必要です。[LangBot Cloud](https://space.langbot.app/cloud) にはドメイン解決と HTTPS が組み込まれており、登録するだけですぐに使用できます。
+**パブリック IP やドメインの設定が面倒ですか？** Slack、LINE、WeCom、Lark などのプラットフォームでは Webhook コールバック URL が必要で、パブリックサーバー、ドメイン、HTTPS 証明書が必要です。[公安监管智能体 Cloud](https://space.langbot.app/cloud) にはドメイン解決と HTTPS が組み込まれており、登録するだけですぐに使用できます。
 </Tip>

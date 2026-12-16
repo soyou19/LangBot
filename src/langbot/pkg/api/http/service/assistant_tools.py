@@ -122,7 +122,7 @@ class SaveWorkflow(WorkflowDraft):
     name: str | None = Field(default=None, min_length=1, max_length=100, description='Required for a new workflow.')
     description: str | None = Field(default=None, max_length=1000)
     timezone: str | None = Field(default=None, max_length=64)
-    preview: dict | None = Field(default=None, description='Filled in by LangBot; leave it out.')
+    preview: dict | None = Field(default=None, description='Filled in by 公安监管智能体; leave it out.')
 
 
 class SandboxExec(Arguments):
@@ -232,7 +232,7 @@ TOOLS = {
     ),
     'workflow_guide': (
         WorkflowGuide,
-        'How to write a LangBot workflow: rules, step types with config and examples, and what they can use. '
+        'How to write a 公安监管智能体 workflow: rules, step types with config and examples, and what they can use. '
         'Read it before the first draft.',
         False,
         None,

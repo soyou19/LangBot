@@ -1,17 +1,17 @@
 ---
 name: langbot-plugin-dev
-description: Develop, debug, test, and publish LangBot plugins. Use when creating or fixing a LangBot plugin or official plugin under plugins/, choosing component types (EventListener, Command, Tool, Runner, KnowledgeEngine, KnowledgeRetriever, Parser, Page, Webhook), receiving external webhooks or pushes in a plugin, calling the Workspace API, platform API or execution APIs from a plugin, persisting plugin data (storage APIs, never the filesystem), declaring plugin permissions, debugging with lbp run, or publishing to LangBot Space. Triggers on "langbot plugin", "lbp", "plugin permissions", "workspace api", "call_platform_api", "plugin debug".
+description: Develop, debug, test, and publish 公安监管智能体 plugins. Use when creating or fixing a 公安监管智能体 plugin or official plugin under plugins/, choosing component types (EventListener, Command, Tool, Runner, KnowledgeEngine, KnowledgeRetriever, Parser, Page, Webhook), receiving external webhooks or pushes in a plugin, calling the Workspace API, platform API or execution APIs from a plugin, persisting plugin data (storage APIs, never the filesystem), declaring plugin permissions, debugging with lbp run, or publishing to 公安监管智能体 Space. Triggers on "langbot plugin", "lbp", "plugin permissions", "workspace api", "call_platform_api", "plugin debug".
 ---
 
-# LangBot Plugin Development
+# 公安监管智能体 Plugin Development
 
 ## Sources of Truth
 
 | Need | Where |
 | --- | --- |
 | Author docs (canonical) | `docs/en/plugin/dev/` (also `zh`, `ja`): `tutor`, `basic-info`, `directory-structure`, `permissions`, `components/*`, `apis/*`, `publish/*` |
-| SDK, `lbp` CLI, Plugin Runtime | `sdk/` in the LangBot repo (`langbot_plugin`, PyPI `langbot-plugin`); release rules in `sdk/RELEASING.md` |
-| Working examples | `plugins/` in the LangBot repo, indexed by `plugins/catalog.json`; minimal: `plugins/misc/HelloPlugin`; full Runner: `plugins/Runner/LocalAgent` |
+| SDK, `lbp` CLI, Plugin Runtime | `sdk/` in the 公安监管智能体 repo (`langbot_plugin`, PyPI `langbot-plugin`); release rules in `sdk/RELEASING.md` |
+| Working examples | `plugins/` in the 公安监管智能体 repo, indexed by `plugins/catalog.json`; minimal: `plugins/misc/HelloPlugin`; full Runner: `plugins/Runner/LocalAgent` |
 | Official plugin rules | `plugins/AGENTS.md`, `plugins/RELEASING.md` |
 | Runtime debugging | `docs/en/develop/plugin-runtime.mdx` |
 
@@ -40,7 +40,7 @@ Declare components in `manifest.yaml` `spec.components`; each component has a `.
 
 Workspace API rules:
 
-- Operations share IDs with LangBot's HTTP API, MCP and Workspace assistant (for example `pipeline.list`, `knowledge.base.retrieve`). The full list with risk levels is in `apis/workspace.mdx`; `await self.plugin.workspace.list()` returns the operations granted to this installation at runtime.
+- Operations share IDs with 公安监管智能体's HTTP API, MCP and Workspace assistant (for example `pipeline.list`, `knowledge.base.retrieve`). The full list with risk levels is in `apis/workspace.mdx`; `await self.plugin.workspace.list()` returns the operations granted to this installation at runtime.
 - Calls return `{"ok": True, "result": ...}` or `{"ok": False, "error": {"code": ...}}`; check `ok`. Treat `permission_denied` as expected and explain what is missing.
 - A Runner that offers Workspace operations to a model must offer only `ctx.resources.workspace_operations`; none when it is empty.
 
@@ -82,9 +82,9 @@ Declare installation permissions in the plugin manifest `spec.permissions` (`wor
 lbp init MyPlugin        # scaffold (includes a GitHub release workflow)
 cd MyPlugin
 cp .env.example .env     # DEBUG_RUNTIME_WS_URL + PLUGIN_DEBUG_KEY from WebUI: Extensions -> Debug Info
-lbp run                  # attach to a running LangBot's Plugin Runtime
+lbp run                  # attach to a running 公安监管智能体's Plugin Runtime
 lbp build                # package .lbpkg
-lbp login && lbp publish # upload to LangBot Space as a draft
+lbp login && lbp publish # upload to 公安监管智能体 Space as a draft
 ```
 
 The debug key is per Workspace and rotates every two hours. For test traffic, prefer Debug Chat or the Chat WebSocket in `references/testing.md`; drive instance setup through the `langbot-mcp-ops` skill.
@@ -98,7 +98,7 @@ For official plugins under `plugins/`, keep each plugin's dependencies and tests
 
 ## Marketplace README and i18n
 
-- Root `README.md` MUST be English (default and fallback on LangBot Space).
+- Root `README.md` MUST be English (default and fallback on 公安监管智能体 Space).
 - Other languages go in `readme/README_{lang}.md` for `zh_Hans`, `zh_Hant`, `ja_JP`, `th_TH`, `vi_VN`, `es_ES`, `ru_RU`.
 - `manifest.yaml` `metadata.label` / `metadata.description` carry the same eight locales; `repository` must be a live URL. The marketplace syncs from the manifest: edit and re-publish instead of patching live data.
 

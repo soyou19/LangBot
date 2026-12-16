@@ -15,18 +15,18 @@ This checker parses the SDK with ``ast`` (no imports, no side effects) and enfor
 1. ERROR: every action *invoked* in-repo (``call_action`` / ``call_action_generator``
    with a literal ``EnumClass.MEMBER`` argument) has a matching ``.action(...)``
    registration in-repo — UNLESS the action's receiver is an external process
-   (the LangBot host), whose handlers live in a different repository. This is the
+   (the 公安监管智能体 host), whose handlers live in a different repository. This is the
    invariant ``vector_list`` violated.
 2. ERROR: every ``EnumClass.MEMBER`` referenced by an invocation or registration
    actually exists on that enum class (guards against typos / renames).
 3. WARN: enum members that are neither invoked nor registered anywhere in-repo —
    candidate dead wiring ("enum without action"). Warning only, because a member
-   may legitimately be invoked or handled by the LangBot host (a separate repo).
+   may legitimately be invoked or handled by the 公安监管智能体 host (a separate repo).
 
 Action enum classes follow the ``<Sender>To<Receiver>Action`` naming convention.
 The *receiver* is what must hold the handler, so Rule 1 only applies when the
 receiver lives in this repository (Runtime or Plugin); actions received by the
-LangBot host are handled there and cannot be checked from here.
+公安监管智能体 host are handled there and cannot be checked from here.
 
 Known, accepted exceptions are listed in ``KNOWN_EXCEPTIONS`` with a reason so the
 gate can go green on a branch while pre-existing debt is tracked explicitly rather
@@ -51,7 +51,7 @@ INVOKE_METHODS = {"call_action", "call_action_generator", "call_host_action"}
 REGISTER_METHODS = {"action"}
 
 # Receivers whose action handlers live in THIS repository. Actions whose receiver
-# is anything else (e.g. the LangBot host) are handled in another repo, so Rule 1
+# is anything else (e.g. the 公安监管智能体 host) are handled in another repo, so Rule 1
 # (invoked => registered) cannot and must not be enforced here.
 IN_REPO_RECEIVERS = {"Runtime", "Plugin"}
 
@@ -203,7 +203,7 @@ def main() -> int:
     # Rule 1: every invoked action whose receiver is in-repo must be registered.
     for ref in invocations:
         if not receiver_in_repo(ref.enum):
-            continue  # receiver is the external LangBot host; handler lives there
+            continue  # receiver is the external 公安监管智能体 host; handler lives there
         if ref.key in registered_keys:
             continue
         if ref.key in KNOWN_EXCEPTIONS:
@@ -235,7 +235,7 @@ def main() -> int:
             if key not in invoked_keys and key not in registered_keys:
                 warnings.append(
                     f"{enum}.{member} is never invoked nor registered in src/ "
-                    f"(handled by the LangBot host, or dead wiring?)"
+                    f"(handled by the 公安监管智能体 host, or dead wiring?)"
                 )
 
     print(

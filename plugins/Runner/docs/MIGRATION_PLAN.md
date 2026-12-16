@@ -8,7 +8,7 @@ Current implementation guidance lives in:
 
 - [README.md](../README.md)
 - Each plugin's local `README.md`
-- LangBot host docs under `docs/agent-runner-pluginization/`
+- 公安监管智能体 host docs under `docs/agent-runner-pluginization/`
 
 Current Protocol v1 rules for this repository:
 

@@ -380,7 +380,7 @@ class PersistenceManager:
         """Persist the runtime instance identifier before tenant migrations run."""
         runtime_instance_uuid = constants.instance_id.strip()
         if not runtime_instance_uuid:
-            raise RuntimeError('LangBot instance UUID is empty before persistence initialization')
+            raise RuntimeError('公安监管智能体 instance UUID is empty before persistence initialization')
 
         result = await self.execute_async(
             sqlalchemy.select(metadata.Metadata.value).where(metadata.Metadata.key == 'instance_uuid')
@@ -395,7 +395,7 @@ class PersistenceManager:
 
         if persisted_instance_uuid != runtime_instance_uuid:
             raise RuntimeError(
-                'LangBot instance UUID does not match the value bound to this database: '
+                '公安监管智能体 instance UUID does not match the value bound to this database: '
                 f'{runtime_instance_uuid!r} != {persisted_instance_uuid!r}'
             )
 
@@ -413,7 +413,7 @@ class PersistenceManager:
 
         runtime_instance_uuid = constants.instance_id.strip()
         if not runtime_instance_uuid:
-            raise RuntimeError('LangBot instance UUID is empty before Cloud persistence validation')
+            raise RuntimeError('公安监管智能体 instance UUID is empty before Cloud persistence validation')
         async with engine.connect() as conn:
             persisted_instance_uuid = await conn.scalar(
                 sqlalchemy.select(metadata.Metadata.value).where(metadata.Metadata.key == 'instance_uuid')
@@ -422,7 +422,7 @@ class PersistenceManager:
             raise RuntimeError("Cloud runtime database is missing metadata['instance_uuid']")
         if persisted_instance_uuid != runtime_instance_uuid:
             raise RuntimeError(
-                'LangBot instance UUID does not match the value bound to this database: '
+                '公安监管智能体 instance UUID does not match the value bound to this database: '
                 f'{runtime_instance_uuid!r} != {persisted_instance_uuid!r}'
             )
 
@@ -1644,7 +1644,7 @@ class PersistenceManager:
         workspace_uuids = workspace_result.scalars().all()
         if len(workspace_uuids) != 1:
             raise RuntimeError(
-                f'The fixed LangBot Models provider requires exactly one local Workspace; found {len(workspace_uuids)}'
+                f'The fixed 公安监管智能体 Models provider requires exactly one local Workspace; found {len(workspace_uuids)}'
             )
         workspace_uuid = workspace_uuids[0]
 
@@ -1664,7 +1664,7 @@ class PersistenceManager:
             space_chat_completions_model_provider = {
                 'uuid': '00000000-0000-0000-0000-000000000000',
                 'workspace_uuid': workspace_uuid,
-                'name': 'LangBot Models',
+                'name': '公安监管智能体 Models',
                 'requester': 'space-chat-completions',
                 'base_url': space_models_gateway_api_url,
                 'api_keys': [],

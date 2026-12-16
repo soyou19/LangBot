@@ -90,7 +90,7 @@ PYTHONPATH=/path/to/LangBot/sdk/src uv run pytest tests/unit_tests/platform/test
 
 Result on May 27, 2026: `10 passed`.
 
-The local `PYTHONPATH` is required in this workspace because the installed SDK package in the LangBot venv does not contain the newer `langbot_plugin.api.entities.builtin.platform.errors` module; the existing EBA adapter tests need the same SDK override.
+The local `PYTHONPATH` is required in this workspace because the installed SDK package in the 公安监管智能体 venv does not contain the newer `langbot_plugin.api.entities.builtin.platform.errors` module; the existing EBA adapter tests need the same SDK override.
 
 ## Live Probe
 
@@ -134,7 +134,7 @@ Command shape used:
 cd LangBot/sdk
 uv run python -m langbot_plugin.cli.__init__ rt --debug-only --ws-control-port 5400 --ws-debug-port 5401 --skip-deps-check
 
-cd LangBot
+cd 公安监管智能体
 PYTHONPATH=/absolute/path/to/LangBot/sdk/src uv run main.py --standalone-runtime
 
 cd data/plugins/LangBot__EBAEventProbe

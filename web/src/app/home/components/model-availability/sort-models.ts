@@ -19,7 +19,7 @@ function price(value?: number | null): number {
     : Infinity;
 }
 
-/** Sort one LangBot Models group without changing the source array. */
+/** Sort one 公安监管智能体 Models group without changing the source array. */
 export function sortModelsByCatalog<T extends CatalogModel>(
   models: readonly T[],
   metadata: MetadataMap,

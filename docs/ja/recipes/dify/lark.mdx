@@ -1,21 +1,21 @@
 ---
 title: "Dify を Lark（Feishu） に接続する"
-description: "LangBot で Dify アプリを Lark（Feishu） のボットとして動かす手順：Dify の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Dify アプリを Lark（Feishu） のボットとして動かす手順：Dify の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Dify アプリを Lark（Feishu） のボットにつなぎます。LangBot が Lark（Feishu） のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Dify アプリを Lark（Feishu） のボットにつなぎます。公安监管智能体 が Lark（Feishu） のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。LangBot は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。
+Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。公安监管智能体 は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Dify のアカウントまたはインスタンス。
-- Feishu または Lark のカスタムアプリ（`app_id` と `app_secret`）。LangBot のワンクリック設定で作成と認可ができます。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Dify のアカウントまたはインスタンス。
+- Feishu または Lark のカスタムアプリ（`app_id` と `app_secret`）。公安监管智能体 のワンクリック設定で作成と認可ができます。
 
 ## ネットワーク
 
-既定の WebSocket 長期接続では公開 IP は不要です。長期接続が使えない場合（一部の Lark 国際版など）は Webhook モードとなり、公開 HTTPS アドレスが必要です。LangBot Cloud には最初から用意されています。
+既定の WebSocket 長期接続では公開 IP は不要です。長期接続が使えない場合（一部の Lark 国際版など）は Webhook モードとなり、公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には最初から用意されています。
 
 ## 1. Dify を準備する
 
@@ -25,7 +25,7 @@ Dify ではチャットアシスタント、Chatflow、エージェント、ワ�
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -48,14 +48,14 @@ Feishu/Lark でボットを検索して DM を送り、グループに追加し�
 
 - 同じホストの Docker でセルフホスト版 Dify を動かす場合は、両方を共通の Docker ネットワークに参加させ、`localhost` ではなくコンテナのアドレス（例：`http://dify-nginx/v1`）を使います。
 - Chatflow アプリが返すのは回答（Answer）ノードの出力だけです。
-- メッセージが届かない場合は、アプリのバージョンが公開済みか、イベント購読方式（長期接続 / Webhook）が LangBot 側と一致しているかを確認します。
+- メッセージが届かない場合は、アプリのバージョンが公開済みか、イベント購読方式（長期接続 / Webhook）が 公安监管智能体 側と一致しているかを確認します。
 - WebUI の **モニタリング** に、すべてのメッセージ、チャットの実行、エラーが記録されます。
 
 ## よくある質問
 
 ### Lark（Feishu） には公開 IP のあるサーバーが必要ですか？
 
-必ずしも必要ではありません。既定の WebSocket 長期接続では公開 IP は不要です。長期接続が使えない場合（一部の Lark 国際版など）は Webhook モードとなり、公開 HTTPS アドレスが必要です。LangBot Cloud には最初から用意されています。
+必ずしも必要ではありません。既定の WebSocket 長期接続では公開 IP は不要です。長期接続が使えない場合（一部の Lark 国際版など）は Webhook モードとなり、公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には最初から用意されています。
 
 ### Lark（Feishu） のボットはストリーミング返信に対応していますか？
 

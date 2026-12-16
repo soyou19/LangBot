@@ -1,12 +1,12 @@
 ---
 title: "MCP Server"
-description: "Connect MCP (Model Context Protocol) servers to LangBot to extend your AI bot with external tools and data sources."
+description: "Connect MCP (Model Context Protocol) servers to 公安监管智能体 to extend your AI bot with external tools and data sources."
 ---
 
-LangBot can call tools from MCP servers. Once an MCP server is added, the built-in Agent — with tool use enabled on its model — can invoke those tools during a conversation.
+公安监管智能体 can call tools from MCP servers. Once an MCP server is added, the built-in Agent — with tool use enabled on its model — can invoke those tools during a conversation.
 
 <Info title="MCP supports two modes: local (stdio) and remote.">
-  Install from [LangBot Space](https://space.langbot.app) for the smoothest setup — listed MCPs are pre-configured and ready to use.
+  Install from [公安监管智能体 Space](https://space.langbot.app) for the smoothest setup — listed MCPs are pre-configured and ready to use.
 
   You can also fetch from [ModelScope](https://modelscope.cn/mcp), [mcp.so](https://mcp.so), or [composio.dev](https://composio.dev/toolkits), then add them manually as shown below.
 </Info>
@@ -15,7 +15,7 @@ LangBot can call tools from MCP servers. Once an MCP server is added, the built-
 
 | Mode | When to use | Notes |
 |------|-------------|-------|
-| Remote (`mode: "remote"`) | Remote MCP service — just paste the URL | LangBot connects to the remote URL directly and auto-detects the transport (tries Streamable HTTP first, falls back to SSE) — no need to choose by hand |
+| Remote (`mode: "remote"`) | Remote MCP service — just paste the URL | 公安监管智能体 connects to the remote URL directly and auto-detects the transport (tries Streamable HTTP first, falls back to SSE) — no need to choose by hand |
 | Local / stdio (`mode: "stdio"`) | MCP server launched by a local command | Only available when Box Runtime is up |
 
 <Note>
@@ -28,9 +28,9 @@ MCP tools require the Chat to use the **built-in Agent**, with a model that has 
 
 ## Installing an MCP Server
 
-### From LangBot Space (Preferred)
+### From 公安监管智能体 Space (Preferred)
 
-[LangBot Space](https://space.langbot.app) is the official LangBot marketplace, with a curated list of ready-to-use MCP servers. In the WebUI, browse and install them with one click under `Plugin Management` → `MCP Management` — URL, command, and mode are filled in by the listing, so nothing has to be configured by hand.
+[公安监管智能体 Space](https://space.langbot.app) is the official 公安监管智能体 marketplace, with a curated list of ready-to-use MCP servers. In the WebUI, browse and install them with one click under `Plugin Management` → `MCP Management` — URL, command, and mode are filled in by the listing, so nothing has to be configured by hand.
 
 This covers most cases. For services that aren't listed, use the manual flow below.
 
@@ -59,7 +59,7 @@ Tools from unbound servers won't appear in that Chat's tool list.
 
 ## Advanced: stdio MCP
 
-stdio MCP is hosted by Box Runtime. Before the connection is ready, LangBot:
+stdio MCP is hosted by Box Runtime. Before the connection is ready, 公安监管智能体:
 
 1. Creates or reuses a shared MCP Box session
 2. Starts the package-based stdio command (such as `npx` or `uvx`) inside the Box workspace (`/workspace`)
@@ -96,7 +96,7 @@ Common fields:
 stdio MCP runs inside Box in network-only mode. Mounting a local host project via `box.host_path` is no longer supported; servers configured with `box.host_path` fail explicitly on startup. Use a package-based stdio command (`npx` / `uvx`) or a remote HTTP/SSE MCP server instead.
 </Warning>
 
-## Share to LangBot Space
+## Share to 公安监管智能体 Space
 
 A remote MCP server can be submitted to the marketplace with **Share to Space** on its detail page. Only remote servers can be shared for now.
 
@@ -105,7 +105,7 @@ A remote MCP server can be submitted to the marketplace with **Share to Space** 
 - When someone installs it from the marketplace, the server stays disabled and its detail page lists the placeholders to fill. Replace them with your own values, save, then enable it.
 - Submissions become public after review.
 
-You can attach an icon (PNG, JPEG, WebP or GIF, up to 2 MB), which appears once the submission is approved. After publishing, change it any time under **My Submissions** in your LangBot Space profile; that takes effect immediately.
+You can attach an icon (PNG, JPEG, WebP or GIF, up to 2 MB), which appears once the submission is approved. After publishing, change it any time under **My Submissions** in your 公安监管智能体 Space profile; that takes effect immediately.
 
 ## Common Issues
 

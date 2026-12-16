@@ -1,8 +1,8 @@
-"""Share Workspace content to LangBot Space for review (LANG-439).
+"""Share Workspace content to 公安监管智能体 Space for review (LANG-439).
 
 Skills, remote MCP servers, prompts and workflows are packaged here, credentials are
 removed before anything leaves the instance, and the submission is sent with
-the LangBot Account bound to the requesting member or the Workspace owner.
+the 公安监管智能体 Account bound to the requesting member or the Workspace owner.
 Space re-validates everything; this module is the first line, not the only
 one.
 """
@@ -122,7 +122,7 @@ def _var_name(raw: str, used: set[str]) -> str:
 
 
 async def resolve_space_access_token(ap: 'app.Application', request_context: 'RequestContext') -> str | None:
-    """The requesting member's LangBot Account token, else the Workspace owner's."""
+    """The requesting member's 公安监管智能体 Account token, else the Workspace owner's."""
     try:
         user_service = getattr(ap, 'user_service', None)
         space_service = getattr(ap, 'space_service', None)
@@ -165,12 +165,12 @@ async def share_context(ap: 'app.Application', request_context: 'RequestContext'
 async def require_creator_token(ap: 'app.Application', request_context: 'RequestContext') -> tuple[str, str]:
     token = await resolve_space_access_token(ap, request_context)
     if not token:
-        raise ShareError('Connect a LangBot Account before sharing to LangBot Space', status=400)
+        raise ShareError('Connect a 公安监管智能体 Account before sharing to 公安监管智能体 Space', status=400)
     valid, creator = await ap.space_service.get_creator_profile(token)
     if not valid:
-        raise ShareError('The LangBot Account session has expired. Sign in again.', status=401)
+        raise ShareError('The 公安监管智能体 Account session has expired. Sign in again.', status=401)
     if not creator or not creator.get('slug'):
-        raise ShareError('Set up a creator profile on LangBot Space before sharing', status=400)
+        raise ShareError('Set up a creator profile on 公安监管智能体 Space before sharing', status=400)
     return token, creator['slug']
 
 
@@ -524,7 +524,7 @@ def build_workflow_payload(workflow: dict, *, language: str = '') -> tuple[dict,
             config['table'] = ''
             cleared.append({'node_id': node.get('id'), 'field': 'table'})
         if node.get('type') in ('platform', 'operation', 'tool') and config.get('params'):
-            # A tool may take public ids (a city, a video); the other two only take LangBot's.
+            # A tool may take public ids (a city, a video); the other two only take 公安监管智能体's.
             pattern = _ACCOUNT_KEY if node['type'] == 'tool' else _ID_KEY
             paths: list[str] = []
             config['params'] = _unbind_params(config['params'], pattern, 'params', paths)

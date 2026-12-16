@@ -1,14 +1,14 @@
 # Tbox Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 `remove-think` is a strict boolean (default `false`). Set it to `true` to hide reasoning fields and `<think>` blocks, including split streaming delimiters; answer text and tool-call content are preserved.
 
 ## Overview
 
-Run an Ant Tbox application as a LangBot Runner.
+Run an Ant Tbox application as a 公安监管智能体 Runner.
 
 ## Package information
 
@@ -35,13 +35,13 @@ Run an Ant Tbox application as a LangBot Runner.
 
 ## Installation and usage
 
-1. Install the plugin from the LangBot plugin marketplace.
+1. Install the plugin from the 公安监管智能体 plugin marketplace.
 2. Select the Runner ID below in the Pipeline Runner selector.
 3. Fill in connection settings from the table and store credentials in secret fields in the admin UI.
 
 ## Security and limitations
 
-- The runner can use only LangBot resources authorized for the current run.
+- The runner can use only 公安监管智能体 resources authorized for the current run.
 - Availability, model abilities, and rate limits depend on the external service.
 - See the full Chinese README at the package root for advanced behavior and product-specific limitations.
 

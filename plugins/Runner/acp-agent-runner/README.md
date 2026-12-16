@@ -1,16 +1,16 @@
 # ACP Runner
 
-`acp-agent-runner` runs an Agent Client Protocol compatible agent process as a LangBot Runner.
+`acp-agent-runner` runs an Agent Client Protocol compatible agent process as a 公安监管智能体 Runner.
 
 It is a thin runtime adapter:
 
-- LangBot remains the control plane.
+- 公安监管智能体 remains the control plane.
 - The plugin starts an ACP server over stdio, such as `npx -y @zed-industries/codex-acp`, `npx -y @agentclientprotocol/claude-agent-acp@0.62.0`, `opencode acp`, or `npx -y @google/gemini-cli --acp`.
 - In daemon mode, a user-side `langbot-runner-daemon` connects outward to the plugin and starts the ACP process on the user's machine.
 - The plugin speaks ACP JSON-RPC: `initialize`, `session/new`, `session/load` or `session/resume`, and `session/prompt`.
-- ACP `session/update` text chunks are streamed back to LangBot.
-- LangBot multimodal input is mapped to ACP prompt content blocks when the selected ACP runtime advertises the matching prompt capability.
-- LangBot tools, knowledge bases, and history are exposed through the SDK-owned run-scoped MCP bridge.
+- ACP `session/update` text chunks are streamed back to 公安监管智能体.
+- 公安监管智能体 multimodal input is mapped to ACP prompt content blocks when the selected ACP runtime advertises the matching prompt capability.
+- 公安监管智能体 tools, knowledge bases, and history are exposed through the SDK-owned run-scoped MCP bridge.
 - `!new` resets the current ACP binding for any location. Daemon mode additionally provides `!list`, `!sessions`, `!switch`, and `!delete` when the ACP client advertises the required session capabilities. `!stop` uses the Host's generic Runner cancellation contract.
 
 ## Scheduled tasks
@@ -124,20 +124,20 @@ Useful options:
 - `advanced-settings`: reveals bridge, timeout, session, and process tuning controls. It only changes form visibility.
 - `ssh-target`: SSH target for `remote-ssh`, for example `yhh@101.34.71.12`.
 - `ssh-port`: SSH port. Defaults to `22`.
-- `ssh-identity-file`: optional private key path on the LangBot host.
+- `ssh-identity-file`: optional private key path on the 公安监管智能体 host.
 - `daemon-id`: stable ID of a connected user-side runner daemon for `location=daemon`.
 - `daemon-connect-timeout`: seconds to wait for the selected daemon to come online.
 - `acp-command`: optional command override. Required only for `provider=custom`.
 - `env-json`: JSON object merged into the process environment.
 - `reuse-session`: persists and reuses `external.acp_session_id` when the ACP agent supports `session/resume` or `session/load`.
-- `knowledge-bases`: selects the LangBot knowledge bases authorized for retrieval in this runner.
-- `langbot-assets-enabled`: injects the LangBot run-scoped MCP bridge into ACP `mcpServers`.
+- `knowledge-bases`: selects the 公安监管智能体 knowledge bases authorized for retrieval in this runner.
+- `langbot-assets-enabled`: injects the 公安监管智能体 run-scoped MCP bridge into ACP `mcpServers`.
 - `langbot-assets-mode`: `auto`, `ephemeral`, or `gateway`. `auto` currently preserves the existing per-run bridge behavior; `gateway` registers the run in the SDK-owned long-lived HTTP MCP gateway.
 - `langbot-assets-gateway-port`: optional fixed port for `langbot-assets-mode=gateway`. Use a fixed port when another platform such as Dify needs to register the gateway URL.
 - `langbot-assets-gateway-public-url`: optional externally reachable MCP URL, for example `https://example.com/mcp`.
 
 Headless ACP permission requests are answered with `allow_once` by default.
-LangBot does not yet expose an interactive approval UI for these requests.
+公安监管智能体 does not yet expose an interactive approval UI for these requests.
 
 ## Session management commands
 
@@ -151,14 +151,14 @@ LangBot does not yet expose an interactive approval UI for these requests.
 | `!delete [number\|session_id]` | Deletes the current session when no argument is given; otherwise deletes a session from the last `!list`. The reply includes its title and ID. Deleting another session keeps the current binding and clears the list cache: run `!list` again before deleting by number. |
 | `!stop` | Stops the active run without deleting the ACP session |
 
-`!delete` preserves LangBot run-audit records. Immediate `!stop` cancellation requires Host support for control-command cancellation before the per-session concurrency slot.
+`!delete` preserves 公安监管智能体 run-audit records. Immediate `!stop` cancellation requires Host support for control-command cancellation before the per-session concurrency slot.
 
 In group chats, `!new`, `!switch`, and `!delete` require bot administrator privilege. `!stop` may stop a run started by the same member; bot administrators may stop any active run in the group.
 
 ## Steering (follow-up input)
 
 This runner declares `capabilities.steering: true`. When a run is still in
-progress and the user sends another message, LangBot absorbs it into the active
+progress and the user sends another message, 公安监管智能体 absorbs it into the active
 run instead of starting a new one. The runner drains these follow-ups at each
 turn boundary via `steering_pull` and runs them as additional ACP
 `session/prompt` turns that resume the same session (`session/resume` or
@@ -178,7 +178,7 @@ Notes:
 
 ## Multimodal Input
 
-The runner accepts LangBot structured input and attachments. It maps them to ACP
+The runner accepts 公安监管智能体 structured input and attachments. It maps them to ACP
 `session/prompt` content blocks according to the selected runtime's
 `agentCapabilities.promptCapabilities`:
 
@@ -192,7 +192,7 @@ The runner accepts LangBot structured input and attachments. It maps them to ACP
 
 With `location=local`, ordinary document attachments are copied from their authorized run references into the ACP working directory. The first prompt lists their real local paths. A file too large for the original embedded prompt can still be opened by a local script. Images and audio keep their ACP prompt formats.
 
-Local file delivery is enabled by default. To send a result, write it in the **current run's output directory** shown in the prompt and call `deliver_output_file` with its filename. The runner sends selected files only after a successful ACP turn and uses the original conversation's reply permission. Output delivery needs an enabled LangBot asset bridge, a compatible Core and SDK, and permission to reply. Use a trusted or isolated ACP execution environment. Set `local-output-files-enabled=false` to disable both staging incoming documents and returning local files. Remote SSH and daemon modes retain their existing prompt inputs.
+Local file delivery is enabled by default. To send a result, write it in the **current run's output directory** shown in the prompt and call `deliver_output_file` with its filename. The runner sends selected files only after a successful ACP turn and uses the original conversation's reply permission. Output delivery needs an enabled 公安监管智能体 asset bridge, a compatible Core and SDK, and permission to reply. Use a trusted or isolated ACP execution environment. Set `local-output-files-enabled=false` to disable both staging incoming documents and returning local files. Remote SSH and daemon modes retain their existing prompt inputs.
 
 Provider support still depends on the ACP executable being launched. A runtime
 that does not advertise image prompt support can still handle normal text input
@@ -252,27 +252,27 @@ ssh-target = yhh@101.34.71.12
 workspace = /home/yhh/langbot-e2e/acp-workspace
 ```
 
-Remote mode does not connect to a long-running ACP TCP service. LangBot starts
+Remote mode does not connect to a long-running ACP TCP service. 公安监管智能体 starts
 the ACP process itself over SSH:
 
 ```text
-LangBot host
+公安监管智能体 host
   -> ssh user@host "cd <workspace> && exec <acp-command>"
   -> ACP JSON-RPC over ssh stdio
 ```
 
-When LangBot assets are enabled, the runner also starts a temporary run-scoped
-MCP bridge on the LangBot host and adds an SSH reverse tunnel on the same SSH
+When 公安监管智能体 assets are enabled, the runner also starts a temporary run-scoped
+MCP bridge on the 公安监管智能体 host and adds an SSH reverse tunnel on the same SSH
 connection:
 
 ```text
 remote ACP process
   -> http://127.0.0.1:<forwarded-port>/mcp
   -> SSH -R tunnel
-  -> LangBot run-scoped MCP bridge
+  -> 公安监管智能体 run-scoped MCP bridge
 ```
 
-The remote host must allow non-interactive SSH login from the LangBot host and
+The remote host must allow non-interactive SSH login from the 公安监管智能体 host and
 must already have the selected agent runtime installed, authenticated, and
 available on `PATH` for non-interactive shells.
 
@@ -286,14 +286,14 @@ Platform notes:
 - Windows remote: not identical to Linux/macOS. Configure the hidden
   `remote-shell=powershell` key manually; the wrapper uses PowerShell to create
   the workspace and run `acp-command`. Windows OpenSSH must support reverse
-  forwarding for LangBot MCP assets to work. A first-class Windows UI option is
+  forwarding for 公安监管智能体 MCP assets to work. A first-class Windows UI option is
   not exposed yet.
 
 If a network policy blocks SSH reverse forwarding, set
 `mcp-bridge-transport=http` plus `mcp-public-url` to a URL reachable from the
-remote host, or disable LangBot asset injection with `langbot-assets-enabled=false`.
+remote host, or disable 公安监管智能体 asset injection with `langbot-assets-enabled=false`.
 
-## Run-Scoped LangBot Assets
+## Run-Scoped 公安监管智能体 Assets
 
 By default the plugin starts a temporary run-scoped MCP bridge for each run. The
 bridge URL and token are injected into ACP `mcpServers`, and the bridge is
@@ -303,7 +303,7 @@ In `location=daemon`, the ACP process does not call the plugin's MCP bridge
 directly. The user-side daemon starts a localhost HTTP MCP proxy, injects that
 local URL into ACP, then forwards MCP JSON-RPC requests over the already-open
 WebSocket connection back to the plugin. The plugin handles those requests with
-the current run's `RunnerAPIProxy`, so LangBot assets remain scoped by
+the current run's `RunnerAPIProxy`, so 公安监管智能体 assets remain scoped by
 `run_id` and the Host authorization snapshot. The user's workstation does not
 need a public IP or inbound port for this path.
 Runner code should import the SDK proxy from
@@ -332,10 +332,10 @@ langbot-assets-gateway-port = 8765
 ```
 
 In gateway mode, the SDK starts one process-long HTTP MCP gateway and registers
-each LangBot run with a short-lived run token. The gateway provides tool
+each 公安监管智能体 run with a short-lived run token. The gateway provides tool
 discovery and Box guidance in `initialize.instructions`. ACP receives the
 gateway MCP URL and token through `mcpServers` headers, so the model can call
-LangBot gateway tools without seeing the token. With a valid run token in the
+公安监管智能体 gateway tools without seeing the token. With a valid run token in the
 `Authorization` header, `tools/list` lists only tools authorized for the current
 run. Without a token, it returns the full catalog for discovery. An invalid
 token is rejected. The full catalog includes:
@@ -350,7 +350,7 @@ token is rejected. The full catalog includes:
 Host-authorized platform and event actions are projected through the same MCP
 surface as `tool_type=platform` tools. Use `langbot_list_assets` with
 `asset_types=["platform_tools"]` to inspect them, then call them through
-`langbot_call_tool`. Event-level action targets are frozen by LangBot for the
+`langbot_call_tool`. Event-level action targets are frozen by 公安监管智能体 for the
 current run; platform-level actions may accept explicit target IDs. The ACP
 process never receives the platform adapter or its credentials directly.
 
@@ -372,7 +372,7 @@ In addition to the common fields described above, the current runner exposes:
 - `startup-timeout` and `initialize-timeout` for ACP process startup and handshake deadlines.
 - `create-session-if-missing` for recovery fallback behavior.
 - `streaming` for incremental output.
-- `append-run-scope-prompt` defaults to `true` and applies when LangBot assets are enabled. It adds brief discovery and Box guidance to the first user message of each LangBot run when the bridge omits server instructions or the ACP agent's support is unconfirmed, including older and prerelease OpenCode versions. Claude Code also receives a short hint to call tools in the foreground, wait for results, and stop and report a rejected call. Set it to `false` to send the original user message in every mode.
+- `append-run-scope-prompt` defaults to `true` and applies when 公安监管智能体 assets are enabled. It adds brief discovery and Box guidance to the first user message of each 公安监管智能体 run when the bridge omits server instructions or the ACP agent's support is unconfirmed, including older and prerelease OpenCode versions. Claude Code also receives a short hint to call tools in the foreground, wait for results, and stop and report a rejected call. Set it to `false` to send the original user message in every mode.
 - `mcp-servers-json` for additional MCP server configuration.
 
 ## Scope

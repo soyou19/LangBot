@@ -198,7 +198,7 @@ def classify(record):
     return kind, fingerprint
 
 
-# Standalone service output can include records without a LangBot log prefix.
+# Standalone service output can include records without a 公安监管智能体 log prefix.
 INLINE_FINDINGS = (
     ('python_traceback', 'Traceback', r'\bTraceback(?: \(most recent call last\))?', re.I),
     ('unretrieved_task_exception', 'Task exception was never retrieved', r'Task exception was never retrieved', re.I),

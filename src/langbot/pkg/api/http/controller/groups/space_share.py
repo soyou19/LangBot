@@ -14,10 +14,10 @@ from .....telemetry import usage
 
 @group.group_class('space_share', '/api/v1/space-share')
 class SpaceShareRouterGroup(group.RouterGroup):
-    """Share Skills, remote MCP servers, prompts and workflows to LangBot Space,
+    """Share Skills, remote MCP servers, prompts and workflows to 公安监管智能体 Space,
     and use the Space prompt and workflow libraries (LANG-439, LANG-816).
 
-    Prompt library reads are public on Space; favorites belong to the LangBot
+    Prompt library reads are public on Space; favorites belong to the 公安监管智能体
     Account bound to this instance (requesting member first, then the
     Workspace owner) and are only available when one is bound.
     """
@@ -181,7 +181,7 @@ class SpaceShareRouterGroup(group.RouterGroup):
         async def _(author: str, name: str, request_context: RequestContext) -> str:
             token = await space_share.resolve_space_access_token(self.ap, request_context)
             if not token:
-                return self.http_status(400, -1, 'Bind a LangBot Account to favorite prompts')
+                return self.http_status(400, -1, 'Bind a 公安监管智能体 Account to favorite prompts')
             try:
                 data = await self.ap.space_service.space_api(
                     quart.request.method,
@@ -230,7 +230,7 @@ class SpaceShareRouterGroup(group.RouterGroup):
                 result = await self.ap.space_service.submit_content(
                     token,
                     'prompt',
-                    {**meta, 'payload': payload, 'source_client': f'LangBot {self.ap.ver_mgr.get_current_version()}'},
+                    {**meta, 'payload': payload, 'source_client': f'公安监管智能体 {self.ap.ver_mgr.get_current_version()}'},
                 )
             except Exception as exc:
                 return self._fail(exc)
@@ -275,7 +275,7 @@ class SpaceShareRouterGroup(group.RouterGroup):
                 result = await self.ap.space_service.submit_content(
                     token,
                     'skill',
-                    {**meta, 'source_client': f'LangBot {self.ap.ver_mgr.get_current_version()}'},
+                    {**meta, 'source_client': f'公安监管智能体 {self.ap.ver_mgr.get_current_version()}'},
                     file_bytes=package['content'],
                     filename=f'{skill_name}.zip',
                     icon=icon,
@@ -334,7 +334,7 @@ class SpaceShareRouterGroup(group.RouterGroup):
                     {
                         **meta,
                         'payload': sanitized['payload'],
-                        'source_client': f'LangBot {self.ap.ver_mgr.get_current_version()}',
+                        'source_client': f'公安监管智能体 {self.ap.ver_mgr.get_current_version()}',
                     },
                     icon=icon,
                 )
@@ -448,7 +448,7 @@ class SpaceShareRouterGroup(group.RouterGroup):
                     {
                         **meta,
                         'payload': result['payload'],
-                        'source_client': f'LangBot {self.ap.ver_mgr.get_current_version()}',
+                        'source_client': f'公安监管智能体 {self.ap.ver_mgr.get_current_version()}',
                     },
                 )
             except Exception as exc:
@@ -463,7 +463,7 @@ class SpaceShareRouterGroup(group.RouterGroup):
             permission=Permission.RESOURCE_VIEW,
         )
         async def _(request_context: RequestContext) -> str:
-            """Items the bound LangBot Account already published, so the share
+            """Items the bound 公安监管智能体 Account already published, so the share
             dialog can publish a new version of one of them."""
             token = await space_share.resolve_space_access_token(self.ap, request_context)
             if not token:

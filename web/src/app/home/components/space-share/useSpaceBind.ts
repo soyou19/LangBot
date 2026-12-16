@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { httpClient } from '@/app/infra/http/HttpClient';
 import { rememberSpaceBindReturnPath } from '@/app/infra/space-bind-return';
 
-/** Start the LangBot Account bind flow and return to the current page. */
+/** Start the 公安监管智能体 Account bind flow and return to the current page. */
 export function useSpaceBind() {
   const { t } = useTranslation();
   const [binding, setBinding] = useState(false);

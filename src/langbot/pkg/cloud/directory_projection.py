@@ -211,7 +211,7 @@ class DirectoryProjectionService:
         )
         delta = DirectoryDelta.model_validate(delta.model_dump())
         if delta.instance_uuid != self.instance_uuid:
-            raise DirectoryProjectionUnavailableError('Directory delta targets another LangBot instance')
+            raise DirectoryProjectionUnavailableError('Directory delta targets another 公安监管智能体 instance')
         requested = set(requested_workspace_uuids)
         if set(delta.requested_workspace_uuids) != requested:
             raise DirectoryProjectionUnavailableError('Directory delta does not match the requested Workspaces')
@@ -393,7 +393,7 @@ class DirectoryProjectionService:
         )
         snapshot = DirectorySnapshot.model_validate(snapshot.model_dump())
         if snapshot.instance_uuid != self.instance_uuid:
-            raise DirectoryProjectionUnavailableError('Directory snapshot targets another LangBot instance')
+            raise DirectoryProjectionUnavailableError('Directory snapshot targets another 公安监管智能体 instance')
         fingerprint = self._snapshot_fingerprint(snapshot)
         now = self._utcnow()
         lease_expires_at = now + datetime.timedelta(seconds=self.max_staleness_seconds)
@@ -479,7 +479,7 @@ class DirectoryProjectionService:
         batch = DirectoryEventBatch.model_validate(batch.model_dump())
         self._validate_batch(batch, expected_after_cursor=batch.after_cursor)
         if delta.instance_uuid != self.instance_uuid:
-            raise DirectoryProjectionUnavailableError('Directory delta targets another LangBot instance')
+            raise DirectoryProjectionUnavailableError('Directory delta targets another 公安监管智能体 instance')
 
         required_revisions = self._directory_event_revisions(batch.events)
         requested = set(delta.requested_workspace_uuids)
@@ -718,7 +718,7 @@ class DirectoryProjectionService:
 
     def _validate_batch(self, batch: DirectoryEventBatch, *, expected_after_cursor: int) -> None:
         if batch.instance_uuid != self.instance_uuid:
-            raise DirectoryProjectionUnavailableError('Directory event batch targets another LangBot instance')
+            raise DirectoryProjectionUnavailableError('Directory event batch targets another 公安监管智能体 instance')
         if batch.after_cursor != expected_after_cursor:
             raise DirectoryProjectionUnavailableError('Directory event batch does not match the requested cursor')
         supported_event_types = {'directory.changed', 'entitlement.changed'}
@@ -950,7 +950,7 @@ class DirectoryProjectionService:
 
     def _validate_existing_workspace(self, workspace: Workspace, candidate: DirectoryWorkspace) -> None:
         if workspace.instance_uuid != self.instance_uuid:
-            raise DirectoryProjectionUnavailableError('Directory Workspace belongs to another LangBot instance')
+            raise DirectoryProjectionUnavailableError('Directory Workspace belongs to another 公安监管智能体 instance')
         if workspace.source != WorkspaceSource.CLOUD_PROJECTION.value:
             raise DirectoryProjectionUnavailableError('Directory Workspace UUID collides with a local Workspace')
         if workspace.projection_revision > candidate.projection_revision:

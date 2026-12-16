@@ -1,4 +1,4 @@
-"""Agent event envelope and binding models for LangBot Host.
+"""Agent event envelope and binding models for 公安监管智能体 Host.
 
 These are Host-internal models, not exposed to SDK.
 """
@@ -33,7 +33,7 @@ class LegacyRunnerIdentity(pydantic.BaseModel):
 
 
 class AgentEventEnvelope(pydantic.BaseModel):
-    """Event envelope for LangBot Host event gateway.
+    """Event envelope for 公安监管智能体 Host event gateway.
 
     This is the unified input model that replaces Query-first approach.
     IM / WebUI / API / EventRouter all produce this envelope.

@@ -126,7 +126,7 @@ def make_adapter() -> DingTalkAdapter:
     config = {
         'client_id': 'client-id',
         'client_secret': 'client-secret',
-        'robot_name': 'LangBot',
+        'robot_name': '公安监管智能体',
         'robot_code': 'robot-code',
         'markdown_card': True,
         'enable-stream-reply': False,
@@ -142,7 +142,7 @@ def dingtalk_event(conversation='GroupMessage', **overrides) -> DingTalkEvent:
         sender_staff_id=overrides.get('sender_staff_id', 'user-1'),
         sender_nick=overrides.get('sender_nick', 'Alice'),
         conversation_id=overrides.get('conversation_id', 'group-1'),
-        conversation_title=overrides.get('conversation_title', 'LangBot Team'),
+        conversation_title=overrides.get('conversation_title', '公安监管智能体 Team'),
         chatbot_user_id='robot-dingtalk-id',
         at_users=[SimpleNamespace(dingtalk_id='robot-dingtalk-id')],
     )
@@ -150,7 +150,7 @@ def dingtalk_event(conversation='GroupMessage', **overrides) -> DingTalkEvent:
         'IncomingMessage': incoming,
         'conversation_type': conversation,
         'Type': overrides.get('msg_type', 'text'),
-        'Content': overrides.get('content', '@LangBot hello'),
+        'Content': overrides.get('content', '@公安监管智能体 hello'),
         'Picture': overrides.get('picture', ''),
         'Audio': overrides.get('audio', ''),
         'File': overrides.get('file', ''),
@@ -250,12 +250,12 @@ async def test_dingtalk_message_converter_maps_inbound_components():
             'content': 'quoted text',
         },
     )
-    chain = await DingTalkMessageConverter.target2yiri(event, 'LangBot')
+    chain = await DingTalkMessageConverter.target2yiri(event, '公安监管智能体')
 
     assert isinstance(chain[0], platform_message.Source)
     assert isinstance(chain[1], platform_message.At)
     assert isinstance(chain[2], platform_message.Plain)
-    assert chain[2].text == '@LangBot hello'
+    assert chain[2].text == '@公安监管智能体 hello'
     assert isinstance(chain[3], platform_message.File)
     assert isinstance(chain[4], platform_message.Quote)
     assert str(chain[4].origin) == 'quoted text'
@@ -263,18 +263,18 @@ async def test_dingtalk_message_converter_maps_inbound_components():
 
 @pytest.mark.asyncio
 async def test_dingtalk_event_converter_maps_group_and_private_message():
-    group_event = await DingTalkEventConverter.target2yiri(dingtalk_event(), 'LangBot')
+    group_event = await DingTalkEventConverter.target2yiri(dingtalk_event(), '公安监管智能体')
 
     assert isinstance(group_event, platform_events.MessageReceivedEvent)
     assert group_event.adapter_name == 'dingtalk-omni'
     assert group_event.chat_type == platform_entities.ChatType.GROUP
     assert group_event.chat_id == 'group-1'
-    assert group_event.group.name == 'LangBot Team'
+    assert group_event.group.name == '公安监管智能体 Team'
     assert group_event.sender.id == 'user-1'
 
     private_event = await DingTalkEventConverter.target2yiri(
         dingtalk_event('FriendMessage', content='hello'),
-        'LangBot',
+        '公安监管智能体',
     )
 
     assert isinstance(private_event, platform_events.MessageReceivedEvent)
@@ -285,10 +285,10 @@ async def test_dingtalk_event_converter_maps_group_and_private_message():
 
 @pytest.mark.asyncio
 async def test_dingtalk_event_converter_maps_card_feedback():
-    feedback = await DingTalkEventConverter.target2yiri(dingtalk_card_callback_event(), 'LangBot')
+    feedback = await DingTalkEventConverter.target2yiri(dingtalk_card_callback_event(), '公安监管智能体')
     callback = await DingTalkEventConverter.target2yiri(
         dingtalk_card_callback_event(content={'action': 'open_details'}),
-        'LangBot',
+        '公安监管智能体',
     )
 
     assert isinstance(feedback, platform_events.FeedbackReceivedEvent)
@@ -336,7 +336,7 @@ async def test_dingtalk_adapter_dispatches_and_caches_message_event():
     received = calls[0]
     assert isinstance(received, platform_events.MessageReceivedEvent)
     assert await adapter.get_message('group', 'group-1', 'msg-1') == received
-    assert (await adapter.get_group_info('group-1')).name == 'LangBot Team'
+    assert (await adapter.get_group_info('group-1')).name == '公安监管智能体 Team'
     assert (await adapter.get_user_info('user-1')).nickname == 'Alice'
 
 
@@ -349,7 +349,7 @@ async def test_dingtalk_send_reply_and_platform_api_use_underlying_client():
     assert sent.raw == {'ok': True}
     adapter.bot.send_proactive_message_to_group.assert_awaited_once()
 
-    source_event = await DingTalkEventConverter.target2yiri(dingtalk_event(), 'LangBot')
+    source_event = await DingTalkEventConverter.target2yiri(dingtalk_event(), '公安监管智能体')
     replied = await adapter.reply_message(source_event, message)
     assert replied.message_id == 'msg-1'
     adapter.bot.send_message.assert_awaited_once()
@@ -877,7 +877,7 @@ async def test_dingtalk_inbound_voice_keeps_audio_for_pipeline_speech_recognitio
         audio='data:audio/ogg;base64,AAAA',
     )
     event['AudioDuration'] = 4
-    chain = await DingTalkMessageConverter.target2yiri(event, 'LangBot')
+    chain = await DingTalkMessageConverter.target2yiri(event, '公安监管智能体')
 
     voices = [part for part in chain if isinstance(part, platform_message.Voice)]
     assert len(voices) == 1
@@ -889,7 +889,7 @@ async def test_dingtalk_inbound_voice_keeps_audio_for_pipeline_speech_recognitio
 @pytest.mark.asyncio
 async def test_dingtalk_inbound_voice_falls_back_to_recognition_without_audio():
     event = dingtalk_event(conversation='OneToOneMessage', msg_type='audio', content='DingTalk recognition text')
-    chain = await DingTalkMessageConverter.target2yiri(event, 'LangBot')
+    chain = await DingTalkMessageConverter.target2yiri(event, '公安监管智能体')
 
     assert not any(isinstance(part, platform_message.Voice) for part in chain)
     plains = [part for part in chain if isinstance(part, platform_message.Plain)]
@@ -903,7 +903,7 @@ async def test_dingtalk_reply_sends_voice_as_attachment_not_text():
     voice = platform_message.Voice(base64='data:audio/mpeg;base64,AAAA', length=3)
     message = platform_message.MessageChain([platform_message.Plain(text='hello'), voice])
 
-    source_event = await DingTalkEventConverter.target2yiri(dingtalk_event(), 'LangBot')
+    source_event = await DingTalkEventConverter.target2yiri(dingtalk_event(), '公安监管智能体')
     await adapter.reply_message(source_event, message)
 
     content = adapter.bot.send_message.await_args.args[0]

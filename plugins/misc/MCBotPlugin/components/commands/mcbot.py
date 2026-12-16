@@ -8,7 +8,7 @@ from langbot_plugin.api.entities.builtin.command.context import (
     CommandReturn,
 )
 
-# privilege levels (from LangBot command manager): 1 = normal, 2 = admin
+# privilege levels (from 公安监管智能体 command manager): 1 = normal, 2 = admin
 PRIVILEGE_ADMIN = 2
 
 

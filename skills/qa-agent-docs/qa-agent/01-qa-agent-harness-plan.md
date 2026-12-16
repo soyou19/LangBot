@@ -1,10 +1,10 @@
-# LangBot Skills 测试资产库规划
+# 公安监管智能体 Skills 测试资产库规划
 
 ## 状态
 
 这是早期测试资产库规划文档，保留用于解释 `langbot-skills` 的分层来源。
 
-当前路线已经收敛为黑盒 E2E QA：开发者用 agent 通过浏览器测试 LangBot，
+当前路线已经收敛为黑盒 E2E QA：开发者用 agent 通过浏览器测试 公安监管智能体，
 稳定路径沉淀为 case，失败知识沉淀为 troubleshooting。`lbs test report` 和
 日志守卫已有 MVP，后续重点是报告证据、case 元数据和少量稳定路径自动化。当前优先级见：
 
@@ -17,7 +17,7 @@ docs/qa-agent/04-black-box-e2e-roadmap.md
 
 ## 目标
 
-让开发者 clone `langbot-skills` 后，可以把测试意图交给 agent，由 agent 复用已有环境配置、测试路径和故障知识完成 LangBot 功能验证。
+让开发者 clone `langbot-skills` 后，可以把测试意图交给 agent，由 agent 复用已有环境配置、测试路径和故障知识完成 公安监管智能体 功能验证。
 
 典型场景：
 

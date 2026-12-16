@@ -1,12 +1,12 @@
 # Multica 智能体
 
-在 LangBot 中直接与选定的 [Multica](https://github.com/multica-ai/multica) 智能体对话。
+在 公安监管智能体 中直接与选定的 [Multica](https://github.com/multica-ai/multica) 智能体对话。
 
-每个 LangBot 会话绑定一个 Multica 聊天会话。用户消息会发送到该会话并触发所选智能体运行，运行器等待智能体回复后把结果发回聊天。同一会话也能在 Multica 网页端的 **Chat** 中看到。
+每个 公安监管智能体 会话绑定一个 Multica 聊天会话。用户消息会发送到该会话并触发所选智能体运行，运行器等待智能体回复后把结果发回聊天。同一会话也能在 Multica 网页端的 **Chat** 中看到。
 
 ## 聊天中的文件收发
 
-本条消息的附件先上传到目标 Multica 会话，再绑定到新提交的聊天任务。Agent 在该任务里运行 `multica attachment upload <文件名>`，LangBot 会回传 Multica 绑定到本次助手回复的附件。如果 Multica 将下载重定向到存储 CDN，把该 CDN 的 HTTPS 源地址填入 `attachment-download-origin`。Multica 凭据仅随发往配置服务器的请求发送。
+本条消息的附件先上传到目标 Multica 会话，再绑定到新提交的聊天任务。Agent 在该任务里运行 `multica attachment upload <文件名>`，公安监管智能体 会回传 Multica 绑定到本次助手回复的附件。如果 Multica 将下载重定向到存储 CDN，把该 CDN 的 HTTPS 源地址填入 `attachment-download-origin`。Multica 凭据仅随发往配置服务器的请求发送。
 
 Host 授予本轮文件交付权限时，回传默认开启。设置 `output-files-enabled: false` 可单独关闭回传，输入附件仍可处理。文件收发需要相应版本的 SDK 和上游服务支持。
 
@@ -18,7 +18,7 @@ Host 授予本轮文件交付权限时，回传默认开启。设置 `output-fil
 
 1. 在 Multica 中创建个人访问令牌（Settings → API tokens，形如 `mul_...`）。聊天以令牌所属用户身份创建，该用户需有权使用目标智能体。
 2. 记下工作区 UUID（`multica workspace list --output json`）。智能体填名称即可，也可填 UUID。
-3. 在 LangBot 流水线中选择 **Multica 智能体** 运行器并填写下列配置。智能体所在的运行时（Multica daemon）需在线才能回复。
+3. 在 公安监管智能体 流水线中选择 **Multica 智能体** 运行器并填写下列配置。智能体所在的运行时（Multica daemon）需在线才能回复。
 
 ## 插件设置
 
@@ -29,7 +29,7 @@ Host 授予本轮文件交付权限时，回传默认开启。设置 `output-fil
 | language | select | 否 | en_US | 插件自身聊天输出的语言：`en_US`、`zh_Hans`、`zh_Hant`、`ja_JP`、`es_ES`、`ru_RU`、`th_TH`、`vi_VN` |
 
 - 只影响插件自己写出的内容：进度行、命令回复和错误提示。智能体的回答正文和 Multica 返回的原始错误文本原样透传，不翻译。
-- 不影响 LangBot 自身的界面语言（那是工作区设置）。
+- 不影响 公安监管智能体 自身的界面语言（那是工作区设置）。
 - 支持上面 8 个 locale，其他值回退英文。没有“跟随工作区语言”选项：那需要额外的工作区权限，每个安装都要成员确认授权。
 
 ## 运行器配置项
@@ -83,7 +83,7 @@ Multica 没有任务事件流：运行器只能观察到任务生命周期（排
 
 任务排队时显示 `⏱ 排队中 · 已等待 Ns`。“仍在执行”每个 `progress-interval` 最多发一条；一次运行最多发 `progress-max-messages` 条进度消息（含超时、取消或失败时的 `⚠️ ...` 收尾行），再加答案。部分平台限制每条用户消息能收到的回复数（QQ 官方机器人为 5 条），所以 `progress-max-messages` 要小于该上限，默认 4 保证答案一定能发出。
 
-在流水线中、且平台不支持流式回复（QQ、OneBot 等）时，需要 LangBot Core 包含 langbot-app/LangBot#2954，进度才会作为单独的回复送达；更早的 Core 只发送答案。
+在流水线中、且平台不支持流式回复（QQ、OneBot 等）时，需要 公安监管智能体 Core 包含 langbot-app/LangBot#2954，进度才会作为单独的回复送达；更早的 Core 只发送答案。
 
 `progress-mode: stream` 把同样的进度行写在同一条消息里，最后把答案接在末尾。不支持流式回复的平台会在运行结束时一次性收到这条消息，这类平台建议用 `messages`。
 
@@ -102,7 +102,7 @@ Multica 没有任务事件流：运行器只能观察到任务生命周期（排
 
 - 智能体运行可能需要数分钟；超过 `timeout` 时本次运行失败，但任务仍在 Multica 中继续，回复可在 Multica 中查看。
 - Multica 的临时错误会自动重试。读取类请求（智能体列表、查询回复）遇到网络错误、超时、429 和 5xx 会重试，且查询回复失败不会结束本次运行，会一直轮询到 `timeout`。创建会话、发送消息只在请求确定没到达 Multica（连接被拒或 503）时重发，所以同一条消息不会让智能体执行两次。
-- 没送达的回复不会丢。运行器会把每个已提交的任务记在会话状态里；如果运行提前结束（LangBot 或插件运行时重启、网络中断超过 `timeout`），该会话的下一条消息会先补发这条迟到的回复（以 `↩️` 标记），再处理新消息。如果之前的任务还在执行，会在新消息这一轮结束后补发。超过 24 小时的迟到回复会被丢弃；`/multica new` 会放弃未送达的回复。`messages` 模式下迟到回复占用一个 `progress-max-messages` 名额，不会突破每条消息的回复上限。
+- 没送达的回复不会丢。运行器会把每个已提交的任务记在会话状态里；如果运行提前结束（公安监管智能体 或插件运行时重启、网络中断超过 `timeout`），该会话的下一条消息会先补发这条迟到的回复（以 `↩️` 标记），再处理新消息。如果之前的任务还在执行，会在新消息这一轮结束后补发。超过 24 小时的迟到回复会被丢弃；`/multica new` 会放弃未送达的回复。`messages` 模式下迟到回复占用一个 `progress-max-messages` 名额，不会突破每条消息的回复上限。
 - 若已保存的 Multica 会话被删除或归档，会自动新建会话并重发一次消息。
-- Multica 中失败的智能体运行会以失败的 LangBot 运行返回，并附带 Multica 的失败信息；被取消的任务返回 `multica.no_reply`。
+- Multica 中失败的智能体运行会以失败的 公安监管智能体 运行返回，并附带 Multica 的失败信息；被取消的任务返回 `multica.no_reply`。
 - 只转发文本输入，附件不会上传到 Multica。

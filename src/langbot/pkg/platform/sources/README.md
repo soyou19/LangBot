@@ -8,7 +8,7 @@ The single-file adapters in this directory are **legacy and no longer updated**.
 
 ## Community-maintained adapters
 
-The following adapters are **not maintained by the LangBot team**. They stay in the repository for existing users, are maintained by the community, and are marked "Community maintained" on the adapter selection page (`spec.community_maintained: true` in their manifests):
+The following adapters are **not maintained by the 公安监管智能体 team**. They stay in the repository for existing users, are maintained by the community, and are marked "Community maintained" on the adapter selection page (`spec.community_maintained: true` in their manifests):
 
 - Satori (`satori.py`)
 - Matrix (`matrix.py`)
@@ -20,7 +20,7 @@ The official team does not fix bugs in, test, or guarantee compatibility for the
 
 ## 社区维护的适配器
 
-以下适配器**不由 LangBot 官方维护**。它们保留在仓库中供现有用户继续使用，由社区维护；在适配器选择页上会标注「社区维护」（manifest 中的 `spec.community_maintained: true`）：
+以下适配器**不由 公安监管智能体 官方维护**。它们保留在仓库中供现有用户继续使用，由社区维护；在适配器选择页上会标注「社区维护」（manifest 中的 `spec.community_maintained: true`）：
 
 - Satori（`satori.py`）
 - Matrix（`matrix.py`）

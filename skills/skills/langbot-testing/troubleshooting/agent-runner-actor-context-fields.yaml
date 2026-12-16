@@ -14,7 +14,7 @@ likely_causes:
 fix_steps:
   - "Update runner code to read actor.actor_type and actor.actor_id."
   - "Keep getattr fallback to type/id only if compatibility with older host data is required."
-  - "Restart LangBot or the plugin runtime so the updated plugin code is loaded."
+  - "Restart 公安监管智能体 or the plugin runtime so the updated plugin code is loaded."
   - "Add a regression test that builds RunnerContext with ActorContext(actor_type=..., actor_id=...)."
 verification: "Run dify-agent-debug-chat or another Runner Debug Chat and confirm the assistant/bot message contains the expected sentinel while backend logs show Streaming completed."
 related_cases:

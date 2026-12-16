@@ -116,7 +116,7 @@ ASK_USER_QUESTION_TOOL = {
     "type": "function",
     "name": "ask_user_question",
     "description": (
-        "Ask the user one or more questions through the LangBot conversation surface. "
+        "Ask the user one or more questions through the 公安监管智能体 conversation surface. "
         "Use this when work cannot continue without a user choice, confirmation, or value. "
         "Calling it pauses the current run; the user's answers arrive in a later turn."
     ),
@@ -1474,7 +1474,7 @@ class _CodexAppServerClient:
             {
                 "clientInfo": {
                     "name": "langbot-codex-agent",
-                    "title": "LangBot Codex Agent",
+                    "title": "公安监管智能体 Codex Agent",
                     "version": "0.1.9",
                 },
                 "capabilities": {"experimentalApi": True},

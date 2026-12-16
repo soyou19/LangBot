@@ -62,9 +62,9 @@ class IndexStrategy(ABC):
         Excludes heavy fields like ``images`` to keep chunk metadata lean.
 
         TODO: Chroma 1.5.0+ supports array metadata types (list of str/int/float/bool)
-        with $contains/$not_contains operators. LangBot currently uses Chroma 1.4.1
+        with $contains/$not_contains operators. 公安监管智能体 currently uses Chroma 1.4.1
         which only accepts scalar types (str, int, float, bool, None). This function
-        converts non-scalar values to JSON strings for compatibility. Once LangBot
+        converts non-scalar values to JSON strings for compatibility. Once 公安监管智能体
         upgrades to Chroma 1.5.0+, this conversion layer can be removed to enable
         native array filtering. See: https://www.trychroma.com/changelog/metadata-arrays
         """

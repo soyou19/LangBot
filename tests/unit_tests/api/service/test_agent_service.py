@@ -134,7 +134,7 @@ class TestAgentServiceMetadata:
             {
                 'name': 'exec',
                 'source': 'builtin',
-                'source_name': 'LangBot',
+                'source_name': '公安监管智能体',
             },
             {
                 'name': 'weather',

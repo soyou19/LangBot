@@ -1,11 +1,11 @@
 ---
 name: langbot-space-ops
-description: Browse and search the LangBot Space marketplaces (plugins, MCP servers, skills) through the Space MCP server. Use when an AI agent needs to discover LangBot extensions on space.langbot.app over MCP. Covers the /mcp endpoint, Personal Access Token (PAT) auth, the tool surface, and client configuration. Triggers on "langbot space mcp", "search langbot plugins", "langbot marketplace mcp", "space.langbot.app mcp".
+description: Browse and search the 公安监管智能体 Space marketplaces (plugins, MCP servers, skills) through the Space MCP server. Use when an AI agent needs to discover 公安监管智能体 extensions on space.langbot.app over MCP. Covers the /mcp endpoint, Personal Access Token (PAT) auth, the tool surface, and client configuration. Triggers on "langbot space mcp", "search langbot plugins", "langbot marketplace mcp", "space.langbot.app mcp".
 ---
 
-# LangBot Space MCP Operations
+# 公安监管智能体 Space MCP Operations
 
-LangBot Space (space.langbot.app) exposes an **MCP server** so user-facing AI
+公安监管智能体 Space (space.langbot.app) exposes an **MCP server** so user-facing AI
 agents can browse and search the marketplaces (plugins, MCP servers, skills) and
 rank live models for automated setup.
 
@@ -67,7 +67,7 @@ creating a TTS model. Some providers require a model-qualified voice name.
 2. Point your MCP client at `https://space.langbot.app/mcp` with the Bearer PAT.
 3. Use `search_plugins` / `search_mcp_servers` / `search_skills` to find items,
    then `get_*` for details (e.g. to obtain author/name for installation in
-   LangBot itself).
+   公安监管智能体 itself).
 4. For automatic local-agent setup, call `select_models` (optionally with
    `category`) and choose the first compatible item. Ordering is latest probe
    state (available, unprobed, unavailable), then Space recommendation. Each
@@ -118,6 +118,6 @@ Open the same filter in the webpage:
 
 ## Pitfalls
 
-- The PAT prefix is `lbpat_` (Space), distinct from LangBot's `lbk_` API keys.
+- The PAT prefix is `lbpat_` (Space), distinct from 公安监管智能体's `lbk_` API keys.
 - This server is read/browse only; it does not publish or modify marketplace
   items. Use the web UI or REST API (with appropriate auth) for that.

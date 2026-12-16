@@ -23,7 +23,7 @@ const SNOOZE_MS = 7 * 24 * 60 * 60_000;
 
 /**
  * Real (non-debug) executions handled by the current Workspace. Unrouted
- * platform events are excluded: LangBot received them but did no work.
+ * platform events are excluded: 公安监管智能体 received them but did no work.
  */
 async function countHandledExecutions(): Promise<number> {
   const [agent, pipeline] = await Promise.all([

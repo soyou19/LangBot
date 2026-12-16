@@ -123,7 +123,7 @@ class HTTPController:
         # background so the streamable-HTTP transport is ready to serve.
         self.mcp_mount = MCPMount(self.ap)
         await self.mcp_mount.start_session_manager()
-        self.ap.logger.info('LangBot MCP server mounted at /mcp (API-key authenticated).')
+        self.ap.logger.info('公安监管智能体 MCP server mounted at /mcp (API-key authenticated).')
 
     async def run(self) -> None:
         if True:

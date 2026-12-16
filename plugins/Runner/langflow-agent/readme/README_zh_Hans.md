@@ -1,12 +1,12 @@
 # Langflow Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 Tweaks 必须是 JSON 对象（JSON 字符串或对象）。缺失、null、空字符串或仅空白表示无覆盖；非法 JSON 和其他值会返回 `langflow.config_invalid`，不会记录参数内容。仅空白可用是插件的便利行为，旧原生运行器不接受。`external.session_id` 保持跨轮会话历史，迁移不会恢复旧的每次新建会话行为。
 
-Langflow Agent 将 Langflow flow 接入 LangBot 运行器。插件调用 Langflow Run API，把 LangBot 输入映射到 flow，并从 Langflow 响应中提取最终消息。启用 Asset Gateway 后，还可以向 flow 注入当前运行的短期 LangBot 资产 token。
+Langflow Agent 将 Langflow flow 接入 公安监管智能体 运行器。插件调用 Langflow Run API，把 公安监管智能体 输入映射到 flow，并从 Langflow 响应中提取最终消息。启用 Asset Gateway 后，还可以向 flow 注入当前运行的短期 公安监管智能体 资产 token。
 
 ## 聊天中的文件收发
 
@@ -23,8 +23,8 @@ Host 授予本轮文件交付权限时，回传默认开启。设置 `output-fil
 - 支持 Langflow 本地或远程部署。
 - 支持 flow input/output 类型和 tweaks 配置。
 - 支持流式结果适配。
-- 可通过 tweak 向指定组件注入 LangBot 运行 token。
-- 可让 flow 中的 Agent 通过 MCP 工具访问 LangBot 授权资源。
+- 可通过 tweak 向指定组件注入 公安监管智能体 运行 token。
+- 可让 flow 中的 Agent 通过 MCP 工具访问 公安监管智能体 授权资源。
 
 ## 配置
 
@@ -37,21 +37,21 @@ Host 授予本轮文件交付权限时，回传默认开启。设置 `output-fil
 | `input-type` | `string` | 否 | `chat` | Langflow input type |
 | `output-type` | `string` | 否 | `chat` | Langflow output type |
 | `tweaks` | `json` | 否 | `{}` | 发送给 flow 的 tweaks JSON |
-| `langbot-assets-enabled` | `boolean` | 否 | `false` | 是否启用 LangBot 资产回调 |
+| `langbot-assets-enabled` | `boolean` | 否 | `false` | 是否启用 公安监管智能体 资产回调 |
 | `langbot-assets-gateway-host` | `string` | 否 | `0.0.0.0` | Asset Gateway 监听地址 |
 | `langbot-assets-gateway-port` | `integer` | 否 | `8765` | 网关端口 |
 | `langbot-assets-gateway-request-timeout` | `integer` | 否 | `60` | 网关调用超时 |
 | `langbot-assets-token-ttl` | `integer` | 否 | `3600` | 运行 token 有效期 |
 | `langbot-assets-input-name` | `string` | 否 | `langbot_asset_run_token` | 接收 token 的 flow 组件名称或 ID |
 
-## LangBot 资产回调
+## 公安监管智能体 资产回调
 
 启用后，runner 会修改本次请求的 tweaks，把短期 token 写入 `langbot-assets-input-name` 对应组件的 `input_value`。flow 需要包含：
 
 1. 一个名称或 ID 与配置相同的 Text Input 组件。
 2. 一个使用 Streamable HTTP、指向 Asset Gateway `/mcp` 的 MCP Tools 组件。
 3. 一个连接 MCP Tools 的 Agent 组件。
-4. 明确要求 Agent 在每次 LangBot 工具调用中传递 `run_token` 的 prompt。
+4. 明确要求 Agent 在每次 公安监管智能体 工具调用中传递 `run_token` 的 prompt。
 
 ## 限制与安全
 

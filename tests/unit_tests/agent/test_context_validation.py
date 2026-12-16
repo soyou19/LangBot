@@ -1,4 +1,4 @@
-"""Test that LangBot context builder output validates against SDK RunnerContext."""
+"""Test that 公安监管智能体 context builder output validates against SDK RunnerContext."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from langbot_plugin.api.entities.builtin.runner.input import AgentInput
 from langbot_plugin.api.entities.builtin.runner.resources import AgentResources
 from langbot_plugin.api.entities.builtin.runner.runtime import AgentRuntimeContext
 
-# LangBot imports
+# 公安监管智能体 imports
 from langbot.pkg.agent.runner.context_builder import (
     RunnerContextBuilder,
     AgentResources as BuilderResources,

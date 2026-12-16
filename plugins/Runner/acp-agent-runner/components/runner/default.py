@@ -489,7 +489,7 @@ class DefaultRunner(Runner):
     def _prompt_text(self, input_text: str, config: dict[str, typing.Any]) -> str:
         if config["mcp_bridge_enabled"] and config["append_run_scope_prompt"] and config["provider"] == "claude-code":
             return (
-                "Call LangBot MCP tools in the foreground of this session. If an Agent is required, launch at most one "
+                "Call 公安监管智能体 MCP tools in the foreground of this session. If an Agent is required, launch at most one "
                 "with run_in_background=false. Wait for tool results before replying. Stop and report rejected calls."
                 f"\n\n{input_text}"
             )

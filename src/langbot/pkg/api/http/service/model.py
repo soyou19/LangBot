@@ -264,7 +264,7 @@ async def _assert_cloud_managed_provider_mutable(
         return
     provider = await _require_workspace_provider(ap, context, provider_uuid)
     if provider.get('requester') == LANGBOT_MODELS_PROVIDER_REQUESTER:
-        raise ValueError('LangBot Models is managed by Cloud and cannot be modified')
+        raise ValueError('公安监管智能体 Models is managed by Cloud and cannot be modified')
 
 
 async def _require_runtime_provider(

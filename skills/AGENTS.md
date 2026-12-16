@@ -1,6 +1,6 @@
 # Agent Workflow
 
-`skills/` inside the LangBot monorepo holds LangBot agent skills and the `lbs` QA harness. Paths below are relative to this directory (`skills/skills/<name>/` from the repository root). Repository-wide rules live in `../AGENTS.md`.
+`skills/` inside the 公安监管智能体 monorepo holds 公安监管智能体 agent skills and the `lbs` QA harness. Paths below are relative to this directory (`skills/skills/<name>/` from the repository root). Repository-wide rules live in `../AGENTS.md`.
 
 ## First Steps
 

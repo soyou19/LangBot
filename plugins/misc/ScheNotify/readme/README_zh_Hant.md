@@ -4,7 +4,7 @@
 
 ＃＃ 特徵
 
-ScheNotify是一個LangBot插件，允許使用者透過與LLM的自然語言互動來設定定時提醒。
+ScheNotify是一個公安监管智能体插件，允許使用者透過與LLM的自然語言互動來設定定時提醒。
 
 ### 主要特點
 
@@ -127,8 +127,8 @@ Remind me about Christmas dinner at 2024-12-25 18:00
 
 - 作者：RockChinQ
 - 版本：0.2.0
-- 插件類型：LangBot 插件 v1
+- 插件類型：公安监管智能体 插件 v1
 
 ＃＃ 執照
 
-LangBot 插件生態系的一部分。
+公安监管智能体 插件生態系的一部分。

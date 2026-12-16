@@ -1,21 +1,21 @@
 ---
 title: "Connect Langflow to QQ Official Bot"
-description: "Step-by-step guide to running your Langflow app as a QQ Official Bot bot with LangBot: Langflow setup, bot credentials, networking, testing and troubleshooting."
+description: "Step-by-step guide to running your Langflow app as a QQ Official Bot bot with 公安监管智能体: Langflow setup, bot credentials, networking, testing and troubleshooting."
 ---
 
-This recipe puts your Langflow app behind a QQ Official Bot bot. LangBot receives messages from QQ Official Bot, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+This recipe puts your Langflow app behind a QQ Official Bot bot. 公安监管智能体 receives messages from QQ Official Bot, runs them through a Chat, and sends the answer back, so you do not write any platform code.
 
-Langflow builds agents and flows with a drag-and-drop editor. LangBot runs a flow through the Langflow API for every message.
+Langflow builds agents and flows with a drag-and-drop editor. 公安监管智能体 runs a flow through the Langflow API for every message.
 
 ## What you need
 
-- A running LangBot instance: [LangBot Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
-- A Langflow account or instance that LangBot can reach over the network.
-- A bot registered on the QQ Open Platform: **AppID**, **Token** and **AppSecret**, with LangBot's server IP in the IP whitelist.
+- A running 公安监管智能体 instance: [公安监管智能体 Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
+- A Langflow account or instance that 公安监管智能体 can reach over the network.
+- A bot registered on the QQ Open Platform: **AppID**, **Token** and **AppSecret**, with 公安监管智能体's server IP in the IP whitelist.
 
 ## Networking
 
-The QQ Official Bot API (webhook) requires a public IP and working HTTPS. LangBot Cloud includes a public domain.
+The QQ Official Bot API (webhook) requires a public IP and working HTTPS. 公安监管智能体 Cloud includes a public domain.
 
 ## 1. Prepare Langflow
 
@@ -25,12 +25,12 @@ The QQ Official Bot API (webhook) requires a public IP and working HTTPS. LangBo
 
 ## 2. Create a Chat
 
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the [LangBot Space marketplace](https://space.langbot.app/market).
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the [公安监管智能体 Space marketplace](https://space.langbot.app/market).
 
 | Field | Value |
 | --- | --- |
 | Runner | **Langflow** (official Langflow Agent runner plugin) |
-| Base URL | Your Langflow address, reachable from LangBot |
+| Base URL | Your Langflow address, reachable from 公安监管智能体 |
 | API Key | The Langflow API key |
 | Flow ID | The flow to run |
 
@@ -47,7 +47,7 @@ As a sandbox member, message the bot in a private chat or @mention it in a sandb
 
 ## Troubleshooting
 
-- Connection refused: `http://localhost:7860` only works when Langflow runs on the same host and network namespace as LangBot.
+- Connection refused: `http://localhost:7860` only works when Langflow runs on the same host and network namespace as 公安监管智能体.
 - Saving the request address fails: the domain is not reachable over HTTPS or the path does not end with `/bots/<bot id>`.
 - Check **Monitoring** in the WebUI: every message, Chat run and error is recorded there.
 
@@ -55,7 +55,7 @@ As a sandbox member, message the bot in a private chat or @mention it in a sandb
 
 ### Do I need a server with a public IP for QQ Official Bot?
 
-Yes, or use LangBot Cloud. The QQ Official Bot API (webhook) requires a public IP and working HTTPS. LangBot Cloud includes a public domain.
+Yes, or use 公安监管智能体 Cloud. The QQ Official Bot API (webhook) requires a public IP and working HTTPS. 公安监管智能体 Cloud includes a public domain.
 
 ### Does the QQ Official Bot bot support streaming replies?
 

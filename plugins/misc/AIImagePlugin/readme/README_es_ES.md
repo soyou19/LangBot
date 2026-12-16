@@ -44,7 +44,7 @@ Utilice el comando`!draw`para generar imágenes:
 
 ## Pasos de instalación
 
-1. Instale este complemento desde la página de administración de complementos de LangBot.
+1. Instale este complemento desde la página de administración de complementos de 公安监管智能体.
 2. Obtenga su clave API: [https://api.qhaigc.net/console/token](https://api.qhaigc.net/console/token)
 3. Complete la clave API en la configuración del complemento.
 4. (Opcional) Configure el punto final de API, el nombre del modelo y el tamaño de imagen predeterminado

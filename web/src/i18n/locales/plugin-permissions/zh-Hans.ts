@@ -52,7 +52,7 @@ export default {
     other: '其他',
   },
   capability: {
-    langbot_info: { label: 'LangBot 版本', description: '读取 LangBot 版本' },
+    langbot_info: { label: '公安监管智能体 版本', description: '读取 公安监管智能体 版本' },
     bot_read: { label: '读取机器人', description: '列出机器人并读取详情' },
     agent_context: {
       label: '补充智能体上下文',

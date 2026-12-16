@@ -1,4 +1,4 @@
-// Where to land after the LangBot Account bind redirect. Only in-app /home
+// Where to land after the 公安监管智能体 Account bind redirect. Only in-app /home
 // paths are accepted so a stored value can never become an open redirect.
 const KEY = 'langbot_space_bind_return';
 

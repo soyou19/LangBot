@@ -181,7 +181,7 @@ export default function ProviderCard({
                 <div className="w-9 h-9 rounded-lg overflow-hidden flex-shrink-0">
                   <img
                     src={langbotIcon}
-                    alt="LangBot"
+                    alt="公安监管智能体"
                     className="w-full h-full object-cover"
                   />
                 </div>

@@ -49,8 +49,8 @@ from main import EssentialCommands  # noqa: E402
 CONFIGS = {"a": {"language": "en_US"}, "b": {"language": "zh_Hans"}}
 
 EXPECTED = {
-    "a": {"reset": "Session reset", "help_title": "LangBot - Production-grade IM bot development platform"},
-    "b": {"reset": "会话已重置", "help_title": "LangBot - 生产级 IM 机器人开发平台"},
+    "a": {"reset": "Session reset", "help_title": "公安监管智能体 - Production-grade IM bot development platform"},
+    "b": {"reset": "会话已重置", "help_title": "公安监管智能体 - 生产级 IM 机器人开发平台"},
 }
 
 
@@ -206,7 +206,7 @@ def test_func_command_supports_flat_tools_and_mcp_builtin_tools():
             "human_desc": "Execute a command in an isolated environment",
             "parameters": {},
             "source": "builtin",
-            "source_name": "LangBot",
+            "source_name": "公安监管智能体",
         },
         # 3. MCP tool with only name / source / source_id
         {

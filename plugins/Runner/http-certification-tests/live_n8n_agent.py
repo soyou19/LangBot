@@ -1,4 +1,4 @@
-"""Live latest n8n regression for the LangBot n8n Agent Runner."""
+"""Live latest n8n regression for the 公安监管智能体 n8n Agent Runner."""
 
 from __future__ import annotations
 

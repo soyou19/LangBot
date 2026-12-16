@@ -395,7 +395,7 @@ async def _stop_app(ap, task):
 
 
 async def _boot_local_agent_app(tmpdir: Path):
-    """Boot LangBot and wait until the Local Agent runner is discoverable."""
+    """Boot 公安监管智能体 and wait until the Local Agent runner is discoverable."""
     from langbot.pkg.core import boot
 
     ap = await boot.make_app(asyncio.get_running_loop())

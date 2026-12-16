@@ -99,7 +99,7 @@ Evidence files:
 
 Verified:
 
-- DingTalk Mac private chat in the `LangBot Team` organization produced `MessageReceived` through LangBot standalone runtime and `EBAEventProbe`.
+- DingTalk Mac private chat in the `公安监管智能体 Team` organization produced `MessageReceived` through 公安监管智能体 standalone runtime and `EBAEventProbe`.
 - The common chain was `Source + Plain` for normal text.
 - DingTalk emoji was received as `Source + Plain`, not common `Face`.
 - Real DingTalk Mac private-chat image upload was received as `Source + Image`.

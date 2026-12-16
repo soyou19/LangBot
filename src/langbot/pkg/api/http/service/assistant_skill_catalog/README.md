@@ -6,11 +6,11 @@
 
 `src/langbot/pkg/api/http/service/assistant_skill_catalog/<skill-name>/SKILL.md`
 
-该目录随 LangBot 包一同发布。它是 Workspace Assistant 的只读内置目录，与仓库顶层 `skills/skills/` 的 Agent Skills、Workspace 用户管理的 Skills 以及 Agent Skill 绑定相互独立。运行时通过助手自己的 `assistant_skill_list` / `assistant_skill_read` 工具访问打包资源，不会从仓库顶层 Skills 目录读取内容。
+该目录随 公安监管智能体 包一同发布。它是 Workspace Assistant 的只读内置目录，与仓库顶层 `skills/skills/` 的 Agent Skills、Workspace 用户管理的 Skills 以及 Agent Skill 绑定相互独立。运行时通过助手自己的 `assistant_skill_list` / `assistant_skill_read` 工具访问打包资源，不会从仓库顶层 Skills 目录读取内容。
 
 ## 收录原则
 
-工作区助手运行在 LangBot 产品内部，面向正在使用这个工作区的成员。这里只放**在产品里完成某类任务的操作手册**：助手能用自己的工具（工作区操作、沙箱、网页）照着做完，且这些内容不适合写在单个操作的说明里。
+工作区助手运行在 公安监管智能体 产品内部，面向正在使用这个工作区的成员。这里只放**在产品里完成某类任务的操作手册**：助手能用自己的工具（工作区操作、沙箱、网页）照着做完，且这些内容不适合写在单个操作的说明里。
 
 - 单个操作怎么调用、有哪些前提和常见错误：写在 `operation_docs.py` 该操作的说明里，不做成 Skill。
 - 面向仓库开发者的技能（Core/WebUI 开发、适配器开发、本地环境、测试、部署、技能仓库维护）以及通过 MCP 从外部操作实例的技能，放在仓库顶层 `skills/skills/`，**不要**复制到这里。

@@ -1,4 +1,4 @@
-# WordFSRS - Spaced-repetition vocabulary plugin for LangBot.
+# WordFSRS - Spaced-repetition vocabulary plugin for 公安监管智能体.
 # Memory scheduling powered by py-fsrs (the FSRS algorithm, the same memory
 # model behind Maimemo / 墨墨背单词).
 from __future__ import annotations

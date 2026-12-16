@@ -52,11 +52,11 @@ pub struct EnvVar {
 struct DesktopSettings {
     #[serde(default)]
     env: Vec<EnvVar>,
-    /// Pass the OS proxy to lbctl, uv and LangBot as *_PROXY variables.
+    /// Pass the OS proxy to lbctl, uv and 公安监管智能体 as *_PROXY variables.
     /// None = default (on).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pass_system_proxy: Option<bool>,
-    /// Check for launcher and LangBot updates in the background.
+    /// Check for launcher and 公安监管智能体 updates in the background.
     /// None = default (on).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     auto_check_updates: Option<bool>,
@@ -131,7 +131,7 @@ pub enum NetworkPath {
 }
 
 /// The network path for update checks and downloads, matching what lbctl, uv
-/// and LangBot get: a proxy from the user's environment variables first, then
+/// and 公安监管智能体 get: a proxy from the user's environment variables first, then
 /// the system proxy when passing it is on. SOCKS-only setups are not used
 /// (the updater's HTTP client has no SOCKS support) and go direct.
 pub fn updater_proxy(app: &AppHandle) -> NetworkPath {
@@ -192,7 +192,7 @@ pub fn validate_env(vars: &[EnvVar]) -> Result<Vec<EnvVar>, String> {
             return Err(format!("invalid environment variable name: {name}"));
         }
         if RESERVED_ENV.iter().any(|r| r.eq_ignore_ascii_case(name)) {
-            return Err(format!("{name} is managed by LangBot Desktop and cannot be overridden"));
+            return Err(format!("{name} is managed by 公安监管智能体 Desktop and cannot be overridden"));
         }
         clean.push(EnvVar { name: name.to_string(), value: var.value.clone() });
     }

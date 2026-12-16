@@ -19,14 +19,14 @@ export const PLATFORMS = [
       ja: "[@BotFather](https://t.me/BotFather) で取得したボットトークン（`/newbot` を送り、`bot` で終わるユーザー名を付けます）。",
     },
     setup: {
-      en: ["Under **Bots**, create a bot and select the **Telegram** adapter (the new adapter in LangBot 4.11, not the deprecated legacy one).", "Paste the token, enable Markdown and streaming if you want them, then enable and save the bot."],
-      zh: ["在 **机器人** 页面新建机器人，选择 **Telegram** 适配器（LangBot 4.11 的新适配器，不要选已弃用的旧版）。", "填入 Token，按需开启 Markdown 和流式输出，启用并保存。"],
-      ja: ["**ボット** で新しいボットを作成し、**Telegram** アダプター（LangBot 4.11 の新しいアダプター。非推奨の旧版は選ばない）を選びます。", "トークンを貼り付け、必要に応じて Markdown とストリーミングを有効にし、ボットを有効化して保存します。"],
+      en: ["Under **Bots**, create a bot and select the **Telegram** adapter (the new adapter in 公安监管智能体 4.11, not the deprecated legacy one).", "Paste the token, enable Markdown and streaming if you want them, then enable and save the bot."],
+      zh: ["在 **机器人** 页面新建机器人，选择 **Telegram** 适配器（公安监管智能体 4.11 的新适配器，不要选已弃用的旧版）。", "填入 Token，按需开启 Markdown 和流式输出，启用并保存。"],
+      ja: ["**ボット** で新しいボットを作成し、**Telegram** アダプター（公安监管智能体 4.11 の新しいアダプター。非推奨の旧版は選ばない）を選びます。", "トークンを貼り付け、必要に応じて Markdown とストリーミングを有効にし、ボットを有効化して保存します。"],
     },
     networkNote: {
-      en: "Telegram uses long polling: LangBot only needs outbound access to `api.telegram.org`. No public webhook URL is required, so a laptop or home server works.",
-      zh: "Telegram 使用长轮询：LangBot 只需要能访问 `api.telegram.org`，不需要公网 Webhook 地址，本地电脑或家用服务器也能运行。",
-      ja: "Telegram はロングポーリングを使うため、LangBot から `api.telegram.org` へ外向きに接続できれば十分です。公開 Webhook URL は不要で、手元の PC や自宅サーバーでも動きます。",
+      en: "Telegram uses long polling: 公安监管智能体 only needs outbound access to `api.telegram.org`. No public webhook URL is required, so a laptop or home server works.",
+      zh: "Telegram 使用长轮询：公安监管智能体 只需要能访问 `api.telegram.org`，不需要公网 Webhook 地址，本地电脑或家用服务器也能运行。",
+      ja: "Telegram はロングポーリングを使うため、公安监管智能体 から `api.telegram.org` へ外向きに接続できれば十分です。公開 Webhook URL は不要で、手元の PC や自宅サーバーでも動きます。",
     },
     test: {
       en: "Press **Start** in a private chat with the bot and send a message. In groups, the message must match the trigger rules in the bot's message policy (for example, mention the bot or reply to it).",
@@ -34,9 +34,9 @@ export const PLATFORMS = [
       ja: "ボットとの個人チャットで **Start** を押してからメッセージを送ります。グループではボットのメッセージポリシーにあるトリガー条件（ボットへのメンションや返信など）を満たす必要があります。",
     },
     trouble: {
-      en: ["Only one running instance may poll a token. If replies are missing, make sure the same bot is not enabled in another LangBot instance or script."],
-      zh: ["同一个 Token 只能被一个实例轮询。如果收不到回复，请确认没有在其他 LangBot 实例或脚本中启用同一个机器人。"],
-      ja: ["1 つのトークンをポーリングできるのは 1 インスタンスだけです。返信がない場合は、同じボットを別の LangBot インスタンスやスクリプトで有効にしていないか確認してください。"],
+      en: ["Only one running instance may poll a token. If replies are missing, make sure the same bot is not enabled in another 公安监管智能体 instance or script."],
+      zh: ["同一个 Token 只能被一个实例轮询。如果收不到回复，请确认没有在其他 公安监管智能体 实例或脚本中启用同一个机器人。"],
+      ja: ["1 つのトークンをポーリングできるのは 1 インスタンスだけです。返信がない場合は、同じボットを別の 公安监管智能体 インスタンスやスクリプトで有効にしていないか確認してください。"],
     },
   },
   {
@@ -83,14 +83,14 @@ export const PLATFORMS = [
       ja: "アプリをインストールできる Slack ワークスペースと、[Slack アプリページ](https://api.slack.com/apps) で発行した **App Configuration Tokens**（クイックセットアップ用）。",
     },
     setup: {
-      en: ["Create a bot with the **Slack** adapter and use **Quick Slack setup**: it creates the app, scopes and event subscriptions for you.", "Choose **Socket Mode** (recommended) and add an App-Level Token (`xapp-...`), or choose **Webhook** if LangBot has a public HTTPS address. Then fill the adapter configuration and enable the bot."],
-      zh: ["新建机器人，选择 **Slack** 适配器，使用 **快速配置 Slack**：助手会自动创建应用、权限范围和事件订阅。", "选择 **Socket Mode**（推荐）并填写 App-Level Token（`xapp-...`）；如果 LangBot 有公网 HTTPS 地址，也可以选 **Webhook**。然后填充适配器配置并启用。"],
-      ja: ["**Slack** アダプターでボットを作成し、**Slack クイックセットアップ** を使います。アプリ、スコープ、イベント購読が自動で作成されます。", "**Socket Mode**（推奨）を選んで App-Level Token（`xapp-...`）を追加するか、LangBot に公開 HTTPS アドレスがあれば **Webhook** を選びます。設定を反映してボットを有効にします。"],
+      en: ["Create a bot with the **Slack** adapter and use **Quick Slack setup**: it creates the app, scopes and event subscriptions for you.", "Choose **Socket Mode** (recommended) and add an App-Level Token (`xapp-...`), or choose **Webhook** if 公安监管智能体 has a public HTTPS address. Then fill the adapter configuration and enable the bot."],
+      zh: ["新建机器人，选择 **Slack** 适配器，使用 **快速配置 Slack**：助手会自动创建应用、权限范围和事件订阅。", "选择 **Socket Mode**（推荐）并填写 App-Level Token（`xapp-...`）；如果 公安监管智能体 有公网 HTTPS 地址，也可以选 **Webhook**。然后填充适配器配置并启用。"],
+      ja: ["**Slack** アダプターでボットを作成し、**Slack クイックセットアップ** を使います。アプリ、スコープ、イベント購読が自動で作成されます。", "**Socket Mode**（推奨）を選んで App-Level Token（`xapp-...`）を追加するか、公安监管智能体 に公開 HTTPS アドレスがあれば **Webhook** を選びます。設定を反映してボットを有効にします。"],
     },
     networkNote: {
-      en: "With Socket Mode, LangBot connects out to Slack and no public event URL is needed. Webhook mode needs a publicly reachable HTTPS endpoint.",
-      zh: "Socket Mode 下 LangBot 主动连接 Slack，不需要公网事件地址；Webhook 模式需要可公网访问的 HTTPS 地址。",
-      ja: "Socket Mode では LangBot から Slack へ接続するため公開イベント URL は不要です。Webhook モードでは公開 HTTPS エンドポイントが必要です。",
+      en: "With Socket Mode, 公安监管智能体 connects out to Slack and no public event URL is needed. Webhook mode needs a publicly reachable HTTPS endpoint.",
+      zh: "Socket Mode 下 公安监管智能体 主动连接 Slack，不需要公网事件地址；Webhook 模式需要可公网访问的 HTTPS 地址。",
+      ja: "Socket Mode では 公安监管智能体 から Slack へ接続するため公開イベント URL は不要です。Webhook モードでは公開 HTTPS エンドポイントが必要です。",
     },
     test: {
       en: "Message the app from its **Messages** tab, or mention it in a channel it has been added to.",
@@ -110,9 +110,9 @@ export const PLATFORMS = [
     network: "either",
     streaming: true,
     creds: {
-      en: "A Feishu or Lark custom app (`app_id` and `app_secret`). The one-click setup in LangBot can create and authorize it for you.",
-      zh: "飞书或 Lark 自建应用（`app_id` 与 `app_secret`）。可以直接用 LangBot 的一键创建完成创建与授权。",
-      ja: "Feishu または Lark のカスタムアプリ（`app_id` と `app_secret`）。LangBot のワンクリック設定で作成と認可ができます。",
+      en: "A Feishu or Lark custom app (`app_id` and `app_secret`). The one-click setup in 公安监管智能体 can create and authorize it for you.",
+      zh: "飞书或 Lark 自建应用（`app_id` 与 `app_secret`）。可以直接用 公安监管智能体 的一键创建完成创建与授权。",
+      ja: "Feishu または Lark のカスタムアプリ（`app_id` と `app_secret`）。公安监管智能体 のワンクリック設定で作成と認可ができます。",
     },
     setup: {
       en: ["Create a bot with the **Lark** adapter, select the platform domain (Feishu or Lark) and use **One-Click Setup**, or enter `app_id` and `app_secret` manually.", "Add the message permissions and event subscriptions from the guide (and the card permissions if you want streaming cards), then publish an app version."],
@@ -120,9 +120,9 @@ export const PLATFORMS = [
       ja: ["**Lark** アダプターでボットを作成し、プラットフォームのドメイン（Feishu / Lark）を選んで **ワンクリック設定** を使うか、`app_id` と `app_secret` を手動入力します。", "ガイドに沿ってメッセージ権限とイベント購読（ストリーミングカードを使う場合はカード権限も）を追加し、アプリのバージョンを公開します。"],
     },
     networkNote: {
-      en: "The default WebSocket long connection needs no public IP. Where long connection is unavailable (for example some Lark international setups), webhook mode requires a public HTTPS address; LangBot Cloud includes one.",
-      zh: "默认的 WebSocket 长连接模式不需要公网 IP。长连接不可用时（例如部分国际版 Lark），需要改用 Webhook 模式，此时需要公网 HTTPS 地址；LangBot Cloud 自带该地址。",
-      ja: "既定の WebSocket 長期接続では公開 IP は不要です。長期接続が使えない場合（一部の Lark 国際版など）は Webhook モードとなり、公開 HTTPS アドレスが必要です。LangBot Cloud には最初から用意されています。",
+      en: "The default WebSocket long connection needs no public IP. Where long connection is unavailable (for example some Lark international setups), webhook mode requires a public HTTPS address; 公安监管智能体 Cloud includes one.",
+      zh: "默认的 WebSocket 长连接模式不需要公网 IP。长连接不可用时（例如部分国际版 Lark），需要改用 Webhook 模式，此时需要公网 HTTPS 地址；公安监管智能体 Cloud 自带该地址。",
+      ja: "既定の WebSocket 長期接続では公開 IP は不要です。長期接続が使えない場合（一部の Lark 国際版など）は Webhook モードとなり、公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には最初から用意されています。",
     },
     test: {
       en: "Search for the bot in Feishu/Lark, send it a direct message, then add it to a group and mention it.",
@@ -130,9 +130,9 @@ export const PLATFORMS = [
       ja: "Feishu/Lark でボットを検索して DM を送り、グループに追加してメンションでも試します。",
     },
     trouble: {
-      en: ["No messages arrive: confirm the app version is published and the event subscription uses the same mode (long connection or webhook) as LangBot."],
-      zh: ["收不到消息：确认应用版本已发布，且事件订阅方式（长连接或 Webhook）与 LangBot 配置一致。"],
-      ja: ["メッセージが届かない場合は、アプリのバージョンが公開済みか、イベント購読方式（長期接続 / Webhook）が LangBot 側と一致しているかを確認します。"],
+      en: ["No messages arrive: confirm the app version is published and the event subscription uses the same mode (long connection or webhook) as 公安监管智能体."],
+      zh: ["收不到消息：确认应用版本已发布，且事件订阅方式（长连接或 Webhook）与 公安监管智能体 配置一致。"],
+      ja: ["メッセージが届かない場合は、アプリのバージョンが公開済みか、イベント購読方式（長期接続 / Webhook）が 公安监管智能体 側と一致しているかを確認します。"],
     },
   },
   {
@@ -147,14 +147,14 @@ export const PLATFORMS = [
       ja: "DingTalk アプリロボット（**Client ID** と **Client Secret**）。ワンクリック設定でスマートフォンから認可すると自動入力されます。",
     },
     setup: {
-      en: ["Create a bot with the **DingTalk** adapter and use **One-Click Setup**, or create the robot manually and enter its credentials.", "Use **Stream Mode** for event delivery. For streaming replies, import LangBot's `dingtalk_stream_card.json` card template, enable **Use Card Replies** and paste the Card Template ID."],
-      zh: ["新建机器人，选择 **钉钉** 适配器并使用 **一键创建**，或手动创建机器人后填写凭据。", "消息推送方式选择 **Stream 模式**。需要流式回复时，导入 LangBot 提供的 `dingtalk_stream_card.json` 卡片模板，开启 **使用卡片回复** 并填入卡片模板 ID。"],
-      ja: ["**DingTalk** アダプターでボットを作成して **ワンクリック設定** を使うか、ロボットを手動で作成して認証情報を入力します。", "イベント配信は **Stream モード** を使います。ストリーミング返信には LangBot の `dingtalk_stream_card.json` カードテンプレートをインポートし、**カード返信を使用** を有効にしてテンプレート ID を入力します。"],
+      en: ["Create a bot with the **DingTalk** adapter and use **One-Click Setup**, or create the robot manually and enter its credentials.", "Use **Stream Mode** for event delivery. For streaming replies, import 公安监管智能体's `dingtalk_stream_card.json` card template, enable **Use Card Replies** and paste the Card Template ID."],
+      zh: ["新建机器人，选择 **钉钉** 适配器并使用 **一键创建**，或手动创建机器人后填写凭据。", "消息推送方式选择 **Stream 模式**。需要流式回复时，导入 公安监管智能体 提供的 `dingtalk_stream_card.json` 卡片模板，开启 **使用卡片回复** 并填入卡片模板 ID。"],
+      ja: ["**DingTalk** アダプターでボットを作成して **ワンクリック設定** を使うか、ロボットを手動で作成して認証情報を入力します。", "イベント配信は **Stream モード** を使います。ストリーミング返信には 公安监管智能体 の `dingtalk_stream_card.json` カードテンプレートをインポートし、**カード返信を使用** を有効にしてテンプレート ID を入力します。"],
     },
     networkNote: {
-      en: "In Stream Mode LangBot connects out to DingTalk, so no public callback URL is needed.",
-      zh: "Stream 模式下由 LangBot 主动连接钉钉，不需要公网回调地址。",
-      ja: "Stream モードでは LangBot から DingTalk へ接続するため、公開コールバック URL は不要です。",
+      en: "In Stream Mode 公安监管智能体 connects out to DingTalk, so no public callback URL is needed.",
+      zh: "Stream 模式下由 公安监管智能体 主动连接钉钉，不需要公网回调地址。",
+      ja: "Stream モードでは 公安监管智能体 から DingTalk へ接続するため、公開コールバック URL は不要です。",
     },
     test: {
       en: "Message the robot directly, then add it to a group and @mention it.",
@@ -179,14 +179,14 @@ export const PLATFORMS = [
       ja: "WeCom の自社開発アプリ：**企業 ID**、アプリの **Secret**、**連絡先同期 Secret**、コールバック用の **Token** と **EncodingAESKey**。",
     },
     setup: {
-      en: ["Create a bot with the **WeCom** adapter, enter the Corporate ID, app Secret and Contact Sync Secret, enable it and copy the webhook callback URL.", "In the WeCom admin console, open **Receive Messages → Set API Reception**, paste the URL, generate the Token and EncodingAESKey, save them in LangBot first and then in WeCom. Add LangBot's outbound IP to **Corporate Trusted IP**."],
-      zh: ["新建机器人，选择 **企业微信** 适配器，填写企业 ID、应用 Secret 和通讯录同步 Secret，启用后复制 Webhook 回调地址。", "在企业微信管理后台打开 **接收消息 → 设置 API 接收**，填入回调地址，随机生成 Token 和 EncodingAESKey，先在 LangBot 保存，再回到企业微信保存。最后在 **企业可信 IP** 中加入 LangBot 的出口 IP。"],
-      ja: ["**WeCom** アダプターでボットを作成し、企業 ID、アプリ Secret、連絡先同期 Secret を入力して有効化し、Webhook コールバック URL をコピーします。", "WeCom 管理画面の **メッセージ受信 → API 受信の設定** に URL を貼り、Token と EncodingAESKey を生成して、先に LangBot、次に WeCom で保存します。LangBot の送信元 IP を **企業の信頼 IP** に追加します。"],
+      en: ["Create a bot with the **WeCom** adapter, enter the Corporate ID, app Secret and Contact Sync Secret, enable it and copy the webhook callback URL.", "In the WeCom admin console, open **Receive Messages → Set API Reception**, paste the URL, generate the Token and EncodingAESKey, save them in 公安监管智能体 first and then in WeCom. Add 公安监管智能体's outbound IP to **Corporate Trusted IP**."],
+      zh: ["新建机器人，选择 **企业微信** 适配器，填写企业 ID、应用 Secret 和通讯录同步 Secret，启用后复制 Webhook 回调地址。", "在企业微信管理后台打开 **接收消息 → 设置 API 接收**，填入回调地址，随机生成 Token 和 EncodingAESKey，先在 公安监管智能体 保存，再回到企业微信保存。最后在 **企业可信 IP** 中加入 公安监管智能体 的出口 IP。"],
+      ja: ["**WeCom** アダプターでボットを作成し、企業 ID、アプリ Secret、連絡先同期 Secret を入力して有効化し、Webhook コールバック URL をコピーします。", "WeCom 管理画面の **メッセージ受信 → API 受信の設定** に URL を貼り、Token と EncodingAESKey を生成して、先に 公安监管智能体、次に WeCom で保存します。公安监管智能体 の送信元 IP を **企業の信頼 IP** に追加します。"],
     },
     networkNote: {
-      en: "WeCom delivers messages to a callback URL, so LangBot needs a public domain with HTTPS (see [reverse proxy and SSL](/en/workshop/production/proxy-and-ssl)). LangBot Cloud includes a ready-to-use public URL.",
-      zh: "企业微信通过回调地址推送消息，因此 LangBot 需要可公网访问的域名和 HTTPS（参考[反向代理与 SSL](/zh/workshop/production/proxy-and-ssl)）。LangBot Cloud 自带可直接使用的公网地址。",
-      ja: "WeCom はコールバック URL にメッセージを送るため、LangBot には公開ドメインと HTTPS が必要です（[リバースプロキシと SSL](/ja/workshop/production/proxy-and-ssl) を参照）。LangBot Cloud にはすぐ使える公開 URL があります。",
+      en: "WeCom delivers messages to a callback URL, so 公安监管智能体 needs a public domain with HTTPS (see [reverse proxy and SSL](/en/workshop/production/proxy-and-ssl)). 公安监管智能体 Cloud includes a ready-to-use public URL.",
+      zh: "企业微信通过回调地址推送消息，因此 公安监管智能体 需要可公网访问的域名和 HTTPS（参考[反向代理与 SSL](/zh/workshop/production/proxy-and-ssl)）。公安监管智能体 Cloud 自带可直接使用的公网地址。",
+      ja: "WeCom はコールバック URL にメッセージを送るため、公安监管智能体 には公開ドメインと HTTPS が必要です（[リバースプロキシと SSL](/ja/workshop/production/proxy-and-ssl) を参照）。公安监管智能体 Cloud にはすぐ使える公開 URL があります。",
     },
     test: {
       en: "Open the app in the WeCom client and send it a message.",
@@ -194,9 +194,9 @@ export const PLATFORMS = [
       ja: "WeCom クライアントでアプリを開き、メッセージを送ります。",
     },
     trouble: {
-      en: ["**request URL failed** when saving the callback: the URL is not publicly reachable over HTTPS, or the Token/EncodingAESKey in LangBot does not match.", "Replies fail to send: add LangBot's outbound IP to the corporate trusted IP list."],
-      zh: ["保存回调时提示 **请求 URL 失败**：回调地址无法通过公网 HTTPS 访问，或 LangBot 中的 Token/EncodingAESKey 不一致。", "无法发出回复：把 LangBot 的出口 IP 加入企业可信 IP。"],
-      ja: ["コールバック保存時に **request URL failed** となる場合は、URL が公開 HTTPS で到達できないか、LangBot の Token/EncodingAESKey が一致していません。", "返信が送れない場合は、LangBot の送信元 IP を企業の信頼 IP に追加します。"],
+      en: ["**request URL failed** when saving the callback: the URL is not publicly reachable over HTTPS, or the Token/EncodingAESKey in 公安监管智能体 does not match.", "Replies fail to send: add 公安监管智能体's outbound IP to the corporate trusted IP list."],
+      zh: ["保存回调时提示 **请求 URL 失败**：回调地址无法通过公网 HTTPS 访问，或 公安监管智能体 中的 Token/EncodingAESKey 不一致。", "无法发出回复：把 公安监管智能体 的出口 IP 加入企业可信 IP。"],
+      ja: ["コールバック保存時に **request URL failed** となる場合は、URL が公開 HTTPS で到達できないか、公安监管智能体 の Token/EncodingAESKey が一致していません。", "返信が送れない場合は、公安监管智能体 の送信元 IP を企業の信頼 IP に追加します。"],
     },
   },
   {
@@ -248,9 +248,9 @@ export const PLATFORMS = [
       ja: ["WeCom カスタマーサービスの **開発者設定** で Token と EncodingAESKey を生成し、企業 ID とともに **WeCom カスタマーサービス** アダプターのボットに入力します。", "ボットを有効化して Webhook コールバック URL を管理画面に貼り、Secret を入力してボットを再起動します。ユーザーが会話を始めるためのリンクや QR コードを発行します。"],
     },
     networkNote: {
-      en: "Customer Service delivers events to a callback URL, so LangBot needs a public HTTPS address. LangBot Cloud includes one.",
-      zh: "微信客服通过回调地址推送事件，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带。",
-      ja: "カスタマーサービスはコールバック URL にイベントを送るため、LangBot には公開 HTTPS アドレスが必要です。LangBot Cloud には用意されています。",
+      en: "Customer Service delivers events to a callback URL, so 公安监管智能体 needs a public HTTPS address. 公安监管智能体 Cloud includes one.",
+      zh: "微信客服通过回调地址推送事件，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带。",
+      ja: "カスタマーサービスはコールバック URL にイベントを送るため、公安监管智能体 には公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には用意されています。",
     },
     test: {
       en: "Open the customer service link or scan the QR code in WeChat and send a message.",
@@ -270,9 +270,9 @@ export const PLATFORMS = [
     network: "webhook",
     streaming: false,
     creds: {
-      en: "A WeChat Official Account or Service Account: **AppID**, **AppSecret**, a server **Token** and **EncodingAESKey**, with LangBot's server IP in the **IP whitelist**.",
-      zh: "微信公众号或服务号：**AppID**、**AppSecret**、服务器配置的 **Token** 和 **EncodingAESKey**，并把 LangBot 服务器 IP 加入 **IP 白名单**。",
-      ja: "WeChat 公式アカウントまたはサービスアカウント：**AppID**、**AppSecret**、サーバー設定の **Token** と **EncodingAESKey**。LangBot サーバーの IP を **IP ホワイトリスト** に追加します。",
+      en: "A WeChat Official Account or Service Account: **AppID**, **AppSecret**, a server **Token** and **EncodingAESKey**, with 公安监管智能体's server IP in the **IP whitelist**.",
+      zh: "微信公众号或服务号：**AppID**、**AppSecret**、服务器配置的 **Token** 和 **EncodingAESKey**，并把 公安监管智能体 服务器 IP 加入 **IP 白名单**。",
+      ja: "WeChat 公式アカウントまたはサービスアカウント：**AppID**、**AppSecret**、サーバー設定の **Token** と **EncodingAESKey**。公安监管智能体 サーバーの IP を **IP ホワイトリスト** に追加します。",
     },
     setup: {
       en: ["Create a bot with the **WeChat Official Account** adapter and choose a reply mode: `drop` (reply within the 5-second callback), `passive` or `auto` (answer later through the customer service API when the account is enterprise-verified).", "Paste the bot's callback URL into the account's server configuration and save."],
@@ -280,9 +280,9 @@ export const PLATFORMS = [
       ja: ["**WeChat 公式アカウント** アダプターでボットを作成し、返信モードを選びます：`drop`（5 秒のコールバック内で返信）、`passive`、または `auto`（企業認証済みアカウントならカスタマーサービス API で後から返信）。", "ボットのコールバック URL をアカウントのサーバー設定に貼り付けて保存します。"],
     },
     networkNote: {
-      en: "Official Accounts require a public domain with HTTPS and must get a response within 5 seconds. Slow AI replies need `passive` or `auto` mode. LangBot Cloud includes a public domain.",
-      zh: "公众号要求公网域名和 HTTPS，并且必须在 5 秒内响应回调；AI 回复较慢时请使用 `passive` 或 `auto` 模式。LangBot Cloud 自带公网域名。",
-      ja: "公式アカウントには公開ドメインと HTTPS が必要で、コールバックには 5 秒以内に応答しなければなりません。AI の応答が遅い場合は `passive` または `auto` を使います。LangBot Cloud には公開ドメインがあります。",
+      en: "Official Accounts require a public domain with HTTPS and must get a response within 5 seconds. Slow AI replies need `passive` or `auto` mode. 公安监管智能体 Cloud includes a public domain.",
+      zh: "公众号要求公网域名和 HTTPS，并且必须在 5 秒内响应回调；AI 回复较慢时请使用 `passive` 或 `auto` 模式。公安监管智能体 Cloud 自带公网域名。",
+      ja: "公式アカウントには公開ドメインと HTTPS が必要で、コールバックには 5 秒以内に応答しなければなりません。AI の応答が遅い場合は `passive` または `auto` を使います。公安监管智能体 Cloud には公開ドメインがあります。",
     },
     test: {
       en: "Follow the account in WeChat and send it a message.",
@@ -302,9 +302,9 @@ export const PLATFORMS = [
     network: "webhook",
     streaming: false,
     creds: {
-      en: "A bot registered on the QQ Open Platform: **AppID**, **Token** and **AppSecret**, with LangBot's server IP in the IP whitelist.",
-      zh: "在 QQ 开放平台注册的机器人：**AppID**、**Token** 和 **AppSecret**，并把 LangBot 服务器 IP 加入 IP 白名单。",
-      ja: "QQ オープンプラットフォームで登録したボット：**AppID**、**Token**、**AppSecret**。LangBot サーバーの IP を IP ホワイトリストに追加します。",
+      en: "A bot registered on the QQ Open Platform: **AppID**, **Token** and **AppSecret**, with 公安监管智能体's server IP in the IP whitelist.",
+      zh: "在 QQ 开放平台注册的机器人：**AppID**、**Token** 和 **AppSecret**，并把 公安监管智能体 服务器 IP 加入 IP 白名单。",
+      ja: "QQ オープンプラットフォームで登録したボット：**AppID**、**Token**、**AppSecret**。公安监管智能体 サーバーの IP を IP ホワイトリストに追加します。",
     },
     setup: {
       en: ["Create a bot with the **QQ Official** adapter and enter AppID, Token and AppSecret.", "Copy the bot's webhook callback URL, replace the host with your HTTPS domain, and save it as the request address in the QQ management portal. Add test users in the sandbox settings."],
@@ -312,9 +312,9 @@ export const PLATFORMS = [
       ja: ["**QQ 公式** アダプターでボットを作成し、AppID、Token、AppSecret を入力します。", "ボットの Webhook コールバック URL をコピーし、ホストを HTTPS ドメインに置き換えて QQ 管理ポータルのリクエストアドレスに保存します。サンドボックス設定でテストユーザーを追加します。"],
     },
     networkNote: {
-      en: "The QQ Official Bot API (webhook) requires a public IP and working HTTPS. LangBot Cloud includes a public domain.",
-      zh: "QQ 官方机器人 Webhook 方式要求公网 IP 并正确配置 HTTPS；LangBot Cloud 自带公网域名。",
-      ja: "QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。LangBot Cloud には公開ドメインがあります。",
+      en: "The QQ Official Bot API (webhook) requires a public IP and working HTTPS. 公安监管智能体 Cloud includes a public domain.",
+      zh: "QQ 官方机器人 Webhook 方式要求公网 IP 并正确配置 HTTPS；公安监管智能体 Cloud 自带公网域名。",
+      ja: "QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。公安监管智能体 Cloud には公開ドメインがあります。",
     },
     test: {
       en: "As a sandbox member, message the bot in a private chat or @mention it in a sandbox group.",
@@ -339,14 +339,14 @@ export const PLATFORMS = [
       ja: "[LINE Developers コンソール](https://developers.line.biz/) の Messaging API チャネル：**チャネルシークレット** と **チャネルアクセストークン**（**発行** をクリック）。",
     },
     setup: {
-      en: ["Create a bot with the **LINE** adapter and enter the Channel Secret and Channel Access Token.", "Copy the webhook callback URL from LangBot into the channel's **Webhook URL**, verify it, and turn on **Use webhook**."],
-      zh: ["新建机器人，选择 **LINE** 适配器，填写 Channel Secret 和 Channel Access Token。", "把 LangBot 中的 Webhook 回调地址填入 Channel 的 **Webhook URL**，验证后开启 **Use webhook**。"],
-      ja: ["**LINE** アダプターでボットを作成し、チャネルシークレットとチャネルアクセストークンを入力します。", "LangBot の Webhook コールバック URL をチャネルの **Webhook URL** に貼って検証し、**Webhook の利用** をオンにします。"],
+      en: ["Create a bot with the **LINE** adapter and enter the Channel Secret and Channel Access Token.", "Copy the webhook callback URL from 公安监管智能体 into the channel's **Webhook URL**, verify it, and turn on **Use webhook**."],
+      zh: ["新建机器人，选择 **LINE** 适配器，填写 Channel Secret 和 Channel Access Token。", "把 公安监管智能体 中的 Webhook 回调地址填入 Channel 的 **Webhook URL**，验证后开启 **Use webhook**。"],
+      ja: ["**LINE** アダプターでボットを作成し、チャネルシークレットとチャネルアクセストークンを入力します。", "公安监管智能体 の Webhook コールバック URL をチャネルの **Webhook URL** に貼って検証し、**Webhook の利用** をオンにします。"],
     },
     networkNote: {
-      en: "LINE calls a webhook, so LangBot needs a public HTTPS URL. LangBot Cloud includes a domain and HTTPS.",
-      zh: "LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带域名和 HTTPS。",
-      ja: "LINE は Webhook を呼び出すため、LangBot には公開 HTTPS URL が必要です。LangBot Cloud にはドメインと HTTPS があります。",
+      en: "LINE calls a webhook, so 公安监管智能体 needs a public HTTPS URL. 公安监管智能体 Cloud includes a domain and HTTPS.",
+      zh: "LINE 通过 Webhook 推送消息，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带域名和 HTTPS。",
+      ja: "LINE は Webhook を呼び出すため、公安监管智能体 には公開 HTTPS URL が必要です。公安监管智能体 Cloud にはドメインと HTTPS があります。",
     },
     test: {
       en: "Add the official account as a friend with its QR code and send a message.",
@@ -376,9 +376,9 @@ export const PLATFORMS = [
       ja: ["**KOOK** アダプターでボットを作成し、Bot Token を入力します。", "ボットの権限を設定し、サーバーへ招待します。"],
     },
     networkNote: {
-      en: "The KOOK adapter only needs a bot token; LangBot connects out to KOOK.",
-      zh: "KOOK 适配器只需要 Bot Token，由 LangBot 主动连接 KOOK。",
-      ja: "KOOK アダプターに必要なのはボットトークンだけで、LangBot から KOOK に接続します。",
+      en: "The KOOK adapter only needs a bot token; 公安监管智能体 connects out to KOOK.",
+      zh: "KOOK 适配器只需要 Bot Token，由 公安监管智能体 主动连接 KOOK。",
+      ja: "KOOK アダプターに必要なのはボットトークンだけで、公安监管智能体 から KOOK に接続します。",
     },
     test: {
       en: "Send a message that matches the trigger rules in a channel the bot can read.",
@@ -408,9 +408,9 @@ export const PLATFORMS = [
       ja: ["Mattermost でボットアカウントを作成し（DM を使う場合は `post:all`）、一度しか表示されないトークンをコピーします。", "**Mattermost** アダプターでボットを作成し、サーバーアドレスとトークンを入力してチャットを紐付けます。"],
     },
     networkNote: {
-      en: "LangBot only needs to reach your Mattermost server; Mattermost does not need to reach LangBot.",
-      zh: "只需要 LangBot 能访问你的 Mattermost 服务器，Mattermost 不需要反向访问 LangBot。",
-      ja: "LangBot から Mattermost サーバーに到達できれば十分で、Mattermost から LangBot への接続は不要です。",
+      en: "公安监管智能体 only needs to reach your Mattermost server; Mattermost does not need to reach 公安监管智能体.",
+      zh: "只需要 公安监管智能体 能访问你的 Mattermost 服务器，Mattermost 不需要反向访问 公安监管智能体。",
+      ja: "公安监管智能体 から Mattermost サーバーに到達できれば十分で、Mattermost から 公安监管智能体 への接続は不要です。",
     },
     test: {
       en: "Send the bot a direct message, or mention it in a channel it has joined.",
@@ -435,14 +435,14 @@ export const PLATFORMS = [
       ja: "埋め込みチャットに必須の Cloudflare Turnstile のサイトキーとシークレットキー以外、外部サービスの認証情報は不要です。",
     },
     setup: {
-      en: ["Create a bot with the **Web Page Bot** adapter and bind a Chat.", "Copy the embed code into your site and replace `localhost:5300` with LangBot's public address."],
-      zh: ["新建机器人，选择 **网页机器人** 适配器并绑定聊天。", "把嵌入代码放进你的网站，并把其中的 `localhost:5300` 换成 LangBot 的公网地址。"],
-      ja: ["**Web ページボット** アダプターでボットを作成し、チャットを紐付けます。", "埋め込みコードをサイトに貼り、`localhost:5300` を LangBot の公開アドレスに置き換えます。"],
+      en: ["Create a bot with the **Web Page Bot** adapter and bind a Chat.", "Copy the embed code into your site and replace `localhost:5300` with 公安监管智能体's public address."],
+      zh: ["新建机器人，选择 **网页机器人** 适配器并绑定聊天。", "把嵌入代码放进你的网站，并把其中的 `localhost:5300` 换成 公安监管智能体 的公网地址。"],
+      ja: ["**Web ページボット** アダプターでボットを作成し、チャットを紐付けます。", "埋め込みコードをサイトに貼り、`localhost:5300` を 公安监管智能体 の公開アドレスに置き換えます。"],
     },
     networkNote: {
-      en: "Visitors' browsers talk to LangBot directly, so LangBot must be reachable at a public HTTPS address. LangBot Cloud includes one.",
-      zh: "访客的浏览器会直接连接 LangBot，因此 LangBot 需要可公网访问的 HTTPS 地址；LangBot Cloud 自带。",
-      ja: "訪問者のブラウザーが LangBot に直接接続するため、LangBot は公開 HTTPS アドレスで到達できる必要があります。LangBot Cloud には用意されています。",
+      en: "Visitors' browsers talk to 公安监管智能体 directly, so 公安监管智能体 must be reachable at a public HTTPS address. 公安监管智能体 Cloud includes one.",
+      zh: "访客的浏览器会直接连接 公安监管智能体，因此 公安监管智能体 需要可公网访问的 HTTPS 地址；公安监管智能体 Cloud 自带。",
+      ja: "訪問者のブラウザーが 公安监管智能体 に直接接続するため、公安监管智能体 は公開 HTTPS アドレスで到達できる必要があります。公安监管智能体 Cloud には用意されています。",
     },
     test: {
       en: "Open the page with the widget and start a conversation.",
@@ -450,17 +450,17 @@ export const PLATFORMS = [
       ja: "ウィジェットを埋め込んだページを開き、会話を始めます。",
     },
     trouble: {
-      en: ["The widget does not load: the embed code still points at `localhost`, or the LangBot address is not served over HTTPS."],
-      zh: ["挂件加载不出来：嵌入代码仍指向 `localhost`，或 LangBot 地址没有使用 HTTPS。"],
-      ja: ["ウィジェットが読み込まれない場合は、埋め込みコードが `localhost` のままか、LangBot のアドレスが HTTPS ではありません。"],
+      en: ["The widget does not load: the embed code still points at `localhost`, or the 公安监管智能体 address is not served over HTTPS."],
+      zh: ["挂件加载不出来：嵌入代码仍指向 `localhost`，或 公安监管智能体 地址没有使用 HTTPS。"],
+      ja: ["ウィジェットが読み込まれない場合は、埋め込みコードが `localhost` のままか、公安监管智能体 のアドレスが HTTPS ではありません。"],
     },
   },
 ];
 
 const llmPrepare = (provider, url, extra = {}) => ({
-  en: [`Create an API key in the ${provider} console.`, `In LangBot, open **Models**, add an LLM model with the provider set to ${provider}${url ? ` and request URL \`${url}\`` : ""}, then paste the API key and the model ID.`, "Enable **Tool Use** if the model supports function calling; MCP tools, Skills and the sandbox need it.", ...(extra.en ?? [])],
-  zh: [`在 ${provider} 控制台创建 API Key。`, `在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 ${provider}${url ? `，请求地址填写 \`${url}\`` : ""}，再填入 API Key 和模型名称。`, "如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。", ...(extra.zh ?? [])],
-  ja: [`${provider} のコンソールで API キーを作成します。`, `LangBot の **モデル** で LLM モデルを追加し、プロバイダーに ${provider}${url ? `、リクエスト URL に \`${url}\`` : ""} を指定して、API キーとモデル ID を入力します。`, "モデルが関数呼び出しに対応していれば **ツール使用** を有効にします。MCP ツール、Skills、サンドボックスに必要です。", ...(extra.ja ?? [])],
+  en: [`Create an API key in the ${provider} console.`, `In 公安监管智能体, open **Models**, add an LLM model with the provider set to ${provider}${url ? ` and request URL \`${url}\`` : ""}, then paste the API key and the model ID.`, "Enable **Tool Use** if the model supports function calling; MCP tools, Skills and the sandbox need it.", ...(extra.en ?? [])],
+  zh: [`在 ${provider} 控制台创建 API Key。`, `在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 ${provider}${url ? `，请求地址填写 \`${url}\`` : ""}，再填入 API Key 和模型名称。`, "如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。", ...(extra.zh ?? [])],
+  ja: [`${provider} のコンソールで API キーを作成します。`, `公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに ${provider}${url ? `、リクエスト URL に \`${url}\`` : ""} を指定して、API キーとモデル ID を入力します。`, "モデルが関数呼び出しに対応していれば **ツール使用** を有効にします。MCP ツール、Skills、サンドボックスに必要です。", ...(extra.ja ?? [])],
 });
 
 const localAgentFields = {
@@ -477,9 +477,9 @@ export const SOURCES = [
     guide: "usage/pipelines/dify",
     kind: "runner",
     blurb: {
-      en: "Dify builds chat assistants, Chatflows, Agents and Workflows. LangBot calls the published app through its Service API, so prompts, tools and knowledge stay in Dify.",
-      zh: "Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。LangBot 通过 Service API 调用你发布的应用，提示词、工具和知识库都留在 Dify 里维护。",
-      ja: "Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。LangBot は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。",
+      en: "Dify builds chat assistants, Chatflows, Agents and Workflows. 公安监管智能体 calls the published app through its Service API, so prompts, tools and knowledge stay in Dify.",
+      zh: "Dify 可以搭建聊天助手、Chatflow、Agent 和工作流。公安监管智能体 通过 Service API 调用你发布的应用，提示词、工具和知识库都留在 Dify 里维护。",
+      ja: "Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。公安监管智能体 は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。",
     },
     prepare: {
       en: ["Build and **publish** a Chat Assistant (including Chatflow), Agent or Workflow app in Dify.", "Open the app's **Access API** page and create an API key.", "For a Workflow app, output the answer under the key `summary`."],
@@ -493,7 +493,7 @@ export const SOURCES = [
     },
     trouble: {
       en: ["Self-hosted Dify in Docker on the same host: put both stacks on a shared Docker network and use the container address (for example `http://dify-nginx/v1`), not `localhost`.", "Chatflow apps only return what the Answer node outputs."],
-      zh: ["自部署的 Dify 与 LangBot 在同一台机器的 Docker 中：让两边加入同一个 Docker 网络，用容器地址（例如 `http://dify-nginx/v1`），不要用 `localhost`。", "Chatflow 应用只会返回 “直接回复” 节点输出的内容。"],
+      zh: ["自部署的 Dify 与 公安监管智能体 在同一台机器的 Docker 中：让两边加入同一个 Docker 网络，用容器地址（例如 `http://dify-nginx/v1`），不要用 `localhost`。", "Chatflow 应用只会返回 “直接回复” 节点输出的内容。"],
       ja: ["同じホストの Docker でセルフホスト版 Dify を動かす場合は、両方を共通の Docker ネットワークに参加させ、`localhost` ではなくコンテナのアドレス（例：`http://dify-nginx/v1`）を使います。", "Chatflow アプリが返すのは回答（Answer）ノードの出力だけです。"],
     },
   },
@@ -503,14 +503,14 @@ export const SOURCES = [
     guide: "usage/pipelines/n8n",
     kind: "runner",
     blurb: {
-      en: "n8n runs the workflow; LangBot handles the chat platform, sessions and delivery and calls your workflow through a webhook for every message.",
-      zh: "n8n 负责执行工作流，LangBot 负责聊天平台接入、会话和消息投递，并在每条消息到来时通过 Webhook 调用你的工作流。",
-      ja: "n8n がワークフローを実行し、LangBot がチャットプラットフォーム、セッション、配信を担当します。メッセージごとに Webhook でワークフローを呼び出します。",
+      en: "n8n runs the workflow; 公安监管智能体 handles the chat platform, sessions and delivery and calls your workflow through a webhook for every message.",
+      zh: "n8n 负责执行工作流，公安监管智能体 负责聊天平台接入、会话和消息投递，并在每条消息到来时通过 Webhook 调用你的工作流。",
+      ja: "n8n がワークフローを実行し、公安监管智能体 がチャットプラットフォーム、セッション、配信を担当します。メッセージごとに Webhook でワークフローを呼び出します。",
     },
     prepare: {
-      en: ["Start the workflow with a **Webhook** or **On chat message** trigger. Set **Response Mode** to **Streaming** if you want streamed replies.", "Answer with an **AI Agent** node (streaming) or a **Respond to Webhook** node whose response key matches LangBot's output key.", "Click **Active** to enable the workflow and copy its production webhook URL."],
-      zh: ["工作流以 **Webhook** 或 **On chat message** 触发器开始；需要流式回复时把 **Response Mode** 设为 **Streaming**。", "用 **AI Agent** 节点（流式）或 **Respond to Webhook** 节点返回结果，响应字段名要与 LangBot 中的输出键名一致。", "点击 **Active** 启用工作流，复制生产环境的 Webhook 地址。"],
-      ja: ["ワークフローを **Webhook** または **On chat message** トリガーで開始します。ストリーミング返信には **Response Mode** を **Streaming** にします。", "**AI Agent** ノード（ストリーミング）か **Respond to Webhook** ノードで応答し、応答キー名を LangBot の出力キー名と一致させます。", "**Active** でワークフローを有効にし、本番用 Webhook URL をコピーします。"],
+      en: ["Start the workflow with a **Webhook** or **On chat message** trigger. Set **Response Mode** to **Streaming** if you want streamed replies.", "Answer with an **AI Agent** node (streaming) or a **Respond to Webhook** node whose response key matches 公安监管智能体's output key.", "Click **Active** to enable the workflow and copy its production webhook URL."],
+      zh: ["工作流以 **Webhook** 或 **On chat message** 触发器开始；需要流式回复时把 **Response Mode** 设为 **Streaming**。", "用 **AI Agent** 节点（流式）或 **Respond to Webhook** 节点返回结果，响应字段名要与 公安监管智能体 中的输出键名一致。", "点击 **Active** 启用工作流，复制生产环境的 Webhook 地址。"],
+      ja: ["ワークフローを **Webhook** または **On chat message** トリガーで開始します。ストリーミング返信には **Response Mode** を **Streaming** にします。", "**AI Agent** ノード（ストリーミング）か **Respond to Webhook** ノードで応答し、応答キー名を 公安监管智能体 の出力キー名と一致させます。", "**Active** でワークフローを有効にし、本番用 Webhook URL をコピーします。"],
     },
     fields: {
       en: [["Runner", "**n8n** (official n8n workflow runner plugin)"], ["Webhook URL", "The workflow's production webhook URL"], ["Authentication Type", "None, Basic Auth, JWT or Header, matching the trigger node"]],
@@ -518,9 +518,9 @@ export const SOURCES = [
       ja: [["ランナー", "**n8n**（公式 n8n ワークフローランナープラグイン）"], ["Webhook URL", "ワークフローの本番用 Webhook URL"], ["認証方式", "なし、Basic Auth、JWT、Header のいずれか（トリガーノードと同じ設定）"]],
     },
     trouble: {
-      en: ["Empty replies: the key in **Respond to Webhook** must match the output key configured in LangBot.", "The test URL only works while the n8n editor is listening; use the production URL of an active workflow."],
-      zh: ["回复为空：**Respond to Webhook** 中的字段名必须与 LangBot 配置的输出键名一致。", "测试地址只在 n8n 编辑器监听时可用，请使用已激活工作流的生产地址。"],
-      ja: ["返信が空の場合は、**Respond to Webhook** のキー名が LangBot の出力キー名と一致しているか確認します。", "テスト URL はエディターが待ち受けている間しか使えません。有効化したワークフローの本番 URL を使います。"],
+      en: ["Empty replies: the key in **Respond to Webhook** must match the output key configured in 公安监管智能体.", "The test URL only works while the n8n editor is listening; use the production URL of an active workflow."],
+      zh: ["回复为空：**Respond to Webhook** 中的字段名必须与 公安监管智能体 配置的输出键名一致。", "测试地址只在 n8n 编辑器监听时可用，请使用已激活工作流的生产地址。"],
+      ja: ["返信が空の場合は、**Respond to Webhook** のキー名が 公安监管智能体 の出力キー名と一致しているか確認します。", "テスト URL はエディターが待ち受けている間しか使えません。有効化したワークフローの本番 URL を使います。"],
     },
   },
   {
@@ -529,9 +529,9 @@ export const SOURCES = [
     guide: "usage/pipelines/coze",
     kind: "runner",
     blurb: {
-      en: "Coze builds agents visually. LangBot calls a Coze bot through the Coze API, so you can reach platforms Coze does not publish to and keep one bot across many channels.",
-      zh: "扣子（Coze）可以可视化搭建智能体。LangBot 通过 Coze API 调用你的智能体，让它出现在扣子本身不支持发布的平台上，并在多个渠道共用同一个智能体。",
-      ja: "Coze ではエージェントをビジュアルに作れます。LangBot は Coze API で Coze ボットを呼び出すため、Coze が直接公開できないプラットフォームにも同じボットを展開できます。",
+      en: "Coze builds agents visually. 公安监管智能体 calls a Coze bot through the Coze API, so you can reach platforms Coze does not publish to and keep one bot across many channels.",
+      zh: "扣子（Coze）可以可视化搭建智能体。公安监管智能体 通过 Coze API 调用你的智能体，让它出现在扣子本身不支持发布的平台上，并在多个渠道共用同一个智能体。",
+      ja: "Coze ではエージェントをビジュアルに作れます。公安监管智能体 は Coze API で Coze ボットを呼び出すため、Coze が直接公開できないプラットフォームにも同じボットを展開できます。",
     },
     prepare: {
       en: ["In the Coze developer console, create a token under **API Management** (coze.com offers Personal Access Tokens; coze.cn also supports service credentials).", "Publish your agent with the **API** channel selected and copy its `bot_id`."],
@@ -555,9 +555,9 @@ export const SOURCES = [
     guide: "usage/pipelines/langflow",
     kind: "runner",
     blurb: {
-      en: "Langflow builds agents and flows with a drag-and-drop editor. LangBot runs a flow through the Langflow API for every message.",
-      zh: "Langflow 用拖拽方式搭建 Agent 和流程。LangBot 在每条消息到来时通过 Langflow API 运行你的流程。",
-      ja: "Langflow はドラッグ＆ドロップでエージェントやフローを作れます。LangBot はメッセージごとに Langflow API でフローを実行します。",
+      en: "Langflow builds agents and flows with a drag-and-drop editor. 公安监管智能体 runs a flow through the Langflow API for every message.",
+      zh: "Langflow 用拖拽方式搭建 Agent 和流程。公安监管智能体 在每条消息到来时通过 Langflow API 运行你的流程。",
+      ja: "Langflow はドラッグ＆ドロップでエージェントやフローを作れます。公安监管智能体 はメッセージごとに Langflow API でフローを実行します。",
     },
     prepare: {
       en: ["Build a flow in Langflow (the Simple Agent template is a good start).", "Create an API key under **Settings**.", "Copy the **Flow ID** from **Share → API access**."],
@@ -565,14 +565,14 @@ export const SOURCES = [
       ja: ["Langflow でフローを作成します（Simple Agent テンプレートから始めると簡単です）。", "**Settings** で API キーを作成します。", "**Share → API access** のサンプルコードから **Flow ID** を取得します。"],
     },
     fields: {
-      en: [["Runner", "**Langflow** (official Langflow Agent runner plugin)"], ["Base URL", "Your Langflow address, reachable from LangBot"], ["API Key", "The Langflow API key"], ["Flow ID", "The flow to run"]],
-      zh: [["运行器", "**Langflow**（官方 Langflow Agent 运行器插件）"], ["Base URL", "LangBot 能访问到的 Langflow 地址"], ["API Key", "Langflow API Key"], ["Flow ID", "要运行的流程 ID"]],
-      ja: [["ランナー", "**Langflow**（公式 Langflow Agent ランナープラグイン）"], ["Base URL", "LangBot から到達できる Langflow のアドレス"], ["API Key", "Langflow の API キー"], ["Flow ID", "実行するフローの ID"]],
+      en: [["Runner", "**Langflow** (official Langflow Agent runner plugin)"], ["Base URL", "Your Langflow address, reachable from 公安监管智能体"], ["API Key", "The Langflow API key"], ["Flow ID", "The flow to run"]],
+      zh: [["运行器", "**Langflow**（官方 Langflow Agent 运行器插件）"], ["Base URL", "公安监管智能体 能访问到的 Langflow 地址"], ["API Key", "Langflow API Key"], ["Flow ID", "要运行的流程 ID"]],
+      ja: [["ランナー", "**Langflow**（公式 Langflow Agent ランナープラグイン）"], ["Base URL", "公安监管智能体 から到達できる Langflow のアドレス"], ["API Key", "Langflow の API キー"], ["Flow ID", "実行するフローの ID"]],
     },
     trouble: {
-      en: ["Connection refused: `http://localhost:7860` only works when Langflow runs on the same host and network namespace as LangBot."],
-      zh: ["连接被拒绝：只有 Langflow 与 LangBot 在同一主机、同一网络命名空间时，`http://localhost:7860` 才可用。"],
-      ja: ["接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と LangBot が同じホスト・同じネットワーク名前空間にあるときだけです。"],
+      en: ["Connection refused: `http://localhost:7860` only works when Langflow runs on the same host and network namespace as 公安监管智能体."],
+      zh: ["连接被拒绝：只有 Langflow 与 公安监管智能体 在同一主机、同一网络命名空间时，`http://localhost:7860` 才可用。"],
+      ja: ["接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と 公安监管智能体 が同じホスト・同じネットワーク名前空間にあるときだけです。"],
     },
   },
   {
@@ -581,9 +581,9 @@ export const SOURCES = [
     guide: "usage/models/readme",
     kind: "model",
     blurb: {
-      en: "Use DeepSeek models directly with LangBot's built-in Agent: no separate agent platform needed, with optional knowledge bases, MCP tools and Skills.",
-      zh: "直接用 LangBot 内置 Agent 调用 DeepSeek 模型，不需要额外的智能体平台，还可以按需加知识库、MCP 工具和 Skills。",
-      ja: "LangBot の内蔵エージェントから DeepSeek のモデルを直接使います。別のエージェント基盤は不要で、ナレッジベース、MCP ツール、Skills も追加できます。",
+      en: "Use DeepSeek models directly with 公安监管智能体's built-in Agent: no separate agent platform needed, with optional knowledge bases, MCP tools and Skills.",
+      zh: "直接用 公安监管智能体 内置 Agent 调用 DeepSeek 模型，不需要额外的智能体平台，还可以按需加知识库、MCP 工具和 Skills。",
+      ja: "公安监管智能体 の内蔵エージェントから DeepSeek のモデルを直接使います。別のエージェント基盤は不要で、ナレッジベース、MCP ツール、Skills も追加できます。",
     },
     prepare: llmPrepare("DeepSeek", "https://api.deepseek.com", {
       en: ["Typical model IDs are `deepseek-chat` and `deepseek-reasoner`; check DeepSeek's documentation for the current list."],
@@ -603,9 +603,9 @@ export const SOURCES = [
     guide: "usage/models/readme",
     kind: "model",
     blurb: {
-      en: "Use OpenAI's GPT models with LangBot's built-in Agent, with optional knowledge bases, MCP tools, Skills and a code sandbox.",
-      zh: "用 LangBot 内置 Agent 调用 OpenAI 的 GPT 模型，可以按需加知识库、MCP 工具、Skills 和代码沙箱。",
-      ja: "LangBot の内蔵エージェントで OpenAI の GPT モデルを使います。ナレッジベース、MCP ツール、Skills、コードサンドボックスも追加できます。",
+      en: "Use OpenAI's GPT models with 公安监管智能体's built-in Agent, with optional knowledge bases, MCP tools, Skills and a code sandbox.",
+      zh: "用 公安监管智能体 内置 Agent 调用 OpenAI 的 GPT 模型，可以按需加知识库、MCP 工具、Skills 和代码沙箱。",
+      ja: "公安监管智能体 の内蔵エージェントで OpenAI の GPT モデルを使います。ナレッジベース、MCP ツール、Skills、コードサンドボックスも追加できます。",
     },
     prepare: llmPrepare("OpenAI", "https://api.openai.com/v1", {
       en: ["Use a current model ID from OpenAI's model list. Any OpenAI-compatible endpoint works the same way with its own request URL."],
@@ -614,9 +614,9 @@ export const SOURCES = [
     }),
     fields: localAgentFields,
     trouble: {
-      en: ["Region or network errors: LangBot must be able to reach the request URL. Behind a restricted network, use a compatible gateway you can reach."],
-      zh: ["网络或地区错误：LangBot 必须能访问请求地址；网络受限时请使用可访问的兼容网关。"],
-      ja: ["ネットワークや地域のエラーは、LangBot からリクエスト URL に到達できないことが原因です。制限のある環境では到達可能な互換ゲートウェイを使います。"],
+      en: ["Region or network errors: 公安监管智能体 must be able to reach the request URL. Behind a restricted network, use a compatible gateway you can reach."],
+      zh: ["网络或地区错误：公安监管智能体 必须能访问请求地址；网络受限时请使用可访问的兼容网关。"],
+      ja: ["ネットワークや地域のエラーは、公安监管智能体 からリクエスト URL に到達できないことが原因です。制限のある環境では到達可能な互換ゲートウェイを使います。"],
     },
   },
   {
@@ -625,9 +625,9 @@ export const SOURCES = [
     guide: "usage/models/readme",
     kind: "model",
     blurb: {
-      en: "Use Anthropic's Claude models with LangBot's built-in Agent, including tool use with MCP servers, Skills and the code sandbox.",
-      zh: "用 LangBot 内置 Agent 调用 Anthropic 的 Claude 模型，可配合 MCP、Skills 和代码沙箱使用工具。",
-      ja: "LangBot の内蔵エージェントで Anthropic の Claude モデルを使います。MCP サーバー、Skills、コードサンドボックスとのツール連携も可能です。",
+      en: "Use Anthropic's Claude models with 公安监管智能体's built-in Agent, including tool use with MCP servers, Skills and the code sandbox.",
+      zh: "用 公安监管智能体 内置 Agent 调用 Anthropic 的 Claude 模型，可配合 MCP、Skills 和代码沙箱使用工具。",
+      ja: "公安监管智能体 の内蔵エージェントで Anthropic の Claude モデルを使います。MCP サーバー、Skills、コードサンドボックスとのツール連携も可能です。",
     },
     prepare: llmPrepare("Anthropic", "", {
       en: ["Keep the provider's default request URL unless you use a gateway. Use a current Claude model ID from Anthropic's documentation."],
@@ -647,9 +647,9 @@ export const SOURCES = [
     guide: "usage/models/readme",
     kind: "model",
     blurb: {
-      en: "Use Google's Gemini models with LangBot's built-in Agent, including image input when the model supports vision.",
-      zh: "用 LangBot 内置 Agent 调用 Google Gemini 模型；模型支持视觉时还可以识别图片。",
-      ja: "LangBot の内蔵エージェントで Google の Gemini モデルを使います。視覚対応モデルなら画像入力も扱えます。",
+      en: "Use Google's Gemini models with 公安监管智能体's built-in Agent, including image input when the model supports vision.",
+      zh: "用 公安监管智能体 内置 Agent 调用 Google Gemini 模型；模型支持视觉时还可以识别图片。",
+      ja: "公安监管智能体 の内蔵エージェントで Google の Gemini モデルを使います。視覚対応モデルなら画像入力も扱えます。",
     },
     prepare: llmPrepare("Google Gemini", "", {
       en: ["Create the key in Google AI Studio. Enable **Vision** on the model if you want the bot to read images."],
@@ -669,9 +669,9 @@ export const SOURCES = [
     guide: "usage/models/readme",
     kind: "model",
     blurb: {
-      en: "Use Alibaba Cloud's Qwen models through Model Studio (DashScope) with LangBot's built-in Agent.",
-      zh: "通过阿里云百炼（DashScope）用 LangBot 内置 Agent 调用通义千问模型。",
-      ja: "Alibaba Cloud Model Studio（DashScope）経由で、LangBot の内蔵エージェントから Qwen モデルを使います。",
+      en: "Use Alibaba Cloud's Qwen models through Model Studio (DashScope) with 公安监管智能体's built-in Agent.",
+      zh: "通过阿里云百炼（DashScope）用 公安监管智能体 内置 Agent 调用通义千问模型。",
+      ja: "Alibaba Cloud Model Studio（DashScope）経由で、公安监管智能体 の内蔵エージェントから Qwen モデルを使います。",
     },
     prepare: llmPrepare("Aliyun Bailian (DashScope)", "https://dashscope.aliyuncs.com/compatible-mode/v1", {
       en: ["Use a Qwen model ID listed in Model Studio."],
@@ -691,14 +691,14 @@ export const SOURCES = [
     guide: "usage/models/readme",
     kind: "model",
     blurb: {
-      en: "Run open models locally with Ollama and serve them through LangBot's built-in Agent, so conversations never leave your machines.",
-      zh: "用 Ollama 在本地运行开源模型，通过 LangBot 内置 Agent 提供服务，对话数据不出你的机器。",
-      ja: "Ollama でオープンモデルをローカル実行し、LangBot の内蔵エージェントから提供します。会話データは手元のマシンから出ません。",
+      en: "Run open models locally with Ollama and serve them through 公安监管智能体's built-in Agent, so conversations never leave your machines.",
+      zh: "用 Ollama 在本地运行开源模型，通过 公安监管智能体 内置 Agent 提供服务，对话数据不出你的机器。",
+      ja: "Ollama でオープンモデルをローカル実行し、公安监管智能体 の内蔵エージェントから提供します。会話データは手元のマシンから出ません。",
     },
     prepare: {
-      en: ["Install Ollama and pull a model (for example `ollama pull` followed by the model name).", "In LangBot, open **Models** and add an LLM model with the provider set to Ollama and the request URL pointing at your Ollama server (by default port `11434`).", "If LangBot runs in Docker, `localhost` is the container itself: use the host's address (for example `host.docker.internal`) instead."],
-      zh: ["安装 Ollama 并拉取模型（`ollama pull` 加模型名）。", "在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选 Ollama，请求地址指向你的 Ollama 服务（默认端口 `11434`）。", "如果 LangBot 运行在 Docker 中，`localhost` 指的是容器本身，请改用宿主机地址（例如 `host.docker.internal`）。"],
-      ja: ["Ollama をインストールしてモデルを取得します（`ollama pull` にモデル名）。", "LangBot の **モデル** で LLM モデルを追加し、プロバイダーに Ollama、リクエスト URL に Ollama サーバー（既定ポート `11434`）を指定します。", "LangBot が Docker で動いている場合、`localhost` はコンテナ自身を指すため、ホストのアドレス（例：`host.docker.internal`）を使います。"],
+      en: ["Install Ollama and pull a model (for example `ollama pull` followed by the model name).", "In 公安监管智能体, open **Models** and add an LLM model with the provider set to Ollama and the request URL pointing at your Ollama server (by default port `11434`).", "If 公安监管智能体 runs in Docker, `localhost` is the container itself: use the host's address (for example `host.docker.internal`) instead."],
+      zh: ["安装 Ollama 并拉取模型（`ollama pull` 加模型名）。", "在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选 Ollama，请求地址指向你的 Ollama 服务（默认端口 `11434`）。", "如果 公安监管智能体 运行在 Docker 中，`localhost` 指的是容器本身，请改用宿主机地址（例如 `host.docker.internal`）。"],
+      ja: ["Ollama をインストールしてモデルを取得します（`ollama pull` にモデル名）。", "公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに Ollama、リクエスト URL に Ollama サーバー（既定ポート `11434`）を指定します。", "公安监管智能体 が Docker で動いている場合、`localhost` はコンテナ自身を指すため、ホストのアドレス（例：`host.docker.internal`）を使います。"],
     },
     fields: localAgentFields,
     trouble: {

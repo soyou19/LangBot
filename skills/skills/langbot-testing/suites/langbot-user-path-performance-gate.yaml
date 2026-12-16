@@ -1,6 +1,6 @@
 id: langbot-user-path-performance-gate
-title: "LangBot user-path performance gate"
-description: "Browser-visible performance checks for user-facing LangBot paths such as Pipeline Debug Chat."
+title: "公安监管智能体 user-path performance gate"
+description: "Browser-visible performance checks for user-facing 公安监管智能体 paths such as Pipeline Debug Chat."
 type: performance
 priority: p1
 tags:

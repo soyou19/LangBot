@@ -68,7 +68,7 @@ async def test_run_respects_independent_file_grants(
         offered = {tool["name"] for tool in tools.mcp_tools()}
         assert "ask_user_question" in offered
         assert ("deliver_output_file" in offered) == expected_output
-        assert ("LangBot output directory: " in prompt) == expected_output
+        assert ("公安监管智能体 output directory: " in prompt) == expected_output
         if expected_input:
             entries = json.loads(next(line for line in prompt.splitlines() if line.startswith("[{")))
             assert Path(entries[0]["path"]).read_bytes() == b"order,42\n"

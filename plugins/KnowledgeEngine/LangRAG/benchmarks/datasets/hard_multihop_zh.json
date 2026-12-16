@@ -273,7 +273,7 @@
     },
     {
       "id": "q_vision_not_camera",
-      "query": "LangBot 的解析器处理扫描 PDF 时，vision 模型承担什么角色？不要回答移动端相机 OCR。",
+      "query": "公安监管智能体 的解析器处理扫描 PDF 时，vision 模型承担什么角色？不要回答移动端相机 OCR。",
       "type": "distractor_resistance",
       "relevant_document_ids": ["doc_table_pdf"],
       "relevant_headings": ["OCR 与图片"]

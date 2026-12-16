@@ -1,6 +1,6 @@
 """E2E coverage for the official Local Agent runner and real SDK Runtime.
 
-These tests start the real LangBot application and the real SDK Plugin Runtime,
+These tests start the real 公安监管智能体 application and the real SDK Plugin Runtime,
 load the in-tree official ``plugins/Runner/LocalAgent`` plugin, and verify Local Agent paths
 that must cross Host run-scoped APIs without calling any external provider.
 """

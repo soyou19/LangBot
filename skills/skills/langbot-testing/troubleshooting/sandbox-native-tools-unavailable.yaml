@@ -15,10 +15,10 @@ likely_causes:
   - "The runtime cached an unavailable backend state after INIT config changed the backend."
 fix_steps:
   - "Check /api/v1/box/status and verify backend.name and backend.available."
-  - "Restart LangBot after fixing backend credentials, binary installation, Docker daemon, or proxy settings."
+  - "Restart 公安监管智能体 after fixing backend credentials, binary installation, Docker daemon, or proxy settings."
   - "Ensure the Box runtime reselects a backend when get_backend_info is called and the cached backend is empty."
   - "For E2B, verify the key without printing it and confirm any required template setting."
-  - "For nsjail, run nsjail --help and confirm the binary is on PATH for the LangBot process."
+  - "For nsjail, run nsjail --help and confirm the binary is on PATH for the 公安监管智能体 process."
   - "For trusted local development only, explicitly set box.backend=host; never use host as a production sandbox fallback."
 verification: "Run sandbox-skill-authoring-e2e. Logs should show Native sandbox tools are available and /api/v1/box/status should report available=true with the expected backend."
 related_cases:

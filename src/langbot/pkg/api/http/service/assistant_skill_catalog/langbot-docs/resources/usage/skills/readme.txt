@@ -1,6 +1,6 @@
 # Skills
 
-> Use Skills in LangBot to load specialized know-how on demand, extending your AI Agent without bloating its context.
+> Use Skills in 公安监管智能体 to load specialized know-how on demand, extending your AI Agent without bloating its context.
 
 A Skill is an **on-demand instruction bundle**: when the user's request matches, the Agent calls the `activate` tool to pull the skill's instructions into context, then follows them. Skills that aren't activated don't consume context.
 Use Skills to give the Agent a **specialized workflow, template, or script** — "analyze a Python project", "fill a PDF form", "code review" — instead of stuffing every prompt into the System Prompt.
@@ -16,8 +16,8 @@ See Runtimes and Extensions for the full picture.
 ## Installing Skills
 Core provides Skill management, activation and read-only resource access without Box. Running scripts, editing sandbox drafts and `register_skill` require an available Box. See Sandbox Configuration.
 
-### From LangBot Space (Preferred)
-LangBot Space (https://space.langbot.app) is the official LangBot marketplace, with a curated list of ready-to-use skills. In the WebUI Skills page, browse and install them with one click — no need to write a `SKILL.md` or prepare any resource files.
+### From 公安监管智能体 Space (Preferred)
+公安监管智能体 Space (https://space.langbot.app) is the official 公安监管智能体 marketplace, with a curated list of ready-to-use skills. In the WebUI Skills page, browse and install them with one click — no need to write a `SKILL.md` or prepare any resource files.
 This covers most cases. For custom workflows, use the option below.
 
 ### Create Your Own
@@ -71,7 +71,7 @@ description: Reviews code and gives improvement suggestions; triggered when the 
 2. Check readability, potential bugs, and security issues
 3. Provide improvement suggestions, sorted by priority
 ```
-LangBot currently reads these three fields:
+公安监管智能体 currently reads these three fields:
 | Field | Required | Notes |
 |-------|----------|-------|
 | `name` | When creating/registering | Unique ID, 1–64 chars |
@@ -96,9 +96,9 @@ lbctl skill push demo --dir ./demo --base-revision <revision>
 ```
 The preview validates `SKILL.md`, reports added, modified and deleted files, and shows whether the caller can publish. The package name must match `demo`. Publishing atomically replaces the full package, including binary resources and executable modes. Files absent from the local directory are removed from the new version. Publishing requires `resource.manage` and `resource.view`, and the CLI reads the resulting revision back. A stale revision returns a conflict. Download the latest package, merge the changes and retry with the reviewed revision. Existing runs retain their pinned versions.
 
-## Share to LangBot Space
-Use **Share to Space** on a skill's detail page to submit the current Skill package to the marketplace. The dialog lists the files to be submitted, and files containing credentials such as API keys or tokens are refused. The skill is published under your LangBot Space creator profile after a review of its scripts and outbound requests. Sharing the same name again publishes a new version.
-You can attach an icon (PNG, JPEG, WebP or GIF, up to 2 MB), which appears once the submission is approved. After publishing, change it any time under **My Submissions** in your LangBot Space profile; that takes effect immediately.
+## Share to 公安监管智能体 Space
+Use **Share to Space** on a skill's detail page to submit the current Skill package to the marketplace. The dialog lists the files to be submitted, and files containing credentials such as API keys or tokens are refused. The skill is published under your 公安监管智能体 Space creator profile after a review of its scripts and outbound requests. Sharing the same name again publishes a new version.
+You can attach an icon (PNG, JPEG, WebP or GIF, up to 2 MB), which appears once the submission is approved. After publishing, change it any time under **My Submissions** in your 公安监管智能体 Space profile; that takes effect immediately.
 
 ## Common Issues
 | Symptom | What to check |

@@ -15,14 +15,14 @@ metadata:
     es_ES: Agente de Multica
     ru_RU: Агент Multica
   description:
-    en_US: Chat with a selected Multica agent directly from LangBot.
-    zh_Hans: 在 LangBot 中直接与选定的 Multica 智能体对话。
-    zh_Hant: 在 LangBot 中直接與選定的 Multica 智能體對話。
-    ja_JP: LangBot から選択した Multica エージェントと直接チャットします。
-    th_TH: แชทกับเอเจนต์ Multica ที่เลือกได้โดยตรงจาก LangBot
-    vi_VN: Trò chuyện trực tiếp với tác nhân Multica đã chọn ngay trong LangBot.
-    es_ES: Chatea con un agente de Multica seleccionado directamente desde LangBot.
-    ru_RU: Общайтесь с выбранным агентом Multica прямо из LangBot.
+    en_US: Chat with a selected Multica agent directly from 公安监管智能体.
+    zh_Hans: 在 公安监管智能体 中直接与选定的 Multica 智能体对话。
+    zh_Hant: 在 公安监管智能体 中直接與選定的 Multica 智能體對話。
+    ja_JP: 公安监管智能体 から選択した Multica エージェントと直接チャットします。
+    th_TH: แชทกับเอเจนต์ Multica ที่เลือกได้โดยตรงจาก 公安监管智能体
+    vi_VN: Trò chuyện trực tiếp với tác nhân Multica đã chọn ngay trong 公安监管智能体.
+    es_ES: Chatea con un agente de Multica seleccionado directamente desde 公安监管智能体.
+    ru_RU: Общайтесь с выбранным агентом Multica прямо из 公安监管智能体.
   icon: assets/icon.svg
 spec:
   config:

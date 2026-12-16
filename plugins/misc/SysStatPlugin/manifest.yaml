@@ -8,13 +8,13 @@ metadata:
   description:
     en_US: View system status including CPU, memory, and disk usage
     zh_Hans: 查看系统状态，包括 CPU、内存和磁盘使用情况
-    zh_Hant: 系統狀態插件，提供查看 LangBot 系統運行狀態的指令。
-    ja_JP: システム状態プラグイン。LangBotシステムの稼働状態を確認するコマンドを提供します。
+    zh_Hant: 系統狀態插件，提供查看 公安监管智能体 系統運行狀態的指令。
+    ja_JP: システム状態プラグイン。公安监管智能体システムの稼働状態を確認するコマンドを提供します。
     vi_VN: Plugin trạng thái hệ thống, cung cấp lệnh xem trạng thái hoạt động 
-      của hệ thống LangBot.
-    th_TH: ปลั๊กอินสถานะระบบ ให้คำสั่งดูสถานะการทำงานของระบบ LangBot
+      của hệ thống 公安监管智能体.
+    th_TH: ปลั๊กอินสถานะระบบ ให้คำสั่งดูสถานะการทำงานของระบบ 公安监管智能体
     es_ES: Plugin de estado del sistema que proporciona comandos para consultar 
-      el estado de ejecución del sistema LangBot.
+      el estado de ejecución del sistema 公安监管智能体.
   label:
     en_US: SysStat
     zh_Hans: 系统状态

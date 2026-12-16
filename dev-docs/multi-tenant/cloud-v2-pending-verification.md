@@ -20,7 +20,7 @@
 
 ## 1. 当前已形成的交付基线
 
-- LangBot Core 全量 `2855 passed, 33 skipped`，Plugin SDK 全量
+- 公安监管智能体 Core 全量 `2855 passed, 33 skipped`，Plugin SDK 全量
   `1328 passed`，闭源适配器 `40 passed`，Space Go 全量测试通过；三仓格式、
   静态检查和 `git diff --check` 已通过。
 - Plugin Runtime 和 Box Runtime 的公开健康接口、event-loop lag 与有界
@@ -133,7 +133,7 @@
 生产候选验证前必须固定：
 
 - Core、Plugin Runtime、Box Runtime 的不可变镜像 digest；
-- LangBot 与 SDK commit；
+- 公安监管智能体 与 SDK commit；
 - `data/config.yaml` 的非敏感摘要和所有环境变量覆写；
 - Space 的 `CLOUD_V2_MAX_DIRECTORY_WORKSPACES` 必须与 Core
   `cloud.directory.max_active_workspaces` 和

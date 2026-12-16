@@ -17,7 +17,7 @@ def test_milvus_backend_reports_missing_optional_extra() -> None:
         assert milvus_module.MILVUS_AVAILABLE is False
         # Filter translation is pure Python and stays usable without pymilvus.
         assert milvus_module._build_milvus_expr({'file_id': 'f1'}) == 'file_id == "f1"'
-        with pytest.raises(ImportError, match="Install LangBot with the 'milvus' extra"):
+        with pytest.raises(ImportError, match="Install 公安监管智能体 with the 'milvus' extra"):
             milvus_module.MilvusVectorDatabase(MagicMock())
 
 
@@ -28,5 +28,5 @@ def test_valkey_search_backend_reports_missing_optional_extra() -> None:
         valkey_module = importlib.import_module(module_name)
 
         assert valkey_module.VALKEY_SEARCH_AVAILABLE is False
-        with pytest.raises(ImportError, match="Install LangBot with the 'valkey' extra"):
+        with pytest.raises(ImportError, match="Install 公安监管智能体 with the 'valkey' extra"):
             valkey_module.ValkeySearchVectorDatabase(MagicMock())

@@ -1,6 +1,6 @@
 # LongTermMemory
 
-Plugin de memoria a largo plazo para LangBot con un diseño de doble capa:
+Plugin de memoria a largo plazo para 公安监管智能体 con un diseño de doble capa:
 
 - L1 perfil principal inyectado en el prompt del sistema
 - L2 memoria episódica recuperada mediante búsqueda vectorial e inyectada en el contexto
@@ -45,14 +45,14 @@ Ese enfoque tiene fortalezas claras:
 - se adapta muy bien a flujos de trabajo personales de un solo usuario, un solo asistente y alta continuidad
 - cuando el volumen de memoria se mantiene pequeño, la comprensión de texto completo puede ser "suficientemente buena"
 
-Pero LongTermMemory en LangBot está resolviendo un problema diferente. Un despliegue típico de LangBot se parece más a:
+Pero LongTermMemory en 公安监管智能体 está resolviendo un problema diferente. Un despliegue típico de 公安监管智能体 se parece más a:
 
 - un bot sirviendo múltiples chats grupales y chats privados
 - una instancia del plugin manejando múltiples sesiones y múltiples hablantes
 - memoria que incluye contexto grupal compartido, perfil del hablante actual y hechos episódicos a nivel de sesión
 - límites de aislamiento explícitos entre sesiones, bots y hablantes
 
-Debido a eso, no adoptamos un diseño de "un solo archivo de texto como fuente de verdad". Elegimos una arquitectura en capas que coincide mejor con el modelo de tiempo de ejecución multisesión de LangBot.
+Debido a eso, no adoptamos un diseño de "un solo archivo de texto como fuente de verdad". Elegimos una arquitectura en capas que coincide mejor con el modelo de tiempo de ejecución multisesión de 公安监管智能体.
 
 ### Para qué está optimizada la memoria tipo OpenClaw
 
@@ -65,7 +65,7 @@ Abstactamente, ese diseño está optimizado para:
 
 Es un ajuste muy razonable para compañeros de IA personales, copilotos de investigación y flujos de trabajo de asistentes privados.
 
-### Por qué LangBot no simplemente copia ese modelo
+### Por qué 公安监管智能体 no simplemente copia ese modelo
 
 LongTermMemory está diseñado en torno a diferentes restricciones operativas: múltiples sesiones, múltiples hablantes, aislamiento explícito, inyección controlada y recuperación episódica recuperable.
 
@@ -77,9 +77,9 @@ Si convirtiéramos la memoria a largo plazo en un archivo narrativo como `MEMORY
 - **La granularidad de la inyección sería inestable**
   - los prompts del sistema necesitan un estado de perfil estable, no un diario cronológico completo
   - la recuperación automática necesita los fragmentos de memoria más relevantes para la consulta actual, no toda la historia
-- **Los límites multiusuario son de primera clase en LangBot**
+- **Los límites multiusuario son de primera clase en 公安监管智能体**
   - en un asistente personal, "el usuario" suele ser una persona
-  - en LangBot, el hablante actual, la sesión actual y el bot actual importan
+  - en 公安监管智能体, el hablante actual, la sesión actual y el bot actual importan
 - **La inyección automática y la recuperación activa son necesidades diferentes**
   - los datos de perfil estables deben inyectarse de forma consistente
   - la memoria episódica debe recuperarse selectivamente
@@ -98,7 +98,7 @@ Así que el diseño de LongTermMemory es esencialmente este compromiso:
   - no utilizamos un diario de texto narrativo como la única fuente de verdad de la memoria
   - dividimos explícitamente el perfil estable y la memoria episódica
   - priorizamos el aislamiento entre sesiones, hablantes y bots
-  - permitimos que la memoria L2 se conecte naturalmente al sistema de KB / recuperación de LangBot en lugar de depender solo de la lectura de texto completo
+  - permitimos que la memoria L2 se conecte naturalmente al sistema de KB / recuperación de 公安监管智能体 en lugar de depender solo de la lectura de texto completo
 
 En resumen:
 
@@ -109,18 +109,18 @@ Ninguna dirección es universalmente "mejor". Optimizan para diferentes producto
 
 ## Diseño
 
-Este plugin permanece intencionalmente cerca de los puntos de extensión existentes de LangBot en lugar de requerir parches personalizados en el núcleo.
+Este plugin permanece intencionalmente cerca de los puntos de extensión existentes de 公安监管智能体 en lugar de requerir parches personalizados en el núcleo.
 
 - El perfil L1 se almacena en el almacenamiento del plugin como JSON
 - La memoria episódica L2 se almacena en la base de datos de vectores
 - La recuperación de memoria se habilita por flujo de trabajo adjuntando el KnowledgeEngine de este plugin
 - El plugin asume actualmente una única KB de memoria por instancia de plugin e aísla la memoria mediante metadatos
 
-La implementación actual se basa en las APIs existentes de LangBot y el SDK. Si LangBot agrega más adelante APIs más explícitas orientadas a la memoria, APIs de identidad de sesión o APIs de registro de KB, el plugin podría simplificarse, pero la arquitectura actual seguiría siendo válida.
+La implementación actual se basa en las APIs existentes de 公安监管智能体 y el SDK. Si 公安监管智能体 agrega más adelante APIs más explícitas orientadas a la memoria, APIs de identidad de sesión o APIs de registro de KB, el plugin podría simplificarse, pero la arquitectura actual seguiría siendo válida.
 
 ### Compatibilidad con el motor de base de datos de vectores
 
-La memoria episódica L2 depende de campos de metadatos arbitrarios (`user_key`, `episode_id`, `tags`, `importance`, etc.) para el aislamiento y el filtrado. No todos los motores de base de datos de vectores de LangBot admiten metadatos arbitrarios:
+La memoria episódica L2 depende de campos de metadatos arbitrarios (`user_key`, `episode_id`, `tags`, `importance`, etc.) para el aislamiento y el filtrado. No todos los motores de base de datos de vectores de 公安监管智能体 admiten metadatos arbitrarios:
 
 | Motor | Metadatos arbitrarios | Soporte de LongTermMemory |
 |---------|-------------------|----------------------|
@@ -192,7 +192,7 @@ Razones:
 - Los nombres de los campos de filtro, los formatos de valor y los operadores admitidos pueden diferir
 - El agente actualmente no tiene una fuente de esquema estable para construir filtros confiables
 
-Si LangBot proporciona más adelante una forma unificada de describir los campos de metadatos filtrables por base de conocimiento, se puede agregar el filtrado de metadatos del lado del agente.
+Si 公安监管智能体 proporciona más adelante una forma unificada de describir los campos de metadatos filtrables por base de conocimiento, se puede agregar el filtrado de metadatos del lado del agente.
 
 Este plugin proporciona una interfaz de herramienta de recuperación controlada para su propio esquema de memoria estable. Esa herramienta admite filtros seleccionados como el hablante y el rango de tiempo, sin exponer una sintaxis de filtro específica del motor al modelo.
 
@@ -203,7 +203,7 @@ Se admiten dos modos de aislamiento:
 - `session`: cada chat grupal o chat privado tiene memoria independiente
 - `bot`: todas las sesiones bajo el mismo bot comparten la memoria
 
-En el modelo de despliegue actual, esto es generalmente suficiente porque las instancias del plugin suelen estar vinculadas a un entorno de bot/tiempo de ejecución de LangBot específico.
+En el modelo de despliegue actual, esto es generalmente suficiente porque las instancias del plugin suelen estar vinculadas a un entorno de bot/tiempo de ejecución de 公安监管智能体 específico.
 
 ## Reglas de aislamiento en detalle
 
@@ -343,7 +343,7 @@ class PersonalityCustomizer(EventListener):
 ## Importación / Exportación
 
 - **Exportación (perfiles L1):** Use `!memory export` para exportar los perfiles de sesión y hablante del ámbito actual como JSON. No exporta datos de otras sesiones o ámbitos.
-- **Importación (memoria episódica L2):** Cargue un archivo JSON a través de la interfaz de usuario de la base de conocimiento de LangBot para importar memorias episódicas de forma masiva.
+- **Importación (memoria episódica L2):** Cargue un archivo JSON a través de la interfaz de usuario de la base de conocimiento de 公安监管智能体 para importar memorias episódicas de forma masiva.
 - Usa `!memory list [page]` para ver los episodios L2 por páginas y `!memory forget <id>` para eliminar uno. La consola de memoria permite exportarlos por estado.
 
 ## Preguntas técnicas clave
@@ -442,7 +442,7 @@ Si no encuentras el espacio, despliega los detalles del ámbito. Introduce `bot_
 - **Exportar** genera un JSON con los perfiles L1 o los episodios L2 del ámbito actual.
 - **Diagnóstico** comprueba la base de conocimiento, el modelo de embeddings y el aislamiento por `user_key`. Ejecuta `!memory health` en el pipeline para verificar que la base esté vinculada. También puedes cotejar el resumen propuesto con las fuentes antes de aplicarlo o desbloquear la escritura tras verificar los registros afectados.
 
-La consola está disponible en inglés y chino simplificado y adopta el tema claro u oscuro de LangBot.
+La consola está disponible en inglés y chino simplificado y adopta el tema claro u oscuro de 公安监管智能体.
 
 ## Componentes
 

@@ -1,4 +1,4 @@
-"""Full-stack black-box E2E tests for EBA Workflows against a real LangBot process.
+"""Full-stack black-box E2E tests for EBA Workflows against a real 公安监管智能体 process.
 
 Covers:
 1. Workflow CRUD, copy, draft test run, node-type capabilities, and RBAC secret redaction.

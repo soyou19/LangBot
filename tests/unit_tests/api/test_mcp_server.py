@@ -153,4 +153,4 @@ async def test_mcp_http_app_accepts_non_localhost_host_header(host):
                 },
             )
     assert response.status_code == 200, response.text
-    assert response.json()['result']['serverInfo']['name'] == 'LangBot'
+    assert response.json()['result']['serverInfo']['name'] == '公安监管智能体'

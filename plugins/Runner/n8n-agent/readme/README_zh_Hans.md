@@ -2,11 +2,11 @@
 
 [English](../README.md) · [日本語](README_ja_JP.md)
 
-n8n 工作流 Agent 将 n8n Webhook 工作流接入 LangBot 运行器。插件把当前输入和会话标识发送到 Webhook，支持 Basic、JWT 和自定义 Header 鉴权，并可向工作流注入短期 LangBot 资产 token。
+n8n 工作流 Agent 将 n8n Webhook 工作流接入 公安监管智能体 运行器。插件把当前输入和会话标识发送到 Webhook，支持 Basic、JWT 和自定义 Header 鉴权，并可向工作流注入短期 公安监管智能体 资产 token。
 
 ## 文件收发
 
-有权读取的附件会在请求 JSON 中保留原有 `attachments` 元信息，并增加 `binary[ref]`，含 `data`（base64）、`fileName`、`mimeType`。n8n 的 Code 节点可返回 `[{ json: {}, binary: $json.body.binary }]`，交给后续使用二进制数据的节点。最多 20 个附件、单件 10 MiB、合计 50 MiB。只使用引用或通过现有 LangBot 网关按需读取时，可设 `input-files-enabled=false`。
+有权读取的附件会在请求 JSON 中保留原有 `attachments` 元信息，并增加 `binary[ref]`，含 `data`（base64）、`fileName`、`mimeType`。n8n 的 Code 节点可返回 `[{ json: {}, binary: $json.body.binary }]`，交给后续使用二进制数据的节点。最多 20 个附件、单件 10 MiB、合计 50 MiB。只使用引用或通过现有 公安监管智能体 网关按需读取时，可设 `input-files-enabled=false`。
 
 回传 Excel 时，在 **Respond to Webhook** 节点选择 **Binary File**，可用响应头 `Content-Disposition: attachment; filename="summary.xlsx"` 命名。Runner 在运行获准时读取响应体（最大 10 MiB）并发回原会话。较小文件也可以随 JSON 返回，例如 `{"binary":{"out":{"fileName":"summary.xlsx","mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","data":"<base64>"}}}`；此方式沿用现有 1 Mi 字符的 JSON 上限。n8n 存储 ID 不能代替内联文件内容。设置 `output-files-enabled=false` 可关闭回传；`response-handling=ignore` 仍直接关闭响应，不读取正文。
 
@@ -20,7 +20,7 @@ n8n 工作流 Agent 将 n8n Webhook 工作流接入 LangBot 运行器。插件�
 - 支持无鉴权、Basic Auth、JWT 和自定义 Header。
 - 支持流式或普通响应解析。
 - 为外部工作流生成并持久化独立 conversation/session ID。
-- 可让 n8n AI Agent 通过 MCP Client Tool 访问 LangBot 授权资源。
+- 可让 n8n AI Agent 通过 MCP Client Tool 访问 公安监管智能体 授权资源。
 
 ## 配置
 
@@ -39,7 +39,7 @@ n8n 工作流 Agent 将 n8n Webhook 工作流接入 LangBot 运行器。插件�
 | `timeout` | `integer` | 否 | `120` | Webhook 请求超时秒数 |
 | `output-key` | `string` | 否 | `response` | JSON 响应中的输出字段 |
 | `response-handling` | `select` | 否 | `reply` | `reply` 转发 HTTP 200 输出；`ignore` 接受任意 HTTP 2xx 且不读取、转发正文 |
-| `langbot-assets-enabled` | `boolean` | 否 | `false` | 是否启用 LangBot 资产回调 |
+| `langbot-assets-enabled` | `boolean` | 否 | `false` | 是否启用 公安监管智能体 资产回调 |
 | `langbot-assets-gateway-host` | `string` | 否 | `0.0.0.0` | Asset Gateway 监听地址 |
 | `langbot-assets-gateway-port` | `integer` | 否 | `8765` | 网关端口 |
 | `langbot-assets-gateway-request-timeout` | `integer` | 否 | `60` | 网关调用超时 |
@@ -68,16 +68,16 @@ HTTP 2xx，不生成聊天回复，也不触发空回复错误。请将 n8n Webh
 
 ## Webhook Payload 与状态
 
-runner 会为外部系统维护独立的 conversation ID 和 session ID，不直接复用 LangBot 内部 ID。新生成的 ID 通过 Host 会话状态持久化，后续请求保持一致。Webhook 可以使用这些字段关联工作流状态。
+runner 会为外部系统维护独立的 conversation ID 和 session ID，不直接复用 公安监管智能体 内部 ID。新生成的 ID 通过 Host 会话状态持久化，后续请求保持一致。Webhook 可以使用这些字段关联工作流状态。
 
-## LangBot 资产回调
+## 公安监管智能体 资产回调
 
 n8n 工作流应包含：
 
 1. Webhook Trigger，并在最后一个节点完成后返回响应。
 2. 使用 HTTP Streamable transport 的 MCP Client Tool，地址指向 Asset Gateway `/mcp`。
 3. 连接 MCP Client Tool 的 AI Agent。
-4. prompt 中从 Webhook payload 读取 token，并在每次 LangBot MCP 调用中作为 `run_token` 传入。
+4. prompt 中从 Webhook payload 读取 token，并在每次 公安监管智能体 MCP 调用中作为 `run_token` 传入。
 
 因为 n8n credentials 是静态的，不适合携带每次运行变化的 Header，所以推荐使用工具参数传递 `run_token`。
 

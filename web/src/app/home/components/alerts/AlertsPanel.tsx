@@ -84,8 +84,8 @@ function Section({
 }
 
 /**
- * Shown when neither the instance mail service nor a LangBot Account can send
- * alert emails: signing in with a LangBot Account is the zero-config path.
+ * Shown when neither the instance mail service nor a 公安监管智能体 Account can send
+ * alert emails: signing in with a 公安监管智能体 Account is the zero-config path.
  */
 function SignInCta() {
   const { t, i18n } = useTranslation();
@@ -297,7 +297,7 @@ export default function AlertsPanel({ active }: AlertsPanelProps) {
   const { channels } = data;
   // Multi-tenant Cloud sends every alert through the platform mail service;
   // the Space channel is not offered there (space.supported === false), so
-  // the "sign in with LangBot Space" option must not be shown at all.
+  // the "sign in with 公安监管智能体 Space" option must not be shown at all.
   const isCloud = systemInfo.deployment_mode === 'cloud';
   const instanceLabel = isCloud
     ? t('alerts.channel.cloud')
@@ -545,7 +545,7 @@ export default function AlertsPanel({ active }: AlertsPanelProps) {
                   </Badge>
                   {recipient.space_linked && (
                     <Badge variant="secondary" className="text-[10px]">
-                      LangBot Space
+                      公安监管智能体 Space
                     </Badge>
                   )}
                 </label>

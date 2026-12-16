@@ -1,4 +1,4 @@
-"""LangBot's MCP transport boundary.
+"""公安监管智能体's MCP transport boundary.
 
 Workspace management tools are declared in :mod:`declarative` and execute the
 same ApplicationAPI operations as HTTP, Assistant and plugin consumers. Only
@@ -29,7 +29,7 @@ if typing.TYPE_CHECKING:
 
 
 INSTRUCTIONS = """\
-This MCP server manages one LangBot Workspace: AI agents that answer in chat
+This MCP server manages one 公安监管智能体 Workspace: AI agents that answer in chat
 apps such as QQ, WeChat, WeCom, Lark, DingTalk, Slack, Discord and Telegram.
 Use the operation tools to inspect and manage bots, processors (Chats, Agents,
 workflows and plugin processors), schedules, models, knowledge bases, plugins,
@@ -39,7 +39,7 @@ To set up a working bot, check models first, then create or reuse a processor,
 connect it to a bot, and confirm with a real message on the target chat app.
 Read before changing, and confirm with the user before deleting anything.
 
-Authentication uses a LangBot API key passed as X-API-Key or Authorization:
+Authentication uses a 公安监管智能体 API key passed as X-API-Key or Authorization:
 Bearer. Workspace identity, permissions, tenant scope, language context,
 validation, redaction and audit records come from ApplicationAPI.
 """
@@ -50,7 +50,7 @@ def _dump(value: typing.Any) -> str:
 
 
 class LangBotMCPServer:
-    """Build and own the FastMCP instance for LangBot."""
+    """Build and own the FastMCP instance for 公安监管智能体."""
 
     def __init__(self, ap: app_module.Application) -> None:
         self.ap = ap
@@ -59,15 +59,15 @@ class LangBotMCPServer:
             self.application_api = ApplicationAPI(ap)
             ap.application_api = self.application_api
         self.mcp = FastMCP(
-            name='LangBot',
+            name='公安监管智能体',
             instructions=INSTRUCTIONS,
             stateless_http=True,
             json_response=True,
             # FastMCP defaults ``host`` to 127.0.0.1 and then enables DNS
             # rebinding protection with a localhost-only Host allowlist, so
-            # every request reaching LangBot through a public domain, LAN IP
+            # every request reaching 公安监管智能体 through a public domain, LAN IP
             # or reverse proxy (e.g. cloud.langbot.app) is rejected with
-            # "421 Invalid Host header". LangBot serves /mcp on whatever host
+            # "421 Invalid Host header". 公安监管智能体 serves /mcp on whatever host
             # the HTTP API uses, and MCPMount authenticates every request
             # with an explicit API key header before it reaches this app, so
             # a rebinding page cannot act with ambient credentials.

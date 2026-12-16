@@ -14,7 +14,7 @@ likely_causes:
   - "The shell inherited stale lowercase proxy values from an older session."
 fix_steps:
   - "Set HTTP_PROXY, HTTPS_PROXY, ALL_PROXY, http_proxy, https_proxy, all_proxy, NO_PROXY, and no_proxy consistently."
-  - "Restart LangBot with the corrected proxy environment."
+  - "Restart 公安监管智能体 with the corrected proxy environment."
 verification: "Run env | rg -i '^(http|https|all|no)_?proxy=' and confirm uppercase/lowercase pairs are consistent, then run pipeline-debug-chat."
 related_cases:
   - pipeline-debug-chat

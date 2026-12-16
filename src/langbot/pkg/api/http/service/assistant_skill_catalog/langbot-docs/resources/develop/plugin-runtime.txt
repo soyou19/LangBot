@@ -1,18 +1,18 @@
 # Debugging Plugin Runtime, CLI, SDK
 
-Plugin Runtime, CLI and SDK are open source in the `sdk/` directory of the LangBot repository: https://github.com/langbot-app/LangBot/tree/master/sdk, published to PyPI as `langbot-plugin`.
-Cloning the LangBot repository gives you both the main program and the SDK sources; there is no separate SDK repository to clone:
+Plugin Runtime, CLI and SDK are open source in the `sdk/` directory of the 公安监管智能体 repository: https://github.com/langbot-app/LangBot/tree/master/sdk, published to PyPI as `langbot-plugin`.
+Cloning the 公安监管智能体 repository gives you both the main program and the SDK sources; there is no separate SDK repository to clone:
 ```bash
 git clone https://github.com/langbot-app/LangBot
 ```
 ```text
-LangBot
-├── src/langbot   # LangBot main program
+公安监管智能体
+├── src/langbot   # 公安监管智能体 main program
 └── sdk           # Plugin SDK, CLI (lbp), Plugin Runtime, Box Runtime
 ```
-Enter the LangBot directory and install dependencies:
+Enter the 公安监管智能体 directory and install dependencies:
 ```bash
-cd LangBot
+cd 公安监管智能体
 uv sync --dev
 ```
 At this point, uv will automatically create a virtual environment (.venv) for you. If your editor asks whether to use this virtual environment, please select `Yes`.
@@ -33,39 +33,39 @@ Plugin Runtime accepts the following parameters:
 - `--debug-only`: Do not start plugins in the `data/plugins` directory, only allow loading plugins through debug connections.
 - `--ws-debug-port`: Debug port to listen on, default is `5401`.
 - `--ws-debug-host`: Bind address for the debug WebSocket, default is `127.0.0.1`. Loopback listeners also reject cross-site browser requests; see the debug section below.
-- `--ws-control-port`: Control port to listen on (for LangBot main program connection), default is `5400`.
+- `--ws-control-port`: Control port to listen on (for 公安监管智能体 main program connection), default is `5400`.
 - `--ws-control-host`: Bind address for the control WebSocket, default is `127.0.0.1`. Binding to a non-loopback address requires `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`.
 - `-s`: Use `stdio` to accept control connections. **Use only in production environment**.
 - `--skip-deps-check`: To ensure that all plugin dependencies are installed, the Runtime will check and install all installed plugin dependencies on every startup. Use this parameter to disable this check.
 
-### Make LangBot Use Your Locally Modified SDK
-Run `uv sync` from the LangBot repository root to install the same checkout's `sdk/` in editable mode. Core uses changes to message entities or plugin data definitions directly, without another install or an SDK publication.
+### Make 公安监管智能体 Use Your Locally Modified SDK
+Run `uv sync` from the 公安监管智能体 repository root to install the same checkout's `sdk/` in editable mode. Core uses changes to message entities or plugin data definitions directly, without another install or an SDK publication.
 ```bash
 uv sync --dev
 uv run main.py --standalone-runtime
 ```
 Separately deployed Runtimes need the matching checkout or a compatible published SDK; installing Core does not upgrade other Runtime environments. A standalone Core installation from PyPI still uses its declared published SDK version.
 
-### Make LangBot Connect to This Runtime
-Configure `plugin.runtime_ws_url` to `ws://localhost:5400/control/ws` in LangBot's `data/config.yaml`.
+### Make 公安监管智能体 Connect to This Runtime
+Configure `plugin.runtime_ws_url` to `ws://localhost:5400/control/ws` in 公安监管智能体's `data/config.yaml`.
 ```yaml
 plugin:
   runtime_ws_url: ws://localhost:5400/control/ws
 ```
-Run `uv run main.py --standalone-runtime` from the LangBot repository root. After restarting, LangBot connects to this Runtime using WebSocket.
-In WebSocket mode, the control server binds to `127.0.0.1` by default and needs no token for local development. Without `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` it refuses to start on a non-loopback `--ws-control-host` address, so the control channel is never exposed unauthenticated. For Plugin Runtime, the stdio control transport (`-s`) used by LangBot for local plugins does not use the WebSocket control listener and therefore needs no control token.
-To let LangBot on another host or in a container connect to this Runtime, configure the same high-entropy value of at least 32 non-whitespace characters on both sides and bind the Runtime explicitly to a reachable address:
+Run `uv run main.py --standalone-runtime` from the 公安监管智能体 repository root. After restarting, 公安监管智能体 connects to this Runtime using WebSocket.
+In WebSocket mode, the control server binds to `127.0.0.1` by default and needs no token for local development. Without `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` it refuses to start on a non-loopback `--ws-control-host` address, so the control channel is never exposed unauthenticated. For Plugin Runtime, the stdio control transport (`-s`) used by 公安监管智能体 for local plugins does not use the WebSocket control listener and therefore needs no control token.
+To let 公安监管智能体 on another host or in a container connect to this Runtime, configure the same high-entropy value of at least 32 non-whitespace characters on both sides and bind the Runtime explicitly to a reachable address:
 ```bash
 export LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN='<same strong secret on both sides>'
 python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
 ```
-Start LangBot with the same `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`; it sends the token in the control WebSocket handshake. Once the Runtime configures a token, it rejects clients without the same value; a value shorter than 32 characters or containing whitespace is rejected by both sides. Docker Compose requires both control tokens before startup; see Docker deployment. Do not commit the real secret to configuration files or Git.
+Start 公安监管智能体 with the same `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`; it sends the token in the control WebSocket handshake. Once the Runtime configures a token, it rejects clients without the same value; a value shorter than 32 characters or containing whitespace is rejected by both sides. Docker Compose requires both control tokens before startup; see Docker deployment. Do not commit the real secret to configuration files or Git.
 
 ### Debug a plugin with `lbp run`
 The debug WebSocket binds to `127.0.0.1` by default (`--ws-debug-host`). When bound to a loopback address, Runtime also rejects browser requests to that listener whose `Origin` is not a loopback origin or whose `Host` does not match the loopback listener, blocking cross-site and DNS-rebinding pages. Non-browser clients may omit `Origin` but must still present a valid Workspace debug key. This browser-header guard applies only to loopback listeners. For container or remote debugging, bind explicitly with `--ws-debug-host 0.0.0.0`; the Docker Compose and Kubernetes manifests do this so the published `5401` port stays reachable. Restrict port `5401` to trusted networks/TLS and retain debug-key authentication.
 Multi-Workspace versions no longer allow a debug plugin to join the Runtime merely by reaching port `5401`. Every Workspace has a separate expiring debug key:
-1. Make sure LangBot and Plugin Runtime are running and connected as described above.
-2. On the LangBot WebUI Plugins page, open “Debug Info” and copy the debug URL and debug key. This requires resource-management permission in the current Workspace.
+1. Make sure 公安监管智能体 and Plugin Runtime are running and connected as described above.
+2. On the 公安监管智能体 WebUI Plugins page, open “Debug Info” and copy the debug URL and debug key. This requires resource-management permission in the current Workspace.
 3. Add the values to the plugin project's `.env`:
 ```bash
 DEBUG_RUNTIME_WS_URL=ws://localhost:5401/plugin/debug/ws
@@ -81,10 +81,10 @@ Instead of storing the key in `.env`, you may run `python -m langbot_plugin.cli.
 `lbp box` binds its control WebSocket to `127.0.0.1` by default and needs no token for local standalone development. Without `LANGBOT_BOX_CONTROL_TOKEN` it refuses to start on a non-loopback `--host`, so port 5410 is never exposed unauthenticated. The local example below works without a token:
 ```bash
 
-# Terminal 1: LangBot directory (virtual environment activated)
+# Terminal 1: 公安监管智能体 directory (virtual environment activated)
 python -m langbot_plugin.cli.__init__ box
 ```
-Point LangBot's `data/config.yaml` at the local Box Runtime:
+Point 公安监管智能体's `data/config.yaml` at the local Box Runtime:
 ```yaml
 box:
   enabled: true
@@ -94,7 +94,7 @@ box:
 ```
 ```bash
 
-# Terminal 2: LangBot directory
+# Terminal 2: 公安监管智能体 directory
 python main.py --standalone-runtime --standalone-box
 ```
 To accept connections from other hosts or containers, set the same high-entropy, non-whitespace value of at least 32 characters on both sides and bind Box Runtime explicitly to a non-loopback address:
@@ -102,7 +102,7 @@ To accept connections from other hosts or containers, set the same high-entropy,
 export LANGBOT_BOX_CONTROL_TOKEN='<the exact same high-entropy secret on both sides>'
 python -m langbot_plugin.cli.__init__ box --host 0.0.0.0
 ```
-Once Box Runtime configures a token, it rejects LangBot clients without the same value. Configuring only the LangBot side does not enable authentication on Box Runtime; a configured value shorter than 32 characters or containing whitespace is rejected by both sides. A WebSocket-controlled `host` backend requires a token even on loopback, while the local stdio Box Runtime needs no token only while its relay listener stays on loopback (the default); a non-loopback `--host` still requires `LANGBOT_BOX_CONTROL_TOKEN`. Docker Compose requires both control tokens before startup; see Docker deployment. Do not commit the real value to configuration or Git.
+Once Box Runtime configures a token, it rejects 公安监管智能体 clients without the same value. Configuring only the 公安监管智能体 side does not enable authentication on Box Runtime; a configured value shorter than 32 characters or containing whitespace is rejected by both sides. A WebSocket-controlled `host` backend requires a token even on loopback, while the local stdio Box Runtime needs no token only while its relay listener stays on loopback (the default); a non-loopback `--host` still requires `LANGBOT_BOX_CONTROL_TOKEN`. Docker Compose requires both control tokens before startup; see Docker deployment. Do not commit the real value to configuration or Git.
 Core and Box always transfer attachments, Skill packages/drafts, and exported outputs over the authenticated Box connection without a shared Core/Runtime directory. File bytes use chunked RPC. Small sandbox commands prepare output snapshots and acknowledge cleanup, including files outside `/workspace`. Temporary export snapshots require writable workspace disk space (`offline_readonly` does not support output export). E2B workspace files stay in the sandbox instead of being mirrored to the host.
 
 ### Runtime package cache

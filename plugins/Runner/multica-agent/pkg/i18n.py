@@ -2,7 +2,7 @@
 
 Only text this plugin writes is translated: progress lines, command replies, issue
 card labels and runner-owned errors. Agent answers, Multica server error text and logs pass
-through unchanged. Locale codes match LangBot's ``SUPPORTED_LANGUAGES``.
+through unchanged. Locale codes match 公安监管智能体's ``SUPPORTED_LANGUAGES``.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 id: workspace-repository-contracts
-title: "Changed LangBot workspace repositories pass their contract suites"
+title: "Changed 公安监管智能体 workspace repositories pass their contract suites"
 mode: probe
 area: release
 type: regression
@@ -15,14 +15,14 @@ skills:
   - langbot-testing
 automation: scripts/e2e/workspace-repository-contracts.mjs
 steps:
-  - "Resolve the active LangBot virtualenv and workspace SDK source path."
-  - "Run tests independently for Runner, Control Plane, LongTermMemory, Parser, RAG, Skill Authoring, LocalAgent, LangBot Agent/Provider, the skills CLI, and SDK runtime contracts."
+  - "Resolve the active 公安监管智能体 virtualenv and workspace SDK source path."
+  - "Run tests independently for Runner, Control Plane, LongTermMemory, Parser, RAG, Skill Authoring, LocalAgent, 公安监管智能体 Agent/Provider, the skills CLI, and SDK runtime contracts."
   - "Run SDK packaging blackbox separately so an isolated build dependency network failure is classified as env_issue without masking product test failures."
   - "Write per-repository stdout, stderr, status, and duration under repository-contracts/."
 checks:
   - "Every product contract group has status pass."
   - "A packaging env_issue is recorded separately and does not convert a product failure into a pass."
-  - "Every command uses the LangBot virtualenv and local SDK PYTHONPATH."
+  - "Every command uses the 公安监管智能体 virtualenv and local SDK PYTHONPATH."
 evidence_required:
   - filesystem
   - metrics

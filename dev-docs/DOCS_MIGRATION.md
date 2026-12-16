@@ -18,7 +18,7 @@ the landing build runs the documentation package inside `docs/docs/` and copies
 `https://langbot.app/docs/`; Vite's base path and canonical site URL are unchanged.
 
 The main-repository synchronization job advances only the landing gitlink to
-LangBot `master` and then synchronizes `RockChinQ/LangBot-LandingPage-Vue`.
+公安监管智能体 `master` and then synchronizes `RockChinQ/LangBot-LandingPage-Vue`.
 It checks `.gitmodules` on the exact landing revision it updates, refuses old
 repository configurations, and rejects rewinds/divergence. It never force-pushes.
 
@@ -34,17 +34,17 @@ repository configurations, and rejects rewinds/divergence. It never force-pushes
    new publication chain is verified. Never write disabling commits to it as
    part of the new publication chain.
 4. Verify `LANGBOT_WIKI_PUSH_TOKEN`, or the existing `RELEASE_UPLOAD_GITHUB_TOKEN`
-   fallback, has access to LangBot, landing, production fork and Wiki. No token
+   fallback, has access to 公安监管智能体, landing, production fork and Wiki. No token
    value belongs in logs. Publication only updates gitlinks/content, never
    workflow files in another repository, and no docs-mirror permission is needed.
-5. Set `DOCS_PUBLISH_ENABLED=true` in LangBot. Dispatch
+5. Set `DOCS_PUBLISH_ENABLED=true` in 公安监管智能体. Dispatch
    `sync-landing-submodule.yml` on **master**. It also brings the production fork
    up to date; confirm the fork matches landing main and observe Cloudflare's
    resulting deployment before accepting the cutover.
 6. Dispatch `sync-github-wiki.yml` and `sync-blog-articles.yml` on **master**.
-   The Blog job commits only `docs/` article paths to LangBot using a token whose
+   The Blog job commits only `docs/` article paths to 公安监管智能体 using a token whose
    pushes trigger subsequent landing/Wiki workflows. Wiki images and attribution
-   now point to LangBot `master/docs`, so new assets do not depend on the archive.
+   now point to 公安监管智能体 `master/docs`, so new assets do not depend on the archive.
 7. Check `/docs/`, the en/zh/ja guide pages, assets, sitemap, Markdown exports,
    Wiki content and Blog idempotency. A successful Wiki build is not proof of
    publication: inspect the separate publish job.

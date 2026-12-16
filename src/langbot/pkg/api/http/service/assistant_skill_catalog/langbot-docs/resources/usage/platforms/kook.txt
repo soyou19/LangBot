@@ -1,6 +1,6 @@
 # KOOK
 
-> Build a KOOK AI bot with LangBot. Connect large language models to your KOOK (Kaiheila) channels.
+> Build a KOOK AI bot with 公安监管智能体. Connect large language models to your KOOK (Kaiheila) channels.
 
 ## Create a Bot
 Visit the KOOK Developer Center (https://developer.kookapp.cn/), log in and access the console.
@@ -18,8 +18,8 @@ Enable all message-related event permissions, including channel messages and pri
 ## Invite the Bot
 In the bot settings page, you can generate an invitation link to invite the bot to your server.
 
-## Connect to LangBot
-Open the LangBot Webui page, and click to create a new bot on the "Bots" page.
+## Connect to 公安监管智能体
+Open the 公安监管智能体 Webui page, and click to create a new bot on the "Bots" page.
 Select the KOOK platform, fill in the bot name and Bot Token.
 After saving, the bot will appear in the list.
 Click the enable button to start the bot. If successfully configured, the bot status will show as running.

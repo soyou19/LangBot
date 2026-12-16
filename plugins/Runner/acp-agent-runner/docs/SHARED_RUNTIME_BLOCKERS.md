@@ -70,7 +70,7 @@ Extend the daemon protocol with bounded queues/output/frame sizes, sequenced fra
 
 ### 4. Runner refactor after dependencies ship
 
-Keep protocol parsing, streaming, approval prompts, steering, multimodal input and conversation state behavior. Replace local/SSH stdio and daemon launch transport with the above invocation-bound handle. Read the effective installation configuration through a trusted invocation snapshot; do not use process-environment fallback or cached global configuration as authority. Route LangBot tools through the existing per-invocation API; Host-managed MCP/asset leases must close only the owning run and avoid worker-global listener settings.
+Keep protocol parsing, streaming, approval prompts, steering, multimodal input and conversation state behavior. Replace local/SSH stdio and daemon launch transport with the above invocation-bound handle. Read the effective installation configuration through a trusted invocation snapshot; do not use process-environment fallback or cached global configuration as authority. Route 公安监管智能体 tools through the existing per-invocation API; Host-managed MCP/asset leases must close only the owning run and avoid worker-global listener settings.
 
 First release the SDK/Host/broker contract and approved policy; then implement all three Runner transports. Do not label a package shared-safe if only daemon mode works while local/SSH silently disappear. If explicitly choosing a supported subset later, that is a separately approved product/migration decision, not this repair's completion.
 

@@ -2,7 +2,7 @@ export default {
   tab: '自訂選單',
   title: '公眾號自訂選單',
   description:
-    '編輯公眾號聊天視窗底部的選單按鈕。接入 LangBot 後，公眾平台網頁中編輯的選單會被微信停用，需要在這裡發佈。',
+    '編輯公眾號聊天視窗底部的選單按鈕。接入 公安监管智能体 後，公眾平台網頁中編輯的選單會被微信停用，需要在這裡發佈。',
   status: {
     published: '已發佈',
     outOfSync: '有修改未同步',
@@ -107,7 +107,7 @@ export default {
     aiText: '傳送給 AI 的話',
     aiTextPlaceholder: '例如：介紹一下你們的產品',
     aiTextHint:
-      '使用者點擊後，LangBot 會把這句話當作使用者傳送的訊息，交給目前的聊天流程或 Agent 回覆。',
+      '使用者點擊後，公安监管智能体 會把這句話當作使用者傳送的訊息，交給目前的聊天流程或 Agent 回覆。',
     eventKey: '事件 Key',
     eventKeyPlaceholder: 'ORDER_QUERY',
     eventKeyHint:
@@ -133,18 +133,18 @@ export default {
   importConfirm: {
     title: '用公眾平台的選單覆蓋目前選單？',
     description:
-      '將讀取公眾號目前的選單（包括在公眾平台網頁中編輯、已被停用的選單），並直接儲存到 LangBot，取代這裡的選單。之後點擊「儲存並同步到公眾號」才會發佈到微信。',
+      '將讀取公眾號目前的選單（包括在公眾平台網頁中編輯、已被停用的選單），並直接儲存到 公安监管智能体，取代這裡的選單。之後點擊「儲存並同步到公眾號」才會發佈到微信。',
     confirm: '匯入',
   },
   deleteConfirm: {
     title: '刪除公眾號上的選單？',
     description:
-      '公眾號聊天視窗底部將不再顯示選單。LangBot 中儲存的選單不會被刪除，之後可以重新發佈。',
+      '公眾號聊天視窗底部將不再顯示選單。公安监管智能体 中儲存的選單不會被刪除，之後可以重新發佈。',
     confirm: '刪除',
   },
   toasts: {
     saved: '選單已儲存',
-    imported: '已匯入並儲存到 LangBot，檢查無誤後點擊「儲存並同步到公眾號」',
+    imported: '已匯入並儲存到 公安监管智能体，檢查無誤後點擊「儲存並同步到公眾號」',
     importedEmpty: '公眾號目前沒有選單',
     importWarnings: '有 {{count}} 個按鈕需要調整',
     deleted: '公眾號上的選單已刪除',
@@ -152,14 +152,14 @@ export default {
     importFailed: '匯入失敗',
     deleteFailed: '刪除失敗',
     savedBotDisabled: '已儲存。機器人啟用後再點擊儲存即可同步到公眾號。',
-    savedNotSynced: '已儲存到 LangBot，但還不能同步到公眾號',
+    savedNotSynced: '已儲存到 公安监管智能体，但還不能同步到公眾號',
     synced: '已儲存並同步到公眾號',
-    syncFailed: '已儲存到 LangBot，但同步到公眾號失敗',
+    syncFailed: '已儲存到 公安监管智能体，但同步到公眾號失敗',
   },
   wechatErrors: {
     credentials: 'AppID 或 AppSecret 不正確，請檢查機器人設定。',
     ipWhitelist:
-      'LangBot 伺服器的出網 IP 不在公眾號的 IP 白名單中。請在「設定」頁複製「IP 白名單」中的位址，加入微信開發者平台的 API IP 白名單。',
+      '公安监管智能体 伺服器的出網 IP 不在公眾號的 IP 白名單中。請在「設定」頁複製「IP 白名單」中的位址，加入微信開發者平台的 API IP 白名單。',
     unauthorized:
       '此公眾號沒有自訂選單介面權限。未認證的訂閱號通常沒有此權限，服務號或已認證的訂閱號可以使用。',
     url: '網址無效，請檢查按鈕中的網址。',

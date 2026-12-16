@@ -67,7 +67,7 @@
 | `alert.delivery` | notice, via, outcome | notice = fired/reminder/resolved/test；via = email/space/webhook；outcome = ok/failed/rate_limited |
 | `workflow.run` | trigger, outcome | 工作流的一次运行（试运行不计）。trigger = message/command/event/schedule/webhook/workflow（被其他处理器调用）；outcome = ok/failed |
 | `workflow.step` | step, outcome | 一次运行里走过的每个步骤。step = `telemetry/usage.py` 的 `WORKFLOW_STEPS`（与 `workflow/graph.py` 的 CATALOG 一致）之一，否则 `other`；outcome = ok/failed |
-| `workflow.step.detail` | step, detail, outcome | 有细分的步骤用了什么：start 的触发方式、operation 的操作 id、platform 的动作、tool 的来源、call/handoff 的目标类型、table 的动作。只取 LangBot 自己定义的值，否则 `other` |
+| `workflow.step.detail` | step, detail, outcome | 有细分的步骤用了什么：start 的触发方式、operation 的操作 id、platform 的动作、tool 的来源、call/handoff 的目标类型、table 的动作。只取 公安监管智能体 自己定义的值，否则 `other` |
 | `workflow.step.error` | step, err | 失败步骤的异常类名（没有异常的失败记 `StepError`） |
 | `workflow.size` | steps, dur | steps = <=3/<=10/<=30/<=100/>100；dur = <1s/<10s/<60s/<5m/>=5m |
 | `workflow.test` | outcome | 试运行；试运行不计入其它 workflow 运行指标 |

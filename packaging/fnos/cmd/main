@@ -1,5 +1,5 @@
 #!/bin/bash
-# cmd/main - LangBot lifecycle manager for fnOS
+# cmd/main - 公安监管智能体 lifecycle manager for fnOS
 # Handles start / stop / status via standalone-runtime Python process.
 # Node.js path is injected into PATH so Box sandbox npx MCP servers can run.
 
@@ -18,7 +18,7 @@ if [ -d "${NODE_BIN_DIR}" ]; then
 fi
 
 # --- Persistent data root ---
-# LangBot loads data/config.yaml CWD-RELATIVE (see core/stages/load_config.py:
+# 公安监管智能体 loads data/config.yaml CWD-RELATIVE (see core/stages/load_config.py:
 # load_yaml_config('data/config.yaml', ...)) and resolves its data root to
 # <CWD>/data in source-install mode — it does NOT honour LANGBOT_DATA_ROOT for
 # config.yaml. So the real fix is the symlink below: APP_DIR/data -> DATA_DIR.
@@ -81,7 +81,7 @@ case $1 in
     fi
 
     if [ ! -d "${APP_DIR}" ]; then
-        echo "LangBot app directory missing: ${APP_DIR}" > "${TRIM_TEMP_LOGFILE}"
+        echo "公安监管智能体 app directory missing: ${APP_DIR}" > "${TRIM_TEMP_LOGFILE}"
         exit 1
     fi
 
@@ -91,12 +91,12 @@ case $1 in
     }
 
     if [ ! -d "${DATA_DIR}/.venv" ]; then
-        echo "Python virtual environment not found. Please reinstall LangBot." > "${TRIM_TEMP_LOGFILE}"
+        echo "Python virtual environment not found. Please reinstall 公安监管智能体." > "${TRIM_TEMP_LOGFILE}"
         exit 1
     fi
 
     # --- Unify data location: APP_DIR/data -> symlink to persistent DATA_DIR ---
-    # LangBot reads config CWD-relative (data/config.yaml), so without this a
+    # 公安监管智能体 reads config CWD-relative (data/config.yaml), so without this a
     # fresh data/ with a default 5300 config gets recreated inside target/ on
     # every install/upgrade. The symlink keeps everything on the persistent
     # share; it is recreated here on each start (upgrades wipe target/).
@@ -108,7 +108,7 @@ case $1 in
         # already a symlink; re-point if the persistent dir changed
         [ "$(readlink "${APP_DATA}")" != "${DATA_DIR}" ] && ln -sfn "${DATA_DIR}" "${APP_DATA}"
     elif [ -d "${APP_DATA}" ]; then
-        # legacy real dir (created by LangBot before this fix): merge into the
+        # legacy real dir (created by 公安监管智能体 before this fix): merge into the
         # persistent dir without overwriting newer files already there
         mkdir -p "${DATA_DIR}"
         cp -an "${APP_DATA}/." "${DATA_DIR}/." || cp -a "${APP_DATA}/." "${DATA_DIR}/"
@@ -118,7 +118,7 @@ case $1 in
         ln -s "${DATA_DIR}" "${APP_DATA}"
     fi
 
-    # Ensure LangBot's actual listen port always matches what fnOS shows in
+    # Ensure 公安监管智能体's actual listen port always matches what fnOS shows in
     # "应用设置 → 访问端口" (which is the single source of truth from the user's
     # POV). Two sources, checked in priority order:
     #   1. ${wizard_port} — only set during install/upgrade callbacks (not on
@@ -126,7 +126,7 @@ case $1 in
     #   2. target/ui/config — read the "port" field written by fnOS after
     #      ${wizard_port} substitution AND any later edit the user made via
     #      "应用设置 → 自定义 URL" pencil button.
-    # Without this: user picks 5303 in wizard, LangBot still listens on its
+    # Without this: user picks 5303 in wizard, 公安监管智能体 still listens on its
     # default 5300, desktop shortcut hits 5303 → connection refused.
     CONFIG_FILE="${DATA_DIR}/config.yaml"
     _patch_port() {
@@ -165,7 +165,7 @@ except Exception:
         fi
     fi
 
-    # Native deployment: no --standalone-runtime flag, LangBot spawns the
+    # Native deployment: no --standalone-runtime flag, 公安监管智能体 spawns the
     # plugin runtime as a stdio subprocess (same as official `uv run main.py`).
     # (--standalone-runtime would require an external runtime at
     #  ws://langbot_plugin_runtime:5400, which only exists in Docker Compose.)
@@ -196,7 +196,7 @@ except Exception:
             exit 0
         fi
     fi
-    echo "LangBot failed to start. Check ${LOG_FILE}" > "${TRIM_TEMP_LOGFILE}"
+    echo "公安监管智能体 failed to start. Check ${LOG_FILE}" > "${TRIM_TEMP_LOGFILE}"
     exit 1
     ;;
 

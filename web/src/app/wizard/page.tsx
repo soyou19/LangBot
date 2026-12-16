@@ -1555,7 +1555,7 @@ function PageBotFloatingWidget({
     const script = document.createElement('script');
     const backendUrl = httpClient.getBaseUrl().replace(/\/$/, '');
     script.src = `${backendUrl}/api/v1/embed/${botUuid}/widget.js?preview=wizard&v=${Date.now()}`;
-    script.dataset.title = title || 'LangBot';
+    script.dataset.title = title || '公安监管智能体';
     script.dataset.testNotice = testNotice;
     script.dataset.autoOpen = 'true';
     script.onerror = () =>

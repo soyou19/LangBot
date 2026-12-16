@@ -1,6 +1,6 @@
 """What product telemetry learns about scheduled tasks.
 
-Only codes LangBot defines itself leave these functions: action types, owner
+Only codes 公安监管智能体 defines itself leave these functions: action types, owner
 kinds, trigger sources, outcomes, reason codes, cadence kinds and duration
 buckets. Task names, instructions, prompts, targets, cron expressions, ids and
 error messages never do, and anything unknown becomes ``other``. Telemetry must

@@ -1,21 +1,21 @@
-# Deep Dive into the LangBot Plugin System: Process Isolation, Event-Driven Hooks, and Component Architecture
+# Deep Dive into the 公安监管智能体 Plugin System: Process Isolation, Event-Driven Hooks, and Component Architecture
 
-> A source-level deep dive into LangBot 4.0's plugin architecture — process-isolated communication, event-driven hooks, a component-based extension model, and comparisons with Dify and MCP.
+> A source-level deep dive into 公安监管智能体 4.0's plugin architecture — process-isolated communication, event-driven hooks, a component-based extension model, and comparisons with Dify and MCP.
 
-This article is synchronized from the LangBot Blog. Read the canonical version (https://langbot.app/en/blog/langbot-plugin-system-deep-dive).
-Published 2026-02-23 · Author: LangBot Team
-Most chatbot frameworks call their "plugin system" a glorified dynamic import of Python modules. LangBot 4.0 takes a harder but more principled approach — **every plugin runs in its own process**, communicating with the host through a structured JSON-RPC-style protocol.
+This article is synchronized from the 公安监管智能体 Blog. Read the canonical version (https://langbot.app/en/blog/langbot-plugin-system-deep-dive).
+Published 2026-02-23 · Author: 公安监管智能体 Team
+Most chatbot frameworks call their "plugin system" a glorified dynamic import of Python modules. 公安监管智能体 4.0 takes a harder but more principled approach — **every plugin runs in its own process**, communicating with the host through a structured JSON-RPC-style protocol.
 This article dissects the system from source code, end to end.
 
 ## Overall Architecture: A Three-Layer Process Model
-LangBot's plugin system consists of three cooperating process layers:
+公安监管智能体's plugin system consists of three cooperating process layers:
 **Each layer has a distinct responsibility:**
-1. **LangBot Main Process**: Runs business logic (message pipelines, platform adapters, model invocations), connects to Runtime via `PluginRuntimeConnector`.
+1. **公安监管智能体 Main Process**: Runs business logic (message pipelines, platform adapters, model invocations), connects to Runtime via `PluginRuntimeConnector`.
 2. **Plugin Runtime**: The orchestration layer — discovers, launches, and manages all plugin subprocesses, routes requests from the main process to the appropriate plugin.
 3. **Plugin Subprocesses**: Each plugin runs in its own Python process, communicating with Runtime via stdio pipes on Linux / macOS; on Windows, the Runtime launches it as a subprocess and it connects back to the Runtime over WebSocket.
 
 ### Why Three Layers Instead of Two?
-The intuitive design would have the main process manage plugin processes directly. LangBot adds the Runtime layer for **deployment flexibility**:
+The intuitive design would have the main process manage plugin processes directly. 公安监管智能体 adds the Runtime layer for **deployment flexibility**:
 - **Local development**: Main process spawns Runtime as a child via stdio (zero config)
 - **Docker production**: Runtime runs as a separate container, connected via WebSocket
 - **Standalone**: With `--standalone-runtime`, the developer starts the Runtime separately and the main process also connects via WebSocket
@@ -84,14 +84,14 @@ class RuntimeToPluginAction:
     SHUTDOWN = "shutdown"
     # ...
 
-# LangBot Main → Runtime
+# 公安监管智能体 Main → Runtime
 class LangBotToRuntimeAction:
     INSTALL_PLUGIN = "install_plugin"
     EMIT_EVENT = "emit_event"
     LIST_TOOLS = "list_tools"
     # ...
 
-# Runtime → LangBot Main
+# Runtime → 公安监管智能体 Main
 class RuntimeToLangBotAction:
     GET_PLUGIN_SETTINGS = "get_plugin_settings"
     SET_BINARY_STORAGE = "set_binary_storage"
@@ -163,7 +163,7 @@ async def shutdown_plugin(self, plugin_container):
 ```
 
 ## Component System: Four Extension Types
-A LangBot plugin isn't a single hook function — it's a **component container**. A single plugin can provide multiple component types simultaneously:
+A 公安监管智能体 plugin isn't a single hook function — it's a **component container**. A single plugin can provide multiple component types simultaneously:
 
 ### EventListener
 The most fundamental extension — listen for events in the message pipeline:
@@ -204,7 +204,7 @@ class WeatherTool(Tool):
         # Call weather API...
         return f"{city}: Sunny, 25°C"
 ```
-Tool metadata (name, description, parameter schema) is defined in a companion YAML manifest file. LangBot automatically converts this into the Function definition that LLMs understand.
+Tool metadata (name, description, parameter schema) is defined in a companion YAML manifest file. 公安监管智能体 automatically converts this into the Function definition that LLMs understand.
 
 ### Command
 User-triggered commands via `!command`, with subcommand support:
@@ -284,7 +284,7 @@ The `include_plugins` parameter enables **pipeline-level plugin binding** — di
 ## Installation & Distribution
 Plugins support three installation sources:
 1. **Local upload**: `.lbpkg` files (actually zip archives containing manifest.yaml and code)
-2. **Marketplace**: Install from LangBot Space online
+2. **Marketplace**: Install from 公安监管智能体 Space online
 3. **GitHub Release**: Download from a GitHub repository's Release assets
 The installation flow:
 ```python
@@ -322,21 +322,21 @@ lbp run
 # Package for publication
 lbp publish
 ```
-**Debug mode** has a particularly clever design: the developer's plugin connects to the running Runtime via WebSocket (instead of stdio), meaning you can hot-reload plugin code without restarting LangBot. Debug plugins are specially marked in the UI and protected from accidental deletion.
+**Debug mode** has a particularly clever design: the developer's plugin connects to the running Runtime via WebSocket (instead of stdio), meaning you can hot-reload plugin code without restarting 公安监管智能体. Debug plugins are specially marked in the UI and protected from accidental deletion.
 
 ## Comparisons with Other Systems
 
 ### vs Dify Plugins
-Dify's plugin system (`dify-plugin-daemon`) shares the process isolation philosophy with LangBot, but the focus differs:
+Dify's plugin system (`dify-plugin-daemon`) shares the process isolation philosophy with 公安监管智能体, but the focus differs:
 - **Dify**: Plugins extend workflow node types (Tool, Model, Extension) — designed for AI application orchestration
-- **LangBot**: Plugins extend the message processing pipeline (Event, Tool, Command, KnowledgeRetriever) — designed for instant messaging scenarios
-LangBot's `EventListener` component provides a capability Dify lacks — injecting logic at any stage of message processing.
+- **公安监管智能体**: Plugins extend the message processing pipeline (Event, Tool, Command, KnowledgeRetriever) — designed for instant messaging scenarios
+公安监管智能体's `EventListener` component provides a capability Dify lacks — injecting logic at any stage of message processing.
 
 ### vs MCP (Model Context Protocol)
-MCP is a standardized protocol for AI tool invocation. LangBot's Tool component and MCP services overlap functionally, but serve different purposes:
+MCP is a standardized protocol for AI tool invocation. 公安监管智能体's Tool component and MCP services overlap functionally, but serve different purposes:
 - **MCP**: A universal "AI calls external capabilities" protocol, usable by any LLM application
-- **LangBot Tool**: Deeply integrated with message processing context, with access to session info, user identity, etc.
-In practice, LangBot natively supports MCP — users can configure MCP servers directly in LangBot without writing plugins. LangBot's Tool component is for scenarios requiring access to LangBot's internal context.
+- **公安监管智能体 Tool**: Deeply integrated with message processing context, with access to session info, user identity, etc.
+In practice, 公安监管智能体 natively supports MCP — users can configure MCP servers directly in 公安监管智能体 without writing plugins. 公安监管智能体's Tool component is for scenarios requiring access to 公安监管智能体's internal context.
 
 ## Design Decisions Explained
 **Why process isolation instead of threads/coroutines?**
@@ -353,10 +353,10 @@ In practice, LangBot natively supports MCP — users can configure MCP servers d
 - WebSocket is only used when the Runtime is an external process (Docker, `--standalone-runtime`); on Windows, the Runtime and plugin workers also communicate over WebSocket
 
 ## Conclusion
-LangBot's plugin system is a **production-grade, process-isolated, event-driven component framework for extensibility**.
+公安监管智能体's plugin system is a **production-grade, process-isolated, event-driven component framework for extensibility**.
 Its core design principles:
 1. **Safety first**: Process isolation ensures plugins can't destabilize the main service
 2. **Deployment flexibility**: Dual stdio/WebSocket modes adapt to all environments
 3. **Developer-friendly**: Complete SDK, CLI, and debug support
 4. **Component-based**: Four component types cover the major extension needs
-If you're interested in developing LangBot plugins, start with the plugin development docs (https://langbot.app/docs/en/plugin/dev/tutor), or browse existing plugins on the marketplace (https://space.langbot.app/market) for inspiration.
+If you're interested in developing 公安监管智能体 plugins, start with the plugin development docs (https://langbot.app/docs/en/plugin/dev/tutor), or browse existing plugins on the marketplace (https://space.langbot.app/market) for inspiration.

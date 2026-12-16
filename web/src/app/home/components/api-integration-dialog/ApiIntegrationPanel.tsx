@@ -80,7 +80,7 @@ interface Webhook {
   created_at: string;
 }
 
-// Official LangBot CLI (lbctl) download page on langbot.app (zh / en / ja).
+// Official 公安监管智能体 CLI (lbctl) download page on langbot.app (zh / en / ja).
 export function getCliDownloadUrl(language: string | undefined): string {
   const lang = (language || '').toLowerCase();
   const locale = lang.startsWith('zh')
@@ -127,7 +127,7 @@ export default function ApiIntegrationPanel({
   const mcpEndpoint =
     typeof window !== 'undefined' ? `${window.location.origin}/mcp` : '/mcp';
 
-  // LangBot CLI quick start: the Service API lives on the backend base URL.
+  // 公安监管智能体 CLI quick start: the Service API lives on the backend base URL.
   const cliDownloadUrl = getCliDownloadUrl(i18n.language);
   const cliEndpoint =
     typeof window !== 'undefined'

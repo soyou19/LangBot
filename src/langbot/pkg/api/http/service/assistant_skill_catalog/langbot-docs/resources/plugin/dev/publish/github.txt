@@ -1,6 +1,6 @@
 # Distribute Plugins via GitHub
 
-You can upload your plugin to GitHub, create a Release for the repository, and upload the `.lbpkg` file, allowing other users to install it in LangBot.
+You can upload your plugin to GitHub, create a Release for the repository, and upload the `.lbpkg` file, allowing other users to install it in 公安监管智能体.
 
 ## Build Plugin
 Execute the following command in the plugin directory:
@@ -21,4 +21,4 @@ If a Release for that version already exists, the workflow skips it to avoid dup
 The workflow relies on the repository's default `GITHUB_TOKEN` and requires the `contents: write` permission (already declared in the template). Make sure Actions is enabled for the repository, and that the `metadata.author`, `metadata.name`, and `metadata.version` fields in `manifest.yaml` are correct — the Release name and artifact filename are composed from these fields (`<author>-<name>-<version>.lbpkg`).
 
 ## Install Plugin
-In LangBot's plugin management page, click the top-right corner to select the GitHub installation method.
+In 公安监管智能体's plugin management page, click the top-right corner to select the GitHub installation method.

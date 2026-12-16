@@ -27,7 +27,7 @@ export function requestWorkspaceSettings(): void {
 
 /**
  * Workspace picker. The caller supplies the trigger (the sidebar header shows
- * the LangBot logo with the current Workspace name) and optional extra items
+ * the 公安监管智能体 logo with the current Workspace name) and optional extra items
  * such as plan upgrade or release notes.
  */
 export default function WorkspaceSwitcher({

@@ -1,6 +1,6 @@
 ---
 title: "沙箱 (Sandbox)"
-description: "LangBot Box Runtime 为内置 Agent 提供命令执行与文件工具，并可选择沙箱或可信本机后端。"
+description: "公安监管智能体 Box Runtime 为内置 Agent 提供命令执行与文件工具，并可选择沙箱或可信本机后端。"
 ---
 
 Box Runtime 给内置 Agent 一个统一的执行环境：跑命令、读写文件、运行长驻进程。日常 Agent 应用（数据处理、文件操作、运行用户代码、托管 stdio MCP）都依赖它。Docker、nsjail 和 E2B 后端提供沙箱隔离；显式选择的 Host 后端用于可信本地开发，不提供隔离。
@@ -60,13 +60,13 @@ Box Runtime 给内置 Agent 一个统一的执行环境：跑命令、读写文�
      enabled: true
      backend: 'host'
    ```
-2. **启动 LangBot**：Box Runtime 自动启用
+2. **启动 公安监管智能体**：Box Runtime 自动启用
 3. **在聊天里**选择内置 Agent + 支持函数调用的模型
 
 之后 Agent 会自动获得六个工具。详细配置见[沙箱配置](./config)。
 
 <Warning>
-Host 会以 LangBot / Box Runtime 用户的权限直接执行命令，只能处理可信输入。需要执行不受信任的代码时，请将 `backend` 改为 `local`（自动选择 Docker / Nsjail）、`docker`、`nsjail` 或 `e2b`。
+Host 会以 公安监管智能体 / Box Runtime 用户的权限直接执行命令，只能处理可信输入。需要执行不受信任的代码时，请将 `backend` 改为 `local`（自动选择 Docker / Nsjail）、`docker`、`nsjail` 或 `e2b`。
 </Warning>
 
 ## 关闭 Box
@@ -181,4 +181,4 @@ LANGBOT_BOX_JUICEFS_BIN=/usr/local/bin/juicefs
 
 连接检查和保存不会创建沙箱。“测试运行”会创建、执行并删除一个临时 E2B 沙箱，占用配额且可能产生费用。磁盘限制在命令前后检查，不是持续的硬配额。沙箱配置仅供成员或 API Key 管理，不加入插件或 Runner 的 Workspace 工具目录；管理 MCP 客户端可显式调用，HTTP 和 MCP 使用同一 Application API。
 
-在网络传输模式下，E2B 支持工作区磁盘限额。LangBot 在命令前后检查用量；如果命令执行后超限，会移除该 Box，其中的工作文件可能丢失。
+在网络传输模式下，E2B 支持工作区磁盘限额。公安监管智能体 在命令前后检查用量；如果命令执行后超限，会移除该 Box，其中的工作文件可能丢失。

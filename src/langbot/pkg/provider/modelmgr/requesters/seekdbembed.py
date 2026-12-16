@@ -25,7 +25,7 @@ class SeekDBEmbedding(requester.ProviderAPIRequester):
             import pyseekdb
         except ImportError:
             raise ImportError(
-                "SeekDB support is not installed. Install LangBot with the 'seekdb' extra: "
+                "SeekDB support is not installed. Install 公安监管智能体 with the 'seekdb' extra: "
                 "uv sync --extra seekdb (source), uvx --from 'langbot[seekdb]@latest' langbot (PyPI), "
                 'or use the rockchin/langbot:<tag>-seekdb Docker image.'
             )

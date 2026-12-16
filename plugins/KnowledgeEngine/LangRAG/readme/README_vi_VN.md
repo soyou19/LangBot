@@ -1,8 +1,8 @@
 #LangRAG
 
-Plugin Công cụ RAG (Thế hệ tăng cường truy xuất) cho LangBot.
+Plugin Công cụ RAG (Thế hệ tăng cường truy xuất) cho 公安监管智能体.
 
-Plugin này trình bày cách xây dựng Công cụ tri thức xử lý việc nhập tài liệu và truy xuất vectơ bằng cơ sở hạ tầng tích hợp của LangBot Host (Mô hình nhúng và Cơ sở dữ liệu vectơ).
+Plugin này trình bày cách xây dựng Công cụ tri thức xử lý việc nhập tài liệu và truy xuất vectơ bằng cơ sở hạ tầng tích hợp của 公安监管智能体 Host (Mô hình nhúng và Cơ sở dữ liệu vectơ).
 
 ## Đặc trưng
 
@@ -20,7 +20,7 @@ Plugin này trình bày cách xây dựng Công cụ tri thức xử lý việc 
 
 ```
 ┌─────────────────────────────────┐
-│         LangBot Core            │
+│         公安监管智能体 Core            │
 │  (Embedding / VDB / Storage)    │
 └──────────┬──────────────────────┘
            │ RPC (IPC)
@@ -36,14 +36,14 @@ Plugin này trình bày cách xây dựng Công cụ tri thức xử lý việc 
 
 ## Luồng nhập
 
-LangRAG hiện ưu tiên đầu ra của trình phân tích cú pháp do LangBot Host cung cấp:
+LangRAG hiện ưu tiên đầu ra của trình phân tích cú pháp do 公安监管智能体 Host cung cấp:
 
-1. LangBot đọc file đã tải lên
+1. 公安监管智能体 đọc file đã tải lên
 2. Một plugin Parser như GeneralParsers trích xuất`văn bản`,`phần`và`siêu dữ liệu`
 3. LangRAG nhập trực tiếp kết quả có cấu trúc đó
 4. Nếu không có đầu ra của trình phân tích cú pháp, LangRAG sẽ quay trở lại trình phân tích cú pháp nội bộ của nó
 5. Chiến lược chỉ mục đã chọn xây dựng các đoạn/cặp Hỏi & Đáp
-6. LangBot Host tạo các phần nhúng và lưu trữ vectơ
+6. 公安监管智能体 Host tạo các phần nhúng và lưu trữ vectơ
 
 Điều này có nghĩa là LangRAG hoạt động tốt nhất khi được ghép nối với plugin trình phân tích cú pháp bên ngoài.
 
@@ -107,4 +107,4 @@ cp .env.example .env
 
 ## Liên kết
 
-- [Tài liệu về LangBot](https://langbot.app/docs/)
+- [Tài liệu về 公安监管智能体](https://langbot.app/docs/)

@@ -1,8 +1,8 @@
 # MCBotPlugin
 
-Plugin LangBot cho các nhóm chat máy chủ Minecraft: liên kết máy chủ với nhóm, truy vấn trạng thái máy chủ theo thời gian thực và người chơi trực tuyến, đồng thời thống kê thời gian chơi của từng người.
+Plugin 公安监管智能体 cho các nhóm chat máy chủ Minecraft: liên kết máy chủ với nhóm, truy vấn trạng thái máy chủ theo thời gian thực và người chơi trực tuyến, đồng thời thống kê thời gian chơi của từng người.
 
-> Đây là phiên bản chuyển đổi của [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin) cũ (xây dựng cho QChatGPT) sang LangBot plugin SDK mới. Lưu trữ được thay từ MongoDB sang KV storage tích hợp sẵn của plugin (không cần cơ sở dữ liệu bên ngoài), truy vấn trạng thái Minecraft được thay từ `mctools` đồng bộ sang `mcstatus` bất đồng bộ, và việc lấy mẫu thời gian chơi nền được thay từ thread sang tác vụ asyncio.
+> Đây là phiên bản chuyển đổi của [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin) cũ (xây dựng cho QChatGPT) sang 公安监管智能体 plugin SDK mới. Lưu trữ được thay từ MongoDB sang KV storage tích hợp sẵn của plugin (không cần cơ sở dữ liệu bên ngoài), truy vấn trạng thái Minecraft được thay từ `mctools` đồng bộ sang `mcstatus` bất đồng bộ, và việc lấy mẫu thời gian chơi nền được thay từ thread sang tác vụ asyncio.
 
 ## Tính năng
 
@@ -20,7 +20,7 @@ Plugin LangBot cho các nhóm chat máy chủ Minecraft: liên kết máy chủ 
 | `!mcbot status` | Hiển thị trạng thái máy chủ và người chơi trực tuyến | Mọi người |
 | `!mcbot time [phút]` | Hiển thị thống kê thời gian chơi (mặc định 1440 phút = 24 giờ) | Mọi người |
 
-> Quản trị viên được xác định bởi cấu hình `admins` của LangBot (`{launcher_type}_{launcher_id}`).
+> Quản trị viên được xác định bởi cấu hình `admins` của 公安监管智能体 (`{launcher_type}_{launcher_id}`).
 
 ## Cấu hình
 
@@ -35,4 +35,4 @@ Plugin LangBot cho các nhóm chat máy chủ Minecraft: liên kết máy chủ 
 
 ## Lưu trữ dữ liệu
 
-Thông tin liên kết và bản ghi trực tuyến được lưu trong KV storage tích hợp sẵn của plugin LangBot; không cần MongoDB. Bản ghi trực tuyến được giữ lại 14 ngày theo mặc định.
+Thông tin liên kết và bản ghi trực tuyến được lưu trong KV storage tích hợp sẵn của plugin 公安监管智能体; không cần MongoDB. Bản ghi trực tuyến được giữ lại 14 ngày theo mặc định.

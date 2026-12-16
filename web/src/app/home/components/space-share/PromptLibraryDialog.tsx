@@ -77,7 +77,7 @@ function highlight(text: string) {
 }
 
 /**
- * Search the LangBot Space prompt library from a Pipeline / Agent prompt
+ * Search the 公安监管智能体 Space prompt library from a Pipeline / Agent prompt
  * field and apply a prompt to it (LANG-439). The library opens in a dialog so
  * the configuration form itself stays uncluttered.
  */

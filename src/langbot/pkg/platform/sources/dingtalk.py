@@ -1037,7 +1037,7 @@ class DingTalkAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
                 is_group=is_group,
                 a2ui_messages=create_text_card_messages(surface_id),
                 flow_status='PROCESSING',
-                summary='LangBot is replying',
+                summary='公安监管智能体 is replying',
                 callback_type='STREAM',
             )
         except Exception:

@@ -2,7 +2,7 @@
 
 > Create a link for a conversation so external systems can send messages to it. Works like a Feishu group bot webhook.
 
-A push link lets alerting, CI, monitoring and other external systems send messages straight to a conversation. Any system that can push to a Feishu group bot can now push to every platform LangBot connects to, such as QQ, WeChat, Telegram or Discord.
+A push link lets alerting, CI, monitoring and other external systems send messages straight to a conversation. Any system that can push to a Feishu group bot can now push to every platform 公安监管智能体 connects to, such as QQ, WeChat, Telegram or Discord.
 
 ## Create a link
 1. Open **Bots**, go to a bot's **Sessions** page and select the conversation that should receive messages.

@@ -1,6 +1,6 @@
 # Lark / Feishu EBA Adapter Migration Record
 
-Status: migrated with unit coverage and partial live plugin E2E. WebSocket text reached the standalone runtime once in the LangBot organization test app, but the latest real UI image/file inbound attempts did not reach the local adapter log, so media receive is not release-complete yet.
+Status: migrated with unit coverage and partial live plugin E2E. WebSocket text reached the standalone runtime once in the 公安监管智能体 organization test app, but the latest real UI image/file inbound attempts did not reach the local adapter log, so media receive is not release-complete yet.
 
 Adapter directory: `src/langbot/pkg/platform/adapters/lark/`
 
@@ -114,25 +114,25 @@ Current code-level evidence:
 Live evidence collected on May 11, 2026:
 
 - Standalone runtime: `uv run lbp rt --ws-control-port 5400 --ws-debug-port 5401 --skip-deps-check`
-- LangBot: `uv run main.py --standalone-runtime --debug`
+- 公安监管智能体: `uv run main.py --standalone-runtime --debug`
 - Plugin: `LangBot__EBAEventProbe`
-- Feishu org/app: LangBot organization, `LangBotDev` private chat.
+- Feishu org/app: 公安监管智能体 organization, `LangBotDev` private chat.
 - Observed plugin JSONL: one private `MessageReceived` event with `Source + Plain`; plugin API probe then exercised bot discovery, bot info, `send_message`, outbound component sweep, storage/list APIs, and safe platform API calls.
 - Real UI sends attempted after the fixes: private text, local file, and image/video image upload. These appeared in the Feishu client but did not append new `EBAEventProbe` records in the local JSONL during this run.
 - Fixes from live testing: reply path now extracts the native Feishu `message_id` from legacy-wrapped source events; WebSocket callbacks are scheduled onto the adapter event loop instead of assuming the SDK callback has a running asyncio loop; platform API results are converted to JSON-safe values.
 
 Live E2E items still required before marking release-complete:
 
-- WebSocket self-built app in LangBot organization: repeat private text after callback-loop fix, plus private image/file/audio and group mention message received by `EBAEventProbe`.
-- Webhook self-built app in LangBot organization: URL verification plus text/image/file message received by `EBAEventProbe`.
-- Store app token path: at least token acquisition/tenant-token safe API through `call_platform_api`; full message E2E if a LangBot organization store-app fixture is available.
+- WebSocket self-built app in 公安监管智能体 organization: repeat private text after callback-loop fix, plus private image/file/audio and group mention message received by `EBAEventProbe`.
+- Webhook self-built app in 公安监管智能体 organization: URL verification plus text/image/file message received by `EBAEventProbe`.
+- Store app token path: at least token acquisition/tenant-token safe API through `call_platform_api`; full message E2E if a 公安监管智能体 organization store-app fixture is available.
 - Outbound component sweep: text, mention, at-all, image, file, voice where Feishu accepts the fixture, quote/fallback, and forward/fallback.
 - Safe platform API sweep: token check, chat metadata, message lookup, and message resource download using real inbound IDs.
 
 ## Known Limits
 
 - Store-app live E2E requires a real ISV app ticket/tenant installation fixture.
-- Current LangBot organization WebSocket run connected successfully but did not deliver the latest UI-sent image/file attempts to local plugin evidence; this blocks release-complete media acceptance.
+- Current 公安监管智能体 organization WebSocket run connected successfully but did not deliver the latest UI-sent image/file attempts to local plugin evidence; this blocks release-complete media acceptance.
 - Feishu native emoji/sticker semantics are not represented as common `Face`.
 - Destructive org or chat mutations are not declared in this adapter.
 

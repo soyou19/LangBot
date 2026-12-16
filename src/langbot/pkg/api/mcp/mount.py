@@ -1,10 +1,10 @@
-"""ASGI integration: serve the LangBot MCP server alongside the Quart HTTP app.
+"""ASGI integration: serve the 公安监管智能体 MCP server alongside the Quart HTTP app.
 
 The Quart app and the MCP server are both ASGI apps. We front them with a small
 dispatcher ASGI callable:
 
 - Requests whose path is (or is under) ``/mcp`` are authenticated with a
-  LangBot API key (reusing ``apikey_service.verify_api_key``, which also
+  公安监管智能体 API key (reusing ``apikey_service.verify_api_key``, which also
   accepts the global API key from ``config.yaml``) and then handed to the
   FastMCP Starlette app.
 - Every other request goes to the Quart app unchanged.
@@ -12,7 +12,7 @@ dispatcher ASGI callable:
 The FastMCP streamable-HTTP transport requires its session manager's lifespan
 to be running. Rather than rely on the dispatcher receiving ASGI lifespan
 events (Quart owns those), we explicitly run the session manager in a background
-task managed by LangBot's task manager.
+task managed by 公安监管智能体's task manager.
 """
 
 from __future__ import annotations
@@ -30,7 +30,9 @@ if typing.TYPE_CHECKING:
 
 
 # JSON-RPC-ish 401 body returned before the MCP app is reached.
-_UNAUTHORIZED_BODY = b'{"error":"unauthorized","message":"A valid LangBot API key is required for MCP access."}'
+_UNAUTHORIZED_BODY = (
+    '{"error":"unauthorized","message":"A valid 公安监管智能体 API key is required for MCP access."}'
+).encode('utf-8')
 _ENTITLEMENT_UNAVAILABLE_BODY = (
     b'{"error":"entitlement_unavailable","message":"Workspace entitlement is unavailable for MCP access."}'
 )
@@ -86,7 +88,7 @@ class MCPMount:
         is_mcp_path = self._is_mcp_path
 
         async def dispatch_mcp(scope, receive, send):
-            # Authenticate MCP HTTP requests with a LangBot API key.
+            # Authenticate MCP HTTP requests with a 公安监管智能体 API key.
             api_key = _extract_api_key(scope.get('headers', []))
             identity = None
             if api_key:

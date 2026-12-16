@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""LangBot HTTP Bot — interactive playground (public, browser-based).
+"""公安监管智能体 HTTP Bot — interactive playground (public, browser-based).
 
-This is a REAL end-to-end demo against the RUNNING LangBot instance on this
+This is a REAL end-to-end demo against the RUNNING 公安监管智能体 instance on this
 host. It is NOT a mock and NOT an in-process import: every message you type in
 the browser is signed and POSTed to the live `http_bot` bot at
 http://127.0.0.1:5300/bots/<uuid>, and the bot's replies come back to this
 server's /callback endpoint over real HTTP, then stream to your browser via SSE.
 
 What it does on startup:
-  1. Reads the LangBot API key + the http_bot bot from data/langbot.db.
-  2. Configures the bot via the LangBot API (PUT /api/v1/platform/bots/<uuid>):
+  1. Reads the 公安监管智能体 API key + the http_bot bot from data/langbot.db.
+  2. Configures the bot via the 公安监管智能体 API (PUT /api/v1/platform/bots/<uuid>):
      sets inbound_secret + outbound_secret + callback_url to point back here.
-     (LangBot reloads the bot live — no server restart needed.)
+     (公安监管智能体 reloads the bot live — no server restart needed.)
   3. Serves a chat page on 0.0.0.0:<PORT> so you can open it from the internet.
 
 Run:  ./.venv/bin/python examples/http-bot/playground.py
@@ -46,7 +46,7 @@ subscribers: list[asyncio.Queue] = []
 
 
 def db_lookup() -> tuple[str, str]:
-    """Return (api_key, http_bot_uuid) from the LangBot DB."""
+    """Return (api_key, http_bot_uuid) from the 公安监管智能体 DB."""
     db = sqlite3.connect(DB_PATH)
     db.row_factory = sqlite3.Row
     api_key = db.execute('SELECT key FROM api_keys LIMIT 1').fetchone()['key']
@@ -57,11 +57,11 @@ def db_lookup() -> tuple[str, str]:
 
 
 async def configure_bot(api_key: str, bot_uuid: str, callback_url: str):
-    """Point the live bot at this playground via the LangBot API.
+    """Point the live bot at this playground via the 公安监管智能体 API.
 
     update_bot() runs a raw SQL UPDATE with whatever keys we send, so we send a
     MINIMAL payload: only adapter_config (built from scratch, not read back —
-    the GET masks secrets). LangBot reloads + reruns the bot live.
+    the GET masks secrets). 公安监管智能体 reloads + reruns the bot live.
     """
     cfg = {
         'inbound_secret': SECRET,
@@ -97,7 +97,7 @@ async def index(request: web.Request):
 
 
 async def send(request: web.Request):
-    """Browser -> here -> signed POST -> live LangBot bot."""
+    """Browser -> here -> signed POST -> live 公安监管智能体 bot."""
     body_in = await request.json()
     session_id = body_in.get('session_id') or 'playground-1'
     text = body_in.get('text', '')
@@ -137,7 +137,7 @@ async def send(request: web.Request):
 
 
 async def callback(request: web.Request):
-    """Live LangBot bot -> here. Verify signature, stream to browser."""
+    """Live 公安监管智能体 bot -> here. Verify signature, stream to browser."""
     raw = await request.read()
     ok, why = sg.verify(SECRET, raw, request.headers.get(sg.HEADER_TIMESTAMP), request.headers.get(sg.HEADER_SIGNATURE))
     data = json.loads(raw)
@@ -189,7 +189,7 @@ async def events(request: web.Request):
 PAGE = r"""<!doctype html>
 <html lang="zh"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>LangBot HTTP Bot · 调试台</title>
+<title>公安监管智能体 HTTP Bot · 调试台</title>
 <style>
   :root{
     --bg:#f7f8fa; --panel:#ffffff; --line:#e8eaed; --ink:#1f2329; --mut:#8a909a;
@@ -296,7 +296,7 @@ es.onmessage=e=>{const ev=JSON.parse(e.data);
     logEv('out','出站 · 已签名 POST',{url:ev.url,session_id:ev.session_id,'X-LB-Signature':ev.sig});
   }else if(ev.kind==='ack'){
     const id=ev.data&&ev.data.data&&ev.data.data.accepted_message_id;
-    sys(`LangBot 已接收 · HTTP ${ev.status}`);
+    sys(`公安监管智能体 已接收 · HTTP ${ev.status}`);
     logEv('ack','入站确认 202',{status:ev.status,accepted_message_id:id||'-'});
   }else if(ev.kind==='reply'){
     const sig=ev.sig_ok?'<span class=ok>验签通过</span>':'<span class=bad>验签失败</span>';

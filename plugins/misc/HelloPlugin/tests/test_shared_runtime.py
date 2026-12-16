@@ -101,8 +101,8 @@ def test_listener_handlers_mutate_only_the_per_event_context():
     asyncio.run(dispatch(context_a, _binding("installation-a")))
     asyncio.run(dispatch(context_b, _binding("installation-b")))
 
-    assert context_a.event.user_message_alter.text == "Hello from LangBot Plugin!"
-    assert context_b.event.user_message_alter.text == "Hello from LangBot Plugin!"
+    assert context_a.event.user_message_alter.text == "Hello from 公安监管智能体 Plugin!"
+    assert context_b.event.user_message_alter.text == "Hello from 公安监管智能体 Plugin!"
     assert context_a.event.user_message_alter is not context_b.event.user_message_alter
     # The listener holds only its handler registry and plugin reference.
     assert set(vars(listener)) == {"registered_handlers", "plugin"}

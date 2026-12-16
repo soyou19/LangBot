@@ -1,6 +1,6 @@
 # ExecutionAPI 操作一览与作用域说明
 
-LangBot Core 通过统一的 `ExecutionAPI` facade 暴露 84 项核心业务能力。插件与 Agent Runner 可以通过统一的授权契约与 SDK 入口调用这些能力。
+公安监管智能体 Core 通过统一的 `ExecutionAPI` facade 暴露 84 项核心业务能力。插件与 Agent Runner 可以通过统一的授权契约与 SDK 入口调用这些能力。
 
 ## 作用域（Scopes）说明
 
@@ -40,7 +40,7 @@ async for chunk in api.execution.stream(
 
 > **注意：存储类操作的调用限制**
 > 
-> `set_binary_storage`、`get_binary_storage`、`delete_binary_storage`、`get_binary_storage_keys` 这 4 个操作属于底层 Runtime 转 LangBot Core 的存储协议动作（属于 `RuntimeToLangBotAction`）。Runtime 侧并未暴露面向插件进程的直接同名 action 处理函数，因此通过 `api.execution.invoke('get_binary_storage', ...)` 直接调用会提示 `Action ... not found`。
+> `set_binary_storage`、`get_binary_storage`、`delete_binary_storage`、`get_binary_storage_keys` 这 4 个操作属于底层 Runtime 转 公安监管智能体 Core 的存储协议动作（属于 `RuntimeToLangBotAction`）。Runtime 侧并未暴露面向插件进程的直接同名 action 处理函数，因此通过 `api.execution.invoke('get_binary_storage', ...)` 直接调用会提示 `Action ... not found`。
 > 
 > 插件与 Runner 应对此使用 SDK 提供的专用存储代理方法：
 > - 插件作用域存储：`api.set_plugin_storage` / `api.get_plugin_storage` / `api.delete_plugin_storage` / `api.get_plugin_storage_keys`
@@ -61,7 +61,7 @@ async for chunk in api.execution.stream(
 
 ## 80 项操作完整清单
 
-本表与 `tests/data/execution_api_catalog.json`（由 LangBot Core 的 `scripts/build/export_execution_catalog.py` 导出）一致，由 `tests/api/test_execution_api_consistency.py` 校验。
+本表与 `tests/data/execution_api_catalog.json`（由 公安监管智能体 Core 的 `scripts/build/export_execution_catalog.py` 导出）一致，由 `tests/api/test_execution_api_consistency.py` 校验。
 
 | 操作 ID (Operation ID) | 作用域 (Scope) | 副作用 (Side Effect) | 流式 (Streaming) | 描述 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -71,7 +71,7 @@ async for chunk in api.execution.stream(
 | `execution.get_query_var` | `plugin` | 否 | 否 | 获取当前查询变量 |
 | `execution.get_query_vars` | `plugin` | 否 | 否 | 获取当前查询的所有变量 |
 | `execution.create_new_conversation` | `plugin` | 是 | 否 | 为当前查询创建新会话 |
-| `execution.get_langbot_version` | `plugin_or_run` | 否 | 否 | 获取 LangBot Core 版本与 API 特性 |
+| `execution.get_langbot_version` | `plugin_or_run` | 否 | 否 | 获取 公安监管智能体 Core 版本与 API 特性 |
 | `execution.get_bots` | `plugin` | 否 | 否 | 获取已配置的机器人列表 |
 | `execution.list_tools` | `plugin` | 否 | 否 | 列出插件可访问的工具 |
 | `execution.list_commands` | `plugin` | 否 | 否 | 列出插件可访问的命令 |

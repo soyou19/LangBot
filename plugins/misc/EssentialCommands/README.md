@@ -1,17 +1,17 @@
 # EssentialCommands
 
-> **Deprecated.** Replaced by LangBot built-in system commands (requires a newer LangBot Core). On a newer Core, uninstall this plugin; the upgrade check offers to do it for you.
+> **Deprecated.** Replaced by 公安监管智能体 built-in system commands (requires a newer 公安监管智能体 Core). On a newer Core, uninstall this plugin; the upgrade check offers to do it for you.
 
-Essential commands, previously included in LangBot, provides commands below:
+Essential commands, previously included in 公安监管智能体, provides commands below:
 
 - `!cmd` - Show all registered command
 - `!help` - Show the help of a command
 - `!reset` - Reset the current session
-- `!version` - Show LangBot version
+- `!version` - Show 公安监管智能体 version
 - `!func` - Show all available LLM tools
 - `!plugin` - Show all loaded plugins
 
-This plugin removes some commands that were previously available in LangBot, if you need these commands, please file an issue.
+This plugin removes some commands that were previously available in 公安监管智能体, if you need these commands, please file an issue.
 
 ## Shared runtime
 

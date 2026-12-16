@@ -159,7 +159,7 @@ def _fetch_and_extract(url: str, max_len: int, stop_event: threading.Event | Non
     document = safe_fetch.fetch_document(
         url,
         stop_event=stop_event,
-        headers={'User-Agent': 'Mozilla/5.0 (compatible; LangBot-URLSummary/1.0)'},
+        headers={'User-Agent': 'Mozilla/5.0 (compatible; 公安监管智能体-URLSummary/1.0)'},
     )
 
     if document.status_code != 200:

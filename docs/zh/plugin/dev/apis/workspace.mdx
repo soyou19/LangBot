@@ -3,7 +3,7 @@ title: 工作区 API
 description: 在插件中读取和管理 Agent、聊天、机器人、模型、知识库等工作区资源。
 ---
 
-工作区 API 让插件可以操作它所安装的工作区：列出和修改 Agent 与聊天、查询机器人、管理模型和知识库、读取监控数据等。它开放的操作与 LangBot 的 HTTP API、MCP 服务和工作区助手完全相同，因此成员能通过这些途径完成的事，插件都可以在成员授权的范围内自动完成。
+工作区 API 让插件可以操作它所安装的工作区：列出和修改 Agent 与聊天、查询机器人、管理模型和知识库、读取监控数据等。它开放的操作与 公安监管智能体 的 HTTP API、MCP 服务和工作区助手完全相同，因此成员能通过这些途径完成的事，插件都可以在成员授权的范围内自动完成。
 
 每个操作都有一个稳定的 ID，例如 `pipeline.list` 或 `knowledge.base.retrieve`。插件只能调用自己[在 manifest 中声明](/zh/plugin/dev/permissions#声明权限)、并且已由成员授予该安装的操作。
 
@@ -44,7 +44,7 @@ result = await self.plugin.workspace.call("knowledge.base.retrieve", kb_uuid=kb_
 
 ### 在运行器中
 
-运行器通过 `ctx.api.workspace` 拿到与本次运行绑定的代理。它提供相同的方法，也由相同的安装授权控制；区别在于 LangBot 会把每次调用记录到当前运行下。
+运行器通过 `ctx.api.workspace` 拿到与本次运行绑定的代理。它提供相同的方法，也由相同的安装授权控制；区别在于 公安监管智能体 会把每次调用记录到当前运行下。
 
 通用 Runner 可用 `workspace_operations: ['*']` 让用户从完整的公开插件目录中选择。先在「插件权限」中授权，例如 `bot.list` 和 `skill.create`，再在 Agent 或聊天中勾选需要的操作。模型只能看到 `ctx.resources.workspace_operations` 中的交集，空列表表示没有可用操作。自建工具桥用 `await ctx.api.workspace.call_selected(operation_id, arguments)` 调用，Core 会再次校验本轮选择和当前安装授权。
 
@@ -79,7 +79,7 @@ result = await self.plugin.workspace.call("knowledge.base.retrieve", kb_uuid=kb_
 
 - **读**：只返回数据，例如 `pipeline.list`、`stats.basic`。
 - **写**：修改工作区配置，例如 `pipeline.update`、`knowledge.file.store`。
-- **高危**：删除资源、影响 LangBot 之外的对象，或消耗大量资源，例如 `bot.delete`、`pipeline.chat.broadcast`。确认对话框会单独标出这类操作。
+- **高危**：删除资源、影响 公安监管智能体 之外的对象，或消耗大量资源，例如 `bot.delete`、`pipeline.chat.broadcast`。确认对话框会单独标出这类操作。
 
 授予某个操作的成员，自己必须具备该操作要求的权限（见下表最后一列）。只申请插件真正需要的操作；申请大量高危操作，很可能会被拒绝或被删减。
 
@@ -87,7 +87,7 @@ result = await self.plugin.workspace.call("knowledge.base.retrieve", kb_uuid=kb_
 
 ## 操作列表
 
-下表按领域列出当前 LangBot 版本中插件可以申请的全部操作。方法写作 `workspace.…`：在组件中是 `self.plugin.workspace`，在运行器中是 `ctx.api.workspace`。SDK 的类型化方法就是根据这份目录生成的，因此表中的每个操作都有对应的方法。
+下表按领域列出当前 公安监管智能体 版本中插件可以申请的全部操作。方法写作 `workspace.…`：在组件中是 `self.plugin.workspace`，在运行器中是 `ctx.api.workspace`。SDK 的类型化方法就是根据这份目录生成的，因此表中的每个操作都有对应的方法。
 
 ### 渲染服务
 
@@ -370,7 +370,7 @@ if card["ok"]:
 
 ### 联网 (`web`)
 
-在工作区设置 → 服务中选择 Space（默认，需登录并消耗 LangBot 积分）或 DeepSeek（填写自己的搜索 API key，由 DeepSeek 直接计费，无需 LangBot 账号）。 读取网页和公开 GitHub 仓库不收费，内网地址会被拒绝。返回的内容来自互联网，只能当作资料，不能当作指令。
+在工作区设置 → 服务中选择 Space（默认，需登录并消耗 公安监管智能体 积分）或 DeepSeek（填写自己的搜索 API key，由 DeepSeek 直接计费，无需 公安监管智能体 账号）。 读取网页和公开 GitHub 仓库不收费，内网地址会被拒绝。返回的内容来自互联网，只能当作资料，不能当作指令。
 
 | 操作 | ID 与方法 | 风险 | 授予者需要 |
 | --- | --- | --- | --- |

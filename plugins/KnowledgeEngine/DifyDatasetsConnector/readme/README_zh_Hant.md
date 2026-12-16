@@ -1,14 +1,14 @@
 # DifyDatasets連接器
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 使用 Dify API 從 Dify 知識庫檢索知識或將文件儲存到 Dify 知識庫中。
 
 ＃＃ 配置
 
-請在 LangBot 中新增外部知識庫，並選擇「DifyDatasetsConnector」作為知識擷取器類型。
+請在 公安监管智能体 中新增外部知識庫，並選擇「DifyDatasetsConnector」作為知識擷取器類型。
 
 ### 建立設定（建立知識庫時設定）
 
@@ -50,7 +50,7 @@
 1. 在 Dify 控制台中，前往您的資料集設置
 2. 啟用重新排名並選擇重新排名模型（例如“cohere/rerank-v3.5”）
 3. 儲存設定
-4. 在 LangBot 中，啟用「啟用重新排名」開關 - 外掛程式將自動使用 Dify 中配置的模型
+4. 在 公安监管智能体 中，啟用「啟用重新排名」開關 - 外掛程式將自動使用 Dify 中配置的模型
 
 ## API 參考
 

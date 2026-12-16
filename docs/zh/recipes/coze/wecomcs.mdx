@@ -1,21 +1,21 @@
 ---
 title: "把 Coze 接入微信客服"
-description: "使用 LangBot 把 Coze 应用接入微信客服：Coze 配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 把 Coze 应用接入微信客服：Coze 配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把你的 Coze 应用接到微信客服机器人上。LangBot 接收微信客服消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把你的 Coze 应用接到微信客服机器人上。公安监管智能体 接收微信客服消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-扣子（Coze）可以可视化搭建智能体。LangBot 通过 Coze API 调用你的智能体，让它出现在扣子本身不支持发布的平台上，并在多个渠道共用同一个智能体。
+扣子（Coze）可以可视化搭建智能体。公安监管智能体 通过 Coze API 调用你的智能体，让它出现在扣子本身不支持发布的平台上，并在多个渠道共用同一个智能体。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- LangBot 能通过网络访问到的 Coze 账号或实例。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 公安监管智能体 能通过网络访问到的 Coze 账号或实例。
 - 开通 API 的微信客服：**企业 ID**、**Secret**，以及回调用的 **Token** 和 **EncodingAESKey**。
 
 ## 网络要求
 
-微信客服通过回调地址推送事件，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带。
+微信客服通过回调地址推送事件，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带。
 
 ## 1. 准备 Coze
 
@@ -24,7 +24,7 @@ description: "使用 LangBot 把 Coze 应用接入微信客服：Coze 配置、�
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [LangBot Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [公安监管智能体 Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -54,7 +54,7 @@ description: "使用 LangBot 把 Coze 应用接入微信客服：Coze 配置、�
 
 ### 接入微信客服需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。微信客服通过回调地址推送事件，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带。
+需要，或者直接使用 公安监管智能体 Cloud。微信客服通过回调地址推送事件，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带。
 
 ### 微信客服机器人支持流式回复吗？
 

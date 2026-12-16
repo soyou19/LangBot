@@ -1,11 +1,11 @@
 ---
 name: langbot-docs
-description: Answer LangBot product and usage questions from the bundled official documentation (English-only plain-text snapshot). Use when the user asks how to deploy, install, upgrade, configure, or troubleshoot LangBot; how to connect a messaging platform (Discord, Telegram, Slack, QQ, WeChat, WeCom, Lark, DingTalk, LINE, KOOK); how to configure models, pipelines, knowledge bases/RAG, MCP, sandbox, or Skills; how to develop or install plugins; or what an HTTP API / webhook does. Triggers on "LangBot 怎么部署", "LangBot 文档", "接入微信/QQ/钉钉", "知识库", "插件开发", "langbot docs", "how to deploy LangBot".
+description: Answer 公安监管智能体 product and usage questions from the bundled official documentation (English-only plain-text snapshot). Use when the user asks how to deploy, install, upgrade, configure, or troubleshoot 公安监管智能体; how to connect a messaging platform (Discord, Telegram, Slack, QQ, WeChat, WeCom, Lark, DingTalk, LINE, KOOK); how to configure models, pipelines, knowledge bases/RAG, MCP, sandbox, or Skills; how to develop or install plugins; or what an HTTP API / webhook does. Triggers on "公安监管智能体 怎么部署", "公安监管智能体 文档", "接入微信/QQ/钉钉", "知识库", "插件开发", "langbot docs", "how to deploy 公安监管智能体".
 ---
 
-# LangBot Documentation
+# 公安监管智能体 Documentation
 
-This Skill bundles a plain-text snapshot of the official LangBot documentation.
+This Skill bundles a plain-text snapshot of the official 公安监管智能体 documentation.
 It is sourced from the real docs in the repository, not a hand-written summary.
 The snapshot is **English only**; translate or summarize as needed when answering.
 

@@ -1,9 +1,9 @@
 ---
 title: "宝塔面板部署"
-description: "使用宝塔面板（aaPanel）一键部署 LangBot，通过 Web 控制面板安装开源 AI 机器人平台。"
+description: "使用宝塔面板（aaPanel）一键部署 公安监管智能体，通过 Web 控制面板安装开源 AI 机器人平台。"
 ---
 
-使用[宝塔面板](https://www.bt.cn/new/download.html?r=dk_LangBot)一键部署 LangBot。
+使用[宝塔面板](https://www.bt.cn/new/download.html?r=dk_LangBot)一键部署 公安监管智能体。
 
 <Warning>
   如果你已经安装了宝塔，请更新到 **9.2.0** 及以上
@@ -25,7 +25,7 @@ description: "使用宝塔面板（aaPanel）一键部署 LangBot，通过 Web �
 
 复制对应脚本，粘贴到服务器执行。
 
-## 安装LangBot
+## 安装公安监管智能体
 
 等待一段时间后，宝塔安装完成
 
@@ -37,15 +37,15 @@ description: "使用宝塔面板（aaPanel）一键部署 LangBot，通过 Web �
 
 然后点击侧边栏的`docker`，首次会提示安装Docker和Docker Compose服务，点击立即安装，若已安装请忽略。
 
-然后在`Docker -> 应用商店`，搜索`LangBot`（注意大小写），点击`安装`，使用默认配置。
+然后在`Docker -> 应用商店`，搜索`公安监管智能体`（注意大小写），点击`安装`，使用默认配置。
 
 稍等一段时间，可以看到提示名为`langbot_XXXX`的容器显示`运行中`
 
-![创建LangBot容器](/images/zh/deploy/langbot/one-click/bt_langbot_01.png)
+![创建公安监管智能体容器](/images/zh/deploy/langbot/one-click/bt_langbot_01.png)
 
 点击上图中红色圆圈查看运行日志
 
-![查看LangBot容器运行日志](/images/zh/deploy/langbot/one-click/bt_langbot_02.png)
+![查看公安监管智能体容器运行日志](/images/zh/deploy/langbot/one-click/bt_langbot_02.png)
 
 可以看到WebUI的配置页面（可视化配置页面）的外网和内网访问路径，复制公网地址，例如`http://xxx.xxx.xxx.xxx:5300`（xxx.xxx.xxx.xxx为宝塔面板IP，5300为端口号，可能变化，具体如图）
 

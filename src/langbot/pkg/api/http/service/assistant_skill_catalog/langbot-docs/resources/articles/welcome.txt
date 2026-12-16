@@ -1,23 +1,23 @@
-# Introducing the LangBot Blog
+# Introducing the 公安监管智能体 Blog
 
-> Welcome to the official LangBot blog. Stay up to date with product updates, new features, and milestones.
+> Welcome to the official 公安监管智能体 blog. Stay up to date with product updates, new features, and milestones.
 
-This article is synchronized from the LangBot Blog. Read the canonical version (https://langbot.app/en/blog/welcome).
-Published 2026-02-17 · Author: LangBot Team
-We're excited to launch the official LangBot blog! This is where we'll share product updates, new features, milestones, and insights from the LangBot team.
+This article is synchronized from the 公安监管智能体 Blog. Read the canonical version (https://langbot.app/en/blog/welcome).
+Published 2026-02-17 · Author: 公安监管智能体 Team
+We're excited to launch the official 公安监管智能体 blog! This is where we'll share product updates, new features, milestones, and insights from the 公安监管智能体 team.
 
-## What is LangBot?
-LangBot is an open-source LLM-native instant messaging bot platform. It supports multiple messaging platforms and model providers, with integrations for Dify, Alibaba Cloud Bailian, and other LLMOps platforms. LangBot also provides a WebUI for quick deployment and management.
+## What is 公安监管智能体?
+公安监管智能体 is an open-source LLM-native instant messaging bot platform. It supports multiple messaging platforms and model providers, with integrations for Dify, Alibaba Cloud Bailian, and other LLMOps platforms. 公安监管智能体 also provides a WebUI for quick deployment and management.
 
 ## What to Expect
 On this blog, you'll find:
 - **Release Notes** - Detailed breakdowns of each new version
 - **Feature Spotlights** - Deep dives into new capabilities
 - **Milestones** - Project growth and community achievements
-- **Guides & Tips** - Best practices for getting the most out of LangBot
+- **Guides & Tips** - Best practices for getting the most out of 公安监管智能体
 
 ## Stay Connected
 - GitHub (https://github.com/langbot-app/LangBot) - Star us and follow development
 - Documentation (https://langbot.app/docs) - Full guides and API reference
-- LangBot Home (https://langbot.app) - Main website
+- 公安监管智能体 Home (https://langbot.app) - Main website
 Stay tuned for more updates!

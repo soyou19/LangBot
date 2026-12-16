@@ -1,10 +1,10 @@
-# LangBot Skills 用户使用手册
+# 公安监管智能体 Skills 用户使用手册
 
 ## 这个仓库解决什么
 
-`bin/lbs` 是 LangBot 的 Agent 和浏览器（WebUI）QA 入口。用它复用测试环境、用例和故障知识，验证 WebUI 与 Agent 的 Debug Chat 等交互，并收集用例证据。假模型响应和后端日志异常识别由 Python 的 `mock_llm` 和 `log_scan` 提供。
+`bin/lbs` 是 公安监管智能体 的 Agent 和浏览器（WebUI）QA 入口。用它复用测试环境、用例和故障知识，验证 WebUI 与 Agent 的 Debug Chat 等交互，并收集用例证据。假模型响应和后端日志异常识别由 Python 的 `mock_llm` 和 `log_scan` 提供。
 
-后端冒烟、回归、压测、控制面检查和独立日志扫描从 LangBot 仓库根目录运行，入口见[后端回归工具](../../tools/README.md)。
+后端冒烟、回归、压测、控制面检查和独立日志扫描从 公安监管智能体 仓库根目录运行，入口见[后端回归工具](../../tools/README.md)。
 
 核心目标：
 
@@ -62,7 +62,7 @@ bin/lbs env doctor
 bin/lbs fixture check
 ```
 
-`env doctor` 会检查 URL、路径、代理变量等。代理变量是可选项；只有大小写代理变量互相冲突时才会报错。失败不一定代表仓库坏了，通常说明本地 LangBot 没启动、代理不一致或浏览器 profile 不存在。
+`env doctor` 会检查 URL、路径、代理变量等。代理变量是可选项；只有大小写代理变量互相冲突时才会报错。失败不一定代表仓库坏了，通常说明本地 公安监管智能体 没启动、代理不一致或浏览器 profile 不存在。
 `fixture check` 会检查仓库内测试 fixture 是否存在，例如 MCP stdio server、RAG 文档、多模态图片、qa-plugin-smoke 包和 QA Runner 包。它也会校验 `.lbpkg` 是 zip 包，并检查 QA Runner fixture 的入口文件未漂移。
 
 4. 查看已有测试 case：
@@ -116,7 +116,7 @@ Readiness 是执行前门禁；如果 readiness 缺失，应先补配置或将�
 你可以直接对 agent 说：
 
 ```text
-帮我跑一下 LangBot 新前端 smoke test。
+帮我跑一下 公安监管智能体 新前端 smoke test。
 ```
 
 agent 应该：
@@ -380,7 +380,7 @@ bin/lbs test report pipeline-debug-chat --since "2026-05-21T10:30:00+08:00" --ta
 ```
 
 `test report` 会生成报告模板，并默认从 `LANGBOT_REPO/data/logs/` 自动选择最新的
-`langbot-*.log` 作为 LangBot 后端日志扫描。也可以用 `--backend-log` 覆盖，或用
+`langbot-*.log` 作为 公安监管智能体 后端日志扫描。也可以用 `--backend-log` 覆盖，或用
 `--no-auto-log` 只生成模板。
 
 如果提供 `--evidence-dir`，或 `--console-log` 指向 `reports/evidence/<run-id>/console.log`，
@@ -397,7 +397,7 @@ troubleshooting pattern。它不控制浏览器，也不替代 UI 通过判断�
 
 ### Runtime Log Guard
 
-如果还没有进入某个具体 UI case，只是想观察 LangBot 后端日志，可以直接使用 `log`
+如果还没有进入某个具体 UI case，只是想观察 公安监管智能体 后端日志，可以直接使用 `log`
 命令。它和 `test report` 使用同一套扫描器、secret 脱敏、troubleshooting pattern 和
 case success/failure pattern。
 
@@ -437,8 +437,8 @@ bin/lbs log guard stop --run-id local-debug
 `stop` 会用 start/stop 时间作为扫描窗口，生成 `reports/log-guards/<run-id>.md`，并默认按
 strict guard 返回码处理。临时只想收集报告、不想让命令失败，可以加 `--no-strict`。
 
-当前 LangBot core 日志还不是完全结构化日志，runtime guard 主要依赖时间窗口和文本 pattern。
-已支持 ISO 时间戳和 LangBot 当前的 `[MM-DD HH:mm:ss.SSS]` 前缀；没有时间戳的连续行会跟随上一条
+当前 公安监管智能体 core 日志还不是完全结构化日志，runtime guard 主要依赖时间窗口和文本 pattern。
+已支持 ISO 时间戳和 公安监管智能体 当前的 `[MM-DD HH:mm:ss.SSS]` 前缀；没有时间戳的连续行会跟随上一条
 带时间戳的日志块。如果后续 core 能提供稳定 request id、conversation id、plugin action id 或
 JSON log field，guard 可以从“时间窗口 + 文本匹配”升级为更精确的关联分析。
 
@@ -508,7 +508,7 @@ bin/lbs trouble add langbot-testing \
   --title "Plugin runtime actions time out" \
   --symptom "Debug Chat shows Agent runner temporarily unavailable" \
   --cause "Old plugin runtime survived backend restart" \
-  --fix "Stop old runtime processes and restart LangBot"
+  --fix "Stop old runtime processes and restart 公安监管智能体"
 ```
 
 然后编辑生成的 YAML，补充 `patterns`、`related_cases` 和验证方式。
@@ -516,7 +516,7 @@ bin/lbs trouble add langbot-testing \
 ## 当前边界
 
 - `lbs test plan` 只生成测试计划，不直接控制浏览器。
-- `lbs test report` 生成报告，默认扫描最新 LangBot 后端日志；也可扫描显式提供的
+- `lbs test report` 生成报告，默认扫描最新 公安监管智能体 后端日志；也可扫描显式提供的
   backend/frontend/console 日志文件。
 - 真正的 UI 操作由当前 agent 的浏览器能力执行。
 - `env doctor` 是 readiness check，不是产品测试。

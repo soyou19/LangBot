@@ -2,7 +2,7 @@ export default {
   tab: 'カスタムメニュー',
   title: '公式アカウントのカスタムメニュー',
   description:
-    '公式アカウントのチャット画面下部にあるメニューボタンを編集します。LangBot に接続すると、WeChat の Web コンソールで編集したメニューは停止されるため、ここから公開してください。',
+    '公式アカウントのチャット画面下部にあるメニューボタンを編集します。公安监管智能体 に接続すると、WeChat の Web コンソールで編集したメニューは停止されるため、ここから公開してください。',
   status: {
     published: '公開済み',
     outOfSync: '未同期の変更あり',
@@ -120,7 +120,7 @@ export default {
     aiText: 'AI に送るメッセージ',
     aiTextPlaceholder: '例：製品について教えてください',
     aiTextHint:
-      'LangBot はこの文をユーザーのメッセージとして扱い、現在のチャットパイプラインまたは Agent に返信させます。',
+      '公安监管智能体 はこの文をユーザーのメッセージとして扱い、現在のチャットパイプラインまたは Agent に返信させます。',
     eventKey: 'イベントキー',
     eventKeyPlaceholder: 'ORDER_QUERY',
     eventKeyHint:
@@ -146,19 +146,19 @@ export default {
   importConfirm: {
     title: 'WeChat のメニューで現在のメニューを置き換えますか？',
     description:
-      '公式アカウントの現在のメニュー（Web 管理画面で編集され、停止されたものを含む）を読み込み、LangBot に保存してここのメニューを置き換えます。WeChat に反映するには「保存して WeChat に同期」をクリックしてください。',
+      '公式アカウントの現在のメニュー（Web 管理画面で編集され、停止されたものを含む）を読み込み、公安监管智能体 に保存してここのメニューを置き換えます。WeChat に反映するには「保存して WeChat に同期」をクリックしてください。',
     confirm: 'インポート',
   },
   deleteConfirm: {
     title: 'WeChat 上のメニューを削除しますか？',
     description:
-      '公式アカウントのチャットにメニューが表示されなくなります。LangBot に保存したメニューは残り、後で再公開できます。',
+      '公式アカウントのチャットにメニューが表示されなくなります。公安监管智能体 に保存したメニューは残り、後で再公開できます。',
     confirm: '削除',
   },
   toasts: {
     saved: 'メニューを保存しました',
     imported:
-      'インポートして LangBot に保存しました。確認後「保存して WeChat に同期」をクリックしてください。',
+      'インポートして 公安监管智能体 に保存しました。確認後「保存して WeChat に同期」をクリックしてください。',
     importedEmpty: '公式アカウントには現在メニューがありません',
     importWarnings: '{{count}} 個のボタンを調整する必要があります',
     deleted: 'WeChat 上のメニューを削除しました',
@@ -167,15 +167,15 @@ export default {
     deleteFailed: '削除に失敗しました',
     savedBotDisabled:
       '保存しました。ボットを有効にしてから再度保存すると WeChat に同期されます。',
-    savedNotSynced: 'LangBot に保存しましたが、まだ WeChat に同期できません',
+    savedNotSynced: '公安监管智能体 に保存しましたが、まだ WeChat に同期できません',
     synced: '保存して WeChat に同期しました',
-    syncFailed: 'LangBot に保存しましたが、WeChat への同期に失敗しました',
+    syncFailed: '公安监管智能体 に保存しましたが、WeChat への同期に失敗しました',
   },
   wechatErrors: {
     credentials:
       'AppID または AppSecret が正しくありません。ボットの設定を確認してください。',
     ipWhitelist:
-      'LangBot サーバーの送信元 IP が公式アカウントの IP ホワイトリストにありません。「設定」タブの「IP ホワイトリスト」のアドレスをコピーし、WeChat 開発者プラットフォームの API IP ホワイトリストに追加してください。',
+      '公安监管智能体 サーバーの送信元 IP が公式アカウントの IP ホワイトリストにありません。「設定」タブの「IP ホワイトリスト」のアドレスをコピーし、WeChat 開発者プラットフォームの API IP ホワイトリストに追加してください。',
     unauthorized:
       'この公式アカウントにはカスタムメニュー API の権限がありません。未認証の購読アカウントには通常ありません。サービスアカウントと認証済み購読アカウントは利用できます。',
     url: 'URL が無効です。ボタンの URL を確認してください。',

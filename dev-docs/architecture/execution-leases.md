@@ -1,6 +1,6 @@
 # Host execution leases
 
-A leased execution is a running `agent_run` started by the Host (`queue_name IS NULL`), or a `pending` `monitoring_messages` record. The row stores its Host process (`execution_owner_id`, a UUID chosen when the process starts) and an expiry (`execution_lease_expires_at`). While the owner is alive it keeps renewing the expiry. Once the expiry passes, any Host may mark the row as interrupted: the run becomes `failed` with `Execution interrupted: the LangBot host stopped renewing its lease.`, and the message becomes `error` with an `ExecutionInterrupted` monitoring error. Readers treat a `pending` message as live only while its lease is unexpired.
+A leased execution is a running `agent_run` started by the Host (`queue_name IS NULL`), or a `pending` `monitoring_messages` record. The row stores its Host process (`execution_owner_id`, a UUID chosen when the process starts) and an expiry (`execution_lease_expires_at`). While the owner is alive it keeps renewing the expiry. Once the expiry passes, any Host may mark the row as interrupted: the run becomes `failed` with `Execution interrupted: the 公安监管智能体 host stopped renewing its lease.`, and the message becomes `error` with an `ExecutionInterrupted` monitoring error. Readers treat a `pending` message as live only while its lease is unexpired.
 
 ## Why there is a scope registry
 

@@ -3,7 +3,7 @@ title: "Installed nsjail CLI rejects generated sandbox arguments"
 date: 2026-05-18
 symptoms:
   - "Box status reports nsjail as available, but every command exits before the user command runs."
-  - "Direct nsjail --help works, but LangBot exec fails."
+  - "Direct nsjail --help works, but 公安监管智能体 exec fails."
   - "On WSL, cgroup v2 warnings appear before falling back to rlimits."
 patterns:
   - "nsjail: unrecognized option '--clone_newuser'"
@@ -17,7 +17,7 @@ likely_causes:
   - "The installed nsjail uses --bindmount for read-write bind mounts, not --rw_bind."
   - "A bare chroot at / cannot create mount targets for /workspace."
   - "The command uses sh instead of /bin/sh inside the chroot."
-  - "cgroup v2 exists but is not writable by the LangBot user."
+  - "cgroup v2 exists but is not writable by the 公安监管智能体 user."
 fix_steps:
   - "Generate no positive --clone_new* flags; use --disable_clone_newnet only when network is requested."
   - "Use --bindmount for read-write mounts and --bindmount_ro for read-only mounts."

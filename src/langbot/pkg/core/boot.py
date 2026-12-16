@@ -72,13 +72,13 @@ def _log_boot_failure(app_inst: app.Application | None) -> None:
         fallback.setFormatter(ServiceFormatter('CORE', sys.stderr))
         logger.addHandler(fallback)
         try:
-            logger.exception('LangBot core failed')
+            logger.exception('公安监管智能体 core failed')
         finally:
             fallback.flush()
             logger.removeHandler(fallback)
             fallback.close()
         return
-    logger.exception('LangBot core failed')
+    logger.exception('公安监管智能体 core failed')
 
 
 async def main(loop: asyncio.AbstractEventLoop):

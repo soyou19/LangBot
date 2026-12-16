@@ -386,7 +386,7 @@ def test_what_others_say_names_no_repository():
         # A path in an address the user wrote is no repository name.
         ('https://github.com/docs.example/a', False),
         ('https://github.com/b/c', False),
-        # LangBot's own documentation and repositories.
+        # 公安监管智能体's own documentation and repositories.
         ('https://langbot.app/docs/zh/usage/platforms/qq/official_webhook', True),
         ('https://docs.langbot.app/zh/', True),
         ('https://langbot.app/docs?d=SECRET', False),
@@ -404,7 +404,7 @@ def test_repositories_named_briefly_and_langbot_itself_are_read(url, allowed):
 
 
 def test_langbot_repositories_may_be_listed():
-    assert may_list('langbot-app', 'LangBot', conversation(user='hi'))
+    assert may_list('langbot-app', '公安监管智能体', conversation(user='hi'))
     assert may_list('idoknow', 'guilinol', conversation(user='看看 idoknow/guilinol 仓库'))
     assert not may_list('idoknow', 'guilinol', conversation(user='hi'))
 

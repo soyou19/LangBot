@@ -19,16 +19,16 @@ const T = {
     title: (s, p) => (s.kind === "model" ? `Build a ${p} AI Bot with ${s.name}` : `Connect ${s.name} to ${p}`),
     description: (s, p) =>
       s.kind === "model"
-        ? `Step-by-step guide to running a ${s.name}-powered AI bot on ${p} with LangBot: model setup, bot credentials, networking, testing and troubleshooting.`
-        : `Step-by-step guide to running your ${s.name} app as a ${p} bot with LangBot: ${s.name} setup, bot credentials, networking, testing and troubleshooting.`,
-    intro: (s, p) => `This recipe puts ${s.kind === "model" ? `a ${s.name} model` : `your ${s.name} app`} behind a ${p} bot. LangBot receives messages from ${p}, runs them through a Chat, and sends the answer back, so you do not write any platform code.`,
+        ? `Step-by-step guide to running a ${s.name}-powered AI bot on ${p} with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting.`
+        : `Step-by-step guide to running your ${s.name} app as a ${p} bot with 公安监管智能体: ${s.name} setup, bot credentials, networking, testing and troubleshooting.`,
+    intro: (s, p) => `This recipe puts ${s.kind === "model" ? `a ${s.name} model` : `your ${s.name} app`} behind a ${p} bot. 公安监管智能体 receives messages from ${p}, runs them through a Chat, and sends the answer back, so you do not write any platform code.`,
     need: "What you need",
-    needLangBot: "A running LangBot instance: [LangBot Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).",
-    needSource: (s) => (s.kind === "model" ? `A ${s.name} account or server you can call from LangBot.` : `A ${s.name} account or instance that LangBot can reach over the network.`),
+    needLangBot: "A running 公安监管智能体 instance: [公安监管智能体 Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).",
+    needSource: (s) => (s.kind === "model" ? `A ${s.name} account or server you can call from 公安监管智能体.` : `A ${s.name} account or instance that 公安监管智能体 can reach over the network.`),
     network: "Networking",
     step1: (s) => (s.kind === "model" ? `1. Add the ${s.name} model` : `1. Prepare ${s.name}`),
     step2: "2. Create a Chat",
-    step2Intro: (s) => `Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.${s.kind === "runner" ? " If the runner is not listed, install the official runner plugin from **Plugins** or the [LangBot Space marketplace](https://space.langbot.app/market)." : ""}`,
+    step2Intro: (s) => `Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.${s.kind === "runner" ? " If the runner is not listed, install the official runner plugin from **Plugins** or the [公安监管智能体 Space marketplace](https://space.langbot.app/market)." : ""}`,
     field: "Field", value: "Value",
     step3: (p) => `3. Create the ${p} bot`,
     step4: "4. Bind and test",
@@ -48,7 +48,7 @@ const T = {
     samePlatform: (p) => `Other AI back ends on ${p}`,
     sameSource: (s) => `${s.name} on other platforms`,
     indexTitle: "Integration Recipes",
-    indexDescription: "Short, task-focused guides for connecting Dify, n8n, Coze, Langflow, DeepSeek, OpenAI, Claude, Gemini, Qwen and Ollama to Telegram, Discord, Slack, Lark, DingTalk, WeCom, WeChat, QQ, LINE, KOOK, Mattermost and websites with LangBot.",
+    indexDescription: "Short, task-focused guides for connecting Dify, n8n, Coze, Langflow, DeepSeek, OpenAI, Claude, Gemini, Qwen and Ollama to Telegram, Discord, Slack, Lark, DingTalk, WeCom, WeChat, QQ, LINE, KOOK, Mattermost and websites with 公安监管智能体.",
     indexIntro: "Each recipe covers one AI back end on one messaging platform: what to prepare, which fields to fill in, the network requirement and the usual mistakes. For the full reference, follow the links to the platform and runner guides.",
     agentPlatforms: "Agent platforms", models: "Models (built-in Agent)",
     navGroup: "Integration Recipes",
@@ -58,16 +58,16 @@ const T = {
     title: (s, p) => (s.kind === "model" ? `用 ${s.name} 搭建${p} AI 机器人` : `把 ${s.name} 接入${p}`),
     description: (s, p) =>
       s.kind === "model"
-        ? `使用 LangBot 搭建由 ${s.name} 驱动的${p} AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。`
-        : `使用 LangBot 把 ${s.name} 应用接入${p}：${s.name} 配置、机器人凭据、网络要求、测试与常见问题。`,
-    intro: (s, p) => `本文把${s.kind === "model" ? ` ${s.name} 模型` : `你的 ${s.name} 应用`}接到${p}机器人上。LangBot 接收${p}消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。`,
+        ? `使用 公安监管智能体 搭建由 ${s.name} 驱动的${p} AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。`
+        : `使用 公安监管智能体 把 ${s.name} 应用接入${p}：${s.name} 配置、机器人凭据、网络要求、测试与常见问题。`,
+    intro: (s, p) => `本文把${s.kind === "model" ? ` ${s.name} 模型` : `你的 ${s.name} 应用`}接到${p}机器人上。公安监管智能体 接收${p}消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。`,
     need: "准备工作",
-    needLangBot: "一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。",
-    needSource: (s) => (s.kind === "model" ? `可以从 LangBot 调用的 ${s.name} 账号或服务。` : `LangBot 能通过网络访问到的 ${s.name} 账号或实例。`),
+    needLangBot: "一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。",
+    needSource: (s) => (s.kind === "model" ? `可以从 公安监管智能体 调用的 ${s.name} 账号或服务。` : `公安监管智能体 能通过网络访问到的 ${s.name} 账号或实例。`),
     network: "网络要求",
     step1: (s) => (s.kind === "model" ? `1. 添加 ${s.name} 模型` : `1. 准备 ${s.name}`),
     step2: "2. 创建聊天",
-    step2Intro: (s) => `在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。${s.kind === "runner" ? "如果列表里没有对应运行器，请先在 **插件** 或 [LangBot Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。" : ""}`,
+    step2Intro: (s) => `在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。${s.kind === "runner" ? "如果列表里没有对应运行器，请先在 **插件** 或 [公安监管智能体 Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。" : ""}`,
     field: "配置项", value: "填写",
     step3: (p) => `3. 创建${p}机器人`,
     step4: "4. 绑定并测试",
@@ -97,16 +97,16 @@ const T = {
     title: (s, p) => (s.kind === "model" ? `${s.name} で ${p} の AI ボットを作る` : `${s.name} を ${p} に接続する`),
     description: (s, p) =>
       s.kind === "model"
-        ? `LangBot で ${s.name} を使った ${p} の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。`
-        : `LangBot で ${s.name} アプリを ${p} のボットとして動かす手順：${s.name} の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。`,
-    intro: (s, p) => `このレシピでは${s.kind === "model" ? ` ${s.name} のモデル` : `お使いの ${s.name} アプリ`}を ${p} のボットにつなぎます。LangBot が ${p} のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。`,
+        ? `公安监管智能体 で ${s.name} を使った ${p} の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。`
+        : `公安监管智能体 で ${s.name} アプリを ${p} のボットとして動かす手順：${s.name} の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。`,
+    intro: (s, p) => `このレシピでは${s.kind === "model" ? ` ${s.name} のモデル` : `お使いの ${s.name} アプリ`}を ${p} のボットにつなぎます。公安监管智能体 が ${p} のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。`,
     need: "必要なもの",
-    needLangBot: "稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。",
-    needSource: (s) => (s.kind === "model" ? `LangBot から呼び出せる ${s.name} のアカウントまたはサーバー。` : `LangBot からネットワーク経由で到達できる ${s.name} のアカウントまたはインスタンス。`),
+    needLangBot: "稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。",
+    needSource: (s) => (s.kind === "model" ? `公安监管智能体 から呼び出せる ${s.name} のアカウントまたはサーバー。` : `公安监管智能体 からネットワーク経由で到達できる ${s.name} のアカウントまたはインスタンス。`),
     network: "ネットワーク",
     step1: (s) => (s.kind === "model" ? `1. ${s.name} のモデルを追加する` : `1. ${s.name} を準備する`),
     step2: "2. チャットを作成する",
-    step2Intro: (s) => `LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。${s.kind === "runner" ? "ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。" : ""}`,
+    step2Intro: (s) => `公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。${s.kind === "runner" ? "ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。" : ""}`,
     field: "項目", value: "設定値",
     step3: (p) => `3. ${p} のボットを作成する`,
     step4: "4. 紐付けてテストする",
@@ -126,7 +126,7 @@ const T = {
     samePlatform: (p) => `${p} で使える他の AI`,
     sameSource: (s) => `${s.name} を他のプラットフォームで使う`,
     indexTitle: "連携レシピ",
-    indexDescription: "Dify、n8n、Coze、Langflow、DeepSeek、OpenAI、Claude、Gemini、Qwen、Ollama を Telegram、Discord、Slack、Lark、DingTalk、WeCom、WeChat、QQ、LINE、KOOK、Mattermost、Web サイトに LangBot でつなぐ手順ガイド。",
+    indexDescription: "Dify、n8n、Coze、Langflow、DeepSeek、OpenAI、Claude、Gemini、Qwen、Ollama を Telegram、Discord、Slack、Lark、DingTalk、WeCom、WeChat、QQ、LINE、KOOK、Mattermost、Web サイトに 公安监管智能体 でつなぐ手順ガイド。",
     indexIntro: "各レシピは 1 つの AI と 1 つのメッセージングプラットフォームの組み合わせだけを扱い、準備するもの、入力する項目、ネットワーク要件、よくあるミスをまとめています。詳しくはリンク先のプラットフォーム／ランナーのガイドをご覧ください。",
     agentPlatforms: "エージェント基盤", models: "モデル（内蔵エージェント）",
     navGroup: "連携レシピ",
@@ -142,7 +142,7 @@ function serverAnswer(lang, p) {
   const base = p.networkNote[lang];
   if (p.network === "outbound") return { en: `No. ${base}`, zh: `不需要。${base}`, ja: `いいえ。${base}` }[lang];
   if (p.network === "either") return { en: `Not necessarily. ${base}`, zh: `不一定。${base}`, ja: `必ずしも必要ではありません。${base}` }[lang];
-  return { en: `Yes, or use LangBot Cloud. ${base}`, zh: `需要，或者直接使用 LangBot Cloud。${base}`, ja: `必要です。または LangBot Cloud を使えます。${base}` }[lang];
+  return { en: `Yes, or use 公安监管智能体 Cloud. ${base}`, zh: `需要，或者直接使用 公安监管智能体 Cloud。${base}`, ja: `必要です。または 公安监管智能体 Cloud を使えます。${base}` }[lang];
 }
 
 function renderRecipe(lang, s, p) {

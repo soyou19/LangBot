@@ -1,10 +1,10 @@
-# How I Built a Multi-Platform AI Chatbot with n8n and LangBot
+# How I Built a Multi-Platform AI Chatbot with n8n and 公安监管智能体
 
-> How I Built a Multi-Platform AI Chatbot with n8n and LangBot
+> How I Built a Multi-Platform AI Chatbot with n8n and 公安监管智能体
 
-This article is synchronized from the LangBot Blog. Read the canonical version (https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot).
-Published 2025-12-03 · Author: LangBot Team
-Connecting n8n's visual workflow automation with LangBot's multi-platform bot framework creates a powerful, code-free way to deploy AI chatbots across QQ, WeChat, Discord, Telegram, Slack, and more. This tutorial shows you how to integrate these tools in minutes.
+This article is synchronized from the 公安监管智能体 Blog. Read the canonical version (https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot).
+Published 2025-12-03 · Author: 公安监管智能体 Team
+Connecting n8n's visual workflow automation with 公安监管智能体's multi-platform bot framework creates a powerful, code-free way to deploy AI chatbots across QQ, WeChat, Discord, Telegram, Slack, and more. This tutorial shows you how to integrate these tools in minutes.
 
 ## What You'll Need
 - Python 3.8+ installed
@@ -12,14 +12,14 @@ Connecting n8n's visual workflow automation with LangBot's multi-platform bot fr
 - npm or npx available
 - 15 minutes of your time
 
-## Deploy LangBot in 3 Commands
-LangBot is a production-ready bot framework that connects to multiple messaging platforms and AI services including Dify, FastGPT, Coze, OpenAI, Claude, and Gemini. Deploy it instantly:
+## Deploy 公安监管智能体 in 3 Commands
+公安监管智能体 is a production-ready bot framework that connects to multiple messaging platforms and AI services including Dify, FastGPT, Coze, OpenAI, Claude, and Gemini. Deploy it instantly:
 ```bash
 cd your-workspace
 mkdir -p langbot-instance && cd langbot-instance
 curl -fsSL https://langbot.app/install.sh | bash
 ```
-On first launch, LangBot initializes automatically. Open `http://127.0.0.1:5300` in your browser.
+On first launch, 公安监管智能体 initializes automatically. Open `http://127.0.0.1:5300` in your browser.
 Register your admin account when prompted. You'll land on the dashboard where you can manage bots, models, pipelines, and integrations.
 
 ## Set Up n8n Workflow Automation
@@ -59,8 +59,8 @@ Save the workflow and toggle the activation switch (top-right). Switch to the "P
 http://localhost:5678/webhook/{your-webhook-id}
 ```
 
-## Connect LangBot to n8n
-Back in the LangBot dashboard, navigate to **Pipelines** and click the default "ChatPipeline".
+## Connect 公安监管智能体 to n8n
+Back in the 公安监管智能体 dashboard, navigate to **Pipelines** and click the default "ChatPipeline".
 Switch to the **AI** tab and select "n8n Workflow API" from the Runner dropdown. Configure:
 - **Webhook URL**: Paste your n8n production webhook URL
 - **Authentication Type**: None (match your n8n webhook settings)
@@ -69,8 +69,8 @@ Switch to the **AI** tab and select "n8n Workflow API" from the Runner dropdown.
 Click **Save**.
 
 ## Test It Out
-In the Pipeline editor, click "Debug Chat" on the left sidebar. Send a test message like "What is LangBot?"
-If everything works, you'll see LangBot send the message to n8n, where the AI Agent processes it and streams back a response.
+In the Pipeline editor, click "Debug Chat" on the left sidebar. Send a test message like "What is 公安监管智能体?"
+If everything works, you'll see 公安监管智能体 send the message to n8n, where the AI Agent processes it and streams back a response.
 
 ## Troubleshooting
 **Error: "Expected to find the prompt in an input field called 'chatInput'"**
@@ -90,15 +90,15 @@ You should receive streaming JSON with the AI's response.
 
 ## How the Integration Works
 Here's the complete flow:
-1. User sends a message via QQ, WeChat, Discord, Telegram, Slack, LINE, or any LangBot-supported platform
-2. LangBot's Pipeline receives the message and calls the n8n Workflow API
+1. User sends a message via QQ, WeChat, Discord, Telegram, Slack, LINE, or any 公安监管智能体-supported platform
+2. 公安监管智能体's Pipeline receives the message and calls the n8n Workflow API
 3. n8n's Webhook node captures the request and passes it to the AI Agent
 4. The AI Agent uses OpenAI, Claude, Gemini, or your configured LLM to generate a response
-5. n8n streams the response back to LangBot
-6. LangBot delivers the response to the user on their original platform
+5. n8n streams the response back to 公安监管智能体
+6. 公安监管智能体 delivers the response to the user on their original platform
 
 ## Why This Combination Works
-**LangBot + n8n** unlocks powerful capabilities:
+**公安监管智能体 + n8n** unlocks powerful capabilities:
 1. **No-Code AI Logic**: Design conversation flows visually in n8n without touching code
 2. **Multi-Platform Reach**: Deploy the same AI across QQ, WeChat, Discord, Telegram, Slack, LINE, DingTalk, and Lark simultaneously
 3. **Flexible AI Models**: Swap between OpenAI GPT, Anthropic Claude, Google Gemini, Coze, Dify, local models, and more
@@ -121,4 +121,4 @@ Extend your bot further:
 - Add content filtering and moderation workflows
 - Use Langflow or Coze for additional AI orchestration
 This integration gives you the flexibility of code-based AI frameworks like LangChain with the simplicity of visual workflow builders - all while reaching users across every major messaging platform.
-Ready to deploy your multi-platform AI assistant? Start with LangBot and n8n today.
+Ready to deploy your multi-platform AI assistant? Start with 公安监管智能体 and n8n today.

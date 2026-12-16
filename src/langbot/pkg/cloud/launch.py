@@ -210,7 +210,7 @@ class SpaceLaunchService:
         claims = _strict_json_object(_decode_base64url(encoded_claims, label='claims'), label='claims')
         instance_uuid = self.ap.workspace_service.instance_uuid
         if _required_string(claims, 'iss') != EXPECTED_ISSUER:
-            raise SpaceLaunchError('Launch assertion issuer is not LangBot Space')
+            raise SpaceLaunchError('Launch assertion issuer is not 公安监管智能体 Space')
         if _required_string(claims, 'aud') != EXPECTED_AUDIENCE:
             raise SpaceLaunchError('Launch assertion audience does not target Cloud runtime')
         if _required_string(claims, 'sub') != f'langbot-instance:{instance_uuid}':

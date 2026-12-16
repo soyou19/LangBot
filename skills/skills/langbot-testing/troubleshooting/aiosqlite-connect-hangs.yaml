@@ -11,7 +11,7 @@ patterns:
   - "aiosqlite.connect"
 likely_causes:
   - "The current execution environment cannot complete aiosqlite connection startup."
-  - "The failure is below LangBot ledger logic when direct aiosqlite connection also hangs."
+  - "The failure is below 公安监管智能体 ledger logic when direct aiosqlite connection also hangs."
   - "Threading and synchronous sqlite can still work, so this is narrower than a general Python or SQLite outage."
 fix_steps:
   - "Run `rtk bin/lbs test run agent-runner-ledger-invariants` first for fast ledger schema/status coverage that does not use aiosqlite."

@@ -99,17 +99,17 @@ def iter_schema_items(
 
 
 def uses_host_models(descriptor: RunnerDescriptor | None) -> bool:
-    """Return whether LangBot should resolve model resources for this runner."""
+    """Return whether 公安监管智能体 should resolve model resources for this runner."""
     return any(True for _ in iter_schema_items(descriptor, LLM_MODEL_SELECTOR_TYPES))
 
 
 def uses_host_tools(descriptor: RunnerDescriptor | None) -> bool:
-    """Return whether LangBot should expose tool resources to this runner."""
+    """Return whether 公安监管智能体 should expose tool resources to this runner."""
     return descriptor is not None and descriptor.supports_tool_calling()
 
 
 def uses_host_knowledge_bases(descriptor: RunnerDescriptor | None) -> bool:
-    """Return whether LangBot should expose knowledge-base resources to this runner."""
+    """Return whether 公安监管智能体 should expose knowledge-base resources to this runner."""
     return descriptor is not None and descriptor.supports_knowledge_retrieval()
 
 

@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-echo "=== LangBot Fast Integration Tests ==="
+echo "=== 公安监管智能体 Fast Integration Tests ==="
 echo ""
 
 echo "Running integration tests (excluding slow)..."

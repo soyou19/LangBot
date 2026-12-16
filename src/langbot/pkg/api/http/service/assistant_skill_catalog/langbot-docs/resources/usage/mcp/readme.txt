@@ -1,23 +1,23 @@
 # MCP Server
 
-> Connect MCP (Model Context Protocol) servers to LangBot to extend your AI bot with external tools and data sources.
+> Connect MCP (Model Context Protocol) servers to 公安监管智能体 to extend your AI bot with external tools and data sources.
 
-LangBot can call tools from MCP servers. Once an MCP server is added, the built-in Agent — with tool use enabled on its model — can invoke those tools during a conversation.
-  Install from LangBot Space (https://space.langbot.app) for the smoothest setup — listed MCPs are pre-configured and ready to use.
+公安监管智能体 can call tools from MCP servers. Once an MCP server is added, the built-in Agent — with tool use enabled on its model — can invoke those tools during a conversation.
+  Install from 公安监管智能体 Space (https://space.langbot.app) for the smoothest setup — listed MCPs are pre-configured and ready to use.
   You can also fetch from ModelScope (https://modelscope.cn/mcp), mcp.so (https://mcp.so), or composio.dev (https://composio.dev/toolkits), then add them manually as shown below.
 
 ## Two Transport Modes
 | Mode | When to use | Notes |
 |------|-------------|-------|
-| Remote (`mode: "remote"`) | Remote MCP service — just paste the URL | LangBot connects to the remote URL directly and auto-detects the transport (tries Streamable HTTP first, falls back to SSE) — no need to choose by hand |
+| Remote (`mode: "remote"`) | Remote MCP service — just paste the URL | 公安监管智能体 connects to the remote URL directly and auto-detects the transport (tries Streamable HTTP first, falls back to SSE) — no need to choose by hand |
 | Local / stdio (`mode: "stdio"`) | MCP server launched by a local command | Only available when Box Runtime is up |
 Earlier versions split the remote mode into separate `http` (Streamable HTTP) and `sse` options; these are now unified into a single `remote` mode, with the transport auto-detected by the backend. Existing `http` / `sse` rows in the database are normalized to `remote` on upgrade, and their connection args (URL, headers, timeout) are preserved unchanged.
 MCP tools require the Chat to use the **built-in Agent**, with a model that has **tool use enabled** — see Models. External runners (Dify, n8n, Langflow, Coze, etc.) use their own tool mechanisms.
 
 ## Installing an MCP Server
 
-### From LangBot Space (Preferred)
-LangBot Space (https://space.langbot.app) is the official LangBot marketplace, with a curated list of ready-to-use MCP servers. In the WebUI, browse and install them with one click under `Plugin Management` → `MCP Management` — URL, command, and mode are filled in by the listing, so nothing has to be configured by hand.
+### From 公安监管智能体 Space (Preferred)
+公安监管智能体 Space (https://space.langbot.app) is the official 公安监管智能体 marketplace, with a curated list of ready-to-use MCP servers. In the WebUI, browse and install them with one click under `Plugin Management` → `MCP Management` — URL, command, and mode are filled in by the listing, so nothing has to be configured by hand.
 This covers most cases. For services that aren't listed, use the manual flow below.
 
 ### Adding Manually
@@ -32,7 +32,7 @@ Once an MCP server is added, the Chat's extension config decides which servers t
 Tools from unbound servers won't appear in that Chat's tool list.
 
 ## Advanced: stdio MCP
-stdio MCP is hosted by Box Runtime. Before the connection is ready, LangBot:
+stdio MCP is hosted by Box Runtime. Before the connection is ready, 公安监管智能体:
 1. Creates or reuses a shared MCP Box session
 2. Starts the package-based stdio command (such as `npx` or `uvx`) inside the Box workspace (`/workspace`)
 3. Connects the MCP process's stdin/stdout through an authenticated WebSocket relay
@@ -61,13 +61,13 @@ Common fields:
 | `memory_mb` | Per-server memory cap (MB); overrides global `box.default_memory_mb` for this server |
 stdio MCP runs inside Box in network-only mode. Mounting a local host project via `box.host_path` is no longer supported; servers configured with `box.host_path` fail explicitly on startup. Use a package-based stdio command (`npx` / `uvx`) or a remote HTTP/SSE MCP server instead.
 
-## Share to LangBot Space
+## Share to 公安监管智能体 Space
 A remote MCP server can be submitted to the marketplace with **Share to Space** on its detail page. Only remote servers can be shared for now.
 - Connect it successfully first; its tool list is published with it.
 - Credentials are never uploaded. Credential-like headers, URL parameters and path segments become `${VAR}` placeholders, and the dialog shows exactly what will be published.
 - When someone installs it from the marketplace, the server stays disabled and its detail page lists the placeholders to fill. Replace them with your own values, save, then enable it.
 - Submissions become public after review.
-You can attach an icon (PNG, JPEG, WebP or GIF, up to 2 MB), which appears once the submission is approved. After publishing, change it any time under **My Submissions** in your LangBot Space profile; that takes effect immediately.
+You can attach an icon (PNG, JPEG, WebP or GIF, up to 2 MB), which appears once the submission is approved. After publishing, change it any time under **My Submissions** in your 公安监管智能体 Space profile; that takes effect immediately.
 
 ## Common Issues
 | Symptom | What to check |

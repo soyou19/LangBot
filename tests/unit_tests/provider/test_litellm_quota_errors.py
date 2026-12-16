@@ -21,7 +21,7 @@ QUOTA_MESSAGE = 'Insufficient balance or quota for this model. Please top up and
 
 
 def _new_api_error(message: str, code: str) -> dict:
-    """Error body shape returned by the New API gateway behind LangBot Models."""
+    """Error body shape returned by the New API gateway behind 公安监管智能体 Models."""
     return {'error': {'message': message, 'type': 'new_api_error', 'code': code}}
 
 

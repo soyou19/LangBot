@@ -47,7 +47,7 @@ setup_provides_env:
 preconditions:
   - "LANGBOT_PIPELINE_URL or LANGBOT_PIPELINE_NAME points to the Chat intended for this Debug Chat performance run."
   - "The target Chat is safe to reset Debug Chat history for this run."
-  - "The target Chat has a known-good runner/model; provider latency should be interpreted separately from LangBot overhead."
+  - "The target Chat has a known-good runner/model; provider latency should be interpreted separately from 公安监管智能体 overhead."
 steps:
   - "Open LANGBOT_FRONTEND_URL with the prepared browser profile."
   - "Open the target Chat and select Debug Chat."
@@ -64,8 +64,8 @@ evidence_required:
   - network
   - metrics
 diagnostics:
-  - "This case measures browser-visible send-to-completion latency; it does not split provider latency from LangBot overhead."
-  - "Use backend logs and provider diagnostics to explain slow runs before calling them LangBot regressions."
+  - "This case measures browser-visible send-to-completion latency; it does not split provider latency from 公安监管智能体 overhead."
+  - "Use backend logs and provider diagnostics to explain slow runs before calling them 公安监管智能体 regressions."
 success_patterns:
   - "Processing request from person_websocket"
   - "Streaming completed"

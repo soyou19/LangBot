@@ -1,24 +1,24 @@
-# LangBot Desktop (beta)
+# 公安监管智能体 Desktop (beta)
 
-A small tray app that installs and runs LangBot on a personal computer (Windows and macOS). It is the try-it-yourself entry point; bots that need to stay online around the clock belong on [LangBot Cloud](https://cloud.langbot.app), and the app says so in its panel and tray menu.
+A small tray app that installs and runs 公安监管智能体 on a personal computer (Windows and macOS). It is the try-it-yourself entry point; bots that need to stay online around the clock belong on [公安监管智能体 Cloud](https://cloud.langbot.app), and the app says so in its panel and tray menu.
 
 ## How it works
 
 ```
-LangBot Desktop (Tauri v2, system WebView)
+公安监管智能体 Desktop (Tauri v2, system WebView)
 ├── control panel (React, this directory's src/)
-├── tray menu: open panel / open LangBot / start / stop / settings / check for updates / Cloud / quit
+├── tray menu: open panel / open 公安监管智能体 / start / stop / settings / check for updates / Cloud / quit
 └── lbctl sidecar (bundled release binary)
       └── lbctl native driver: uv + managed Python 3.12 + venv + `langbot` from PyPI
-            └── LangBot Core :5300 (web UI + API), Plugin Runtime, Box (host backend)
+            └── 公安监管智能体 Core :5300 (web UI + API), Plugin Runtime, Box (host backend)
 ```
 
 - The app never re-implements deployment. Every lifecycle action runs `lbctl <install|start|stop|restart|upgrade> --dir <instance> --output json`; stderr step lines (`✓ Download uv 3.8s`) drive the install progress view.
 - Core cannot be frozen into one executable: it starts the Plugin Runtime, Box and plugin workers with `sys.executable`, and plugins get their own pip venvs. lbctl's native driver provides a real interpreter instead.
 - Instance: lbctl instance `desktop` at `~/.langbot/instances/desktop` (`%LOCALAPPDATA%\LangBot\instances\desktop` on Windows; `LANGBOT_HOME` overrides). It is separate from a `default` instance installed with lbctl directly.
 - Ports: the first free port from 5300 (web/API) and from 5401 (plugin debug) at install time.
-- Lifecycle: after install the app disables lbctl's autostart (LaunchAgent / login item), so LangBot runs while the app runs. Opening the app starts an installed instance; closing the panel keeps it in the tray; "Quit" stops LangBot and exits.
-- "Open LangBot" opens the local web UI in a separate app window. That window loads `http://127.0.0.1:<port>` and has no Tauri IPC permissions (see `src-tauri/capabilities/default.json`).
+- Lifecycle: after install the app disables lbctl's autostart (LaunchAgent / login item), so 公安监管智能体 runs while the app runs. Opening the app starts an installed instance; closing the panel keeps it in the tray; "Quit" stops 公安监管智能体 and exits.
+- "Open 公安监管智能体" opens the local web UI in a separate app window. That window loads `http://127.0.0.1:<port>` and has no Tauri IPC permissions (see `src-tauri/capabilities/default.json`).
 
 ## Runtime settings
 
@@ -29,24 +29,24 @@ The gear icon (or the tray's "Runtime settings") opens a settings page:
 | HTTP/HTTPS proxy, webhook base URL, GitHub mirrors, tool call timeout, Box mode (this computer / Docker / off) | `data/config.yaml` keys `proxy.*`, `api.webhook_prefix`, `plugin.github_mirror.enabled`, `plugin.tool_call_timeout_seconds`, `box.enabled` / `box.backend` | `lbctl sysconfig set` (keeps the file layout, reports env overrides) |
 | Environment variables | `settings.json` in the app config directory | passed to every lbctl call; lbctl's process-mode runner (macOS/Windows with autostart off) hands them to Core, Plugin Runtime and Box |
 
-Saving while LangBot runs restarts it. Anything else: "Open config.yaml". Not editable here yet: the HTTP port and the plugin PyPI index (both live in lbctl's deployment record and are re-applied as environment variables on every start).
+Saving while 公安监管智能体 runs restarts it. Anything else: "Open config.yaml". Not editable here yet: the HTTP port and the plugin PyPI index (both live in lbctl's deployment record and are re-applied as environment variables on every start).
 
 ## Updates
 
-The app looks for two kinds of updates: a newer launcher (LangBot Desktop itself) and a newer LangBot release. With "Check for updates automatically" on (the default, Settings → Updates), it checks about 20 seconds after launch and every 6 hours while it stays open; Settings and the tray menu have "Check for updates" for a check on demand. A check only reports: the panel shows an offer with "Update now" / "Later" ("Later" hides that version until a newer one appears), and nothing installs on its own. Code: `src-tauri/src/updates.rs`, `src/Updates.tsx`.
+The app looks for two kinds of updates: a newer launcher (公安监管智能体 Desktop itself) and a newer 公安监管智能体 release. With "Check for updates automatically" on (the default, Settings → Updates), it checks about 20 seconds after launch and every 6 hours while it stays open; Settings and the tray menu have "Check for updates" for a check on demand. A check only reports: the panel shows an offer with "Update now" / "Later" ("Later" hides that version until a newer one appears), and nothing installs on its own. Code: `src-tauri/src/updates.rs`, `src/Updates.tsx`.
 
 | | How it is found | How it is installed |
 | --- | --- | --- |
-| LangBot | `lbctl upgrade --dry-run` (the release an upgrade would install) | `lbctl upgrade --yes --verbose`. The panel groups lbctl's 13 steps into five stages: check, download and install the new version (LangBot keeps running), stop and back up data, start, health check. On failure lbctl restores the previous version and data. |
-| Launcher | The Tauri updater (`tauri-plugin-updater`) reads `https://download.langbot.app/desktop/updater.json`, then the same file on the latest GitHub release of `langbot-app/langbot-desktop` | Downloads the package for this OS and CPU (progress in bytes), verifies its signature against `plugins.updater.pubkey` in `tauri.conf.json`, stops LangBot, installs, and reopens the app, which starts LangBot again. |
+| 公安监管智能体 | `lbctl upgrade --dry-run` (the release an upgrade would install) | `lbctl upgrade --yes --verbose`. The panel groups lbctl's 13 steps into five stages: check, download and install the new version (公安监管智能体 keeps running), stop and back up data, start, health check. On failure lbctl restores the previous version and data. |
+| Launcher | The Tauri updater (`tauri-plugin-updater`) reads `https://download.langbot.app/desktop/updater.json`, then the same file on the latest GitHub release of `langbot-app/langbot-desktop` | Downloads the package for this OS and CPU (progress in bytes), verifies its signature against `plugins.updater.pubkey` in `tauri.conf.json`, stops 公安监管智能体, installs, and reopens the app, which starts 公安监管智能体 again. |
 
 Launcher update by platform:
 
-- **Windows** (`windows-x86_64`): the package is the NSIS installer. It runs in passive mode (a progress window, no questions; the install is per-user, so no administrator prompt) and reopens the app. LangBot must be stopped first: the detached `lbctl _native-run` supervisor runs from the installed `lbctl.exe`, and Windows cannot overwrite a running executable. Once the installer starts, the app process exits; if the installer is cancelled or fails, reopen LangBot from the Start menu (the previous version is still installed).
-- **macOS** (`darwin-aarch64`, `darwin-x86_64`): the package is `LangBot.app.tar.gz`; the updater swaps the bundle in place and the app reopens through `open`. When the user cannot write to the folder holding the app (a standard account and `/Applications`), macOS asks for an administrator password. An app started from the mounted disk image, or a still-quarantined app started from Downloads (Gatekeeper runs it from a read-only "AppTranslocation" copy), cannot replace itself: the app detects this and tells the user to move LangBot into Applications, with a link to the download page instead of "Update now". Files the updater writes carry no quarantine attribute, so the unsigned-app prompt does not come back after an update.
+- **Windows** (`windows-x86_64`): the package is the NSIS installer. It runs in passive mode (a progress window, no questions; the install is per-user, so no administrator prompt) and reopens the app. 公安监管智能体 must be stopped first: the detached `lbctl _native-run` supervisor runs from the installed `lbctl.exe`, and Windows cannot overwrite a running executable. Once the installer starts, the app process exits; if the installer is cancelled or fails, reopen 公安监管智能体 from the Start menu (the previous version is still installed).
+- **macOS** (`darwin-aarch64`, `darwin-x86_64`): the package is `公安监管智能体.app.tar.gz`; the updater swaps the bundle in place and the app reopens through `open`. When the user cannot write to the folder holding the app (a standard account and `/Applications`), macOS asks for an administrator password. An app started from the mounted disk image, or a still-quarantined app started from Downloads (Gatekeeper runs it from a read-only "AppTranslocation" copy), cannot replace itself: the app detects this and tells the user to move 公安监管智能体 into Applications, with a link to the download page instead of "Update now". Files the updater writes carry no quarantine attribute, so the unsigned-app prompt does not come back after an update.
 - An Intel build stays an Intel build (also under Rosetta), and the x64 Windows build updates to x64 on Arm PCs: the target is fixed at compile time.
 - Update requests use the launcher's network settings (see System proxy below): a proxy from Environment variables first, then the system proxy when passing it is on, otherwise a direct connection. SOCKS-only proxies are not used for update requests.
-- If the update fails before the installer runs (download, signature, stopping LangBot, the bundle swap), the current version keeps running, LangBot is started again if the update stopped it, and the panel offers "Retry" and the download page.
+- If the update fails before the installer runs (download, signature, stopping 公安监管智能体, the bundle swap), the current version keeps running, 公安监管智能体 is started again if the update stopped it, and the panel offers "Retry" and the download page.
 
 Builds made with `tauri dev` or without a bundle never offer an in-place launcher update.
 
@@ -56,11 +56,11 @@ Update packages are signed with a Tauri updater key (minisign; unrelated to OS c
 
 `tauri build` records the app version in each signature, and `plugins.updater.requireSignedVersion` makes the app reject a package whose signed version differs from the one the manifest announces. A tampered manifest therefore cannot pass an older signed release off as a new version.
 
-`bundle.createUpdaterArtifacts` is off in `tauri.conf.json`, so local builds and this repository's CI need no key. The release workflow in `langbot-app/langbot-desktop` turns it on (`--config '{"bundle":{"createUpdaterArtifacts":true}}'`), which adds `LangBot.app.tar.gz` + `.sig` on macOS and a `.sig` for the NSIS installer on Windows, and publishes `updater.json` (version, per-platform URL and signature). The download mirror republishes it with mirror URLs.
+`bundle.createUpdaterArtifacts` is off in `tauri.conf.json`, so local builds and this repository's CI need no key. The release workflow in `langbot-app/langbot-desktop` turns it on (`--config '{"bundle":{"createUpdaterArtifacts":true}}'`), which adds `公安监管智能体.app.tar.gz` + `.sig` on macOS and a `.sig` for the NSIS installer on Windows, and publishes `updater.json` (version, per-platform URL and signature). The download mirror republishes it with mirror URLs.
 
 ## System proxy
 
-Apps started from Finder / the Start menu get no `*_PROXY` variables, but uv (reqwest) on macOS and Windows still uses the OS proxy, while lbctl's Go mirror probe does not. Settings → System proxy → "Pass the system proxy to LangBot" (default on) reads the OS proxy (`scutil --proxy`, the Windows Internet Settings registry key) and passes it as `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NO_PROXY` (loopback always bypassed) to every lbctl call, so lbctl's probe, uv and LangBot use the same path. Off: Desktop passes `LBCTL_SYSTEM_PROXY=off` (honored by lbctl v0.6.12+: direct probes, `NO_PROXY=*` for uv, no proxy variables for Core). Proxy variables set under Environment variables win. Code: `src-tauri/src/sysproxy.rs`.
+Apps started from Finder / the Start menu get no `*_PROXY` variables, but uv (reqwest) on macOS and Windows still uses the OS proxy, while lbctl's Go mirror probe does not. Settings → System proxy → "Pass the system proxy to 公安监管智能体" (default on) reads the OS proxy (`scutil --proxy`, the Windows Internet Settings registry key) and passes it as `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NO_PROXY` (loopback always bypassed) to every lbctl call, so lbctl's probe, uv and 公安监管智能体 use the same path. Off: Desktop passes `LBCTL_SYSTEM_PROXY=off` (honored by lbctl v0.6.12+: direct probes, `NO_PROXY=*` for uv, no proxy variables for Core). Proxy variables set under Environment variables win. Code: `src-tauri/src/sysproxy.rs`.
 
 ## Migrating an existing instance
 
@@ -103,9 +103,9 @@ Local: `npx tauri build --target <triple>`.
 
 The beta is not code-signed (macOS bundles are ad-hoc signed only).
 
-- macOS: the first open is blocked ("Apple cannot verify..."). Open **System Settings → Privacy & Security** and click **Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/LangBot.app`.
+- macOS: the first open is blocked ("Apple cannot verify..."). Open **System Settings → Privacy & Security** and click **Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/公安监管智能体.app`.
 - Windows: SmartScreen shows "Windows protected your PC". Click **More info → Run anyway**.
-- Windows: the first LangBot start may show a Windows Security prompt asking whether `python.exe` may use public networks. Local use works either way; allowing it is only needed to reach LangBot from other devices. On organization-managed PCs the Allow button can be disabled; just close the prompt.
+- Windows: the first 公安监管智能体 start may show a Windows Security prompt asking whether `python.exe` may use public networks. Local use works either way; allowing it is only needed to reach 公安监管智能体 from other devices. On organization-managed PCs the Allow button can be disabled; just close the prompt.
 
 ## Known limits
 

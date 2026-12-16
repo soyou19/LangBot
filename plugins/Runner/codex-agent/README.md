@@ -2,7 +2,7 @@
 
 ## Overview
 
-Run Codex CLI as a LangBot Runner.
+Run Codex CLI as a 公安监管智能体 Runner.
 
 ## Scheduled tasks
 
@@ -60,14 +60,14 @@ For a Host scheduler event (`schedule.triggered`), the Runner sends the task and
 
 ## Installation and usage
 
-1. Install the plugin from the LangBot plugin marketplace.
+1. Install the plugin from the 公安监管智能体 plugin marketplace.
 2. Select the Runner ID below in the Pipeline Runner selector.
 3. Fill in connection settings from the table and store credentials in secret fields in the admin UI.
 
 ## Security and limitations
 
 - The default configuration starts Codex with `approvalPolicy=never` and `sandbox=danger-full-access` and does not wait for interactive approval. Use the default only with trusted workspaces and a constrained operating-system account.
-- The runner can use only LangBot resources authorized for the current run.
+- The runner can use only 公安监管智能体 resources authorized for the current run.
 - Availability, model abilities, and rate limits depend on the external service.
 - See the full Chinese README at the package root for advanced behavior and product-specific limitations.
 
@@ -75,7 +75,7 @@ For a Host scheduler event (`schedule.triggered`), the Runner sends the task and
 
 The runner registers a real Codex app-server dynamic tool named
 `ask_user_question` and also accepts Codex's native
-`item/tool/requestUserInput` request. Both are converted to LangBot's
+`item/tool/requestUserInput` request. Both are converted to 公安监管智能体's
 provider-neutral `request_interaction` call, so Lark, DingTalk, and other
 delivery adapters can render the same fields and actions.
 
@@ -139,7 +139,7 @@ Agent configurations sharing an external account are separate security tenants.
 
 ## Attachments
 
-With `location=local`, attachments of the current and quoted message are written to `<workspace>/.langbot-attachments/` and Codex receives their paths. Files can be up to 100 MiB on a LangBot version with chunked attachment reads, and up to 10 MiB on older versions. They are kept for at most 7 days; above 2 GiB, older files are removed first. `remote-ssh` and `daemon` do not transfer files.
+With `location=local`, attachments of the current and quoted message are written to `<workspace>/.langbot-attachments/` and Codex receives their paths. Files can be up to 100 MiB on a 公安监管智能体 version with chunked attachment reads, and up to 10 MiB on older versions. They are kept for at most 7 days; above 2 GiB, older files are removed first. `remote-ssh` and `daemon` do not transfer files.
 
 In a trusted or OS-isolated workspace with `location: local` and the default resource bridge, Codex can return files when the SDK, Host and run's reply authorization support delivery. Ask it to save `summary.xlsx` in the run's output directory and select it with `deliver_output_file`. Selected files are delivered on success. The limits are 10 MiB per file and 100 files or 50 MiB per run. Set `local-output-files-enabled: false` to disable delivery. Processes sharing an OS account retain its filesystem access. Use separate accounts or containers for mutually untrusted workspaces.
 
@@ -154,7 +154,7 @@ The Runner preapproves only `deliver_output_file` on its built-in MCP server in 
 Use this only for **one trusted owner on a dedicated local installation**. Each allowed account can list and continue the local user's projects, including threads outside the configured workspace. The original thread's working directory and the local client's permissions apply. Keep the bot's private-chat allowlist enabled and never expose this mode to a shared account.
 
 1. Use a Chat or an Agent with the local runner and a signed-in Codex CLI. The CLI must support the experimental thread list, turns, queue and settings APIs. This mode uses the installation's existing `CODEX_HOME` directly. Test against your CLI version before enabling it.
-2. Enable session reuse. Leave the model empty, set reasoning effort, sandbox and approval policy to `inherit`, disable LangBot assets and leave extra MCP servers empty. Desktop mode does not inject a per-run resource bridge. Send one message at a time with aggregation disabled.
+2. Enable session reuse. Leave the model empty, set reasoning effort, sandbox and approval policy to `inherit`, disable 公安监管智能体 assets and leave extra MCP servers empty. Desktop mode does not inject a per-run resource bridge. Send one message at a time with aggregation disabled.
 3. In advanced settings, set `desktop-owners-json` to a JSON object mapping each bot UUID to its owner's private sender ID, e.g. `{"bot-uuid":"sender-id"}`. Leave it empty to keep normal runner behavior. While enabled, the runner rejects other identities, group chats and requests with missing private-session identity.
 4. Optional: enable `desktop-queue` to hand off ordinary text when another client holds the idle thread. That client handles permissions and approvals. If pickup or completion is uncertain, inspect the original thread before resending. A settings change cannot be queued.
 
@@ -172,4 +172,4 @@ Older hosts without session controls parse commands inside the runner. Only ther
 
 For example, send `/sessions`, wait for the list and send `/resume 2`. After confirmation, `/effort` lists the levels for that model. If supported, send `/effort high`, then send your next task. Both use the second thread. Fast appears in help only for models offering a priority tier.
 
-Selection belongs to the LangBot conversation. Settings belong to the selected thread across clients. A failed resume stops the request. Fast is shown as unknown when its recorded tier cannot be read. To turn the integration off, clear the owners field and start a new LangBot conversation before changing who can access the bot.
+Selection belongs to the 公安监管智能体 conversation. Settings belong to the selected thread across clients. A failed resume stops the request. Fast is shown as unknown when its recorded tier cannot be read. To turn the integration off, clear the owners field and start a new 公安监管智能体 conversation before changing who can access the bot.

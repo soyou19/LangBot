@@ -1,4 +1,4 @@
-"""Agent runner subsystem for LangBot."""
+"""Agent runner subsystem for 公安监管智能体."""
 
 from __future__ import annotations
 

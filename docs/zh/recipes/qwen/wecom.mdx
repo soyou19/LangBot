@@ -1,32 +1,32 @@
 ---
 title: "用 Qwen 搭建企业微信应用 AI 机器人"
-description: "使用 LangBot 搭建由 Qwen 驱动的企业微信应用 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 Qwen 驱动的企业微信应用 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 Qwen 模型接到企业微信应用机器人上。LangBot 接收企业微信应用消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 Qwen 模型接到企业微信应用机器人上。公安监管智能体 接收企业微信应用消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-通过阿里云百炼（DashScope）用 LangBot 内置 Agent 调用通义千问模型。
+通过阿里云百炼（DashScope）用 公安监管智能体 内置 Agent 调用通义千问模型。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 Qwen 账号或服务。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 Qwen 账号或服务。
 - 企业微信自建应用：**企业 ID**、应用 **Secret**、**通讯录同步 Secret**，以及回调用的 **Token** 和 **EncodingAESKey**。
 
 ## 网络要求
 
-企业微信通过回调地址推送消息，因此 LangBot 需要可公网访问的域名和 HTTPS（参考[反向代理与 SSL](/zh/workshop/production/proxy-and-ssl)）。LangBot Cloud 自带可直接使用的公网地址。
+企业微信通过回调地址推送消息，因此 公安监管智能体 需要可公网访问的域名和 HTTPS（参考[反向代理与 SSL](/zh/workshop/production/proxy-and-ssl)）。公安监管智能体 Cloud 自带可直接使用的公网地址。
 
 ## 1. 添加 Qwen 模型
 
 1. 在 Aliyun Bailian (DashScope) 控制台创建 API Key。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 Aliyun Bailian (DashScope)，请求地址填写 `https://dashscope.aliyuncs.com/compatible-mode/v1`，再填入 API Key 和模型名称。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 Aliyun Bailian (DashScope)，请求地址填写 `https://dashscope.aliyuncs.com/compatible-mode/v1`，再填入 API Key 和模型名称。
 3. 如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。
 4. 模型名使用百炼控制台中列出的通义千问模型 ID。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -38,7 +38,7 @@ description: "使用 LangBot 搭建由 Qwen 驱动的企业微信应用 AI 机�
 ## 3. 创建企业微信应用机器人
 
 1. 新建机器人，选择 **企业微信** 适配器，填写企业 ID、应用 Secret 和通讯录同步 Secret，启用后复制 Webhook 回调地址。
-2. 在企业微信管理后台打开 **接收消息 → 设置 API 接收**，填入回调地址，随机生成 Token 和 EncodingAESKey，先在 LangBot 保存，再回到企业微信保存。最后在 **企业可信 IP** 中加入 LangBot 的出口 IP。
+2. 在企业微信管理后台打开 **接收消息 → 设置 API 接收**，填入回调地址，随机生成 Token 和 EncodingAESKey，先在 公安监管智能体 保存，再回到企业微信保存。最后在 **企业可信 IP** 中加入 公安监管智能体 的出口 IP。
 
 ## 4. 绑定并测试
 
@@ -49,15 +49,15 @@ description: "使用 LangBot 搭建由 Qwen 驱动的企业微信应用 AI 机�
 ## 常见问题排查
 
 - 国际站账号的 DashScope 地址不同，请以控制台显示的 OpenAI 兼容地址为准。
-- 保存回调时提示 **请求 URL 失败**：回调地址无法通过公网 HTTPS 访问，或 LangBot 中的 Token/EncodingAESKey 不一致。
-- 无法发出回复：把 LangBot 的出口 IP 加入企业可信 IP。
+- 保存回调时提示 **请求 URL 失败**：回调地址无法通过公网 HTTPS 访问，或 公安监管智能体 中的 Token/EncodingAESKey 不一致。
+- 无法发出回复：把 公安监管智能体 的出口 IP 加入企业可信 IP。
 - 在 WebUI 的 **监控** 页面可以看到每条消息、每次聊天运行和错误详情。
 
 ## 常见问题
 
 ### 接入企业微信应用需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。企业微信通过回调地址推送消息，因此 LangBot 需要可公网访问的域名和 HTTPS（参考[反向代理与 SSL](/zh/workshop/production/proxy-and-ssl)）。LangBot Cloud 自带可直接使用的公网地址。
+需要，或者直接使用 公安监管智能体 Cloud。企业微信通过回调地址推送消息，因此 公安监管智能体 需要可公网访问的域名和 HTTPS（参考[反向代理与 SSL](/zh/workshop/production/proxy-and-ssl)）。公安监管智能体 Cloud 自带可直接使用的公网地址。
 
 ### 企业微信应用机器人支持流式回复吗？
 

@@ -18,9 +18,9 @@ import {
 
 const RUNNER_ID = "plugin:langbot-team/LocalAgent/default";
 const DEFAULT_LOCAL_PASSWORD = "LangBotE2ELocalPass!2026";
-const DEFAULT_PIPELINE_NAME = "LangBot QA Fake Provider Debug Chat";
-const DEFAULT_PROVIDER_NAME = "LangBot QA Fake OpenAI Provider";
-const QA_RESOURCE_DESCRIPTION = "Managed by LangBot skills QA automation for controlled fake-provider Debug Chat tests. Safe to delete when local QA fixtures are no longer needed.";
+const DEFAULT_PIPELINE_NAME = "公安监管智能体 QA Fake Provider Debug Chat";
+const DEFAULT_PROVIDER_NAME = "公安监管智能体 QA Fake OpenAI Provider";
+const QA_RESOURCE_DESCRIPTION = "Managed by 公安监管智能体 skills QA automation for controlled fake-provider Debug Chat tests. Safe to delete when local QA fixtures are no longer needed.";
 const DEFAULT_MODEL_NAME = "gpt-4o-mini";
 const DEFAULT_REQUESTER = "openai-chat-completions";
 

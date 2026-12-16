@@ -1,4 +1,4 @@
-# LangBot Workspace 多用户与 SaaS 多租户架构
+# 公安监管智能体 Workspace 多用户与 SaaS 多租户架构
 
 状态：`ARCHITECTURE BASELINE — isolation kernel implemented; SaaS activation gates remain`
 
@@ -13,14 +13,14 @@
 
 Cloud v2 采用以下模型：
 
-> SaaS 对外只有一个逻辑 LangBot 实例，全部 Workspace 都是该实例内的租户；
+> SaaS 对外只有一个逻辑 公安监管智能体 实例，全部 Workspace 都是该实例内的租户；
 > 开源 Core 提供完整隔离内核，闭源 Cloud Control Plane 管理 SaaS 目录、订阅、权益和计费。
 
 核心决策如下：
 
-1. `Workspace` 是数据、成员、权限、用量和不可信执行的租户边界，不是一个 Pod、namespace、数据库或独立 LangBot 部署。
+1. `Workspace` 是数据、成员、权限、用量和不可信执行的租户边界，不是一个 Pod、namespace、数据库或独立 公安监管智能体 部署。
 2. SaaS 注册 Account 时自动创建个人 Workspace；这只新增目录与业务记录，不创建租户专属服务、数据库、队列或 Runtime。
-3. OSS 每个 LangBot 实例只能存在一个 Workspace，但该 Workspace 可以有多个 Account、邀请和固定角色。
+3. OSS 每个 公安监管智能体 实例只能存在一个 Workspace，但该 Workspace 可以有多个 Account、邀请和固定角色。
 4. SaaS 才允许一个 Account 拥有或加入多个 Workspace，并在 WebUI 中切换当前 Workspace。
 5. MVP 可以各运行一个 Core、Plugin Runtime 和 Box Runtime 进程；未来增加副本或 PostgreSQL shard 仍属于同一个逻辑实例的内部扩展，不改变产品模型和外部 API。
 6. 一个共享 Plugin Runtime 控制面管理所有 Workspace，但每个运行中的 plugin installation 独占一个 nsjail 进程；enabled-resident 是 desired semantics，只读代码和依赖可按已验证摘要共享。
@@ -69,16 +69,16 @@ Cloud v2 采用以下模型：
 | 术语 | 定义 |
 | --- | --- |
 | Account | 登录主体。OSS 中是实例本地账户；SaaS 中是全局账户 |
-| Workspace | 逻辑 LangBot 实例内的租户，是资源、成员、权限、用量和不可信执行的首要边界 |
+| Workspace | 逻辑 公安监管智能体 实例内的租户，是资源、成员、权限、用量和不可信执行的首要边界 |
 | Membership | Account 与 Workspace 的关系，包含固定角色、状态和权限版本 |
 | Invitation | 邀请一个 Account 或邮箱加入 Workspace 的一次性凭证 |
-| Logical Instance | 对外唯一的 LangBot 服务与安全域，拥有稳定 `instance_uuid`，不等同于某个进程或 Pod |
+| Logical Instance | 对外唯一的 公安监管智能体 服务与安全域，拥有稳定 `instance_uuid`，不等同于某个进程或 Pod |
 | Replica | Core、Plugin Runtime 或 Box Runtime 的短期内部运行副本，不是产品实体 |
 | Execution Generation | Workspace 执行所有权和撤销的单调代数，用于隔离旧任务、旧连接和故障转移 |
 | Billing Account | SaaS 付款主体，可以为一个或多个 Workspace 付费 |
 | Entitlement | Control Plane 签发、Core 与 Runtime 本地执行的功能和数值额度快照 |
 | Cloud Control Plane | 闭源 SaaS 控制面，管理全局身份、Workspace 目录、订阅、权益、计费和生命周期 |
-| LangBot Core | 开源数据面，执行 Bot、Pipeline、Plugin、MCP、RAG 等业务并实施最终授权与隔离 |
+| 公安监管智能体 Core | 开源数据面，执行 Bot、Pipeline、Plugin、MCP、RAG 等业务并实施最终授权与隔离 |
 
 当前代码中的 `placement_generation` 字段在迁移完成前保留兼容；其架构语义和目标命名均为
 `execution_generation`，不表达 Workspace 属于某个产品级部署单元。
@@ -109,7 +109,7 @@ Cloud v2 采用以下模型：
 flowchart LR
     User["Browser / API / Bot traffic"] --> Edge["SaaS Edge"]
     User --> CP["Closed Cloud Control Plane<br/>directory + subscription + billing"]
-    Edge --> Core["One logical LangBot instance<br/>Core replica pool; MVP = 1"]
+    Edge --> Core["One logical 公安监管智能体 instance<br/>Core replica pool; MVP = 1"]
     CP -->|"signed manifest, directory projection,<br/>entitlement and desired state"| Core
     Core -->|"usage outbox and observed state"| CP
     Core --> PG["Shared PostgreSQL business database<br/>RLS + pgvector"]
@@ -237,7 +237,7 @@ Core 权威定义 `owner`、`admin`、`developer`、`operator` 和 `viewer` 固�
 
 ## 6. 开源与闭源职责边界
 
-### 6.1 LangBot Core OSS
+### 6.1 公安监管智能体 Core OSS
 
 Core 负责：
 
@@ -927,7 +927,7 @@ SaaS：
 
 ## 18. 最终结论
 
-Cloud v2 的产品模型只有一个逻辑 LangBot 实例和实例内多个 Workspace。
+Cloud v2 的产品模型只有一个逻辑 公安监管智能体 实例和实例内多个 Workspace。
 当前选择单副本 MVP 是为了减少组件和新增租户成本，不是把单进程假设写进业务身份或协议。
 未来需要容量或高可用时，在同一逻辑实例内部增加 Core/Runtime 副本和 PostgreSQL shard，
 Workspace 的 UUID、权限、数据边界和外部 API 均保持不变。

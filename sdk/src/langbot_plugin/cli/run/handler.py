@@ -440,7 +440,7 @@ class PluginRuntimeHandler(Handler):
 
         @self.action(RuntimeToPluginAction.WEBHOOK_REQUEST)
         async def webhook_request(data: dict[str, typing.Any]) -> ActionResponse:
-            """Handle one public webhook request routed by LangBot."""
+            """Handle one public webhook request routed by 公安监管智能体."""
             webhook_name = data.get("webhook_name", "")
             for component in self.plugin_container.components:
                 if component.manifest.kind != Webhook.__kind__:
@@ -937,7 +937,7 @@ class PluginRuntimeHandler(Handler):
         # These handlers run inside the plugin worker process, whose working
         # directory *is* the plugin source tree. That makes this process the only
         # component that can package the developer's live source and run git on
-        # it. The Runtime relays the request and LangBot orchestrates the upload.
+        # it. The Runtime relays the request and 公安监管智能体 orchestrates the upload.
 
         def _manifest_overrides(data: dict[str, typing.Any]) -> dict[str, typing.Any]:
             overrides = data.get("manifest_overrides")

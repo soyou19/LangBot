@@ -1,4 +1,4 @@
-# LangBot Cloud 24 小时资源 Soak 门禁
+# 公安监管智能体 Cloud 24 小时资源 Soak 门禁
 
 `scripts/probes/cloud_runtime_soak.py` 是生产候选拓扑的最终资源稳定性门禁。它不替代单元测试、历史 churn 探针或 nsjail 隔离测试；它把以下三类证据按同一时间轴采集并给出可机读的 pass/fail：
 

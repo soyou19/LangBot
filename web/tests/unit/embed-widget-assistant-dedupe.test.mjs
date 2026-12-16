@@ -284,7 +284,7 @@ test('localizes embed_auth_not_configured socket errors by code', () => {
   widget.frame({ type: 'error', message: 'plain failure' });
 
   assert.deepEqual(widget.errors(), [
-    'Chat is unavailable: Turnstile is not configured. An administrator must enter both Turnstile Site Key and Turnstile Secret Key in LangBot WebUI > Bots, save, and reload this page.',
+    'Chat is unavailable: Turnstile is not configured. An administrator must enter both Turnstile Site Key and Turnstile Secret Key in 公安监管智能体 WebUI > Bots, save, and reload this page.',
     'plain failure',
   ]);
 });

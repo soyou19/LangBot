@@ -74,7 +74,7 @@ class MilvusVectorDatabase(VectorDatabase):
         """
         if not MILVUS_AVAILABLE:
             raise ImportError(
-                "Milvus support is not installed. Install LangBot with the 'milvus' extra: "
+                "Milvus support is not installed. Install 公安监管智能体 with the 'milvus' extra: "
                 "uv sync --extra milvus (source), uvx --from 'langbot[milvus]@latest' langbot (PyPI), "
                 'or use the rockchin/langbot:<tag>-milvus Docker image.'
             )
@@ -172,7 +172,7 @@ class MilvusVectorDatabase(VectorDatabase):
                 FieldSchema(name='chunk_uuid', dtype=DataType.VARCHAR, max_length=255),
             ]
 
-            schema = CollectionSchema(fields=fields, description='LangBot knowledge base vectors')
+            schema = CollectionSchema(fields=fields, description='公安监管智能体 knowledge base vectors')
 
             await asyncio.to_thread(
                 self.client.create_collection,

@@ -277,7 +277,7 @@ export default function AcceptInvitationPage() {
           </div>
           <img
             src={langbotIcon}
-            alt="LangBot"
+            alt="公安监管智能体"
             className="mx-auto mb-3 size-14"
           />
           <CardTitle className="text-center">

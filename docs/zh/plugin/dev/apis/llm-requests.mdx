@@ -3,7 +3,7 @@ title: "LLM 请求配置"
 description: "插件与 Runner 的重试、超时、思考预算、缓存和流式取消"
 ---
 
-本页对应 [Core #2661](https://github.com/langbot-app/LangBot/pull/2661) 的请求层能力。部署的 Core 必须包含该改动；合并不代表已发布。新配置通过已有的 `extra_args` 传入，不改变插件或 Runner 的方法签名、消息返回类型和权限检查。方法列表见 [LangBot API](/zh/plugin/dev/apis/common)，运行上下文见[上下文 API](/zh/plugin/dev/apis/agent-run)。
+本页对应 [Core #2661](https://github.com/langbot-app/LangBot/pull/2661) 的请求层能力。部署的 Core 必须包含该改动；合并不代表已发布。新配置通过已有的 `extra_args` 传入，不改变插件或 Runner 的方法签名、消息返回类型和权限检查。方法列表见 [公安监管智能体 API](/zh/plugin/dev/apis/common)，运行上下文见[上下文 API](/zh/plugin/dev/apis/agent-run)。
 
 ## 重试与超时
 
@@ -102,7 +102,7 @@ OpenAI 模式用于支持相关参数的 OpenAI 兼容路由和 OpenRouter OpenA
 
 ## 应用与会话请求头
 
-直连 OpenRouter 时自动添加 `HTTP-Referer: https://langbot.app`、`X-OpenRouter-Title: LangBot`，有会话上下文时还会添加 `x-session-id: lb-<opaque scoped hash>`。自定义中转地址不会自动继承 OpenRouter 身份头。`request_policy.attribution=False` 仅关闭自动应用身份头；显式 `extra_headers` 仍保留，并以不区分大小写的方式优先。
+直连 OpenRouter 时自动添加 `HTTP-Referer: https://langbot.app`、`X-OpenRouter-Title: 公安监管智能体`，有会话上下文时还会添加 `x-session-id: lb-<opaque scoped hash>`。自定义中转地址不会自动继承 OpenRouter 身份头。`request_policy.attribution=False` 仅关闭自动应用身份头；显式 `extra_headers` 仍保留，并以不区分大小写的方式优先。
 
 中转站可按其配置显式选择会话头：
 
@@ -111,7 +111,7 @@ OpenAI 模式用于支持相关参数的 OpenAI 兼容路由和 OpenRouter OpenA
   "request_policy": {"conversation_header": "x-litellm-session-id"},
   "extra_headers": {
     "HTTP-Referer": "https://langbot.app",
-    "X-OpenRouter-Title": "LangBot"
+    "X-OpenRouter-Title": "公安监管智能体"
   }
 }
 ```

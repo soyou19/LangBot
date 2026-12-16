@@ -215,7 +215,7 @@ async def test_reminder_backoff_and_quiet_auto_resolve(env):
         await connection.execute(sqlalchemy.update(alert_entity.AlertIncident).values(last_notified_at=old))
     await service.tick()
     assert len(env.email.sent) == 4
-    assert '[LangBot] Still failing' in env.email.sent[-1]['subject']
+    assert '[公安监管智能体] Still failing' in env.email.sent[-1]['subject']
     await service.tick()
     assert len(env.email.sent) == 4  # next reminder waits 12h
 
@@ -224,7 +224,7 @@ async def test_reminder_backoff_and_quiet_auto_resolve(env):
         await connection.execute(sqlalchemy.update(alert_entity.AlertIncident).values(last_seen_at=quiet))
     await service.tick()
     assert [incident.state for incident in await _incidents(env.engine)] == ['resolved']
-    assert '[LangBot] Resolved' in env.email.sent[-1]['subject']
+    assert '[公安监管智能体] Resolved' in env.email.sent[-1]['subject']
     sent = len(env.email.sent)
     await service.tick()
     assert len(env.email.sent) == sent
@@ -241,7 +241,7 @@ async def test_bot_offline_fires_on_one_crash_and_resolves_on_restart(env):
     await _drain(service)
     await service.tick()
     assert [incident.state for incident in await _incidents(env.engine)] == ['resolved']
-    assert '[LangBot] Resolved' in env.email.sent[-1]['subject']
+    assert '[公安监管智能体] Resolved' in env.email.sent[-1]['subject']
 
 
 async def test_incident_resolved_before_first_notice_stays_silent(env, monkeypatch):

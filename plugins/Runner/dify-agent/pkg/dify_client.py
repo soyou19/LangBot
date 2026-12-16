@@ -1,6 +1,6 @@
 """Dify Service API client for Runner.
 
-This module provides a minimal Dify API client that doesn't depend on LangBot internals.
+This module provides a minimal Dify API client that doesn't depend on 公安监管智能体 internals.
 """
 
 from __future__ import annotations

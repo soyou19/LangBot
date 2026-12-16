@@ -1,27 +1,27 @@
 # Architecture
 
-This document maps the plugin SDK in `sdk/` of the LangBot monorepo (formerly the `langbot-plugin-sdk` repository). It explains the durable structure and cross-process contracts. For working rules, commands, and pitfalls, see `AGENTS.md`.
+This document maps the plugin SDK in `sdk/` of the 公安监管智能体 monorepo (formerly the `langbot-plugin-sdk` repository). It explains the durable structure and cross-process contracts. For working rules, commands, and pitfalls, see `AGENTS.md`.
 
 ## What This Package Is
 
-The plugin SDK is the infrastructure package behind LangBot's plugin and sandbox systems. It is published to PyPI as `langbot-plugin` (tags `sdk/vX.Y.Z`). Core source installs resolve their exact package requirement to this checkout's editable `sdk/`; the standalone Core PyPI package retains the published dependency.
+The plugin SDK is the infrastructure package behind 公安监管智能体's plugin and sandbox systems. It is published to PyPI as `langbot-plugin` (tags `sdk/vX.Y.Z`). Core source installs resolve their exact package requirement to this checkout's editable `sdk/`; the standalone Core PyPI package retains the published dependency.
 
 The package has four roles:
 
 - **Plugin SDK**: public APIs and entities imported by plugin authors.
 - **CLI**: `lbp`, used to scaffold, run, debug, build, publish, and launch runtimes.
 - **Plugin Runtime**: `lbp rt`, the host process that manages plugin packages and plugin processes.
-- **Box Runtime**: `lbp box`, the sandbox runtime used by LangBot's Box subsystem.
+- **Box Runtime**: `lbp box`, the sandbox runtime used by 公安监管智能体's Box subsystem.
 
 The runtime code under `src/langbot_plugin/runtime/` is AGPL; the rest of the package is Apache 2.0.
 
 ## Repository Boundary
 
-The SDK shares the LangBot repository but is versioned and released separately.
+The SDK shares the 公安监管智能体 repository but is versioned and released separately.
 
-- LangBot Core (`../src/langbot/`) owns product behavior, HTTP API, web UI, platform adapters, pipeline execution, model/tool orchestration, persistence, skills integration, and the LangBot-side runtime connectors.
+- 公安监管智能体 Core (`../src/langbot/`) owns product behavior, HTTP API, web UI, platform adapters, pipeline execution, model/tool orchestration, persistence, skills integration, and the 公安监管智能体-side runtime connectors.
 - The SDK (`sdk/`) owns plugin author APIs, shared message/event/context entities, the action RPC protocol, the execution-independent filesystem Skill store, `lbp`, Plugin Runtime implementation, and Box Runtime implementation.
-- Plugins import this package directly; LangBot also imports it for shared entities and runtime protocols.
+- Plugins import this package directly; 公安监管智能体 also imports it for shared entities and runtime protocols.
 
 If a change alters shared entities, component contracts, action names/payloads, runtime behavior, or Box models, change and test SDK and Core together in one PR. Source-based Core deployments use that checkout directly; publishing the standalone Core PyPI package requires a matching SDK release first.
 
@@ -64,10 +64,10 @@ Plugin-facing APIs live under `src/langbot_plugin/api/`.
   unsigned archive output. New certificates exist only for Cloud cross-tenant
   sharing of one Worker and one plugin/component singleton, not dedicated mode;
   older v1 claims without signed stateless component model cannot authorize sharing.
-- `entities/` defines event/context/message/provider data models passed across LangBot, runtime, and plugin code.
-- `proxies/` defines methods plugins can call back into LangBot, such as messaging, storage, model invocation, tools, RAG, parser, and query-scoped APIs.
+- `entities/` defines event/context/message/provider data models passed across 公安监管智能体, runtime, and plugin code.
+- `proxies/` defines methods plugins can call back into 公安监管智能体, such as messaging, storage, model invocation, tools, RAG, parser, and query-scoped APIs.
 
-Plugins extend LangBot through eight component types:
+Plugins extend 公安监管智能体 through eight component types:
 
 - `Command`
 - `Tool`
@@ -198,7 +198,7 @@ reconnect but cannot be changed for the life of the Runtime process. A new
 authenticated control handler atomically supersedes the old handler; old
 requests fail even if the old transport has not finished closing.
 
-After the handshake, every tenant-scoped LangBot-to-Runtime action (including
+After the handshake, every tenant-scoped 公安监管智能体-to-Runtime action (including
 file chunks) requires the complete immutable tuple
 `(instance_uuid, workspace_uuid, placement_generation, installation_uuid,
 runtime_revision, artifact_digest)`. Missing context, a different instance, or
@@ -367,7 +367,7 @@ Do not duplicate action strings outside these enums.
 Runtime graph:
 
 ```text
-LangBot PluginRuntimeConnector
+公安监管智能体 PluginRuntimeConnector
   ↔ control connection
   ↔ RuntimeApplication
   → PluginManager
@@ -383,14 +383,14 @@ Important modules:
 - `runtime/settings.py`: runtime settings, including marketplace/cloud URL.
 - `runtime/plugin/mgr.py`: plugin discovery, installation, dependency checks, launch, shutdown, event/tool/command/RAG/page dispatch.
 - `runtime/plugin/container.py`: loaded plugin package, manifest, component containers, status.
-- `runtime/io/handlers/control.py`: actions LangBot calls on the Runtime.
+- `runtime/io/handlers/control.py`: actions 公安监管智能体 calls on the Runtime.
 - `runtime/io/handlers/plugin.py`: actions the Runtime calls on plugin processes.
 - `runtime/io/controllers/`: stdio/WebSocket server and client controllers.
 - `runtime/io/connections/`: transport-specific connection implementations.
 
 The Runtime has two external channels:
 
-- **control channel**: LangBot ↔ Runtime, stdio or `:5400/control/ws` by default.
+- **control channel**: 公安监管智能体 ↔ Runtime, stdio or `:5400/control/ws` by default.
 - **debug channel**: plugin dev process ↔ Runtime, WebSocket `:5401/plugin/debug/ws` by default.
 
 Installed plugin processes do not authenticate with the shared debug key. For
@@ -407,7 +407,7 @@ WebSocket control binds `127.0.0.1` by default. Binding a non-loopback
 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`, sent in the
 `X-LangBot-Plugin-Runtime-Token` handshake header, or startup fails. When no
 control token is configured, the unauthenticated listener is loopback-only.
-If the Runtime configures a token, LangBot must send the same value. A
+If the Runtime configures a token, 公安监管智能体 must send the same value. A
 locally managed Plugin Runtime's stdio control transport needs no control
 token. Box Runtime's stdio mode still starts its relay listener; it needs no
 token only while `--host` stays on loopback (the default), and a non-loopback
@@ -492,7 +492,7 @@ creates a missing session. Cleanup for a retired generation is a no-op.
 Box graph:
 
 ```text
-LangBot BoxService
+公安监管智能体 BoxService
   ↔ BoxRuntimeConnector
   ↔ BoxServerHandler
   → BoxRuntime
@@ -506,7 +506,7 @@ Important modules:
 - `box/runtime.py`: session lifecycle, per-session locks, TTL cleanup, command execution, managed processes. Explicit network mode allocates Runtime-owned workspaces, accepts artifact references instead of host mounts, and masks local paths in session responses. INIT acknowledges this capability; Core and Runtime must be upgraded together.
 - `box/artifact_cache.py`: Workspace-scoped verified packages, atomic read-only publication, session pins and capacity/idle GC under the Runtime identity data root.
 - `box/models.py`: generic `BoxSpec`/read-only mount contracts, execution results, managed-process specs.
-- `box/client.py`: action-RPC client used by LangBot-side connector/service.
+- `box/client.py`: action-RPC client used by 公安监管智能体-side connector/service.
 - `box/actions.py`: `LangBotToBoxAction` enum.
 - `box/backend.py`: backend abstraction and local backend selection.
 - `box/host_backend.py`: explicit non-sandboxed host-process backend for
@@ -567,7 +567,7 @@ reading or restoring the old package; history and `created_at` are retained. The
 INIT response acknowledges directory archive support. See
 [Runtime artifact cache](../dev-docs/BOX_ARTIFACT_CACHE.md) for limits and ownership.
 
-In legacy mode, LangBot Core composes pinned revisions into generic read-only `BoxMountSpec`
+In legacy mode, 公安监管智能体 Core composes pinned revisions into generic read-only `BoxMountSpec`
 values. Ordinary fixed mounts include `content_digest` and `manifest_path` in
 the session signature; supported digest-addressed packages are excluded from it.
 Digest-addressed packages use the reserved
@@ -728,7 +728,7 @@ Box can execute through multiple sandbox backends:
 - Host processes for explicitly opted-in, trusted local development without
   sandbox isolation.
 
-LangBot sends Box config during initialization. Backend selection is controlled by LangBot's `box.backend` config (`local`, `docker`, `nsjail`, `e2b`, `opensandbox`, `host`) and the Box runtime's backend availability probes. `host` is never auto-selected and does not participate in the `local` fallback.
+公安监管智能体 sends Box config during initialization. Backend selection is controlled by 公安监管智能体's `box.backend` config (`local`, `docker`, `nsjail`, `e2b`, `opensandbox`, `host`) and the Box runtime's backend availability probes. `host` is never auto-selected and does not participate in the `local` fallback.
 
 A false “no backend” often means Docker exists but the user cannot access the Docker socket. nsjail inside containers requires host cgroup namespace for cgroup v2 limits if hard memory/pid/cpu enforcement is expected.
 
@@ -754,7 +754,7 @@ The SDK `AGENTS.md` keeps the short command checklist; this file keeps the struc
 
 - Keep plugin-author SDK APIs stable and explicit.
 - Treat action enums and Pydantic models as cross-process API contracts.
-- Keep runtime process management separate from LangBot product logic.
+- Keep runtime process management separate from 公安监管智能体 product logic.
 - Keep Box limited to generic sandbox/session/mount semantics; Skill policy and
-  package orchestration belong to LangBot Core.
+  package orchestration belong to 公安监管智能体 Core.
 - Prefer tests around protocol shape and black-box CLI behavior when changing runtime boundaries.

@@ -79,7 +79,7 @@ loopback-bound Core HTTP server with temporary SQLite data and synthetic runtime
 providers. It checks command parsing, API-key/workspace and capability discovery,
 knowledge-engine/parser routes, sandbox diagnostics, pipeline extension updates,
 pipeline execution, and monitoring reads. It does not need production accounts,
-external model services, Docker, or a running LangBot deployment.
+external model services, Docker, or a running 公安监管智能体 deployment.
 
 CI builds the official [`langbot-app/langbot-cli` v0.2.0 source](https://github.com/langbot-app/langbot-cli/tree/3bd20eecd4771b1fe5d0dca61d8b5523182e7bd9),
 pinned to commit `3bd20eecd4771b1fe5d0dca61d8b5523182e7bd9`, using Go 1.26.8.
@@ -98,7 +98,7 @@ go mod verify
 go build -mod=readonly -trimpath -o ./bin/lbctl ./cmd/lbctl
 export LANGBOT_CLI_BIN="$(pwd)/bin/lbctl"
 
-# In the LangBot Core checkout:
+# In the 公安监管智能体 Core checkout:
 uv run --frozen pytest --required-suite compiled_cli -q --tb=short -rs
 ```
 

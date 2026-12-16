@@ -12,7 +12,7 @@ Run the test backend with Python 3.11 or newer:
 python -m tools.runners.mock_llm --port 18080 --record /tmp/mock-requests.jsonl
 ```
 
-Point the LangBot OpenAI-compatible provider at `http://127.0.0.1:18080/v1`
+Point the 公安监管智能体 OpenAI-compatible provider at `http://127.0.0.1:18080/v1`
 and choose a model below. The default `mock-chat`, `mock-embedding`, tool and
 smoke models retain their existing behavior. `GET /v1/models` lists all models.
 
@@ -36,7 +36,7 @@ plumbing; they do not evaluate semantic model quality.
 ## Isolate recovery attempts
 
 Assign each run/case/conversation a unique scope, such as `run17.rag.group3`.
-Set this in the LangBot model's advanced parameters:
+Set this in the 公安监管智能体 model's advanced parameters:
 
 ```json
 {"extra_body": {"mock_scope": "run17.rag.group3"}}
@@ -116,7 +116,7 @@ not whether the client received it. Check the client result too. A configured
 stream position that was never reached produces no injection event and cannot
 count as a successful fault test. Records contain request bodies; use test data.
 
-Run the HTTP tests without installing LangBot dependencies:
+Run the HTTP tests without installing 公安监管智能体 dependencies:
 
 ```sh
 python -m unittest discover -s tools/tests -p 'test_mock*.py' -v

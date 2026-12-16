@@ -53,8 +53,8 @@ export default {
   },
   capability: {
     langbot_info: {
-      label: 'LangBot バージョン',
-      description: 'LangBot のバージョンを取得',
+      label: '公安监管智能体 バージョン',
+      description: '公安监管智能体 のバージョンを取得',
     },
     bot_read: {
       label: 'ボットの読み取り',

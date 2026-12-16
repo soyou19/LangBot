@@ -144,7 +144,7 @@ class HostProcessBackend(BaseSandboxBackend):
 
     async def initialize(self):
         self.logger.warning(
-            "LangBot Box host backend is UNSAFE: commands run with the Box "
+            "公安监管智能体 Box host backend is UNSAFE: commands run with the Box "
             "Runtime user's host permissions and have no filesystem, network, "
             "process, or resource isolation"
         )
@@ -254,7 +254,7 @@ class HostProcessBackend(BaseSandboxBackend):
         start = dt.datetime.now(_UTC)
 
         self.logger.info(
-            "LangBot Box host exec: session_id=%s workdir=%s timeout_sec=%s "
+            "公安监管智能体 Box host exec: session_id=%s workdir=%s timeout_sec=%s "
             "env_keys=%s cmd=%s",
             session.session_id,
             spec.workdir,

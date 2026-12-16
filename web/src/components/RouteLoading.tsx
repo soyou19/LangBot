@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * Full-viewport loading state shown while the app shell (route chunk and
- * Workspace session) is being prepared. Centered LangBot mark with a subtle
+ * Workspace session) is being prepared. Centered 公安监管智能体 mark with a subtle
  * breathing animation; fades in after a short delay so fast loads show
  * nothing at all instead of a flash.
  */

@@ -14,7 +14,7 @@ export default function AssistantQuotaNotice({
   onModelSettings,
   onRetry,
 }: {
-  /** The run used LangBot Models, so the balance is LangBot credits. */
+  /** The run used 公安监管智能体 Models, so the balance is 公安监管智能体 credits. */
   langbotModels: boolean;
   /** Where this member can add credits; absent when they cannot. */
   topUpUrl?: string;

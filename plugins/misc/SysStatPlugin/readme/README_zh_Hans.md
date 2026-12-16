@@ -1,6 +1,6 @@
 # SysStatPlugin
 
-[LangBot](https://github.com/langbot-app/langbot) 的系统状态查看插件，可查看 CPU、内存和磁盘使用情况。
+[公安监管智能体](https://github.com/langbot-app/langbot) 的系统状态查看插件，可查看 CPU、内存和磁盘使用情况。
 
 参考 [sysstatqcbot](https://github.com/Soulter/sysstatqcbot) 制作
 

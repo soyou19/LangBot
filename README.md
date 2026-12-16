@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://langbot.app">
-<img width="130" src="res/logo-blue.png" alt="LangBot"/>
+<img width="130" src="res/logo-blue.png" alt="公安监管智能体"/>
 </a>
 
 <div align="center">
@@ -30,14 +30,14 @@ English / [简体中文](README_CN.md) / [繁體中文](README_TW.md) / [日本�
 ---
 
 <p align="center">
-<img src="res/langbot-overview.png" alt="LangBot web dashboard showing the workflow editor, live debug chat, monitoring, and model settings" width="720"/>
+<img src="res/langbot-overview.png" alt="公安监管智能体 web dashboard showing the workflow editor, live debug chat, monitoring, and model settings" width="720"/>
 </p>
 
-## What LangBot Can Do
+## What 公安监管智能体 Can Do
 
 - **Look after your community**: Answer questions, join discussions and help keep order in Discord, Telegram or QQ groups. When new members ask where to begin, the bot replies using your community docs. See [deploy a multi-platform AI bot in 5 minutes](https://langbot.app/en/blog/deploy-ai-bot-in-5-minutes/) and [connect DeepSeek to WeChat, Discord, and Telegram](https://langbot.app/en/blog/connect-deepseek-to-wechat/).
 - **Help your team**: Connect to Slack, Lark, DingTalk or WeCom so teammates can search internal docs, summarize discussions or handle routine requests inside chat. Already built an agent in Dify? Connect it straight to your channels by following [run a Dify Agent in Discord, Telegram, and Slack](https://langbot.app/en/blog/dify-agent-discord-telegram-slack/).
-- **Automate routine tasks**: Run scheduled reminders, event sign-ups and alert forwarding as workflows triggered by time or platform events. You can connect existing n8n flows or build steps on LangBot's visual canvas; see [build an n8n-powered chatbot](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).
+- **Automate routine tasks**: Run scheduled reminders, event sign-ups and alert forwarding as workflows triggered by time or platform events. You can connect existing n8n flows or build steps on 公安监管智能体's visual canvas; see [build an n8n-powered chatbot](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).
 - **Answer customer questions**: Put your product guides, FAQs and pricing into a knowledge base so the bot answers common questions in WeCom customer service or a WeChat Official Account.
 
 ---
@@ -46,22 +46,22 @@ English / [简体中文](README_CN.md) / [繁體中文](README_TW.md) / [日本�
 
 Getting started takes three steps: pick a chat app, choose an AI, and send a test message.
 
-### LangBot Cloud (Recommended)
+### 公安监管智能体 Cloud (Recommended)
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on 公安监管智能体 Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
 
 [cloud.langbot.app](https://cloud.langbot.app)
 
-No code to write and no server to rent. The free tier includes LangBot Models so you do not need your own API key, and platforms like QQ connect with a QR scan.
+No code to write and no server to rent. The free tier includes 公安监管智能体 Models so you do not need your own API key, and platforms like QQ connect with a QR scan.
 
 ### Desktop App (macOS / Windows)
 
-On macOS or Windows, we recommend the [desktop app](https://langbot.app/en/desktop). Download the installer, open it, and LangBot is running. You do not need to install Python or Docker, and you start, stop and upgrade LangBot from the launcher. It is currently in beta.
+On macOS or Windows, we recommend the [desktop app](https://langbot.app/en/desktop). Download the installer, open it, and 公安监管智能体 is running. You do not need to install Python or Docker, and you start, stop and upgrade 公安监管智能体 from the launcher. It is currently in beta.
 
-The desktop app only runs while your computer is on. For a bot that stays online around the clock, use LangBot Cloud above or deploy to a server with the options below.
+The desktop app only runs while your computer is on. For a bot that stays online around the clock, use 公安监管智能体 Cloud above or deploy to a server with the options below.
 
 <p align="center">
-<img src="res/langbot-desktop.png" alt="LangBot Desktop launcher next to the LangBot quick start window" width="720"/>
+<img src="res/langbot-desktop.png" alt="公安监管智能体 Desktop launcher next to the 公安监管智能体 quick start window" width="720"/>
 </p>
 
 ### One-Line Self-Hosting
@@ -78,7 +78,7 @@ Windows (PowerShell):
 irm https://langbot.app/install.ps1 | iex
 ```
 
-This installs [lbctl](https://github.com/langbot-app/langbot-cli), the LangBot CLI, and starts LangBot natively (Python is set up automatically) or with Docker. No admin rights are required. When it finishes, open `http://localhost:5300`. Run `lbctl upgrade` whenever you want to update.
+This installs [lbctl](https://github.com/langbot-app/langbot-cli), the 公安监管智能体 CLI, and starts 公安监管智能体 natively (Python is set up automatically) or with Docker. No admin rights are required. When it finishes, open `http://localhost:5300`. Run `lbctl upgrade` whenever you want to update.
 
 ### Docker Compose
 
@@ -165,22 +165,22 @@ Conversations support multi-turn context, tool calling, images and files, stream
 
 ---
 
-## Let AI Agents Deploy and Manage LangBot
+## Let AI Agents Deploy and Manage 公安监管智能体
 
-If you use coding agents such as Claude Code, Codex or Cursor, copy this prompt so the agent can install, configure and verify LangBot for you:
+If you use coding agents such as Claude Code, Codex or Cursor, copy this prompt so the agent can install, configure and verify 公安监管智能体 for you:
 
 ```text
-Read https://langbot.app/llms.txt first and follow its official guidance to help me deploy and use LangBot, install the LangBot CLI, and configure and manage my instance with the CLI. Adapt to my goals and environment, reuse an existing instance when possible, and verify a real message and reply on my target chat app. Reply in English.
+Read https://langbot.app/llms.txt first and follow its official guidance to help me deploy and use 公安监管智能体, install the 公安监管智能体 CLI, and configure and manage my instance with the CLI. Adapt to my goals and environment, reuse an existing instance when possible, and verify a real message and reply on my target chat app. Reply in English.
 ```
 
 The repository and tooling also expose structured interfaces for agents:
 
 - **Built-in MCP Server**: Exposes an `/mcp` endpoint authenticated with an API key (configured under **API & MCP** in the web dashboard) for managing bots, processors, plugins and models.
-- **CLI (`lbctl`)**: The standalone [LangBot CLI](https://github.com/langbot-app/langbot-cli) lets agents operate a running instance from the terminal through the Service API.
+- **CLI (`lbctl`)**: The standalone [公安监管智能体 CLI](https://github.com/langbot-app/langbot-cli) lets agents operate a running instance from the terminal through the Service API.
 - **In-repo `skills/`**: The [`skills/`](skills/) directory covers plugin development, core development, end-to-end testing, deployment and MCP usage.
 - **`AGENTS.md`**: Ships in the repository ([`AGENTS.md`](AGENTS.md)) with architecture notes and development conventions.
 - **`llms.txt`**: Machine-readable instructions for AI agents at `https://langbot.app/llms.txt`.
-- **LangBot Space MCP Server**: [LangBot Space](https://space.langbot.app) provides an MCP server (authenticated with a Personal Access Token) so agents can search and inspect plugins, MCP servers and Skills in the extension marketplace.
+- **公安监管智能体 Space MCP Server**: [公安监管智能体 Space](https://space.langbot.app) provides an MCP server (authenticated with a Personal Access Token) so agents can search and inspect plugins, MCP servers and Skills in the extension marketplace.
 
 ---
 
@@ -194,7 +194,7 @@ The repository and tooling also expose structured interfaces for agents:
 
 ## Contributors
 
-Thanks to all [contributors](https://github.com/langbot-app/LangBot/graphs/contributors) who have helped make LangBot better:
+Thanks to all [contributors](https://github.com/langbot-app/LangBot/graphs/contributors) who have helped make 公安监管智能体 better:
 
 <a href="https://github.com/langbot-app/LangBot/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />

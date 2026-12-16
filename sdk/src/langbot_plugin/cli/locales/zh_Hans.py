@@ -1,8 +1,8 @@
-"""简体中文翻译 for LangBot Plugin CLI"""
+"""简体中文翻译 for 公安监管智能体 Plugin CLI"""
 
 messages = {
     # 通用消息
-    "version_info": "LangBot Plugin CLI v{}",
+    "version_info": "公安监管智能体 Plugin CLI v{}",
     "unknown_command": "未知命令：{}",
     "running_plugin": "在当前目录运行插件",
     # 插件初始化
@@ -34,7 +34,7 @@ messages = {
     "plugin_built": "插件构建成功：{}",
     "plugin_build_error": "构建插件失败：{}",
     # 登录
-    "starting_login": "正在启动 LangBot CLI 登录流程...",
+    "starting_login": "正在启动 公安监管智能体 CLI 登录流程...",
     "generating_device_code": "正在生成设备代码...",
     "device_code_failed": "生成设备代码失败：{}",
     "copy_user_code": "请复制用户代码并在浏览器中完成验证：",

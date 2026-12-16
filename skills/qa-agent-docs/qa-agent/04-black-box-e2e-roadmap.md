@@ -2,9 +2,9 @@
 
 ## 定位
 
-LangBot 有大量外部依赖：模型供应商、plugin runtime、浏览器登录态、
+公安监管智能体 有大量外部依赖：模型供应商、plugin runtime、浏览器登录态、
 marketplace/network、RAG engine、sandbox backend、平台适配器等。单测仍然有价值，
-但这个 QA 方向当前不优先解决 LangBot core 的单测覆盖率问题，因为重 mock 往往不能
+但这个 QA 方向当前不优先解决 公安监管智能体 core 的单测覆盖率问题，因为重 mock 往往不能
 真实代表产品路径。
 
 `langbot-skills` 当前目标是让黑盒 E2E 测试变得可执行、可沉淀、可复用：
@@ -23,7 +23,7 @@ marketplace/network、RAG engine、sandbox backend、平台适配器等。单测
 
 ## 非目标
 
-- 这一阶段不优先建设 LangBot core 单测覆盖率。
+- 这一阶段不优先建设 公安监管智能体 core 单测覆盖率。
 - 不把 API/curl 作为 WebUI 行为的通过标准。
 - 不要求每个 case 都能进 CI。
 - 不在 report 和日志守卫有用之前急着做完整 browser runner。
@@ -182,7 +182,7 @@ ci_eligible: false
 preconditions:
   - "Authenticated browser profile is available."
 setup:
-  - "Start LangBot backend and frontend."
+  - "Start 公安监管智能体 backend and frontend."
 cleanup:
   - "Remove temporary provider, plugin, or knowledge base if created."
 expected_failures: []
@@ -287,7 +287,7 @@ Debug Chat 类脚本应复用 `scripts/e2e/lib/debug-chat.mjs`，避免重复实
 
 在做 browser runner 之前，继续做这些：
 
-1. 等 LangBot 当前开发状态稳定后，用一次真实 `pipeline-debug-chat` 跑通
+1. 等 公安监管智能体 当前开发状态稳定后，用一次真实 `pipeline-debug-chat` 跑通
    `test start -> test run -> test report -> test result -> suite report`，产出 sample report。
 2. 只给 smoke/local-agent 首批 case 补必要元数据。
 3. 继续补日志守卫规则，尤其是 WebSocket、plugin runtime、provider streaming、前端

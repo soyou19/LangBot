@@ -85,13 +85,13 @@ The unit tests cover:
 
 ## Standalone Runtime Plugin E2E Record
 
-Verified on May 27, 2026 with `EBAEventProbe`, SDK standalone runtime, LangBot core, and a real WeCom desktop client against the server test environment.
+Verified on May 27, 2026 with `EBAEventProbe`, SDK standalone runtime, 公安监管智能体 core, and a real WeCom desktop client against the server test environment.
 
 ```bash
 cd LangBot/sdk
 uv run python -m langbot_plugin.cli.__init__ rt --debug-only --ws-control-port 5400 --ws-debug-port 5401 --skip-deps-check
 
-cd LangBot
+cd 公安监管智能体
 uv run main.py --standalone-runtime
 
 cd data/plugins/LangBot__EBAEventProbe

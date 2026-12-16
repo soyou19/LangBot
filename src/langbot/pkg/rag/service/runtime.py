@@ -23,7 +23,7 @@ class RAGRuntimeService:
     """Service to handle RAG-related requests from plugins (Runtime).
 
     This service acts as the bridge between plugin RPC requests and
-    LangBot's infrastructure (embedding models, vector databases, file storage).
+    公安监管智能体's infrastructure (embedding models, vector databases, file storage).
     """
 
     def __init__(self, ap: app.Application):
@@ -46,7 +46,7 @@ class RAGRuntimeService:
             expected_generation=execution_context.placement_generation,
         )
         if binding.instance_uuid != execution_context.instance_uuid:
-            raise WorkspaceRequiredError('ExecutionContext belongs to another LangBot instance')
+            raise WorkspaceRequiredError('ExecutionContext belongs to another 公安监管智能体 instance')
 
     async def _resolve_knowledge_base_uuid(
         self,

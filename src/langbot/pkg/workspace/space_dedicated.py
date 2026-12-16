@@ -1,7 +1,7 @@
-"""Space-managed members for LangBot Cloud dedicated instances.
+"""Space-managed members for 公安监管智能体 Cloud dedicated instances.
 
 A dedicated instance runs Core in OSS mode with ``system.edition == 'cloud'``.
-Its buyer manages invitations on LangBot Space, which is the only authority on
+Its buyer manages invitations on 公安监管智能体 Space, which is the only authority on
 who else may enter. When a Space account signs in, Core asks Space for that
 account's role on this instance (``instance_id`` is the Pod UUID) and mirrors
 it into the singleton Workspace.

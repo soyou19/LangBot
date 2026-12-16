@@ -75,9 +75,9 @@ class RunnerCapabilities(pydantic.BaseModel):
 
 
 class RunnerPermissions(pydantic.BaseModel):
-    """LangBot resource permissions requested by a Runner component.
+    """公安监管智能体 resource permissions requested by a Runner component.
 
-    These declarations are only an upper bound for LangBot-managed resources.
+    These declarations are only an upper bound for 公安监管智能体-managed resources.
     The Host must intersect them with the binding policy for the current run.
     They do not constrain native capabilities of an external harness.
     """
@@ -139,7 +139,7 @@ class RunnerManifest(pydantic.BaseModel):
     """Runner capabilities."""
 
     permissions: RunnerPermissions = pydantic.Field(default_factory=RunnerPermissions)
-    """Requested LangBot resource permissions."""
+    """Requested 公安监管智能体 resource permissions."""
 
     config_schema: list[DynamicFormItemSchema] = pydantic.Field(default_factory=list)
     """Configuration form schema for Agent/runner config."""

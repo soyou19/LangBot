@@ -1,6 +1,6 @@
 # 插件页面 (Plugin Pages)
 
-插件可以注册自定义 HTML 页面，嵌入到 LangBot WebUI 的侧边栏中。页面运行在 iframe 内，通过 `postMessage` 与宿主通信，并可调用插件后端 API。
+插件可以注册自定义 HTML 页面，嵌入到 公安监管智能体 WebUI 的侧边栏中。页面运行在 iframe 内，通过 `postMessage` 与宿主通信，并可调用插件后端 API。
 
 ## 目录
 
@@ -92,7 +92,7 @@ MyPlugin/
 └── config/
 ```
 
-语言代码使用下划线分隔（如 `zh_Hans`、`en_US`、`ja_JP`），与 LangBot 多语言 README 规范一致。
+语言代码使用下划线分隔（如 `zh_Hans`、`en_US`、`ja_JP`），与 公安监管智能体 多语言 README 规范一致。
 
 当没有任何插件注册页面时，侧边栏的「插件扩展页」分组会自动隐藏。
 
@@ -229,7 +229,7 @@ Runtime 会加载清单指定的 `Page` 子类。仅使用 HTML 的页面可以�
 
 ## 通信协议
 
-页面（iframe）与宿主（LangBot WebUI）之间通过 `postMessage` 通信，共有三种消息类型：
+页面（iframe）与宿主（公安监管智能体 WebUI）之间通过 `postMessage` 通信，共有三种消息类型：
 
 ### 1. 上下文推送（宿主 → iframe）
 
@@ -299,7 +299,7 @@ Runtime 会加载清单指定的 `Page` 子类。仅使用 HTML 的页面可以�
     → page.tsx (PluginPageIframe)
       → httpClient.pluginPageApi()
         → POST /api/v1/plugins/{author}/{name}/page-api
-          → LangBot handler
+          → 公安监管智能体 handler
             → WebSocket (LangBotToRuntimeAction.PAGE_API)
               → Runtime control handler
                 → WebSocket (RuntimeToPluginAction.PAGE_API)
@@ -356,7 +356,7 @@ pages/dashboard/
     └── ja_JP.json      # 日语
 ```
 
-文件命名使用下划线：`{语言代码}.json`，与 LangBot 插件目录规范一致。
+文件命名使用下划线：`{语言代码}.json`，与 公安监管智能体 插件目录规范一致。
 
 翻译文件格式为扁平 JSON 键值对：
 

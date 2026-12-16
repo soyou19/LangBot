@@ -1,16 +1,16 @@
 # DeerFlow Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 凭据和服务端标识是不透明值：`api-key`、`auth-header`、`assistant-id`、`model-name` 保留显式空白和空值。非空 `auth-header` 优先于 Bearer `api-key`。字符串、布尔或整数类型错误会返回仅含字段名的配置错误，不会静默替换。
 
-DeerFlow Agent 将 DeerFlow LangGraph HTTP API 接入 LangBot 运行器。插件负责创建或恢复 LangGraph thread、发送运行请求、解析 SSE 事件，并把结果转换为 LangBot 流式消息和状态更新。
+DeerFlow Agent 将 DeerFlow LangGraph HTTP API 接入 公安监管智能体 运行器。插件负责创建或恢复 LangGraph thread、发送运行请求、解析 SSE 事件，并把结果转换为 公安监管智能体 流式消息和状态更新。
 
 ## 聊天中的文件收发
 
-LangBot 把本条消息获准读取的附件原件上传到 DeerFlow 当前线程，并把上传接口返回的虚拟路径交给 Agent。回传文件时，Agent 需要对 `/mnt/user-data/outputs/` 下的文件调用 `present_files`。Runner 只处理本轮工具成功执行时明确展示的文件。
+公安监管智能体 把本条消息获准读取的附件原件上传到 DeerFlow 当前线程，并把上传接口返回的虚拟路径交给 Agent。回传文件时，Agent 需要对 `/mnt/user-data/outputs/` 下的文件调用 `present_files`。Runner 只处理本轮工具成功执行时明确展示的文件。
 
 Host 授予本轮文件交付权限时，回传默认开启。设置 `output-files-enabled: false` 可单独关闭回传，输入附件仍可处理。文件收发需要相应版本的 SDK 和上游服务支持。
 
@@ -45,7 +45,7 @@ Host 授予本轮文件交付权限时，回传默认开启。设置 `output-fil
 
 ## 会话状态
 
-首次运行创建 DeerFlow thread，成功后通过 `state.updated` 把 thread ID 写入 LangBot 会话状态。后续运行从状态中读取该 ID，实现跨消息连续对话。静态 pipeline 配置中不应保存 thread ID。
+首次运行创建 DeerFlow thread，成功后通过 `state.updated` 把 thread ID 写入 公安监管智能体 会话状态。后续运行从状态中读取该 ID，实现跨消息连续对话。静态 pipeline 配置中不应保存 thread ID。
 
 ## SSE 处理
 

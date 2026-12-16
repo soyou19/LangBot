@@ -151,7 +151,7 @@ class RunnerResult(pydantic.BaseModel):
     - timestamp: Optional timestamp
 
     Each yield from the runner's run() method produces one RunnerResult.
-    LangBot maps these to appropriate host delivery events.
+    公安监管智能体 maps these to appropriate host delivery events.
 
     Token usage is optional because not every upstream runtime reports it. A
     runner may attach cumulative snapshots to progress, message, or terminal
@@ -193,7 +193,7 @@ class RunnerResult(pydantic.BaseModel):
     ) -> "RunnerResult":
         """Create a message.delta result.
 
-        LangBot maps this to MessageChunk for streaming output.
+        公安监管智能体 maps this to MessageChunk for streaming output.
         """
         payload = MessageDeltaPayload(chunk=chunk)
         return cls(
@@ -216,7 +216,7 @@ class RunnerResult(pydantic.BaseModel):
     ) -> "RunnerResult":
         """Create a message.completed result.
 
-        LangBot maps this to a complete Message.
+        公安监管智能体 maps this to a complete Message.
         """
         payload = MessageCompletedPayload(message=message, file_ids=file_ids or [])
         return cls(
@@ -240,7 +240,7 @@ class RunnerResult(pydantic.BaseModel):
     ) -> "RunnerResult":
         """Create a tool.call.started result.
 
-        LangBot records this for telemetry/debug.
+        公安监管智能体 records this for telemetry/debug.
         """
         payload = ToolCallStartedPayload(
             tool_call_id=tool_call_id,
@@ -269,7 +269,7 @@ class RunnerResult(pydantic.BaseModel):
     ) -> "RunnerResult":
         """Create a tool.call.completed result.
 
-        LangBot records this for telemetry/debug.
+        公安监管智能体 records this for telemetry/debug.
         """
         payload = ToolCallCompletedPayload(
             tool_call_id=tool_call_id,
@@ -299,7 +299,7 @@ class RunnerResult(pydantic.BaseModel):
         """Create a state.updated result.
 
         Runner requests host to persist a state change.
-        SDK defines the protocol; LangBot host handles actual persistence.
+        SDK defines the protocol; 公安监管智能体 host handles actual persistence.
 
         Args:
             run_id: Run identifier
@@ -358,7 +358,7 @@ class RunnerResult(pydantic.BaseModel):
     ) -> "RunnerResult":
         """Create a run.completed result.
 
-        If message is provided, LangBot can map it to final Message.
+        If message is provided, 公安监管智能体 can map it to final Message.
         If message.completed was already output, message can be None.
         If provider/runtime token usage is available, pass final aggregate usage.
         """
@@ -386,7 +386,7 @@ class RunnerResult(pydantic.BaseModel):
     ) -> "RunnerResult":
         """Create a run.failed result.
 
-        LangBot returns a user-friendly error message per host delivery strategy.
+        公安监管智能体 returns a user-friendly error message per host delivery strategy.
         If the runner collected usage before the failure, pass partial usage.
         """
         payload = RunFailedPayload(

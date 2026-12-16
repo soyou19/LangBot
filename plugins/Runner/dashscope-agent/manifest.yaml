@@ -18,14 +18,14 @@ metadata:
     es_ES: Agente DashScope
     ru_RU: Агент DashScope
   description:
-    en_US: Run an Aliyun DashScope application as a LangBot Runner.
-    zh_Hans: 将阿里云百炼应用作为 LangBot 运行器运行。
-    zh_Hant: 將阿里雲 DashScope 應用程式作為 LangBot 運行器執行。
-    ja_JP: Alibaba Cloud DashScope アプリを LangBot Runner として実行します。
-    th_TH: เรียกใช้แอป Aliyun DashScope เป็น LangBot Runner
-    vi_VN: Chạy ứng dụng Aliyun DashScope dưới dạng LangBot Runner.
-    es_ES: Ejecuta una aplicación de Aliyun DashScope como LangBot Runner.
-    ru_RU: Запускает приложение Aliyun DashScope как LangBot Runner.
+    en_US: Run an Aliyun DashScope application as a 公安监管智能体 Runner.
+    zh_Hans: 将阿里云百炼应用作为 公安监管智能体 运行器运行。
+    zh_Hant: 將阿里雲 DashScope 應用程式作為 公安监管智能体 運行器執行。
+    ja_JP: Alibaba Cloud DashScope アプリを 公安监管智能体 Runner として実行します。
+    th_TH: เรียกใช้แอป Aliyun DashScope เป็น 公安监管智能体 Runner
+    vi_VN: Chạy ứng dụng Aliyun DashScope dưới dạng 公安监管智能体 Runner.
+    es_ES: Ejecuta una aplicación de Aliyun DashScope como 公安监管智能体 Runner.
+    ru_RU: Запускает приложение Aliyun DashScope как 公安监管智能体 Runner.
   icon: assets/icon.png
 spec:
   permissions:

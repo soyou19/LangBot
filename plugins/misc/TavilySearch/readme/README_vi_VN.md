@@ -1,6 +1,6 @@
 # Plugin TavilySearch
 
-Một plugin [LangBot](https://github.com/langbot-app/langbot) cung cấp khả năng tìm kiếm bằng Tavily API, một công cụ tìm kiếm được xây dựng riêng cho các tác nhân AI (LLMs).
+Một plugin [公安监管智能体](https://github.com/langbot-app/langbot) cung cấp khả năng tìm kiếm bằng Tavily API, một công cụ tìm kiếm được xây dựng riêng cho các tác nhân AI (LLMs).
 
 ## Tính năng
 
@@ -18,7 +18,7 @@ Một plugin [LangBot](https://github.com/langbot-app/langbot) cung cấp khả 
 
 2. Cấu hình khóa Tavily API của bạn:
    - Nhận khóa API của bạn từ [Tavily](https://tavily.com/)
-   - Thêm khóa API vào cấu hình plugin trong LangBot
+   - Thêm khóa API vào cấu hình plugin trong 公安监管智能体
 
 ## Cách sử dụng
 
@@ -36,7 +36,7 @@ Plugin này thêm một công cụ `tavily_search` có thể được LLMs sử 
 
 ### Ví dụ
 
-Khi trò chuyện với LangBot của bạn, LLM có thể tự động sử dụng công cụ này:
+Khi trò chuyện với 公安监管智能体 của bạn, LLM có thể tự động sử dụng công cụ này:
 
 ```
 User: Tin tức mới nhất về trí tuệ nhân tạo là gì?
@@ -60,9 +60,9 @@ Plugin yêu cầu cấu hình sau:
 
 ## Giấy phép
 
-Plugin này là một phần của hệ sinh thái plugin LangBot.
+Plugin này là một phần của hệ sinh thái plugin 公安监管智能体.
 
 ## Liên kết
 
 - [Tài liệu Tavily API](https://docs.tavily.com/)
-- [Tài liệu LangBot](https://langbot.app/docs/)
+- [Tài liệu 公安监管智能体](https://langbot.app/docs/)

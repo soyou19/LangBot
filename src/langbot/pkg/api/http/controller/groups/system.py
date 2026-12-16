@@ -400,7 +400,7 @@ class SystemRouterGroup(group.RouterGroup):
             try:
                 models = await self.ap.space_service.get_model_selection()
             except Exception as exc:
-                self.ap.logger.warning(f'Failed to load LangBot Models availability: {exc}')
+                self.ap.logger.warning(f'Failed to load 公安监管智能体 Models availability: {exc}')
                 return self.http_status(503, -1, 'Model availability is unavailable')
             return self.success(data={'models': [model.model_dump(mode='json') for model in models]})
 

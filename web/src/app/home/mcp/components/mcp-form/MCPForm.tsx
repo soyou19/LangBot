@@ -597,7 +597,7 @@ const MCPForm = forwardRef<MCPFormHandle, MCPFormProps>(function MCPForm(
   const [runtimeInfo, setRuntimeInfo] = useState<MCPServerRuntimeInfo | null>(
     null,
   );
-  // README markdown captured from LangBot Space at install time, surfaced in
+  // README markdown captured from 公安监管智能体 Space at install time, surfaced in
   // the Docs tab of the detail panel. Empty for manually-created servers.
   const [readme, setReadme] = useState<string>('');
   const pollingIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -1334,7 +1334,7 @@ const MCPForm = forwardRef<MCPFormHandle, MCPFormProps>(function MCPForm(
   );
 
   // In edit mode the right side shows a tablist switching between the live
-  // Tools/resources lists and the Docs (README captured from LangBot Space at install).
+  // Tools/resources lists and the Docs (README captured from 公安监管智能体 Space at install).
   // Create mode has neither, so it falls back to the bare runtime placeholder.
   // Counts live in the tab labels (only when connected); the panel
   // body itself no longer repeats a title/subtitle.

@@ -1,5 +1,5 @@
 id: langbot-fake-provider-debug-chat-slow-load
-title: "LangBot Debug Chat slow fake-provider load probe"
+title: "公安监管智能体 Debug Chat slow fake-provider load probe"
 mode: probe
 area: performance
 type: performance
@@ -59,7 +59,7 @@ setup_provides_env:
   - LANGBOT_FAKE_PROVIDER_PIPELINE_NAME
 steps:
   - "Configure the local fake provider with deterministic slow streaming latency."
-  - "Create or update the LangBot provider, model, and local-agent Chat that points at the fake provider."
+  - "Create or update the 公安监管智能体 provider, model, and local-agent Chat that points at the fake provider."
   - "Reset the target Debug Chat session."
   - "Open concurrent WebSocket Debug Chat connections and send unique deterministic prompts through the real backend pipeline."
 checks:
@@ -73,7 +73,7 @@ evidence_required:
   - filesystem
 diagnostics:
   - "This probe keeps the model deterministic while injecting provider latency, so it catches backend timeout, streaming, and WebSocket backpressure issues without Space variability."
-  - "Compare with langbot-fake-provider-debug-chat-load to separate fixed LangBot overhead from provider-latency amplification."
+  - "Compare with langbot-fake-provider-debug-chat-load to separate fixed 公安监管智能体 overhead from provider-latency amplification."
 success_patterns:
   - "Debug Chat WebSocket concurrency probe passed"
   - "Streaming completed"

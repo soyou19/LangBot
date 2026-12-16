@@ -1,12 +1,12 @@
 # Агент DeerFlow
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 ## Обзор
 
-Запускает агент DeerFlow LangGraph как LangBot Runner.
+Запускает агент DeerFlow LangGraph как 公安监管智能体 Runner.
 
 ## Информация о пакете
 
@@ -42,12 +42,12 @@
 
 ## Установка и использование
 
-1. Установите плагин из магазина плагинов LangBot.
+1. Установите плагин из магазина плагинов 公安监管智能体.
 2. Выберите указанный Runner ID в селекторе Runner вашего Pipeline.
 3. Заполните параметры подключения по таблице и храните секреты в полях secret панели управления.
 
 ## Безопасность и ограничения
 
-- Runner использует только ресурсы LangBot, разрешённые для текущего запуска.
+- Runner использует только ресурсы 公安监管智能体, разрешённые для текущего запуска.
 - Доступность, возможности моделей и лимиты запросов зависят от внешнего сервиса.
 - Расширенное поведение и ограничения продукта описаны в китайском README в корне и английском README_en_US.md.

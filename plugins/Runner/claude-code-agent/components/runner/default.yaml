@@ -6,8 +6,8 @@ metadata:
     en_US: Claude Code
     zh_Hans: Claude Code
   description:
-    en_US: Run Claude Code CLI as a LangBot Runner.
-    zh_Hans: 将 Claude Code CLI 作为 LangBot 运行器运行。
+    en_US: Run Claude Code CLI as a 公安监管智能体 Runner.
+    zh_Hans: 将 Claude Code CLI 作为 公安监管智能体 运行器运行。
 spec:
   resume: true
   resume_checkpoint: committed_events
@@ -46,8 +46,8 @@ spec:
         en_US: Advanced Settings
         zh_Hans: 高级设置
       description:
-        en_US: Show command, timeout, session, and LangBot bridge tuning controls.
-        zh_Hans: 显示命令、超时、会话和 LangBot 桥接调优选项。
+        en_US: Show command, timeout, session, and 公安监管智能体 bridge tuning controls.
+        zh_Hans: 显示命令、超时、会话和 公安监管智能体 桥接调优选项。
       type: boolean
       required: false
       default: false
@@ -166,8 +166,8 @@ spec:
       default: []
     - name: langbot-assets-enabled
       label:
-        en_US: Enable LangBot Tools and Knowledge
-        zh_Hans: 启用 LangBot 工具和知识库
+        en_US: Enable 公安监管智能体 Tools and Knowledge
+        zh_Hans: 启用 公安监管智能体 工具和知识库
       type: boolean
       required: false
       default: true

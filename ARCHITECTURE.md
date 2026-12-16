@@ -1,14 +1,14 @@
 # Architecture
 
-This document is a map of LangBot's moving parts. It is intentionally more stable than a feature guide and more concrete than the README: when you need to change behavior, start here, then follow the file references into the code.
+This document is a map of 公安监管智能体's moving parts. It is intentionally more stable than a feature guide and more concrete than the README: when you need to change behavior, start here, then follow the file references into the code.
 
 For agent-specific working rules, see `AGENTS.md`. For plugin-runtime and Box-runtime implementation details, also read the SDK map in [`sdk/ARCHITECTURE.md`](sdk/ARCHITECTURE.md).
 
-## What LangBot Is
+## What 公安监管智能体 Is
 
-LangBot is an open-source platform for building production IM bots backed by LLMs, agents, RAG, plugins, MCP tools, and a web management panel.
+公安监管智能体 is an open-source platform for building production IM bots backed by LLMs, agents, RAG, plugins, MCP tools, and a web management panel.
 
-At runtime, one LangBot process owns:
+At runtime, one 公安监管智能体 process owns:
 
 - a Quart/Hypercorn HTTP service and the built web UI on `:5300`;
 - messaging-platform adapters such as Discord, Telegram, Slack, WeChat, QQ, WeCom, Lark, DingTalk, KOOK, LINE, Satori, Matrix, and HTTP/WebSocket bots;
@@ -19,13 +19,13 @@ At runtime, one LangBot process owns:
 
 ## Repository Boundary
 
-LangBot is a monorepo whose parts are released independently.
+公安监管智能体 is a monorepo whose parts are released independently.
 
-- `LangBot/` is the main product: backend, web UI, platform adapters, pipeline engine, HTTP API, MCP server, RAG, persistence, skills integration, and the bridge code that talks to runtimes.
+- `公安监管智能体/` is the main product: backend, web UI, platform adapters, pipeline engine, HTTP API, MCP server, RAG, persistence, skills integration, and the bridge code that talks to runtimes.
 - `LangBot/plugins/` contains the official plugin catalog (`Runner/`, `KnowledgeEngine/`, `misc/`). Sources share this checkout; each plugin retains independent tests, dependencies, versioning, packaging and Marketplace publication. Core wheels, sdists, Docker contexts, release ZIPs and fnOS packages exclude this tree. See `plugins/RELEASING.md` and `plugins/MIGRATION.md`.
 - `LangBot/sdk/` is published independently to PyPI as `langbot-plugin` (tags `sdk/vX.Y.Z`, no GitHub Release). Core's `uv` source maps its exact package requirement to editable `sdk/`; checkouts, Docker, release ZIPs and fnOS use this coordinated source. The standalone Core wheel excludes SDK code and retains the published PyPI dependency. The SDK contains plugin developer APIs, shared entities, `lbp`, the Plugin Runtime (`lbp rt`), and the Box Runtime (`lbp box`). See `sdk/RELEASING.md`. It was imported from the archived `langbot-app/langbot-plugin-sdk` repository at v0.7.24 (`sdk/SOURCE.json`).
-- [`langbot-cli`](https://github.com/langbot-app/langbot-cli) is a separately released `lbctl` client for managing a running Workspace through the HTTP Service API; it is not part of the LangBot server or the SDK's `lbp` CLI.
-- Plugins import SDK APIs from `langbot_plugin.*`; the LangBot main process imports the same package for shared entities and runtime protocols.
+- [`langbot-cli`](https://github.com/langbot-app/langbot-cli) is a separately released `lbctl` client for managing a running Workspace through the HTTP Service API; it is not part of the 公安监管智能体 server or the SDK's `lbp` CLI.
+- Plugins import SDK APIs from `langbot_plugin.*`; the 公安监管智能体 main process imports the same package for shared entities and runtime protocols.
 
 If a change modifies SDK entities, component APIs, action protocols, `lbp rt`, or `lbp box`, change `sdk/` and the Core bridge in one PR, run the SDK tests in `sdk/`, and test Core through standard root `uv sync`. Source deployments can use the coordinated change immediately; publishing the standalone Core PyPI package still requires a matching SDK release and Core pin. Independently deployed Runtimes and plugins retain their own installation and compatibility requirements.
 
@@ -44,7 +44,7 @@ The central runtime object is `pkg/core/app.py::Application`. It is a service lo
 ## Top-Level Layout
 
 ```text
-LangBot/
+公安监管智能体/
 ├── main.py                         # Entrypoint shim
 ├── pyproject.toml                  # Python package, deps, local SDK source
 ├── src/langbot/
@@ -58,8 +58,8 @@ LangBot/
 │   │   ├── agent/                  # Agent/Runner orchestration and run state
 │   │   ├── workflow/               # Workflow processor engine (graph, flow walker, steps)
 │   │   ├── schedule/               # Scheduled tasks and chat reminders
-│   │   ├── plugin/                 # LangBot-side Plugin Runtime connector/handler
-│   │   ├── box/                    # LangBot-side Box service/connector
+│   │   ├── plugin/                 # 公安监管智能体-side Plugin Runtime connector/handler
+│   │   ├── box/                    # 公安监管智能体-side Box service/connector
 │   │   ├── skill/                  # Skill metadata/activation integration
 │   │   ├── rag/ , vector/          # Knowledge-base and vector DB integration
 │   │   ├── persistence/            # SQLAlchemy/SQLModel and Alembic migrations
@@ -125,7 +125,7 @@ event, schedule, webhook); `Bot.event_bindings` route message and platform event
 a Workspace-owned workflow (`target_type: workflow`), and commands, schedules and
 webhooks start it directly. `WorkflowService` (`api/http/service/workflow.py`) runs
 `workflow/flow.py`, which walks one path (branches, loops, delays) and reaches
-LangBot only through the Execution API (`api/application/workflow_operations.py`).
+公安监管智能体 only through the Execution API (`api/application/workflow_operations.py`).
 Runs, steps, versions and data tables are persisted; runs appear in monitoring as
 source `workflow`, in the in-flight bar, in logs and in telemetry. Manual HTTP/MCP
 test runs require runtime-operation permission and collect replies without sending
@@ -141,7 +141,7 @@ Platform code lives under `pkg/platform/`.
 - Platform entities such as `MessageChain`, `Image`, `At`, `Voice`, and events come from the SDK (`sdk/`, `langbot_plugin`), not from Core.
 - `pkg/platform/image_urls.py` renews image references in authorized monitoring/history responses and before Host model attempts without downloading. The shared resource URL catalog persists renewed URLs behind stable references. OneBot connection-local state in `adapters/aiocqhttp/image_urls.py` identifies the implementation lazily and reuses NapCat credentials until their returned TTL expires. Other implementations use standard `get_msg` when the URL's creation or last successful check is at least 30 minutes old. URLs can be shared across Workspaces; bot ownership checks, credentials and original message identities remain scoped to their connection.
 
-The platform layer should translate between external platform APIs and LangBot's shared message/event model. It should not contain LLM-provider logic or pipeline business logic.
+The platform layer should translate between external platform APIs and 公安监管智能体's shared message/event model. It should not contain LLM-provider logic or pipeline business logic.
 
 ## Pipeline Layer
 
@@ -165,10 +165,10 @@ Agent orchestration lives under `pkg/agent/`; model providers and tools live und
 - `modelmgr/` manages configured model providers and requesters.
 - `pkg/agent/runner/` discovers plugin Runner components, resolves bindings, constructs run-scoped context/resources, and records execution state.
 - `tools/toolmgr.py` aggregates tools from native tools, plugin tools, external MCP servers, and skill-authoring tools.
-- `tools/loaders/mcp.py` is the MCP client side: external MCP servers that LangBot connects to for agent tools.
+- `tools/loaders/mcp.py` is the MCP client side: external MCP servers that 公安监管智能体 connects to for agent tools.
 - RAG lives across `pkg/rag/`, `pkg/vector/`, model services, and plugin KnowledgeEngine actions.
 
-Do not confuse LangBot's MCP client side with LangBot's own MCP server at `/mcp`; they are different surfaces.
+Do not confuse 公安监管智能体's MCP client side with 公安监管智能体's own MCP server at `/mcp`; they are different surfaces.
 
 ## Plugin System
 
@@ -176,8 +176,8 @@ The plugin system crosses the repo boundary.
 
 In this repo:
 
-- `pkg/plugin/connector.py` connects LangBot to the Plugin Runtime over stdio or WebSocket.
-- `pkg/plugin/handler.py` exposes LangBot actions to the runtime and calls runtime actions for plugin operations.
+- `pkg/plugin/connector.py` connects 公安监管智能体 to the Plugin Runtime over stdio or WebSocket.
+- `pkg/plugin/handler.py` exposes 公安监管智能体 actions to the runtime and calls runtime actions for plugin operations.
 - `pkg/provider/tools/loaders/plugin.py` exposes plugin Tool components to LLM runners.
 - EventListener hooks are bot message lifecycle hooks: `RuntimeBot` emits `*MessageReceived` / `*CommandSent` and platform notifications, Chat stages and Agent delivery emit normal-message and response events, and only Chat emits prompt-processing events. Plugins are enabled per bot through `message_policy.plugins`.
 - Webhook components are public ingress: `api/http/controller/groups/plugin_webhooks.py` serves `/plugins/webhooks/<installation_uuid>/<name>[/<path>]` without authentication, resolves the Workspace from the connector's desired-state projection (never request headers, like `/bots/<bot_uuid>`), and forwards the raw request (≤1 MiB, no `Cookie`) through `webhook_request` under that installation's binding and tenant scope. `pkg/plugin/webhook_ingress.py` owns per-installation admission and the response header policy: plugin responses share the WebUI origin, so they always carry a sandbox CSP. The plugin verifies the caller. URLs are listed by the `plugin.webhooks` operation (HTTP, MCP, assistant, plugins, lbctl).
@@ -187,9 +187,9 @@ In `sdk/`:
 
 - `src/langbot_plugin/api/` defines `BasePlugin`, component base classes, message/event entities, contexts, proxies, and manifests.
 - `src/langbot_plugin/runtime/` implements `lbp rt`, plugin discovery, dependency installation, process launching, and control/debug connections.
-- `src/langbot_plugin/entities/io/` defines the action protocol shared by LangBot, runtime, and plugin processes.
+- `src/langbot_plugin/entities/io/` defines the action protocol shared by 公安监管智能体, runtime, and plugin processes.
 
-The Plugin Runtime supports stdio and WebSocket control transports. Direct local LangBot runs spawn the runtime over stdio on every OS, Windows included. Containerized/standalone deployments connect over WebSocket using `plugin.runtime_ws_url` and `--standalone-runtime`.
+The Plugin Runtime supports stdio and WebSocket control transports. Direct local 公安监管智能体 runs spawn the runtime over stdio on every OS, Windows included. Containerized/standalone deployments connect over WebSocket using `plugin.runtime_ws_url` and `--standalone-runtime`.
 
 ## Box Runtime and Skills
 
@@ -246,7 +246,7 @@ In this repo:
 - `pkg/skill/manager.py` caches the Core repository catalog for progressive disclosure. Activation and read-only resource tools do not require Box; script execution and Workspace mutation still do.
 
 Sandbox sessions, Runtime-owned private workspaces, and managed processes are
-generation-scoped. LangBot validates the current execution binding before an MCP
+generation-scoped. 公安监管智能体 validates the current execution binding before an MCP
 stdio relay attach and sends the Workspace/generation binding in authenticated
 headers, so a placement cutover retires stale processes and closes
 already-attached relays.
@@ -286,7 +286,7 @@ read-only; use writable drafts and the existing per-run outbox for output.
 
 Skill storage uses `skills.root`. Box execution config lives under `box:`:
 `box.enabled`, `box.backend`, `box.runtime.endpoint`, and `box.local.*`. Start
-LangBot with `--standalone-box` when connecting to an externally launched Box
+公安监管智能体 with `--standalone-box` when connecting to an externally launched Box
 runtime.
 
 Box operates exclusively in network private workspace mode without requiring any
@@ -315,7 +315,7 @@ Existing HTTP/MCP/assistant entrypoints retain their current service paths.
 - The MCP server lives under `pkg/api/mcp/` and is mounted at `/mcp`.
 - The MCP mount binds authenticated request identity only. Each tool opens its own Workspace persistence scope in the session manager's execution task, before language lookup or service access; database scopes must not be inherited from the ASGI dispatcher.
 
-The MCP server intentionally exposes a curated subset of the API. Tools call service classes directly rather than making HTTP requests back into LangBot.
+The MCP server intentionally exposes a curated subset of the API. Tools call service classes directly rather than making HTTP requests back into 公安监管智能体.
 
 Maintenance rule: when adding, removing, or changing an HTTP endpoint that should be agent-accessible, update the matching MCP tool and the relevant in-repo skill under `skills/` in the same pass.
 
@@ -331,7 +331,7 @@ Persistence is centered on `pkg/persistence/mgr.py`.
 - `pkg/persistence/media.py::MediaReferenceText` validates bound conversation payloads on ORM/Core writes while preserving the existing TEXT schema and string API. It rejects recognized structured inline images: retained images go through `MediaCache.externalize_chain_dump()` before serialization, while metadata-only snapshots and transcripts use `redact_inline_images()`. Reads and comparisons preserve historical values for incremental cleanup. Runtime/adapter messages, arbitrary diagnostic text, and opaque strings are outside this contract.
 - `pkg/persistence/resource_urls.py` interns structured resource URL fields in retained messages, history and monitoring at the typed SQL boundary, in the source transaction. `MediaReferenceJSON` preserves native JSON monitoring details. Payloads store opaque references to the global `resource_urls` catalog; typed SQL reads and comparisons expand them to current URLs, preserving API shapes and source-record authorization. Configuration URLs and URLs in free text are excluded. Catalog lookups use only the primary-key and URL-hash unique indexes. Successful refreshes overwrite the current URL and persist the check time even when standard `get_msg` returns the same URL. Converging URLs retain only ID redirects, with no old URL. PostgreSQL row locks serialize concurrent refreshes. SQLite serializes refreshes per engine without holding a write transaction during upstream calls, then checks the catalog snapshot in a short immediate write transaction so another engine's newer result is not overwritten. Bounded in-memory aliases let reused Runner payloads resolve old URLs without retaining those URLs in the database. Migration `0041_resource_urls` normalizes existing payloads using their source creation timestamps before producers start; downgrade expands references before dropping the catalog.
 - Timezone-less SQL `DateTime` columns store UTC-naive values on both backends. Normalize aware values with `pkg/persistence/datetime_utils.py::as_naive_utc` at the bind boundary, including deadlines, leases, event times, and query/retention cutoffs; do not merely strip an offset. Existing naive rows represent UTC. Restore UTC awareness for application comparisons and epoch serialization. Runner ledger/event/transcript stores follow this existing schema contract without a data migration or changes to journal/tenant authorization.
-- Fresh schemas are created from current metadata, then Alembic migrations run to head. LangBot 4.x does not upgrade 3.x databases.
+- Fresh schemas are created from current metadata, then Alembic migrations run to head. 公安监管智能体 4.x does not upgrade 3.x databases.
 - New schema changes use Alembic under `pkg/persistence/alembic/versions/`; there is no legacy migration chain in 4.x.
 
 Configuration starts from `src/langbot/templates/config.yaml` and is generated into `data/config.yaml` on first run. Fresh files select database Skill/content persistence and network Box transfer; old explicit choices and missing-key legacy behavior remain compatible. Before producers start, scoped legacy publications and local assets import with database-owned progress and fencing, retaining old sources; see [Skill persistence](dev-docs/SKILL_PERSISTENCE.md). Most long-lived managers read from `ap.instance_config.data`.
@@ -340,7 +340,7 @@ Storage maintenance applies `storage.media_cache.retention_days` to both CAS fil
 
 ### Conversation summary boundary
 
-`MonitoringService` delegates all interactive session lists to `SessionSummaryReader` in `pkg/persistence/`. The reader selects public columns from `monitoring_sessions` without history joins or repairs, keeping list cost independent of historical payload size. Sessions describe conversations, not executions; API filter semantics are documented in [LangBot MCP Operations](skills/skills/langbot-mcp-ops/SKILL.md#unified-execution-monitoring).
+`MonitoringService` delegates all interactive session lists to `SessionSummaryReader` in `pkg/persistence/`. The reader selects public columns from `monitoring_sessions` without history joins or repairs, keeping list cost independent of historical payload size. Sessions describe conversations, not executions; API filter semantics are documented in [公安监管智能体 MCP Operations](skills/skills/langbot-mcp-ops/SKILL.md#unified-execution-monitoring).
 
 `SessionSummaryWriter` updates summaries in the source write's Workspace transaction. Each distinct message record counts once, including assistant and failure records. A platform `message.received` event contributes only while no non-assistant message matches its event ID or legacy message ID. Replays add no credit; late links retire ingress credit once, including across group/topic sessions. Observed start/activity timestamps never shrink the session's time range. Live writes and offline initialization share the same source mapping.
 
@@ -368,10 +368,10 @@ Keep frontend API behavior aligned with `pkg/api/http/service/` and route groups
 
 ## Agent-Facing Surfaces
 
-LangBot is deliberately agent-friendly. The agent-facing surfaces are part of the architecture, not extra docs.
+公安监管智能体 is deliberately agent-friendly. The agent-facing surfaces are part of the architecture, not extra docs.
 
 - `skills/` is the single source of truth for in-repo skills.
-- `pkg/api/mcp/server.py` exposes the LangBot MCP server at `/mcp`.
+- `pkg/api/mcp/server.py` exposes the 公安监管智能体 MCP server at `/mcp`.
 - `lbctl` calls the authenticated HTTP Service API from a terminal; its source and releases live in `langbot-cli`.
 - `api.global_api_key` authenticates API/MCP access without a browser login.
 - `AGENTS.md` and `ARCHITECTURE.md` tell coding agents how the repo works.
@@ -385,7 +385,7 @@ When one of these changes, update the others if the behavior or contract changed
 - New pipeline behavior: add or extend a pipeline stage family under `pkg/pipeline/`; avoid putting pipeline rules in adapters.
 - New LLM provider/requester: work under `pkg/provider/modelmgr/` and related service/UI surfaces.
 - New LLM tool source: extend `pkg/provider/tools/loaders/` and `ToolManager` intentionally.
-- New plugin component/API/protocol: change `sdk/` in the same PR as the LangBot bridge code; release the SDK before publishing the standalone Core PyPI package that needs it.
+- New plugin component/API/protocol: change `sdk/` in the same PR as the 公安监管智能体 bridge code; release the SDK before publishing the standalone Core PyPI package that needs it.
 - New Box capability: change both `pkg/box/` and `sdk/src/langbot_plugin/box/`, plus config and tests.
 - New database schema: add an Alembic migration.
 
@@ -399,4 +399,4 @@ When one of these changes, update the others if the behavior or contract changed
 
 ## Documentation repositories
 
-The public documentation site lives in `docs/` and is built with Node.js 24 and Fumapress. Internal design and review notes live in `dev-docs/`. The landing site keeps its `docs` submodule path but tracks LangBot `master`, building from the nested `docs/` directory. The old `langbot-app/langbot-docs` repository can be archived; publication never writes to it. See `dev-docs/DOCS_MIGRATION.md` for publication and cutover details.
+The public documentation site lives in `docs/` and is built with Node.js 24 and Fumapress. Internal design and review notes live in `dev-docs/`. The landing site keeps its `docs` submodule path but tracks 公安监管智能体 `master`, building from the nested `docs/` directory. The old `langbot-app/langbot-docs` repository can be archived; publication never writes to it. See `dev-docs/DOCS_MIGRATION.md` for publication and cutover details.

@@ -4,7 +4,7 @@ Revision ID: 0055_pgvector_dimension_2048
 Revises: 0054_daily_message_usage
 Create Date: 2026-11-21
 
-2048 is the default output of e.g. jina-embeddings-v4 (LangBot Models) and
+2048 is the default output of e.g. jina-embeddings-v4 (公安监管智能体 Models) and
 doubao embeddings. Like 3072 it exceeds pgvector's 2000-dimension HNSW limit
 for ``vector``, so the partial ANN index is built over ``halfvec``.
 """

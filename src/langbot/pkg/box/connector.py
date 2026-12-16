@@ -43,7 +43,7 @@ _DEFAULT_PORT = 5410
 _HEARTBEAT_INTERVAL_SEC = 20
 _HEARTBEAT_FAILURE_THRESHOLD = 3
 
-# Top-level keys under ``box`` that are LangBot-internal or deprecated and
+# Top-level keys under ``box`` that are 公安监管智能体-internal or deprecated and
 # should not be forwarded to the Box runtime.
 _INTERNAL_BOX_CONFIG_KEYS = frozenset(
     {'runtime', 'local_mounts', 'workspace_mode', 'file_transfer_mode', 'agent_workspaces'}
@@ -395,7 +395,7 @@ class BoxRuntimeConnector(ManagedRuntimeConnector):
 
         context = ActionContext.model_validate(action_context).without_installation()
         if context.instance_uuid != self._trusted_instance_uuid:
-            raise BoxRuntimeUnavailableError('Box relay context belongs to another LangBot instance')
+            raise BoxRuntimeUnavailableError('Box relay context belongs to another 公安监管智能体 instance')
         return {
             **self.get_control_headers(),
             BOX_WORKSPACE_HEADER: context.workspace_uuid,

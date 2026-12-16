@@ -2,7 +2,7 @@
 
 > [English](./README.md) | 中文
 
-面向 LangBot **HTTP Bot** 平台适配器的极简、低依赖客户端示例。
+面向 公安监管智能体 **HTTP Bot** 平台适配器的极简、低依赖客户端示例。
 它们完整展示了整条链路:对请求签名、推送一条消息、在回调端点接收
 1→M 的多段回复。
 
@@ -27,13 +27,13 @@
 签名、`202` 确认,以及每条回调的 `sequence` / 签名验证结果。
 
 ```bash
-# 在 LangBot 仓库根目录、后端已启动的前提下:
+# 在 公安监管智能体 仓库根目录、后端已启动的前提下:
 PUBLIC_IP=<你的主机IP> ./.venv/bin/python examples/http-bot/playground.py
 # 然后打开  http://<你的主机IP>:8920/
 ```
 
-启动时它会从 `data/langbot.db` 读取 LangBot API key 和 `http_bot` bot,
-并通过 LangBot API 把该 bot 配好(入站/出站密钥 + `callback_url`)指回自己 ——
+启动时它会从 `data/langbot.db` 读取 公安监管智能体 API key 和 `http_bot` bot,
+并通过 公安监管智能体 API 把该 bot 配好(入站/出站密钥 + `callback_url`)指回自己 ——
 bot 会热加载,无需重启。前提:有一个已启用、绑定了可用 pipeline 的
 `http_bot` bot,且端口 `8920` 能从你的浏览器访问到。
 
@@ -67,5 +67,5 @@ npx tsx client.ts push  https://your-langbot/bots/<BOT_UUID> SHARED_SECRET ticke
 当 bot 回复时,接收端会逐条打印,带上各自的 `sequence`,并在最后一条标记
 `[FINAL]` —— 这就是 1→M 多段回复模型的实际效果。
 
-> bot 的 `callback_url` 必须能从 LangBot 访问到。本地测试时,可用隧道
+> bot 的 `callback_url` 必须能从 公安监管智能体 访问到。本地测试时,可用隧道
 > (cloudflared / ngrok)把你的接收端暴露出去,并把那个 URL 填进 bot 配置。

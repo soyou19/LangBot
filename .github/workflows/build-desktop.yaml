@@ -1,6 +1,6 @@
 name: Build Desktop
 
-# Builds the LangBot Desktop installers (macOS .dmg, Windows NSIS .exe) as
+# Builds the 公安监管智能体 Desktop installers (macOS .dmg, Windows NSIS .exe) as
 # workflow artifacts. It never creates a GitHub Release: releases on this
 # repository fan out to Docker, PyPI and changelog jobs. Publishing the beta
 # is a separate, manual step.
@@ -179,7 +179,7 @@ jobs:
             next="${current%.*}.$(( ${current##*.} + 1 ))"
           fi
           # Its own name, identifier and home (LANGBOT_DESKTOP_TEST_HOME below),
-          # so the kit installs next to a real LangBot Desktop instead of
+          # so the kit installs next to a real 公安监管智能体 Desktop instead of
           # replacing it: separate app, settings, single-instance lock and instance.
           jq -n --arg pubkey "$(cat "$RUNNER_TEMP/updater-test.key.pub")" '{
             productName: "LangBotUpdateTest",
@@ -230,23 +230,23 @@ jobs:
               platforms: {"${{ matrix.platform }}": {signature: ($signature | gsub("\\s+$"; "")), url: $url}}}' > kit/updater.json
           cat kit/updater.json
           cat > kit/README.txt <<EOF
-          LangBot Desktop in-app update test kit (${{ matrix.platform }})
+          公安监管智能体 Desktop in-app update test kit (${{ matrix.platform }})
           Built from ${{ github.sha }}. Test builds only: they use a throwaway signing key and a local manifest.
-          The test app is separate from a real LangBot Desktop: it installs as "LangBotUpdateTest"
-          (identifier app.langbot.desktop.updatetest) and keeps its LangBot under ~/.langbot-update-test
-          (LANGBOT_HOME overrides that). An installed LangBot Desktop is not replaced and can keep running.
+          The test app is separate from a real 公安监管智能体 Desktop: it installs as "LangBotUpdateTest"
+          (identifier app.langbot.desktop.updatetest) and keeps its 公安监管智能体 under ~/.langbot-update-test
+          (LANGBOT_HOME overrides that). An installed 公安监管智能体 Desktop is not replaced and can keep running.
 
           A-install-first-*   version $CURRENT_VERSION. Checks http://127.0.0.1:8765/updater.json for updates.
           B-update-*          version $NEXT_VERSION, the signed update package.
           updater.json        the manifest that offers B.
 
-          1. Install and open A. Install LangBot in it if it is not installed yet.
+          1. Install and open A. Install 公安监管智能体 in it if it is not installed yet.
           2. In this folder run:  python3 -m http.server 8765 --bind 127.0.0.1
           3. In the app: Settings -> Updates -> Check for updates (or wait ~20 s after launch).
-             Expected: "LangBot Desktop $NEXT_VERSION is available".
-          4. Click the update. Expected: download progress, signature check, LangBot stops,
-             the new version installs, the app reopens as $NEXT_VERSION, LangBot starts again,
-             and the panel shows "LangBot Desktop is now $NEXT_VERSION".
+             Expected: "公安监管智能体 Desktop $NEXT_VERSION is available".
+          4. Click the update. Expected: download progress, signature check, 公安监管智能体 stops,
+             the new version installs, the app reopens as $NEXT_VERSION, 公安监管智能体 starts again,
+             and the panel shows "公安监管智能体 Desktop is now $NEXT_VERSION".
           5. Stop the HTTP server. "Check for updates" now reports a failed check for the
              desktop app only; nothing else is affected.
           EOF

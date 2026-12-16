@@ -6,8 +6,8 @@ metadata:
     en_US: WeKnora
     zh_Hans: WeKnora
   description:
-    en_US: Run a WeKnora agent or knowledge-base chat app as a LangBot Runner.
-    zh_Hans: 将 WeKnora 智能体或知识库问答应用作为 LangBot 运行器运行。
+    en_US: Run a WeKnora agent or knowledge-base chat app as a 公安监管智能体 Runner.
+    zh_Hans: 将 WeKnora 智能体或知识库问答应用作为 公安监管智能体 运行器运行。
 spec:
   usages: [agent]
   config:
@@ -68,8 +68,8 @@ spec:
         en_US: Knowledge Base IDs
         zh_Hans: 知识库 ID 列表
       description:
-        en_US: Remote WeKnora knowledge base IDs used in both modes, not LangBot knowledge base UUIDs. Values and order are preserved.
-        zh_Hans: 两种模式均可使用的远端 WeKnora 知识库 ID，不是 LangBot 知识库 UUID。保留原值和顺序。
+        en_US: Remote WeKnora knowledge base IDs used in both modes, not 公安监管智能体 knowledge base UUIDs. Values and order are preserved.
+        zh_Hans: 两种模式均可使用的远端 WeKnora 知识库 ID，不是 公安监管智能体 知识库 UUID。保留原值和顺序。
       type: array[string]
       required: false
       default: []

@@ -1,6 +1,6 @@
 # LLM request-layer benchmark (2026-10-15)
 
-This controlled test did not reproduce a large LangBot slowdown. Warm request
+This controlled test did not reproduce a large 公安监管智能体 slowdown. Warm request
 preparation was sub-millisecond; most measured latency occurred upstream.
 It did identify two local transport problems, now fixed in this PR.
 
@@ -34,12 +34,12 @@ Medians, milliseconds; six measured samples per client:
 | Client | Dispatch to relay | First content | Complete upstream response |
 | --- | ---: | ---: | ---: |
 | Direct HTTPX | 3.952 | 1119.541 | 2199.413 |
-| LangBot Core requester | 6.802 | 1089.092 | 2135.935 |
+| 公安监管智能体 Core requester | 6.802 | 1089.092 | 2135.935 |
 | OpenCode | 41.158 | 1104.020 | 2148.265 |
 
 Dispatch includes client preparation and local HTTP dispatch. First content and
 completion use the same relay boundary for all clients, measured from dispatch;
-they are not UI latency. LangBot's separately instrumented preparation median
+they are not UI latency. 公安监管智能体's separately instrumented preparation median
 was **0.316 ms**, maximum **0.497 ms**. These small samples and upstream variation
 do not justify interpreting the small TTFT differences as a speed ranking.
 
@@ -57,7 +57,7 @@ Sanitized individual samples and summaries are in
 
 1. The OpenAI SDK stops consuming SSE at `[DONE]` before HTTP framing reaches
    EOF. The healthy connection was then discarded. In the baseline relay run,
-   LangBot reused zero of six measured client connections; after bounded terminal
+   公安监管智能体 reused zero of six measured client connections; after bounded terminal
    draining it reused six of six. A real TCP regression test also reproduces this
    with split terminal markers and late usage. OpenRouter's generic adapter
    already consumed EOF. Early close and cancellation still close immediately.
@@ -78,7 +78,7 @@ provider-side handshake savings from the SSE fix in this run.
 
 ## Reproduce
 
-From a development environment with LangBot dependencies installed, set
+From a development environment with 公安监管智能体 dependencies installed, set
 `LLM_BENCHMARK_API_KEY` securely in the environment, then run:
 
 ```sh

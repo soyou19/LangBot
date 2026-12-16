@@ -4,7 +4,7 @@ Schedule notifications with natural language
 
 ## Features
 
-ScheNotify is a LangBot plugin that allows users to set timed reminders through natural language interaction with LLM.
+ScheNotify is a 公安监管智能体 plugin that allows users to set timed reminders through natural language interaction with LLM.
 
 ### Main Features
 
@@ -130,8 +130,8 @@ Example:
 
 - Author: RockChinQ
 - Version: 0.2.0
-- Plugin Type: LangBot Plugin v1
+- Plugin Type: 公安监管智能体 Plugin v1
 
 ## License
 
-Part of the LangBot plugin ecosystem.
+Part of the 公安监管智能体 plugin ecosystem.

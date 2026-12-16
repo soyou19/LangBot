@@ -79,11 +79,11 @@ class TestPasskeyOptionsGeneration:
             account_uuid='acc-test-uuid',
             rp_id='localhost',
             origin='http://localhost:3000',
-            rp_name='LangBot Test',
+            rp_name='公安监管智能体 Test',
         )
 
         assert isinstance(options, dict)
-        assert options['rp']['name'] == 'LangBot Test'
+        assert options['rp']['name'] == '公安监管智能体 Test'
         assert options['rp']['id'] == 'localhost'
         assert options['user']['name'] == 'test@example.com'
         assert 'challenge' in options

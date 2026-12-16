@@ -1,6 +1,6 @@
 # Local Agent
 
-Local Agent 是 LangBot 官方的进程内运行器。它在 LangBot 插件进程中完成提示词组装、模型调用、工具循环、知识库检索、上下文压缩和技能调用，适合使用 LangBot 托管模型与工具的通用 Agent 场景。
+Local Agent 是 公安监管智能体 官方的进程内运行器。它在 公安监管智能体 插件进程中完成提示词组装、模型调用、工具循环、知识库检索、上下文压缩和技能调用，适合使用 公安监管智能体 托管模型与工具的通用 Agent 场景。
 
 ## 运行器 ID
 
@@ -10,7 +10,7 @@ Local Agent 是 LangBot 官方的进程内运行器。它在 LangBot 插件进�
 
 - 支持主模型与 fallback 模型切换。
 - 支持流式与非流式模型调用。
-- 支持 LangBot 工具调用，并可选择同批工具并行或串行执行。
+- 支持 公安监管智能体 工具调用，并可选择同批工具并行或串行执行。
 - 支持多知识库检索、重排和 Top-K 控制。
 - 支持文本、图片、音频和文件等结构化输入。
 - 支持基于模型上下文窗口的 token 预算与自动压缩。
@@ -19,7 +19,7 @@ Local Agent 是 LangBot 官方的进程内运行器。它在 LangBot 插件进�
 
 ## 工作方式
 
-LangBot 负责运行信封、资源授权与结果投递；Local Agent 负责 Agent 循环。每次运行会收到当前事件、输入、会话句柄、授权资源和运行时信息。需要历史、模型、工具、知识库或状态时，插件通过 `RunnerAPIProxy` 调用 Host API，不直接访问 LangBot 内部管理器。
+公安监管智能体 负责运行信封、资源授权与结果投递；Local Agent 负责 Agent 循环。每次运行会收到当前事件、输入、会话句柄、授权资源和运行时信息。需要历史、模型、工具、知识库或状态时，插件通过 `RunnerAPIProxy` 调用 Host API，不直接访问 公安监管智能体 内部管理器。
 
 典型流程如下：
 
@@ -28,7 +28,7 @@ LangBot 负责运行信封、资源授权与结果投递；Local Agent 负责 Ag
 3. 使用 Host token 计数 API计算上下文预算。
 4. 必要时生成或复用会话级压缩摘要。
 5. 调用模型并处理工具调用，直到得到最终回复或达到迭代上限。首轮回答既没有文本也没有工具调用时，视为空回复：先按顺序切换到下一个备用模型；没有备用模型时，运行以 `runner.empty_response` 失败，由流水线按异常处理设置回复用户，不再当作成功静默结束。工具执行后的空结束仍视为正常完成。
-6. 将流式增量、工具事件、状态更新和最终结果交给 LangBot 投递。
+6. 将流式增量、工具事件、状态更新和最终结果交给 公安监管智能体 投递。
 
 ## 配置
 
@@ -65,7 +65,7 @@ Local Agent 不按固定对话轮数截断历史，而是按最终 provider 消�
 
 ## 技能支持
 
-当 Host 提供技能资源并允许 `activate` 或 `register_skill` 工具时，Local Agent 会将可见技能事实加入模型上下文。技能包、挂载路径和可见性策略由 LangBot 与 Box 管理，Local Agent 只负责把授权能力呈现给模型并转发工具调用。
+当 Host 提供技能资源并允许 `activate` 或 `register_skill` 工具时，Local Agent 会将可见技能事实加入模型上下文。技能包、挂载路径和可见性策略由 公安监管智能体 与 Box 管理，Local Agent 只负责把授权能力呈现给模型并转发工具调用。
 
 ## 权限与安全边界
 
@@ -86,7 +86,7 @@ uv run --no-sync pytest -q
 uv run --no-sync ruff check .
 ```
 
-本地联调需要使用包含 Runner Protocol v1 的 LangBot Plugin SDK。若 LangBot 固定的 PyPI 版本缺少新实体，请先安装工作区中的本地 SDK，并使用 `uv run --no-sync` 启动，避免同步过程覆盖 editable 安装。
+本地联调需要使用包含 Runner Protocol v1 的 公安监管智能体 Plugin SDK。若 公安监管智能体 固定的 PyPI 版本缺少新实体，请先安装工作区中的本地 SDK，并使用 `uv run --no-sync` 启动，避免同步过程覆盖 editable 安装。
 
 ## 当前边界
 

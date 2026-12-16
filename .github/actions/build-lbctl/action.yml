@@ -1,5 +1,5 @@
 name: Build lbctl
-description: Build the official LangBot CLI for Core compatibility tests
+description: Build the official 公安监管智能体 CLI for Core compatibility tests
 inputs:
   ref:
     description: Ref in langbot-app/langbot-cli

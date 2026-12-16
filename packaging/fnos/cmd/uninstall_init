@@ -1,6 +1,6 @@
 #!/bin/bash
 # cmd/uninstall_init - pre-uninstall hook
-# Stop LangBot before files are removed.
+# Stop 公安监管智能体 before files are removed.
 
 PID_FILE="${TRIM_PKGVAR}/langbot.pid"
 

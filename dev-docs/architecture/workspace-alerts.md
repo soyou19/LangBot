@@ -31,7 +31,7 @@ incidents (startup discovery via `list_active_execution_bindings`), never on eve
 invitations. `LoadConfigStage` moves the legacy `workspace.invitations.email` section and maps
 `WORKSPACE__INVITATIONS__EMAIL__*` to `EMAIL__*` (new names win). Core-side cap: 50 sent emails per Workspace per day.
 
-## LangBot Space official channel
+## 公安监管智能体 Space official channel
 
 `POST {space.url}/api/v1/notifications/alert-email` with the account's own Space OAuth access token, called once per
 Space-linked owner/admin. The body is strict (unknown fields → 400) and has no recipient, subject, body or link:

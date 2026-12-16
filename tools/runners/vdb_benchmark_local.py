@@ -1,4 +1,4 @@
-"""Run opt-in public RAG experiments on a disposable Linux LangBot and Chroma."""
+"""Run opt-in public RAG experiments on a disposable Linux 公安监管智能体 and Chroma."""
 
 import argparse
 from pathlib import Path
@@ -14,7 +14,7 @@ def main(argv=None):
     parser.add_argument(
         '--output', type=Path, required=True, help='New directory for reports and disposable fixture state'
     )
-    parser.add_argument('--plugins', type=Path, default=ROOT / 'plugins', help='Trusted local LangBot fixture sources')
+    parser.add_argument('--plugins', type=Path, default=ROOT / 'plugins', help='Trusted local 公安监管智能体 fixture sources')
     parser.add_argument('--plugin-wheelhouse', type=Path, required=True)
     parser.add_argument('--suite', choices=('rss', 'scifact'), required=True)
     parser.add_argument(

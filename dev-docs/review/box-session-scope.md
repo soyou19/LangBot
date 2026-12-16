@@ -6,7 +6,7 @@
 
 ## 1. Decision
 
-The LangBot Host owns the Box session used by an event run. A Pipeline, Agent,
+The 公安监管智能体 Host owns the Box session used by an event run. A Pipeline, Agent,
 or Runner cannot choose a global, per-user, per-conversation, or per-query
 sandbox mode.
 
@@ -35,7 +35,7 @@ dimensions:
 
 | Dimension | Purpose |
 | --- | --- |
-| `instance_id` | Isolate separate LangBot installations |
+| `instance_id` | Isolate separate 公安监管智能体 installations |
 | `workspace_id` | Preserve workspace/tenant boundary when available |
 | `bot_id` | Prevent two bots from sharing a sandbox accidentally |
 | `platform_adapter` | Separate identical target ids from different adapters |
@@ -57,7 +57,7 @@ The Host resolves `target_type` / `target_id` in this order:
    an event-scoped sandbox.
 
 The adapter class or declared adapter capability supplies platform adapter
-identity. The Host includes the active LangBot instance, workspace, bot, and
+identity. The Host includes the active 公安监管智能体 instance, workspace, bot, and
 thread dimensions when they exist.
 
 ### 2.2 Stability and isolation
@@ -67,7 +67,7 @@ the same platform conversation reuse the same Box workspace. A rotating
 transcript/conversation id does not change the scope when an explicit platform
 reply target remains the same.
 
-A different target, thread, workspace, bot, platform adapter, or LangBot
+A different target, thread, workspace, bot, platform adapter, or 公安监管智能体
 instance changes the hash. If delivery target is unavailable and
 `conversation_id` is the fallback, different conversations also produce
 different hashes. Event-scoped fallback isolates unrelated non-message events.
@@ -135,7 +135,7 @@ change the session id.
 
 ## 6. `mcp-shared` is a different session
 
-LangBot can host configured stdio MCP servers as managed processes inside Box.
+公安监管智能体 can host configured stdio MCP servers as managed processes inside Box.
 Those long-lived infrastructure processes share the dedicated `mcp-shared`
 session and are isolated from one another by `process_id`.
 
@@ -158,7 +158,7 @@ or the public Pipeline/Runner API. Operators configure the Box subsystem itself
 and workspace roots), not per-Runner session templates.
 
 Old configuration containing `box-session-id-template` is unsupported in the
-4.x contract. LangBot 4.x does not migrate LangBot 3.x configuration or
+4.x contract. 公安监管智能体 4.x does not migrate 公安监管智能体 3.x configuration or
 databases, so the removed field is not read as a compatibility fallback.
 
 ## 8. Regression coverage

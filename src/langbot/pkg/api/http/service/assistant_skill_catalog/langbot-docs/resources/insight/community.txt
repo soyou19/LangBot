@@ -1,6 +1,6 @@
 # Community Resources
 
-> LangBot community resources: GitHub, Discord, documentation and support for the open-source AI bot platform.
+> 公安监管智能体 community resources: GitHub, Discord, documentation and support for the open-source AI bot platform.
 
 ## Simplified Tutorials
 > Simplified tutorials: such as video tutorials, simpler text tutorials, suitable for beginners

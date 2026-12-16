@@ -30,7 +30,7 @@ _settled: set[tuple[str, datetime.date]] = set()
 
 _TEXT = {
     'en': {
-        'subject': "[LangBot] {workspace} has used {percent}% of today's messages ({used}/{limit})",
+        'subject': "[公安监管智能体] {workspace} has used {percent}% of today's messages ({used}/{limit})",
         'heading': 'Daily message quota almost used up',
         'intro': (
             'Workspace “{workspace}” has handled {used} messages today, {percent}% of its daily quota. '
@@ -43,10 +43,10 @@ _TEXT = {
         ),
         'hint': 'Need more messages? Upgrade your plan to raise or remove the daily limit.',
         'open': 'View plans',
-        'footer': 'Sent by LangBot Cloud because you own this Workspace. At most one reminder per Workspace per day.',
+        'footer': 'Sent by 公安监管智能体 Cloud because you own this Workspace. At most one reminder per Workspace per day.',
     },
     'zh': {
-        'subject': '[LangBot] 「{workspace}」今日消息已用 {percent}%（{used}/{limit}）',
+        'subject': '[公安监管智能体] 「{workspace}」今日消息已用 {percent}%（{used}/{limit}）',
         'heading': '今日消息额度即将用完',
         'intro': (
             '工作区「{workspace}」今天已处理 {used} 条消息，达到每日额度的 {percent}%。'
@@ -59,7 +59,7 @@ _TEXT = {
         ),
         'hint': '需要更多消息？升级套餐即可提高或取消每日上限。',
         'open': '查看套餐',
-        'footer': '由 LangBot Cloud 发送。你是该工作区的所有者，每个工作区每天最多收到一封此类提醒。',
+        'footer': '由 公安监管智能体 Cloud 发送。你是该工作区的所有者，每个工作区每天最多收到一封此类提醒。',
     },
 }
 

@@ -1,6 +1,6 @@
 # Message Lifecycle Events and APIs
 
-LangBot plugins can hook into each stage a bot goes through after receiving a message (the message lifecycle) using a Component: Event Listener. These hooks belong to the **bot**: they fire by the same rules whether the message ends up in a Chat, an Agent, or a plugin command.
+公安监管智能体 plugins can hook into each stage a bot goes through after receiving a message (the message lifecycle) using a Component: Event Listener. These hooks belong to the **bot**: they fire by the same rules whether the message ends up in a Chat, an Agent, or a plugin command.
 This page was formerly called "Pipeline Events". Event classes and fields are unchanged, so existing plugins keep working.
 
 ## Where plugins are enabled
@@ -42,7 +42,7 @@ Known limitations:
 The bot's "Plugins" tab labels each hook as active or inactive for the processor of the selected route.
 
 ## List of Events
-Some events have `settable attributes`, which can be modified by plugin code and used in subsequent LangBot processing.
+Some events have `settable attributes`, which can be modified by plugin code and used in subsequent 公安监管智能体 processing.
 
 ### \*MessageReceived
 Triggered when the bot receives any group or private message, before group response rules and command matching. After `prevent_default()` the message is not processed further; a rewritten `message_chain` is passed on to later steps.
@@ -233,7 +233,7 @@ Only the following events can prevent default behavior:
 Call `event_context.prevent_postorder()` to stop later plugins from handling the current event.
 
 #### How it shows up in monitoring
-When a plugin calls `prevent_default()` on a message event to take the message over, LangBot's monitoring marks the message as "Handled by plugin author/name", and the Chat or Agent is no longer shown as its handler. What the plugin sends while handling the event is recorded too:
+When a plugin calls `prevent_default()` on a message event to take the message over, 公安监管智能体's monitoring marks the message as "Handled by plugin author/name", and the Chat or Agent is no longer shown as its handler. What the plugin sends while handling the event is recorded too:
 - Replies sent with `event_context.reply()` are recorded as replies to the message. A failed send records a `PluginReplyError` error.
 - Messages sent with `self.plugin.send_message()` are recorded as plugin-sent messages. A failed send records a `PluginSendError` error.
 - Calls to `self.plugin.invoke_llm()` / `invoke_llm_stream()` are recorded as LLM calls.

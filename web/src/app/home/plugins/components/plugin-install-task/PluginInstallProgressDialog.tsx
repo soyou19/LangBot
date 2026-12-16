@@ -103,7 +103,7 @@ function formatSpeed(bytesPerSec: number): string {
 }
 
 /**
- * A GitHub install rejected for its declared LangBot range: explain, require
+ * A GitHub install rejected for its declared 公安监管智能体 range: explain, require
  * explicit acknowledgement, then resubmit with `allow_incompatible=true`.
  */
 function IncompatibleInstallRetry({

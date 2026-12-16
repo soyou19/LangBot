@@ -76,14 +76,14 @@ export interface ExecutionWebhookFacts {
   webhook_name: string | null;
   method: string | null;
   path: string | null;
-  /** HTTP status LangBot returned to the caller. */
+  /** HTTP status 公安监管智能体 returned to the caller. */
   response_status: number | null;
   error_code: string | null;
   request_bytes: number | null;
   response_bytes: number | null;
 }
 
-/** Credential-free copy of a webhook request kept by LangBot. */
+/** Credential-free copy of a webhook request kept by 公安监管智能体. */
 export interface WebhookRequestPreview {
   method?: string | null;
   path?: string;

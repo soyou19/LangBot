@@ -1,4 +1,4 @@
-"""LangBot-native agent runtime primitives for local-agent."""
+"""公安监管智能体-native agent runtime primitives for local-agent."""
 
 from .langbot import LangBotContextHooks, LangBotModelAdapter, LangBotToolExecutor
 from .loop import AgentLoop

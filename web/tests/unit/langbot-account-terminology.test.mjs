@@ -33,7 +33,7 @@ const deprecatedAccountCopy = [
   /аккаунт Space/i,
 ];
 
-test('user-facing account authentication copy uses LangBot Account terminology', () => {
+test('user-facing account authentication copy uses 公安监管智能体 Account terminology', () => {
   const violations = [];
 
   for (const file of localeFiles) {

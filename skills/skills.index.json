@@ -4,7 +4,7 @@
     {
       "directory": "langbot-deploy",
       "name": "langbot-deploy",
-      "description": "Deploy and configure a LangBot instance — Docker / Docker Compose, Kubernetes, the config.yaml model, the Box sandbox runtime, the plugin runtime, and the global API key. Use when installing, deploying, upgrading, or configuring LangBot in production or self-hosted environments. Triggers on \"deploy langbot\", \"langbot docker\", \"langbot compose\", \"langbot kubernetes\", \"langbot config.yaml\", \"langbot box runtime\", \"langbot global api key\".",
+      "description": "Deploy and configure a 公安监管智能体 instance — Docker / Docker Compose, Kubernetes, the config.yaml model, the Box sandbox runtime, the plugin runtime, and the global API key. Use when installing, deploying, upgrading, or configuring 公安监管智能体 in production or self-hosted environments. Triggers on \"deploy langbot\", \"langbot docker\", \"langbot compose\", \"langbot kubernetes\", \"langbot config.yaml\", \"langbot box runtime\", \"langbot global api key\".",
       "references": [],
       "cases": [],
       "case_summaries": [],
@@ -17,7 +17,7 @@
     {
       "directory": "langbot-dev",
       "name": "langbot-dev",
-      "description": "Develop, test, and debug LangBot Core and WebUI. Use for change-based test selection, pytest fixtures, and single-case regression diagnosis. Use when working inside the LangBot repository — backend (Python/Quart, src/langbot/pkg), the Vite/React web UI, HTTP API controllers/services, Alembic migrations, or the MCP server. Covers the dev environment (uv, pnpm), repo layout, the API auth model (user token / API key / global key), adding API endpoints, and the rule that API changes must update the MCP server and skills. Triggers on \"langbot backend\", \"langbot dev\", \"langbot api\", \"add langbot endpoint\", \"langbot migration\".",
+      "description": "Develop, test, and debug 公安监管智能体 Core and WebUI. Use for change-based test selection, pytest fixtures, and single-case regression diagnosis. Use when working inside the 公安监管智能体 repository — backend (Python/Quart, src/langbot/pkg), the Vite/React web UI, HTTP API controllers/services, Alembic migrations, or the MCP server. Covers the dev environment (uv, pnpm), repo layout, the API auth model (user token / API key / global key), adding API endpoints, and the rule that API changes must update the MCP server and skills. Triggers on \"langbot backend\", \"langbot dev\", \"langbot api\", \"add langbot endpoint\", \"langbot migration\".",
       "references": [],
       "cases": [],
       "case_summaries": [],
@@ -30,7 +30,7 @@
     {
       "directory": "langbot-eba-adapter-dev",
       "name": "langbot-eba-adapter-dev",
-      "description": "Build, refactor, and test LangBot platform adapters for the Event-Based Agents architecture. Use when adding or migrating Telegram, Discord, or other messaging platform adapters to the EBA adapter layout, validating unified event/message conversion, writing live adapter probes, or using standalone plugin runtime plus Computer Use for end-to-end platform testing.",
+      "description": "Build, refactor, and test 公安监管智能体 platform adapters for the Event-Based Agents architecture. Use when adding or migrating Telegram, Discord, or other messaging platform adapters to the EBA adapter layout, validating unified event/message conversion, writing live adapter probes, or using standalone plugin runtime plus Computer Use for end-to-end platform testing.",
       "references": [],
       "cases": [],
       "case_summaries": [],
@@ -43,7 +43,7 @@
     {
       "directory": "langbot-env-setup",
       "name": "langbot-env-setup",
-      "description": "Prepare a local LangBot development and testing environment for an AI agent. Use when setting up WSL or Linux development, shared local URL variables, proxy variables, backend/frontend startup, Playwright MCP browser access, GitHub OAuth browser login, persisted Chrome profiles, or future Codex computer-use environment paths.",
+      "description": "Prepare a local 公安监管智能体 development and testing environment for an AI agent. Use when setting up WSL or Linux development, shared local URL variables, proxy variables, backend/frontend startup, Playwright MCP browser access, GitHub OAuth browser login, persisted Chrome profiles, or future Codex computer-use environment paths.",
       "references": [
         "references/browser-access-selection.md",
         "references/computer-use.md",
@@ -64,7 +64,7 @@
     {
       "directory": "langbot-mcp-ops",
       "name": "langbot-mcp-ops",
-      "description": "Operate a LangBot instance through its built-in MCP (Model Context Protocol) server. Use when an AI agent needs to manage LangBot — list/create/update/delete bots, agents, Chats, models, knowledge bases, MCP servers, and skills — over MCP instead of raw HTTP. Covers the /mcp endpoint, API-key auth (web-UI lbk_ keys and the config.yaml global key), the tool surface, and client configuration. Triggers on \"langbot mcp\", \"manage langbot via mcp\", \"langbot /mcp\", \"langbot mcp server\".",
+      "description": "Operate a 公安监管智能体 instance through its built-in MCP (Model Context Protocol) server. Use when an AI agent needs to manage 公安监管智能体 — list/create/update/delete bots, agents, Chats, models, knowledge bases, MCP servers, and skills — over MCP instead of raw HTTP. Covers the /mcp endpoint, API-key auth (web-UI lbk_ keys and the config.yaml global key), the tool surface, and client configuration. Triggers on \"langbot mcp\", \"manage langbot via mcp\", \"langbot /mcp\", \"langbot mcp server\".",
       "references": [],
       "cases": [],
       "case_summaries": [],
@@ -77,7 +77,7 @@
     {
       "directory": "langbot-plugin-dev",
       "name": "langbot-plugin-dev",
-      "description": "Develop, debug, test, and publish LangBot plugins. Use when creating or fixing a LangBot plugin or official plugin under plugins/, choosing component types (EventListener, Command, Tool, Runner, KnowledgeEngine, KnowledgeRetriever, Parser, Page, Webhook), receiving external webhooks or pushes in a plugin, calling the Workspace API, platform API or execution APIs from a plugin, persisting plugin data (storage APIs, never the filesystem), declaring plugin permissions, debugging with lbp run, or publishing to LangBot Space. Triggers on \"langbot plugin\", \"lbp\", \"plugin permissions\", \"workspace api\", \"call_platform_api\", \"plugin debug\".",
+      "description": "Develop, debug, test, and publish 公安监管智能体 plugins. Use when creating or fixing a 公安监管智能体 plugin or official plugin under plugins/, choosing component types (EventListener, Command, Tool, Runner, KnowledgeEngine, KnowledgeRetriever, Parser, Page, Webhook), receiving external webhooks or pushes in a plugin, calling the Workspace API, platform API or execution APIs from a plugin, persisting plugin data (storage APIs, never the filesystem), declaring plugin permissions, debugging with lbp run, or publishing to 公安监管智能体 Space. Triggers on \"langbot plugin\", \"lbp\", \"plugin permissions\", \"workspace api\", \"call_platform_api\", \"plugin debug\".",
       "references": [
         "references/sdk-pitfalls.md",
         "references/testing.md"
@@ -93,7 +93,7 @@
     {
       "directory": "langbot-skills-maintenance",
       "name": "langbot-skills-maintenance",
-      "description": "Maintain the LangBot skills directory (skills/ in the LangBot repository) with low duplication. Use when adding, editing, or auditing LangBot skills, references, cases, troubleshooting entries, indexes, or periodic entropy-control checks for this directory.",
+      "description": "Maintain the 公安监管智能体 skills directory (skills/ in the 公安监管智能体 repository) with low duplication. Use when adding, editing, or auditing 公安监管智能体 skills, references, cases, troubleshooting entries, indexes, or periodic entropy-control checks for this directory.",
       "references": [
         "references/curation-workflow.md"
       ],
@@ -108,7 +108,7 @@
     {
       "directory": "langbot-space-ops",
       "name": "langbot-space-ops",
-      "description": "Browse and search the LangBot Space marketplaces (plugins, MCP servers, skills) through the Space MCP server. Use when an AI agent needs to discover LangBot extensions on space.langbot.app over MCP. Covers the /mcp endpoint, Personal Access Token (PAT) auth, the tool surface, and client configuration. Triggers on \"langbot space mcp\", \"search langbot plugins\", \"langbot marketplace mcp\", \"space.langbot.app mcp\".",
+      "description": "Browse and search the 公安监管智能体 Space marketplaces (plugins, MCP servers, skills) through the Space MCP server. Use when an AI agent needs to discover 公安监管智能体 extensions on space.langbot.app over MCP. Covers the /mcp endpoint, Personal Access Token (PAT) auth, the tool surface, and client configuration. Triggers on \"langbot space mcp\", \"search langbot plugins\", \"langbot marketplace mcp\", \"space.langbot.app mcp\".",
       "references": [],
       "cases": [],
       "case_summaries": [],
@@ -121,7 +121,7 @@
     {
       "directory": "langbot-testing",
       "name": "langbot-testing",
-      "description": "Verify LangBot Agent and WebUI flows with browser automation, Debug Chat probes, and supporting logs. Use when validating the configured LangBot frontend, pipeline Debug Chat, model provider setup and test buttons, bot and knowledge-base UI flows, or troubleshooting failed LangBot end-to-end tests.",
+      "description": "Verify 公安监管智能体 Agent and WebUI flows with browser automation, Debug Chat probes, and supporting logs. Use when validating the configured 公安监管智能体 frontend, pipeline Debug Chat, model provider setup and test buttons, bot and knowledge-base UI flows, or troubleshooting failed 公安监管智能体 end-to-end tests.",
       "references": [
         "references/agent-runner-qa-workflow.md",
         "references/agent-runner-release-gate.md",
@@ -443,7 +443,7 @@
         },
         {
           "id": "agent-runner-live-install",
-          "title": "QA Runner package installs and registers in LangBot",
+          "title": "QA Runner package installs and registers in 公安监管智能体",
           "mode": "probe",
           "area": "release",
           "type": "regression",
@@ -603,7 +603,7 @@
         },
         {
           "id": "claude-code-agent-debug-chat",
-          "title": "Claude Code Agent can retrieve LangBot history through MCP",
+          "title": "Claude Code Agent can retrieve 公安监管智能体 history through MCP",
           "mode": "agent-browser",
           "area": "pipeline",
           "type": "regression",
@@ -629,7 +629,7 @@
         },
         {
           "id": "codex-agent-debug-chat",
-          "title": "Codex Agent can retrieve LangBot history through MCP",
+          "title": "Codex Agent can retrieve 公安监管智能体 history through MCP",
           "mode": "agent-browser",
           "area": "pipeline",
           "type": "regression",
@@ -678,7 +678,7 @@
         },
         {
           "id": "langbot-fake-provider-debug-chat-cross-pipeline-isolation",
-          "title": "LangBot Debug Chat fake-provider cross-pipeline isolation probe",
+          "title": "公安监管智能体 Debug Chat fake-provider cross-pipeline isolation probe",
           "mode": "probe",
           "area": "reliability",
           "type": "reliability",
@@ -716,7 +716,7 @@
         },
         {
           "id": "langbot-fake-provider-debug-chat-fault-recovery",
-          "title": "LangBot Debug Chat fake-provider fault recovery probe",
+          "title": "公安监管智能体 Debug Chat fake-provider fault recovery probe",
           "mode": "probe",
           "area": "reliability",
           "type": "chaos",
@@ -754,7 +754,7 @@
         },
         {
           "id": "langbot-fake-provider-debug-chat-load",
-          "title": "LangBot Debug Chat controlled fake-provider load probe",
+          "title": "公安监管智能体 Debug Chat controlled fake-provider load probe",
           "mode": "probe",
           "area": "performance",
           "type": "performance",
@@ -791,7 +791,7 @@
         },
         {
           "id": "langbot-fake-provider-debug-chat-slow-load",
-          "title": "LangBot Debug Chat slow fake-provider load probe",
+          "title": "公安监管智能体 Debug Chat slow fake-provider load probe",
           "mode": "probe",
           "area": "performance",
           "type": "performance",
@@ -829,7 +829,7 @@
         },
         {
           "id": "langbot-fault-taxonomy-contract",
-          "title": "LangBot fault taxonomy and cleanup contract",
+          "title": "公安监管智能体 fault taxonomy and cleanup contract",
           "mode": "probe",
           "area": "reliability",
           "type": "chaos",
@@ -852,7 +852,7 @@
         },
         {
           "id": "langbot-overhead-accounting-contract",
-          "title": "LangBot overhead accounting metrics contract",
+          "title": "公安监管智能体 overhead accounting metrics contract",
           "mode": "probe",
           "area": "performance",
           "type": "performance",
@@ -876,7 +876,7 @@
         },
         {
           "id": "langbot-space-debug-chat-concurrency-smoke",
-          "title": "LangBot Debug Chat real Space-provider concurrency smoke",
+          "title": "公安监管智能体 Debug Chat real Space-provider concurrency smoke",
           "mode": "probe",
           "area": "performance",
           "type": "performance",
@@ -1781,7 +1781,7 @@
         },
         {
           "id": "skill-discovery-via-mcp-gateway",
-          "title": "External harness discovers LangBot skills via langbot_list_assets (all-tool model)",
+          "title": "External harness discovers 公安监管智能体 skills via langbot_list_assets (all-tool model)",
           "mode": "agent-browser",
           "area": "sandbox",
           "type": "regression",
@@ -1806,7 +1806,7 @@
         },
         {
           "id": "webui-login-state",
-          "title": "Configured frontend opens with authenticated LangBot WebUI state",
+          "title": "Configured frontend opens with authenticated 公安监管智能体 WebUI state",
           "mode": "agent-browser",
           "area": "auth",
           "type": "smoke",
@@ -1905,7 +1905,7 @@
         },
         {
           "id": "workspace-compatibility-preflight",
-          "title": "LangBot workspace repositories and local SDK are mutually compatible",
+          "title": "公安监管智能体 workspace repositories and local SDK are mutually compatible",
           "mode": "probe",
           "area": "release",
           "type": "smoke",
@@ -1954,7 +1954,7 @@
         },
         {
           "id": "workspace-repository-contracts",
-          "title": "Changed LangBot workspace repositories pass their contract suites",
+          "title": "Changed 公安监管智能体 workspace repositories pass their contract suites",
           "mode": "probe",
           "area": "release",
           "type": "regression",
@@ -2075,7 +2075,7 @@
         },
         {
           "id": "langbot-debug-chat-isolation-gate",
-          "title": "LangBot Debug Chat isolation gate",
+          "title": "公安监管智能体 Debug Chat isolation gate",
           "description": "Manual/non-required cross-pipeline Debug Chat isolation gate. Current releases may fail this gate because of product bug #2286; use it as regression evidence after the routing fix lands.",
           "type": "reliability",
           "priority": "p1",
@@ -2092,7 +2092,7 @@
         },
         {
           "id": "langbot-debug-chat-load-gate",
-          "title": "LangBot Debug Chat load gate",
+          "title": "公安监管智能体 Debug Chat load gate",
           "description": "Manual/non-required message-path load checks for Pipeline Debug Chat: controlled fake-provider baseline, slow-provider and fault-recovery profiles, plus optional real Space-provider smoke. Cross-pipeline isolation is split into langbot-debug-chat-isolation-gate because current releases may fail it due to product bug #2286.",
           "type": "performance",
           "priority": "p1",
@@ -2111,7 +2111,7 @@
         },
         {
           "id": "langbot-performance-contract-gate",
-          "title": "LangBot performance contract gate",
+          "title": "公安监管智能体 performance contract gate",
           "description": "Fast synthetic contract checks for performance metric accounting and non-destructive reliability fault taxonomy.",
           "type": "contract",
           "priority": "p1",
@@ -2128,8 +2128,8 @@
         },
         {
           "id": "langbot-user-path-performance-gate",
-          "title": "LangBot user-path performance gate",
-          "description": "Browser-visible performance checks for user-facing LangBot paths such as Pipeline Debug Chat.",
+          "title": "公安监管智能体 user-path performance gate",
+          "description": "Browser-visible performance checks for user-facing 公安监管智能体 paths such as Pipeline Debug Chat.",
           "type": "performance",
           "priority": "p1",
           "tags": [
@@ -2144,7 +2144,7 @@
         },
         {
           "id": "langbot-workspace-contract-gate",
-          "title": "LangBot workspace contract gate",
+          "title": "公安监管智能体 workspace contract gate",
           "description": "Low-cost cross-repository gate for branch/SDK compatibility and deterministic product contracts before live workflow testing.",
           "type": "regression",
           "priority": "p0",
@@ -2165,7 +2165,7 @@
         },
         {
           "id": "langbot-workspace-release-gate",
-          "title": "LangBot workspace top-down release gate",
+          "title": "公安监管智能体 workspace top-down release gate",
           "description": "Broad release gate combining deterministic repository contracts with representative browser workflows, plugin pages, RAG/parser, EBA, external Runner, and one complex LocalAgent task.",
           "type": "release_gate",
           "priority": "p0",
@@ -2390,7 +2390,7 @@
         },
         {
           "id": "backend-not-listening",
-          "title": "LangBot backend URL has no listening service",
+          "title": "公安监管智能体 backend URL has no listening service",
           "category": "product",
           "related_cases": [
             "pipeline-debug-chat",

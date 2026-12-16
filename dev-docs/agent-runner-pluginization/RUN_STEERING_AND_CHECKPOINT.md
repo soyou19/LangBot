@@ -135,13 +135,13 @@ pi-agent-core 把 compaction 条目持久化进 session tree：摘要带
 
 | 项 | 归属 | 依赖 |
 | --- | --- | --- |
-| steering queue、事件认领、基础审计 | LangBot Host（dispatch / binding 层） | 已落地，含队列上限与未消费 dropped 终态 |
+| steering queue、事件认领、基础审计 | 公安监管智能体 Host（dispatch / binding 层） | 已落地，含队列上限与未消费 dropped 终态 |
 | steering pull API + capability 位 | PROTOCOL_V1 + SDK proxy | 已落地 |
 | turn 边界拉取与注入 | langbot-local-agent | 已落地 |
 | local-agent 对 state API 的 checkpoint 读写 | langbot-local-agent | 已落地 |
 | checkpoint key / 内容 / 失效约定 | PROTOCOL_V1 + local-agent README | 已落地 |
 | LLM 压缩摘要生成 | langbot-local-agent | 已落地（`invoke_llm`，失败回退确定性摘要） |
-| usage / context-window metadata 透传 | LangBot Host（model 层） | LiteLLM model-info |
+| usage / context-window metadata 透传 | 公安监管智能体 Host（model 层） | LiteLLM model-info |
 
 剩余工作应优先补 usage / context-window metadata。streaming delivery 衔接依赖
 `ctx.delivery` 编辑/追加语义，不建议在协议能力缺失时硬编码。

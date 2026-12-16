@@ -6,8 +6,8 @@ metadata:
     en_US: LongTermMemory
     zh_Hans: 长期记忆
   description:
-    en_US: 'Long-term memory for LangBot. Configure embedding model and isolation mode here. Supports memory import via JSON files.'
-    zh_Hans: 'LangBot 长期记忆。在此配置嵌入模型和隔离模式，支持通过 JSON 文件导入记忆。'
+    en_US: 'Long-term memory for 公安监管智能体. Configure embedding model and isolation mode here. Supports memory import via JSON files.'
+    zh_Hans: '公安监管智能体 长期记忆。在此配置嵌入模型和隔离模式，支持通过 JSON 文件导入记忆。'
 
 spec:
   creation_schema:

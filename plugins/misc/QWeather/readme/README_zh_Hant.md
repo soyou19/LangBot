@@ -1,6 +1,6 @@
 # QWeather
 
-一個使用和風天氣 (QWeather) API 顯示天氣資訊的 [LangBot](https://github.com/langbot-app/langbot) 插件。
+一個使用和風天氣 (QWeather) API 顯示天氣資訊的 [公安监管智能体](https://github.com/langbot-app/langbot) 插件。
 
 程式碼改編自 [nonebot-plugin-heweather](https://github.com/kexue-z/nonebot-plugin-heweather)
 
@@ -16,7 +16,7 @@
 在使用此插件之前，您需要：
 
 1. 從 [和風天氣開發者控制台](https://dev.qweather.com/) 註冊並獲取 API Key
-2. 在 LangBot WebUI 中配置插件：
+2. 在 公安监管智能体 WebUI 中配置插件：
    - **QWeather API Key**: 您的和風天氣 API Key
    - **API Type**: 選擇您的訂閱類型 (Free/Standard/Commercial)
 

@@ -1,4 +1,4 @@
-"""Alembic environment for LangBot.
+"""Alembic environment for 公安监管智能体.
 
 This env.py is designed to be called programmatically (not via CLI).
 It supports both SQLite and PostgreSQL.

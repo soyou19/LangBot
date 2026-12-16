@@ -1,6 +1,6 @@
 """HTTP Bot adapter — standalone server-to-server platform adapter.
 
-Lets any external backend drive a LangBot pipeline over plain HTTP:
+Lets any external backend drive a 公安监管智能体 pipeline over plain HTTP:
 
 * **Inbound**  — the backend POSTs a signed message to the unified webhook
   route ``POST /bots/<bot_uuid>``; this adapter verifies the signature, builds
@@ -157,11 +157,11 @@ class HttpBotAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
         object.__setattr__(self, 'bot_uuid', bot_uuid)
 
     def get_launcher_id(self, event: platform_events.MessageEvent) -> str:
-        """Map an inbound event to a LangBot launcher id.
+        """Map an inbound event to a 公安监管智能体 launcher id.
 
         We return the caller-defined ``session_id`` (stashed on the sender /
         group id at inbound time) so that each external session maps 1:1 to an
-        isolated LangBot session.
+        isolated 公安监管智能体 session.
         """
         if isinstance(event, platform_events.GroupMessage):
             return str(event.sender.group.id)

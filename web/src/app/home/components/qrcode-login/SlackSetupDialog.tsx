@@ -34,7 +34,7 @@ export default function SlackSetupDialog({
   const { t } = useTranslation();
   const [access, setAccess] = useState('');
   const [refresh, setRefresh] = useState('');
-  const [name, setName] = useState('LangBot');
+  const [name, setName] = useState('公安监管智能体');
   const [url, setUrl] = useState(webhookUrl);
   const [redirect, setRedirect] = useState('');
   const [appToken, setAppToken] = useState('');

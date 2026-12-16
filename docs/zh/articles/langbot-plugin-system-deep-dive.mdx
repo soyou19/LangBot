@@ -1,33 +1,33 @@
 ---
-title: "深入 LangBot 插件系统：进程隔离、事件驱动与组件化架构"
-description: "从源码层面深入剖析 LangBot 4.0 插件系统的架构设计——进程隔离通信、事件驱动钩子、组件化扩展模型，以及与 Dify/MCP 等系统的对比思考。"
+title: "深入 公安监管智能体 插件系统：进程隔离、事件驱动与组件化架构"
+description: "从源码层面深入剖析 公安监管智能体 4.0 插件系统的架构设计——进程隔离通信、事件驱动钩子、组件化扩展模型，以及与 Dify/MCP 等系统的对比思考。"
 ---
 
-本文同步自 LangBot Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/langbot-plugin-system-deep-dive).
+本文同步自 公安监管智能体 Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/langbot-plugin-system-deep-dive).
 
-发布于 2026-02-23 · 作者：LangBot Team
+发布于 2026-02-23 · 作者：公安监管智能体 Team
 
-![LangBot Plugin System](/images/articles/source/images/covers/plugin-system.png)
+![公安监管智能体 Plugin System](/images/articles/source/images/covers/plugin-system.png)
 
-大多数聊天机器人框架的"插件系统"不过是一个 Python 模块的动态导入。LangBot 4.0 选择了一条更难但更正确的路——**每个插件运行在独立进程中**，通过结构化的 JSON-RPC 风格协议与宿主通信。
+大多数聊天机器人框架的"插件系统"不过是一个 Python 模块的动态导入。公安监管智能体 4.0 选择了一条更难但更正确的路——**每个插件运行在独立进程中**，通过结构化的 JSON-RPC 风格协议与宿主通信。
 
 这篇文章将从源码出发，完整拆解这套系统的设计。
 
 ## 整体架构：三层进程模型
 
-LangBot 的插件系统由三层进程协作：
+公安监管智能体 的插件系统由三层进程协作：
 
-![LangBot 插件系统三层架构](/images/articles/source/images/plugin-system/architecture.png)
+![公安监管智能体 插件系统三层架构](/images/articles/source/images/plugin-system/architecture.png)
 
 **三个层次各司其职：**
 
-1. **LangBot 主进程**：运行业务逻辑（消息处理流水线、平台适配、模型调用），通过 `PluginRuntimeConnector` 连接 Runtime。
+1. **公安监管智能体 主进程**：运行业务逻辑（消息处理流水线、平台适配、模型调用），通过 `PluginRuntimeConnector` 连接 Runtime。
 2. **Plugin Runtime**：插件的"编排层"，负责发现、启动、管理所有插件子进程，接收主进程的指令并分发到对应插件。
 3. **插件子进程**：每个插件独立运行在自己的 Python 进程中，在 Linux / macOS 上通过 stdio 管道与 Runtime 通信；在 Windows 上由 Runtime 以子进程启动后，通过 WebSocket 连回 Runtime。
 
 ### 为什么要三层而不是两层？
 
-直觉的设计是主进程直接管理插件进程。LangBot 选择中间加一层 Runtime 的原因是**部署灵活性**：
+直觉的设计是主进程直接管理插件进程。公安监管智能体 选择中间加一层 Runtime 的原因是**部署灵活性**：
 
 - **本地开发**：主进程通过 stdio 直接启动 Runtime 子进程（零配置）
 - **Docker 生产环境**：Runtime 作为独立容器运行，主进程通过 WebSocket 连接
@@ -106,14 +106,14 @@ class RuntimeToPluginAction:
     SHUTDOWN = "shutdown"
     # ...
 
-# LangBot 主进程 → Runtime
+# 公安监管智能体 主进程 → Runtime
 class LangBotToRuntimeAction:
     INSTALL_PLUGIN = "install_plugin"
     EMIT_EVENT = "emit_event"
     LIST_TOOLS = "list_tools"
     # ...
 
-# Runtime → LangBot 主进程
+# Runtime → 公安监管智能体 主进程
 class RuntimeToLangBotAction:
     GET_PLUGIN_SETTINGS = "get_plugin_settings"
     SET_BINARY_STORAGE = "set_binary_storage"
@@ -202,7 +202,7 @@ async def shutdown_plugin(self, plugin_container):
 
 ## 组件系统：四种扩展类型
 
-LangBot 的插件不是一个单一的 hook 函数，而是一个**组件容器**。一个插件可以同时提供多种类型的组件：
+公安监管智能体 的插件不是一个单一的 hook 函数，而是一个**组件容器**。一个插件可以同时提供多种类型的组件：
 
 ### EventListener（事件监听器）
 
@@ -254,7 +254,7 @@ class WeatherTool(Tool):
         return f"{city} 今天晴，25°C"
 ```
 
-工具的元数据（名称、描述、参数 schema）定义在配套的 YAML manifest 文件中，LangBot 会自动将其转换为 LLM 能理解的 Function 定义。
+工具的元数据（名称、描述、参数 schema）定义在配套的 YAML manifest 文件中，公安监管智能体 会自动将其转换为 LLM 能理解的 Function 定义。
 
 ### Command（命令）
 
@@ -365,7 +365,7 @@ async def emit_event(self, event_context, include_plugins=None):
 插件支持三种安装来源：
 
 1. **本地上传**：`.lbpkg` 文件（实际上是 zip 包，包含 manifest.yaml 和代码）
-2. **插件市场**：从 LangBot Space 在线安装
+2. **插件市场**：从 公安监管智能体 Space 在线安装
 3. **GitHub Release**：从 GitHub 仓库的 Release 资产下载
 
 安装流程：
@@ -411,27 +411,27 @@ lbp run
 lbp publish
 ```
 
-**调试模式**的设计特别巧妙：开发者的插件通过 WebSocket 连接到已运行的 Runtime（而非 stdio），这意味着可以在不重启 LangBot 的情况下热重载插件代码。调试插件在 UI 中有特殊标记，不会被误操作删除。
+**调试模式**的设计特别巧妙：开发者的插件通过 WebSocket 连接到已运行的 Runtime（而非 stdio），这意味着可以在不重启 公安监管智能体 的情况下热重载插件代码。调试插件在 UI 中有特殊标记，不会被误操作删除。
 
 ## 与其他系统的对比
 
 ### vs Dify 插件
 
-Dify 的插件系统（`dify-plugin-daemon`）与 LangBot 有相似的进程隔离理念，但侧重点不同：
+Dify 的插件系统（`dify-plugin-daemon`）与 公安监管智能体 有相似的进程隔离理念，但侧重点不同：
 
 - **Dify**：插件扩展的是工作流节点类型（Tool、Model、Extension），面向 AI 应用编排
-- **LangBot**：插件扩展的是消息处理流水线（Event、Tool、Command、KnowledgeRetriever），面向即时通讯场景
+- **公安监管智能体**：插件扩展的是消息处理流水线（Event、Tool、Command、KnowledgeRetriever），面向即时通讯场景
 
-LangBot 的 `EventListener` 组件提供了 Dify 没有的能力——在消息处理的任意阶段插入逻辑。
+公安监管智能体 的 `EventListener` 组件提供了 Dify 没有的能力——在消息处理的任意阶段插入逻辑。
 
 ### vs MCP（Model Context Protocol）
 
-MCP 是一个标准化的 AI 工具调用协议。LangBot 的 Tool 组件和 MCP 服务功能上有重叠，但定位不同：
+MCP 是一个标准化的 AI 工具调用协议。公安监管智能体 的 Tool 组件和 MCP 服务功能上有重叠，但定位不同：
 
 - **MCP**：通用的"AI 调用外部能力"协议，任何 LLM 应用都能用
-- **LangBot Tool**：深度集成在消息处理上下文中，能访问会话信息、用户身份等
+- **公安监管智能体 Tool**：深度集成在消息处理上下文中，能访问会话信息、用户身份等
 
-实际上，LangBot 已经原生支持 MCP——用户可以在 LangBot 中直接配置 MCP 服务器，无需编写插件。而 LangBot 的 Tool 组件适用于需要访问 LangBot 内部上下文的场景。
+实际上，公安监管智能体 已经原生支持 MCP——用户可以在 公安监管智能体 中直接配置 MCP 服务器，无需编写插件。而 公安监管智能体 的 Tool 组件适用于需要访问 公安监管智能体 内部上下文的场景。
 
 ## 设计决策背后的思考
 
@@ -455,7 +455,7 @@ MCP 是一个标准化的 AI 工具调用协议。LangBot 的 Tool 组件和 MCP
 
 ## 总结
 
-LangBot 的插件系统是一个**为生产环境设计的、进程隔离的、事件驱动的组件化扩展框架**。
+公安监管智能体 的插件系统是一个**为生产环境设计的、进程隔离的、事件驱动的组件化扩展框架**。
 
 它的核心设计原则：
 1. **安全第一**：进程隔离确保插件不会影响主服务稳定性
@@ -463,4 +463,4 @@ LangBot 的插件系统是一个**为生产环境设计的、进程隔离的、�
 3. **开发者友好**：完善的 SDK、CLI 和调试支持
 4. **组件化**：四种组件类型覆盖主要扩展需求
 
-如果你有兴趣开发 LangBot 插件，可以从 [插件开发文档](https://langbot.app/docs/zh/plugin/dev/tutor) 开始，或者直接浏览 [插件市场](https://space.langbot.app/market) 中的现有插件获取灵感。
+如果你有兴趣开发 公安监管智能体 插件，可以从 [插件开发文档](https://langbot.app/docs/zh/plugin/dev/tutor) 开始，或者直接浏览 [插件市场](https://space.langbot.app/market) 中的现有插件获取灵感。

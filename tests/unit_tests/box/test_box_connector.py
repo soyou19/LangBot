@@ -351,7 +351,7 @@ def test_box_runtime_connector_rejects_relay_context_from_other_instance(
     monkeypatch.setenv(BOX_CONTROL_TOKEN_ENV, _CONTROL_TOKEN)
     connector = BoxRuntimeConnector(make_app(Mock(), runtime_endpoint='http://box-runtime:5410'))
 
-    with pytest.raises(BoxRuntimeUnavailableError, match='another LangBot instance'):
+    with pytest.raises(BoxRuntimeUnavailableError, match='another 公安监管智能体 instance'):
         connector.get_relay_headers(
             ActionContext(
                 instance_uuid='instance-b',

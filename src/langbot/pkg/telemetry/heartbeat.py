@@ -5,7 +5,7 @@ configuration profile so feature *adoption* can be measured separately from
 feature *usage* (which is covered by per-query telemetry).
 
 The snapshot contains only configuration categories and object counts —
-never names of user resources (except adapter type names, which are LangBot
+never names of user resources (except adapter type names, which are 公安监管智能体
 adapter identifiers, not account info), never message content, never
 credentials.
 """

@@ -11,7 +11,7 @@ def workspace_uuid_from_instance_id(instance_id: str) -> str:
     """Return the stable OSS Workspace UUID for a persisted instance identity."""
     value = instance_id.strip()
     if not value:
-        raise ValueError('LangBot instance identity is empty')
+        raise ValueError('公安监管智能体 instance identity is empty')
 
     candidate = value[len(_INSTANCE_PREFIX) :] if value.startswith(_INSTANCE_PREFIX) else value
     try:

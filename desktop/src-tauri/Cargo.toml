@@ -1,8 +1,8 @@
 [package]
 name = "langbot-desktop"
 version = "0.1.0-beta.3"
-description = "LangBot Desktop"
-authors = ["LangBot"]
+description = "公安监管智能体 Desktop"
+authors = ["公安监管智能体"]
 license = "Apache-2.0"
 edition = "2021"
 

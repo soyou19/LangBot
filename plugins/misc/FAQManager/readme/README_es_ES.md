@@ -1,6 +1,6 @@
 # Gestor de FAQ
 
-Gestiona entradas de preguntas frecuentes a través de una página visual en la WebUI de LangBot y permite que el LLM las busque durante las conversaciones.
+Gestiona entradas de preguntas frecuentes a través de una página visual en la WebUI de 公安监管智能体 y permite que el LLM las busque durante las conversaciones.
 
 ## Funcionalidades
 
@@ -8,7 +8,7 @@ Gestiona entradas de preguntas frecuentes a través de una página visual en la 
 - **Componente Tool**: `search_faq` — permite al LLM buscar en la base de datos de FAQ por palabras clave y devolver las entradas coincidentes al usuario.
 - **Almacenamiento persistente**: Las entradas de FAQ se almacenan mediante el almacenamiento del plugin y se mantienen tras los reinicios.
 - **Internacionalización**: La página de gestión soporta inglés, chino simplificado y japonés.
-- **Modo oscuro**: La página se adapta automáticamente al tema de LangBot.
+- **Modo oscuro**: La página se adapta automáticamente al tema de 公安监管智能体.
 
 ## Componentes
 
@@ -20,7 +20,7 @@ Gestiona entradas de preguntas frecuentes a través de una página visual en la 
 
 ## Uso
 
-1. Instala el plugin en LangBot.
+1. Instala el plugin en 公安监管智能体.
 2. Abre la sección **Páginas de plugins** en la barra lateral y selecciona **Gestor de FAQ**.
 3. Añade pares de preguntas y respuestas a través de la página.
 4. Cuando los usuarios hagan preguntas en una conversación, el LLM podrá usar la herramienta `search_faq` para buscar entradas de FAQ coincidentes y responder en consecuencia.

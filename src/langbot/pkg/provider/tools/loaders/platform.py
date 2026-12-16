@@ -77,7 +77,7 @@ class PlatformToolLoader(loader.ToolLoader):
                 'human_desc': item.get('description') or item['tool_name'],
                 'parameters': copy.deepcopy(item.get('parameters') or {}),
                 'source': 'platform',
-                'source_name': 'LangBot platform events',
+                'source_name': '公安监管智能体 platform events',
                 'source_id': item.get('source_id') or item['tool_name'],
             }
             for item in resources

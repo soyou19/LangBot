@@ -1,6 +1,6 @@
 name: Changelog Sync
 
-# Notifies the Multica "LangBot 发版" agent when a stable release is published,
+# Notifies the Multica "公安监管智能体 发版" agent when a stable release is published,
 # so it updates the multilingual changelog on https://langbot.app/changelog.
 # The agent writes user-facing zh/en/ja entries (not a copy of the release
 # notes) and is idempotent: a version already in the changelog is skipped.

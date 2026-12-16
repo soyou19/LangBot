@@ -1,9 +1,9 @@
 # Alerts
 
-> Notify admins by email (your SMTP/Resend or the official LangBot Space sender) and webhooks when bots, Chats, Agents, workflows or models keep failing.
+> Notify admins by email (your SMTP/Resend or the official 公安监管智能体 Space sender) and webhooks when bots, Chats, Agents, workflows or models keep failing.
 
-LangBot watches each Workspace for repeated failures. When a threshold is reached it opens an alert and notifies the Workspace owners and admins. Configure it in **Settings → Alerts** (owner or admin role).
-Alerts are **off by default**, LangBot Cloud included: nothing is evaluated or sent until an admin turns on "Alerts on" in Settings. When the dashboard's Failed card already shows failures while alerts are off, the card shows an **Enable alerts** shortcut that opens the alert settings.
+公安监管智能体 watches each Workspace for repeated failures. When a threshold is reached it opens an alert and notifies the Workspace owners and admins. Configure it in **Settings → Alerts** (owner or admin role).
+Alerts are **off by default**, 公安监管智能体 Cloud included: nothing is evaluated or sent until an admin turns on "Alerts on" in Settings. When the dashboard's Failed card already shows failures while alerts are off, the card shows an **Enable alerts** shortcut that opens the alert settings.
 
 ## Rules
 | Rule | Default trigger | Recovery |
@@ -20,17 +20,17 @@ Each alert is sent when it opens, reminded after 6 h, 12 h and then every 24 h w
 | Channel | Available when | Notes |
 | --- | --- | --- |
 | Your mail service | The `email` section of `config.yaml` is set to SMTP or Resend | Owners, admins and up to 10 extra recipients |
-| LangBot Space (official) | An owner or admin signed in with a LangBot Account | Free; mails only that account's own address |
-| Automatic (default) | — | Your mail service when configured, otherwise LangBot Space |
+| 公安监管智能体 Space (official) | An owner or admin signed in with a 公安监管智能体 Account | Free; mails only that account's own address |
+| Automatic (default) | — | Your mail service when configured, otherwise 公安监管智能体 Space |
 | Off | — | Alerts appear in Settings and go to webhooks only |
 When both are available, pick one in Settings.
-If no mail service is configured and no admin has signed in with a LangBot Account, the alert settings show a **Sign in with LangBot Account** prompt. It binds your local account to the LangBot Account with the same email and brings you back to the alert settings, ready to use the free official sender.
+If no mail service is configured and no admin has signed in with a 公安监管智能体 Account, the alert settings show a **Sign in with 公安监管智能体 Account** prompt. It binds your local account to the 公安监管智能体 Account with the same email and brings you back to the alert settings, ready to use the free official sender.
 
 ### Configure your mail service
 ```yaml
 email:
     provider: smtp          # or resend
-    from: 'LangBot <alerts@example.com>'
+    from: '公安监管智能体 <alerts@example.com>'
     smtp:
         host: smtp.example.com
         port: 587
@@ -41,12 +41,12 @@ email:
 ```
 The same section sends member invitations. `workspace.invitations.email` from older releases is moved to `email` on startup, and `WORKSPACE__INVITATIONS__EMAIL__*` variables keep working.
 
-### Limits of the official LangBot Space sender
-LangBot Space enforces these server-side to prevent abuse:
-- The recipient is always the requesting LangBot Account's own address; an instance cannot choose another one.
+### Limits of the official 公安监管智能体 Space sender
+公安监管智能体 Space enforces these server-side to prevent abuse:
+- The recipient is always the requesting 公安监管智能体 Account's own address; an instance cannot choose another one.
 - Space renders the email from a fixed template and strips links from error summaries.
 - Free quota: 20 emails per day and 200 per month per account, 20 per day per Workspace, and 3 test emails per hour. Refused sends show as "Quota reached" in the delivery log.
-- Turn it off in your LangBot Space profile under Email preferences → Instance Alerts.
+- Turn it off in your 公安监管智能体 Space profile under Email preferences → Instance Alerts.
 
 ## Webhooks
 Add a webhook under **Settings → API**, then select it in the alert settings. Selected webhooks receive:

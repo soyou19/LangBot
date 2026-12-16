@@ -1,6 +1,6 @@
-"""Run a fixed public question plan through installed LangBot Pipeline operations.
+"""Run a fixed public question plan through installed 公安监管智能体 Pipeline operations.
 
-Provision and ingest through the normal LangBot APIs before running. This runner
+Provision and ingest through the normal 公安监管智能体 APIs before running. This runner
 submits only the question text. It never retries an uncertain pipeline submission.
 """
 
@@ -49,9 +49,9 @@ def operation(base_url: str, key: str, name: str, payload: dict, timeout: float 
         with urllib.request.build_opener(NoRedirect()).open(request, timeout=timeout) as response:
             body = json.load(response)
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f'LangBot operation {name} returned HTTP {exc.code}') from None
+        raise RuntimeError(f'公安监管智能体 operation {name} returned HTTP {exc.code}') from None
     if body.get('code') != 0:
-        raise RuntimeError(f'LangBot operation {name} failed with code {body.get("code")}')
+        raise RuntimeError(f'公安监管智能体 operation {name} failed with code {body.get("code")}')
     return body['data']
 
 

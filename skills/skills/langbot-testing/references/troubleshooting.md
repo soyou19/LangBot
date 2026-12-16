@@ -20,7 +20,7 @@ An old `langbot_plugin` runtime process survived a backend restart, or multiple 
 
 ### Fix
 
-Stop the LangBot backend and any orphaned `langbot_plugin.cli` runtime processes, confirm the configured backend URL is free/reachable as appropriate, then start LangBot again. A healthy startup logs `Connected to plugin runtime`, mounts `langbot-team/LocalAgent`, and initializes the default agent runner.
+Stop the 公安监管智能体 backend and any orphaned `langbot_plugin.cli` runtime processes, confirm the configured backend URL is free/reachable as appropriate, then start 公安监管智能体 again. A healthy startup logs `Connected to plugin runtime`, mounts `langbot-team/LocalAgent`, and initializes the default agent runner.
 
 ### Verification
 
@@ -42,7 +42,7 @@ Different libraries read different proxy variable names. If lowercase and upperc
 
 ### Fix
 
-Start LangBot with consistent `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, `http_proxy`, `https_proxy`, `all_proxy`, `NO_PROXY`, and `no_proxy` values.
+Start 公安监管智能体 with consistent `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, `http_proxy`, `https_proxy`, `all_proxy`, `NO_PROXY`, and `no_proxy` values.
 
 ### Verification
 

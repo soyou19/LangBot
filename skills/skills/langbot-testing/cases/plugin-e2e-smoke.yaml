@@ -19,10 +19,10 @@ env:
   - LANGBOT_BACKEND_URL
   - LANGBOT_REPO
 preconditions:
-  - "LangBot is started from the target worktree with the SDK under test installed."
+  - "公安监管智能体 is started from the target worktree with the SDK under test installed."
   - "The active instance is a local test instance where installing or updating the qa-plugin-smoke fixture is acceptable."
 steps:
-  - "Ensure LangBot was started from the target worktree with the SDK under test installed, and use uv run --no-sync so uv does not resync langbot-plugin from the lockfile."
+  - "Ensure 公安监管智能体 was started from the target worktree with the SDK under test installed, and use uv run --no-sync so uv does not resync langbot-plugin from the lockfile."
   - "Build the fixture plugin at skills/langbot-testing/fixtures/plugins/qa-plugin-smoke using the same local SDK under test."
   - "Open LANGBOT_FRONTEND_URL."
   - "Log in or initialize a local test account if the clean test instance is not initialized."

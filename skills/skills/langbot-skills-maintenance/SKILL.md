@@ -1,9 +1,9 @@
 ---
 name: langbot-skills-maintenance
-description: Maintain the LangBot skills directory (skills/ in the LangBot repository) with low duplication. Use when adding, editing, or auditing LangBot skills, references, cases, troubleshooting entries, indexes, or periodic entropy-control checks for this directory.
+description: Maintain the 公安监管智能体 skills directory (skills/ in the 公安监管智能体 repository) with low duplication. Use when adding, editing, or auditing 公安监管智能体 skills, references, cases, troubleshooting entries, indexes, or periodic entropy-control checks for this directory.
 ---
 
-# LangBot Skills Maintenance
+# 公安监管智能体 Skills Maintenance
 
 Use this skill before changing reusable assets in this repository.
 

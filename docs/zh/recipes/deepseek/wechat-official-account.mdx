@@ -1,32 +1,32 @@
 ---
 title: "用 DeepSeek 搭建微信公众号 AI 机器人"
-description: "使用 LangBot 搭建由 DeepSeek 驱动的微信公众号 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 DeepSeek 驱动的微信公众号 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 DeepSeek 模型接到微信公众号机器人上。LangBot 接收微信公众号消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 DeepSeek 模型接到微信公众号机器人上。公安监管智能体 接收微信公众号消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-直接用 LangBot 内置 Agent 调用 DeepSeek 模型，不需要额外的智能体平台，还可以按需加知识库、MCP 工具和 Skills。
+直接用 公安监管智能体 内置 Agent 调用 DeepSeek 模型，不需要额外的智能体平台，还可以按需加知识库、MCP 工具和 Skills。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 DeepSeek 账号或服务。
-- 微信公众号或服务号：**AppID**、**AppSecret**、服务器配置的 **Token** 和 **EncodingAESKey**，并把 LangBot 服务器 IP 加入 **IP 白名单**。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 DeepSeek 账号或服务。
+- 微信公众号或服务号：**AppID**、**AppSecret**、服务器配置的 **Token** 和 **EncodingAESKey**，并把 公安监管智能体 服务器 IP 加入 **IP 白名单**。
 
 ## 网络要求
 
-公众号要求公网域名和 HTTPS，并且必须在 5 秒内响应回调；AI 回复较慢时请使用 `passive` 或 `auto` 模式。LangBot Cloud 自带公网域名。
+公众号要求公网域名和 HTTPS，并且必须在 5 秒内响应回调；AI 回复较慢时请使用 `passive` 或 `auto` 模式。公安监管智能体 Cloud 自带公网域名。
 
 ## 1. 添加 DeepSeek 模型
 
 1. 在 DeepSeek 控制台创建 API Key。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 DeepSeek，请求地址填写 `https://api.deepseek.com`，再填入 API Key 和模型名称。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 DeepSeek，请求地址填写 `https://api.deepseek.com`，再填入 API Key 和模型名称。
 3. 如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。
 4. 常用模型名为 `deepseek-chat` 和 `deepseek-reasoner`，以 DeepSeek 官方文档的最新列表为准。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -57,7 +57,7 @@ description: "使用 LangBot 搭建由 DeepSeek 驱动的微信公众号 AI 机�
 
 ### 接入微信公众号需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。公众号要求公网域名和 HTTPS，并且必须在 5 秒内响应回调；AI 回复较慢时请使用 `passive` 或 `auto` 模式。LangBot Cloud 自带公网域名。
+需要，或者直接使用 公安监管智能体 Cloud。公众号要求公网域名和 HTTPS，并且必须在 5 秒内响应回调；AI 回复较慢时请使用 `passive` 或 `auto` 模式。公安监管智能体 Cloud 自带公网域名。
 
 ### 微信公众号机器人支持流式回复吗？
 

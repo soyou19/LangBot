@@ -74,7 +74,7 @@ class WorkspaceService:
     def instance_uuid(self) -> str:
         instance_uuid = (self._instance_uuid or constants.instance_id).strip()
         if not instance_uuid:
-            raise WorkspaceInvariantError('LangBot instance UUID is empty')
+            raise WorkspaceInvariantError('公安监管智能体 instance UUID is empty')
         return instance_uuid
 
     async def record_inbound(self, workspace_uuid: str) -> None:
@@ -94,7 +94,7 @@ class WorkspaceService:
         *,
         session: AsyncSession | None = None,
     ) -> Workspace:
-        """Load one Workspace projected onto this LangBot instance."""
+        """Load one Workspace projected onto this 公安监管智能体 instance."""
 
         tenant_uow = getattr(self.ap.persistence_mgr, 'tenant_uow', None)
         if session is None and callable(tenant_uow):

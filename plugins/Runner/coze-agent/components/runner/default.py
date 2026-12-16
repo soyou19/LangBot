@@ -329,11 +329,11 @@ class DefaultRunner(Runner):
         ctx: RunnerContext,
         config: dict[str, typing.Any],
     ):
-        """Register a run-scoped LangBot asset token in the shared MCP gateway.
+        """Register a run-scoped 公安监管智能体 asset token in the shared MCP gateway.
 
         The token is injected into Coze ``custom_variables`` so the bot prompt can
         reference it (``{{langbot_asset_run_token}}``) and pass it as the
-        ``run_token`` argument on LangBot Asset Gateway MCP tool calls. The
+        ``run_token`` argument on 公安监管智能体 Asset Gateway MCP tool calls. The
         registration must be stopped when the run ends.
         """
         return await register_assets(self, self.get_run_api(ctx), ctx, config, workflow_outputs=True)
@@ -366,7 +366,7 @@ class DefaultRunner(Runner):
         2. None (start new conversation)
         """
         # Core seeds external.conversation_id with event.conversation_id before
-        # a reset; ignore LangBot-local IDs so Coze issues its own conversation ID.
+        # a reset; ignore 公安监管智能体-local IDs so Coze issues its own conversation ID.
         external_conv_id = ctx.state.conversation.get("external.conversation_id")
         conversation = getattr(ctx, "conversation", None)
         local_ids = {
@@ -380,7 +380,7 @@ class DefaultRunner(Runner):
         if external_conv_id and str(external_conv_id) not in local_ids:
             return str(external_conv_id)
 
-        # Start a new Coze provider conversation. Do not send LangBot-local
+        # Start a new Coze provider conversation. Do not send 公安监管智能体-local
         # conversation ids as provider conversation ids.
         return None
 
@@ -556,10 +556,10 @@ class DefaultRunner(Runner):
         provider_completed = False
         usage: dict[str, typing.Any] | None = None
 
-        # Optionally register a run-scoped LangBot asset token and pass it to the
+        # Optionally register a run-scoped 公安监管智能体 asset token and pass it to the
         # Coze bot through custom_variables. The bot prompt references it as
         # {{langbot_asset_run_token}} and passes it as the run_token argument on
-        # LangBot Asset Gateway MCP tool calls. Stopped in finally when run ends.
+        # 公安监管智能体 Asset Gateway MCP tool calls. Stopped in finally when run ends.
         asset_registration = None
         custom_variables: dict[str, typing.Any] = {}
         if config["langbot_assets_enabled"]:

@@ -1,6 +1,6 @@
 # TavilySearch Plugin
 
-A LangBot plugin that provides search capabilities using Tavily API, a search engine built specifically for AI agents (LLMs).
+A 公安监管智能体 plugin that provides search capabilities using Tavily API, a search engine built specifically for AI agents (LLMs).
 
 ## Features
 
@@ -18,7 +18,7 @@ A LangBot plugin that provides search capabilities using Tavily API, a search en
 
 2. Configure your Tavily API key:
    - Get your API key from [Tavily](https://tavily.com/)
-   - Add the API key to the plugin configuration in LangBot
+   - Add the API key to the plugin configuration in 公安监管智能体
 
 ## Usage
 
@@ -36,7 +36,7 @@ This plugin adds a `tavily_search` tool that can be used by LLMs in conversation
 
 ### Example
 
-When chatting with your LangBot, the LLM can automatically use this tool:
+When chatting with your 公安监管智能体, the LLM can automatically use this tool:
 
 ```
 User: What's the latest news about artificial intelligence?
@@ -60,9 +60,9 @@ The plugin requires the following configuration:
 
 ## License
 
-This plugin is part of the LangBot plugin ecosystem.
+This plugin is part of the 公安监管智能体 plugin ecosystem.
 
 ## Links
 
 - [Tavily API Documentation](https://docs.tavily.com/)
-- [LangBot Documentation](https://langbot.app/docs/)
+- [公安监管智能体 Documentation](https://langbot.app/docs/)

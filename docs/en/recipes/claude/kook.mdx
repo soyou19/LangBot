@@ -1,32 +1,32 @@
 ---
 title: "Build a KOOK AI Bot with Claude"
-description: "Step-by-step guide to running a Claude-powered AI bot on KOOK with LangBot: model setup, bot credentials, networking, testing and troubleshooting."
+description: "Step-by-step guide to running a Claude-powered AI bot on KOOK with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting."
 ---
 
-This recipe puts a Claude model behind a KOOK bot. LangBot receives messages from KOOK, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+This recipe puts a Claude model behind a KOOK bot. 公安监管智能体 receives messages from KOOK, runs them through a Chat, and sends the answer back, so you do not write any platform code.
 
-Use Anthropic's Claude models with LangBot's built-in Agent, including tool use with MCP servers, Skills and the code sandbox.
+Use Anthropic's Claude models with 公安监管智能体's built-in Agent, including tool use with MCP servers, Skills and the code sandbox.
 
 ## What you need
 
-- A running LangBot instance: [LangBot Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
-- A Claude account or server you can call from LangBot.
+- A running 公安监管智能体 instance: [公安监管智能体 Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
+- A Claude account or server you can call from 公安监管智能体.
 - A bot created in the KOOK developer center and its **Bot Token**.
 
 ## Networking
 
-The KOOK adapter only needs a bot token; LangBot connects out to KOOK.
+The KOOK adapter only needs a bot token; 公安监管智能体 connects out to KOOK.
 
 ## 1. Add the Claude model
 
 1. Create an API key in the Anthropic console.
-2. In LangBot, open **Models**, add an LLM model with the provider set to Anthropic, then paste the API key and the model ID.
+2. In 公安监管智能体, open **Models**, add an LLM model with the provider set to Anthropic, then paste the API key and the model ID.
 3. Enable **Tool Use** if the model supports function calling; MCP tools, Skills and the sandbox need it.
 4. Keep the provider's default request URL unless you use a gateway. Use a current Claude model ID from Anthropic's documentation.
 
 ## 2. Create a Chat
 
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.
 
 | Field | Value |
 | --- | --- |
@@ -56,7 +56,7 @@ Send a message that matches the trigger rules in a channel the bot can read.
 
 ### Do I need a server with a public IP for KOOK?
 
-No. The KOOK adapter only needs a bot token; LangBot connects out to KOOK.
+No. The KOOK adapter only needs a bot token; 公安监管智能体 connects out to KOOK.
 
 ### Does the KOOK bot support streaming replies?
 

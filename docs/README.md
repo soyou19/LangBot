@@ -1,14 +1,14 @@
-# [LangBot](https://github.com/langbot-app/LangBot) 官方文档
+# [公安监管智能体](https://github.com/langbot-app/LangBot) 官方文档
 
 > 文档源码位于 [LangBot/docs](https://github.com/langbot-app/LangBot/tree/master/docs)，[langbot-docs](https://github.com/langbot-app/langbot-docs) 将作为历史归档保留。
-> [LangBot 代码仓库](https://github.com/langbot-app/LangBot)  
-> 这是 LangBot 4.0 的文档，3.0 文档请见 [langbot-docs 的 v3 分支](https://github.com/langbot-app/langbot-docs/tree/v3)
+> [公安监管智能体 代码仓库](https://github.com/langbot-app/LangBot)  
+> 这是 公安监管智能体 4.0 的文档，3.0 文档请见 [langbot-docs 的 v3 分支](https://github.com/langbot-app/langbot-docs/tree/v3)
 
 ## 参与编写
 
 文档使用 [Fumapress](https://press.fumadocs.dev/) 和 [Fumadocs](https://fumadocs.dev/) 生成，本地开发需要 Node.js 24 或更高版本。
 
-Clone LangBot 主仓后进入 `docs/` 目录，执行以下命令安装依赖：
+Clone 公安监管智能体 主仓后进入 `docs/` 目录，执行以下命令安装依赖：
 
 ```bash
 npm ci

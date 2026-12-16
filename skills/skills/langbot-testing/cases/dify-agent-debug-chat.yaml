@@ -41,7 +41,7 @@ evidence_required:
   - console
   - backend_log
 diagnostics:
-  - "Use direct Dify streaming API only to distinguish invalid Dify credentials from LangBot runner failures."
+  - "Use direct Dify streaming API only to distinguish invalid Dify credentials from 公安监管智能体 runner failures."
   - "If direct Dify blocking mode fails for an Agent Chat app, retry streaming before treating credentials as invalid."
   - "Use GET /api/v1/pipelines/{uuid} only to confirm saved runner_config."
 troubleshooting:

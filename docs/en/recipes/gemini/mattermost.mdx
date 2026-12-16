@@ -1,32 +1,32 @@
 ---
 title: "Build a Mattermost AI Bot with Gemini"
-description: "Step-by-step guide to running a Gemini-powered AI bot on Mattermost with LangBot: model setup, bot credentials, networking, testing and troubleshooting."
+description: "Step-by-step guide to running a Gemini-powered AI bot on Mattermost with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting."
 ---
 
-This recipe puts a Gemini model behind a Mattermost bot. LangBot receives messages from Mattermost, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+This recipe puts a Gemini model behind a Mattermost bot. 公安监管智能体 receives messages from Mattermost, runs them through a Chat, and sends the answer back, so you do not write any platform code.
 
-Use Google's Gemini models with LangBot's built-in Agent, including image input when the model supports vision.
+Use Google's Gemini models with 公安监管智能体's built-in Agent, including image input when the model supports vision.
 
 ## What you need
 
-- A running LangBot instance: [LangBot Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
-- A Gemini account or server you can call from LangBot.
+- A running 公安监管智能体 instance: [公安监管智能体 Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
+- A Gemini account or server you can call from 公安监管智能体.
 - A Mattermost **bot account** (role `Member`) and its access token, plus your Mattermost server URL.
 
 ## Networking
 
-LangBot only needs to reach your Mattermost server; Mattermost does not need to reach LangBot.
+公安监管智能体 only needs to reach your Mattermost server; Mattermost does not need to reach 公安监管智能体.
 
 ## 1. Add the Gemini model
 
 1. Create an API key in the Google Gemini console.
-2. In LangBot, open **Models**, add an LLM model with the provider set to Google Gemini, then paste the API key and the model ID.
+2. In 公安监管智能体, open **Models**, add an LLM model with the provider set to Google Gemini, then paste the API key and the model ID.
 3. Enable **Tool Use** if the model supports function calling; MCP tools, Skills and the sandbox need it.
 4. Create the key in Google AI Studio. Enable **Vision** on the model if you want the bot to read images.
 
 ## 2. Create a Chat
 
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.
 
 | Field | Value |
 | --- | --- |
@@ -57,7 +57,7 @@ Send the bot a direct message, or mention it in a channel it has joined.
 
 ### Do I need a server with a public IP for Mattermost?
 
-No. LangBot only needs to reach your Mattermost server; Mattermost does not need to reach LangBot.
+No. 公安监管智能体 only needs to reach your Mattermost server; Mattermost does not need to reach 公安监管智能体.
 
 ### Does the Mattermost bot support streaming replies?
 

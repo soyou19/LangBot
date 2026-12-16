@@ -1,10 +1,10 @@
 ---
 title: "LINE"
-description: "用 LangBot 搭建 LINE AI 机器人，将大模型接入 LINE 聊天与官方账号。"
+description: "用 公安监管智能体 搭建 LINE AI 机器人，将大模型接入 LINE 聊天与官方账号。"
 icon: "/images/platforms/line.svg"
 ---
 
-本文介绍如何将 LangBot 与 LINE 平台进行对接，实现 LINE 机器人功能。
+本文介绍如何将 公安监管智能体 与 LINE 平台进行对接，实现 LINE 机器人功能。
 
 ## 创建LINE机器人
 
@@ -82,9 +82,9 @@ icon: "/images/platforms/line.svg"
 
 
 
-## 对接 LangBot
+## 对接 公安监管智能体
 
-接下来打开 LangBot 配置页面：
+接下来打开 公安监管智能体 配置页面：
 
 1. 点击 "机器人"，然后点击 "添加"
 ![alt text](/images/zh/deploy/bots/line/line26.png)
@@ -103,16 +103,16 @@ icon: "/images/platforms/line.svg"
 ## 配置Webhook
 
 <Info>
-推荐您先参照[配置 HTTP 反向代理](/zh/workshop/production/proxy-and-ssl)来配置 LangBot 回调地址。
+推荐您先参照[配置 HTTP 反向代理](/zh/workshop/production/proxy-and-ssl)来配置 公安监管智能体 回调地址。
 
 </Info>
 
 
 <Tip>
-**不想配置公网和域名？** [LangBot Cloud](https://space.langbot.app/cloud) 自带域名和 HTTPS，开箱即用。
+**不想配置公网和域名？** [公安监管智能体 Cloud](https://space.langbot.app/cloud) 自带域名和 HTTPS，开箱即用。
 </Tip>
 
-* 从 LangBot 配置页面获取 Webhook 回调地址
+* 从 公安监管智能体 配置页面获取 Webhook 回调地址
 ![alt text](/images/zh/deploy/bots/line/line30.png)
 
 * 点击控制台或者直接访问 [控制台](https://developers.line.biz/console/)
@@ -150,7 +150,7 @@ icon: "/images/platforms/line.svg"
 配置完成后，用户可以通过以下方式与您的 LINE 机器人互动：
 
 1. 扫描 LINE 开发者控制台中提供的 QR 码添加机器人为好友
-2. 在聊天中发送消息，机器人将通过 LangBot 处理并回复
+2. 在聊天中发送消息，机器人将通过 公安监管智能体 处理并回复
 
 ## 常见问题
 
@@ -158,13 +158,13 @@ icon: "/images/platforms/line.svg"
 
 - 确保您的服务器可以通过 HTTPS 访问
 - 检查 Webhook URL 是否正确
-- 确认 LangBot 服务是否正常运行
+- 确认 公安监管智能体 服务是否正常运行
 
 ### 消息无法接收
 
 - 检查 Channel Access Token 是否有效
 - 确认 "Use Webhook" 选项已开启
-- 查看 LangBot 日志是否有错误信息
+- 查看 公安监管智能体 日志是否有错误信息
 
 ### 权限问题
 

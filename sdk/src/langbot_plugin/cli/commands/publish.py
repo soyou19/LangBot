@@ -29,7 +29,7 @@ def _get_http_error_message(response: httpx.Response) -> str:
 
 def publish_plugin(plugin_path: str, changelog: str, access_token: str) -> None:
     """
-    Publish the plugin to LangBot Marketplace
+    Publish the plugin to 公安监管智能体 Marketplace
 
     POST /api/v1/marketplace/plugins/publish
     form-data:
@@ -71,7 +71,7 @@ def publish_plugin(plugin_path: str, changelog: str, access_token: str) -> None:
 
 def publish_process() -> None:
     """
-    Implement LangBot CLI publish process
+    Implement 公安监管智能体 CLI publish process
     """
     if not check_login_status():
         cli_print("not_logged_in")

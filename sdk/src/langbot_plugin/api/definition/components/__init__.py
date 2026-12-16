@@ -1,4 +1,4 @@
-"""Components for LangBot plugins."""
+"""Components for 公安监管智能体 plugins."""
 
 from langbot_plugin.api.definition.components.base import BaseComponent
 from langbot_plugin.api.definition.components.command.command import Command

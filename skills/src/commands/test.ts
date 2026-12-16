@@ -318,7 +318,7 @@ function evidenceChecklist(mode: string): string[] {
   }
 
   return [
-    "Open the configured LangBot WebUI and execute the browser steps.",
+    "Open the configured 公安监管智能体 WebUI and execute the browser steps.",
     "Capture screenshot paths when screenshot/vision tooling is available.",
     "Record unexpected console errors and failed network requests without pasting secrets.",
     "After browser execution, run the report command to scan logs from the start timestamp.",
@@ -699,11 +699,11 @@ function repoCandidates(
 ): Array<{ path: string; prefix: string }> {
   return [
     {
-      path: env.LANGBOT_REPO || resolve(root, "../LangBot"),
-      prefix: "LangBot",
+      path: env.LANGBOT_REPO || resolve(root, "../公安监管智能体"),
+      prefix: "公安监管智能体",
     },
     {
-      // The SDK is in-tree at LangBot/sdk and covered by the LangBot diff;
+      // The SDK is in-tree at LangBot/sdk and covered by the 公安监管智能体 diff;
       // only scan a separate SDK checkout when one is configured explicitly.
       path: env.LANGBOT_PLUGIN_SDK_REPO || "",
       prefix: "langbot-plugin-sdk",
@@ -858,7 +858,7 @@ function buildRecommendations(
       recommendations,
       existing,
       "webui-login-state",
-      "Browser session must still reach LangBot WebUI.",
+      "Browser session must still reach 公安监管智能体 WebUI.",
     );
   }
   if (has(/(local-agent|context|compaction|rag|tool|mcp|multimodal)/i)) {

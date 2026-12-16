@@ -119,7 +119,7 @@ async def execute_builtin(bot, event, adapter, name, text, query, session, is_ad
     if name == 'help':
         return await _help(bot, event, settings, is_admin, adapter)
     if name == 'version':
-        return f'LangBot {constants.semantic_version}'
+        return f'公安监管智能体 {constants.semantic_version}'
     launcher = f'{query.launcher_type.value}_{query.launcher_id}'
     if name == 'whoami':
         return t(

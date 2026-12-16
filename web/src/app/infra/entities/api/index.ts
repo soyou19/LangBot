@@ -396,7 +396,7 @@ export interface GetAgentMetadataResponseData {
   }>;
 }
 
-/** One operation of LangBot's own API that a workflow step may use. */
+/** One operation of 公安监管智能体's own API that a workflow step may use. */
 export interface WorkflowOperation {
   id: string;
   group: I18nObject;
@@ -419,7 +419,7 @@ export interface AgentPlatformTool {
   description: I18nObject;
   event_patterns: string[];
   parameters: Record<string, unknown>;
-  /** `langbot` when LangBot serves it for every bot (reminders), not an adapter API. */
+  /** `langbot` when 公安监管智能体 serves it for every bot (reminders), not an adapter API. */
   provided_by?: 'langbot' | 'adapter';
 }
 

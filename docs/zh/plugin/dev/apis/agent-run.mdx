@@ -15,7 +15,7 @@ title: "上下文 API"
 | Parser | `parse(context)` | `ParseContext` |
 | Page | `handle_api(request)` | `PageRequest` |
 
-本页只介绍上下文中的数据和方法。模型、知识库、存储等 LangBot 能力统一通过 `self.plugin` 调用，见 [LangBot API](/zh/plugin/dev/apis/common)；平台操作见[平台 API](/zh/plugin/dev/apis/platform)。
+本页只介绍上下文中的数据和方法。模型、知识库、存储等 公安监管智能体 能力统一通过 `self.plugin` 调用，见 [公安监管智能体 API](/zh/plugin/dev/apis/common)；平台操作见[平台 API](/zh/plugin/dev/apis/platform)。
 
 `EventContext`、`ExecuteContext` 和 `Session` 还会携带 `instance_uuid`、`workspace_uuid` 和 `placement_generation`。这些字段用于标识当前执行所在的实例和工作区，不应作为插件自行鉴权的依据。
 
@@ -118,7 +118,7 @@ sender_id = session.sender_id
 | --- | --- |
 | `params` | 模型或调用方根据工具 JSON Schema 生成的参数 |
 | `session` | 当前会话数据 |
-| `query_id` | 当前请求 ID；调用需要请求上下文的 LangBot API 时原样传入 |
+| `query_id` | 当前请求 ID；调用需要请求上下文的 公安监管智能体 API 时原样传入 |
 
 `Session` 的常用字段如下：
 
@@ -133,7 +133,7 @@ sender_id = session.sender_id
 | `use_prompt_name` | 当前使用的提示词名称 |
 | `create_time`、`update_time` | Session 的创建时间和更新时间 |
 
-`session` 只保存数据，不提供 `reply()` 等上下文方法。工具的返回值交给调用方，不会自动发送到聊天平台。需要调用 LangBot 或平台能力时使用 `self.plugin`；相关接口要求 `session` 和 `query_id` 时，传入本次调用收到的值。
+`session` 只保存数据，不提供 `reply()` 等上下文方法。工具的返回值交给调用方，不会自动发送到聊天平台。需要调用 公安监管智能体 或平台能力时使用 `self.plugin`；相关接口要求 `session` 和 `query_id` 时，传入本次调用收到的值。
 
 <span id="runner"></span>
 
@@ -162,7 +162,7 @@ event_type = ctx.event.event_type
 | `resources` | `AgentResources` | 本次运行已授权的模型、工具、知识库、技能和存储 |
 | `context` | `ContextAccess` | 会话游标、内联范围和可用上下文 API |
 | `state` | `AgentRunState` | 本次运行开始时读取到的各作用域状态快照 |
-| `runtime` | `AgentRuntimeContext` | LangBot 版本、追踪 ID 和截止时间 |
+| `runtime` | `AgentRuntimeContext` | 公安监管智能体 版本、追踪 ID 和截止时间 |
 | `config` | `dict[str, Any]` | 当前 Agent 或插件处理器配置 |
 | `adapter` | `AdapterContext \| None` | 入口适配器附加数据 |
 | `variables` | `dict[str, Any]` | 公开的请求变量，可用于运行器插值模板 |
@@ -179,7 +179,7 @@ event_type = ctx.event.event_type
 | `ctx.reply_stream()` | 异步上下文管理器 | 流式更新同一条回复 |
 | `await ctx.log(text, level="info")` | - | 写入本次运行日志；级别支持 `debug`、`info`、`warning`、`error` |
 
-`reply_stream()` 的 `update(text)` 接收当前完整文本。平台不支持流式时，LangBot 会在结束时发送一条完整消息；调试模式只模拟发送。
+`reply_stream()` 的 `update(text)` 接收当前完整文本。平台不支持流式时，公安监管智能体 会在结束时发送一条完整消息；调试模式只模拟发送。
 
 ### 结构化交互
 
@@ -242,18 +242,18 @@ spec:
 
 | 方法 | 返回值 | 说明 |
 | --- | --- | --- |
-| `await ctx.read_input_attachment(attachment)` | `InputAttachmentData \| None` | 按 `ref` 读取附件内容，返回 `data`、`name`、`mime_type` 和 `size`；参数也可以是 `ref` 字符串。LangBot 不提供该接口时返回 `None` |
+| `await ctx.read_input_attachment(attachment)` | `InputAttachmentData \| None` | 按 `ref` 读取附件内容，返回 `data`、`name`、`mime_type` 和 `size`；参数也可以是 `ref` 字符串。公安监管智能体 不提供该接口时返回 `None` |
 
 单个附件最大 10 MiB，每次运行累计最多读取 50 MiB；内容读取 API 在首次使用时将原件存为当前 run 的临时 Artifact；二进制不写入对话历史或工具事件。`ctx.context.available_apis.input_attachments` 表示该接口是否可用。通过 steering 转入当前运行的后续消息，其附件只有元数据，没有 `ref`。
 
-该方法需要 `langbot-plugin` 0.7.23 或更高版本。需要兼容旧版 LangBot 或旧版 SDK 时，先判断方法是否存在，再回退到原有逻辑：
+该方法需要 `langbot-plugin` 0.7.23 或更高版本。需要兼容旧版 公安监管智能体 或旧版 SDK 时，先判断方法是否存在，再回退到原有逻辑：
 
 ```python
 data = None
 if hasattr(ctx, "read_input_attachment"):
     data = await ctx.read_input_attachment(attachment)
 if data is None:
-    ...  # 旧版 LangBot：使用 attachment.content、attachment.url 或 ctx.input.contents
+    ...  # 旧版 公安监管智能体：使用 attachment.content、attachment.url 或 ctx.input.contents
 ```
 
 `await ctx.read_input_attachment_content(ref, mode="auto", offset=0, max_chars=8192, page_start=1, page_end=None)` 使用同一冻结 run 权限，返回有界文本或结构化媒体。模式和限额见 [Artifact 读取](/zh/develop/artifacts)。该新方法要求匹配的 Core、SDK 和 Runtime，应与 LocalAgent 插件一同升级。
@@ -262,7 +262,7 @@ if data is None:
 
 ### Box 与附件
 
-Box 是否启用、何时创建以及如何复用，由运行器决定。获取状态和申请 Box 使用 [LangBot API](/zh/plugin/dev/apis/common#box-沙箱)；当前运行的绑定和附件操作使用下列方法。
+Box 是否启用、何时创建以及如何复用，由运行器决定。获取状态和申请 Box 使用 [公安监管智能体 API](/zh/plugin/dev/apis/common#box-沙箱)；当前运行的绑定和附件操作使用下列方法。
 
 | 方法 | 返回值 | 说明 |
 | --- | --- | --- |
@@ -278,7 +278,7 @@ Runner 可以从自己的执行目录回传文件，无需申请 Box。先检查
 
 在配套版本的 SDK 和 Core 上，Codex、Claude Code 和 ACP 的本地模式默认启用文件回传，仍需本轮授予输出和回复权限。将 `local-output-files-enabled` 设为 `false` 可关闭回传。本地模式使用 Runner 与 Agent 进程共享的工作目录。
 
-远程 Runner 使用所配置服务的文件协议。Dify、n8n、Multica、DeerFlow、Langflow 和 WeKnora 可以回传本次响应明确返回的文件。Langflow 流程接收附件时需指定读文件组件。Coze 和百炼工作流可以通过已配置的 LangBot 资源网关调用 `deliver_output_bytes`，回传不超过 512 KiB 的指定文件。TBox 支持回传符合条件的图片回复。各插件 README 说明支持的输入类型和部署条件；将 `output-files-enabled` 设为 `false` 可关闭远端结果回传。
+远程 Runner 使用所配置服务的文件协议。Dify、n8n、Multica、DeerFlow、Langflow 和 WeKnora 可以回传本次响应明确返回的文件。Langflow 流程接收附件时需指定读文件组件。Coze 和百炼工作流可以通过已配置的 公安监管智能体 资源网关调用 `deliver_output_bytes`，回传不超过 512 KiB 的指定文件。TBox 支持回传符合条件的图片回复。各插件 README 说明支持的输入类型和部署条件；将 `output-files-enabled` 设为 `false` 可关闭远端结果回传。
 
 `BoxFile` 包含 `id`、`name`、`type`、`size` 和可选的 `path`。已导出文件还包含 `artifact_id`、`mime_type`、`digest`、`lifecycle` 和 `expires_at`。`id` 仍是 run 内 UUID 句柄，读取、提交和回复都使用它；`artifact_id` 不会授予账户 Artifact API 的权限。输入附件的元数据保持不变，只有显式导入才产生沙箱路径。输出句柄归本次 run 所有，不能重复发送。
 
@@ -351,7 +351,7 @@ Runner 可以从自己的执行目录回传文件，无需申请 Box。先检查
 
 以下方法在运行中同样可以通过 `self.plugin` 或 `ctx.api` 调用，但它们不针对某次运行，因此按安装获得的[插件能力](/zh/plugin/dev/permissions#插件能力)授权，不受 `ctx.resources` 限制：`get_bots`、`get_bot_info`、`get_config_file`、`list_plugins_manifest`、`list_commands`、`vector_upsert`、`vector_search`、`vector_delete`、`vector_list`、`get_knowledge_file_stream`、`list_parsers` 和 `invoke_parser`。在运行中调用 `send_message` 也可以传 `timeout`，但不会超过本次运行的截止时间；不传时默认 180 秒。需要 `langbot-plugin` 0.7.31 及以上，更早的版本在运行中调用这些方法会报 `AttributeError`。
 
-`ctx.api` 是底层的运行级代理。普通组件代码应优先使用本页列出的 `ctx` 方法，并通过 `self.plugin` 调用 LangBot API。它额外提供三个同步方法 `ctx.api.get_allowed_models()`、`ctx.api.get_allowed_tools()` 和 `ctx.api.get_allowed_knowledge_bases()`，返回本次运行被授权的资源列表副本，内容与 `ctx.resources.models`、`ctx.resources.tools`、`ctx.resources.knowledge_bases` 相同。
+`ctx.api` 是底层的运行级代理。普通组件代码应优先使用本页列出的 `ctx` 方法，并通过 `self.plugin` 调用 公安监管智能体 API。它额外提供三个同步方法 `ctx.api.get_allowed_models()`、`ctx.api.get_allowed_tools()` 和 `ctx.api.get_allowed_knowledge_bases()`，返回本次运行被授权的资源列表副本，内容与 `ctx.resources.models`、`ctx.resources.tools`、`ctx.resources.knowledge_bases` 相同。
 
 ## 数据型上下文
 
@@ -367,11 +367,11 @@ Runner 可以从自己的执行目录回传文件，无需申请 Box。先检查
 
 ## ACP daemon 文件回复
 
-启用 LangBot 资产后，ACP daemon 的 MCP 桥、SDK Asset Gateway 和支持服务端说明的 SDK 临时桥会在 `initialize.instructions` 中提供工具发现和 Box 操作指引。从 v1.17.10 起，OpenCode 的稳定版本可读取该字段，在确认桥接支持时会收到原始用户消息。daemon 模式需要同时更新 ACPAgentRunner 插件和宿主机上的 daemon 脚本，才能启用此行为。
+启用 公安监管智能体 资产后，ACP daemon 的 MCP 桥、SDK Asset Gateway 和支持服务端说明的 SDK 临时桥会在 `initialize.instructions` 中提供工具发现和 Box 操作指引。从 v1.17.10 起，OpenCode 的稳定版本可读取该字段，在确认桥接支持时会收到原始用户消息。daemon 模式需要同时更新 ACPAgentRunner 插件和宿主机上的 daemon 脚本，才能启用此行为。
 
-`append-run-scope-prompt` 默认为 `true`，启用 LangBot 资产时生效。MCP 桥未提供服务端说明，或无法确认桥接或 ACP Agent 是否支持这些说明时，Runner 会在每个 LangBot run 的首条用户消息前添加简短指引。远程 SSH stdio 桥、旧版和预发布版 OpenCode 都走这条路径。Claude Code 还会收到一段短提示，要求在前台调用工具、等待结果，并在调用被拒绝时停止并报告。设为 `false` 后，各模式均发送原始用户消息。
+`append-run-scope-prompt` 默认为 `true`，启用 公安监管智能体 资产时生效。MCP 桥未提供服务端说明，或无法确认桥接或 ACP Agent 是否支持这些说明时，Runner 会在每个 公安监管智能体 run 的首条用户消息前添加简短指引。远程 SSH stdio 桥、旧版和预发布版 OpenCode 都走这条路径。Claude Code 还会收到一段短提示，要求在前台调用工具、等待结果，并在调用被拒绝时停止并报告。设为 `false` 后，各模式均发送原始用户消息。
 
-调用 SDK Asset Gateway 的 `tools/list` 时，如果 `Authorization` 请求头携带有效的 run token，返回结果只包含当前 run 已授权的工具定义。未携带 run token 时返回供发现使用的完整目录，携带无效 token 时请求会被拒绝。通过 `langbot_list_assets` 返回的 `mcp_tools` 确认当前 run 可调用的桥接工具。调用普通工具或平台工具时，使用已授权的 `langbot_call_tool`，并在 `langbot_get_tool_detail` 可用时先查看参数。检索知识库时，将 `knowledge_bases` 中的 `kb_id` 传给已授权的 `langbot_retrieve_knowledge`。即使复用 ACP 会话，MCP 桥也会将每次调用绑定到当前 LangBot run。
+调用 SDK Asset Gateway 的 `tools/list` 时，如果 `Authorization` 请求头携带有效的 run token，返回结果只包含当前 run 已授权的工具定义。未携带 run token 时返回供发现使用的完整目录，携带无效 token 时请求会被拒绝。通过 `langbot_list_assets` 返回的 `mcp_tools` 确认当前 run 可调用的桥接工具。调用普通工具或平台工具时，使用已授权的 `langbot_call_tool`，并在 `langbot_get_tool_detail` 可用时先查看参数。检索知识库时，将 `knowledge_bases` 中的 `kb_id` 传给已授权的 `langbot_retrieve_knowledge`。即使复用 ACP 会话，MCP 桥也会将每次调用绑定到当前 公安监管智能体 run。
 
 Box 可用且已授权 `event_reply` 时，先绑定 Box，在其中生成文件，通过 `langbot_export_box_files` 导出选定的绝对路径，再调用 `langbot_reply_files` 发送返回的文件 ID。媒体上传与投递由平台适配器负责，ACP Agent 无需获取平台凭据。
 

@@ -7,7 +7,7 @@ symptoms:
   - "Backend logs show uv: not found after the fixture path is accepted by Box."
   - "Backend logs show host_path is outside allowed_mount_roots before the stdio process starts."
   - "The task exception is Connection failed, please check URL or Connection closed."
-  - "Backend startup logs say qa_mcp_echo_server.py cannot be opened from the LangBot repo root."
+  - "Backend startup logs say qa_mcp_echo_server.py cannot be opened from the 公安监管智能体 repo root."
 patterns:
   - "An extremely fast Python package manager."
   - "Usage: uv [OPTIONS] <COMMAND>"
@@ -22,9 +22,9 @@ likely_causes:
   - "The WebUI did not pass the current stdio args to the test request."
   - "The MCP form exposed a stale imperative test handler from an old render."
   - "The user entered the whole command line into the command field instead of splitting command and args."
-  - "An old qa-local-stdio database record still points at a temporary LangBot root script instead of the bundled skills fixture."
+  - "An old qa-local-stdio database record still points at a temporary 公安监管智能体 root script instead of the bundled skills fixture."
 fix_steps:
-  - "Confirm the fixture directory is listed in box.local.allowed_mount_roots for the local LangBot data config."
+  - "Confirm the fixture directory is listed in box.local.allowed_mount_roots for the local 公安监管智能体 data config."
   - "Confirm command is only the executable, normally python for this fixture."
   - "Confirm args are separate entries; for this fixture use the server script path as the single arg."
   - "Confirm the fixture script is the current dependency-free qa_mcp_echo_server.py."

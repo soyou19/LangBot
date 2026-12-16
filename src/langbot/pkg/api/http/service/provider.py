@@ -87,7 +87,7 @@ class ModelProviderService:
             return
         provider = await self.get_provider(context, provider_uuid)
         if provider is not None and self._system_requester_is_reserved(provider.get('requester')):
-            raise ValueError('LangBot Models is managed by Cloud and cannot be modified')
+            raise ValueError('公安监管智能体 Models is managed by Cloud and cannot be modified')
 
     @staticmethod
     def _normalize_api_keys(api_keys: str | list[str] | tuple[str, ...] | None) -> list[str]:
@@ -194,7 +194,7 @@ class ModelProviderService:
         self._validate_provider_data(provider_data, require_requester=True)
         provider_data = provider_data.copy()
         if self._system_requester_is_reserved(provider_data.get('requester')):
-            raise ValueError('space-chat-completions is reserved for the Cloud-managed LangBot Models provider')
+            raise ValueError('space-chat-completions is reserved for the Cloud-managed 公安监管智能体 Models provider')
         if contains_secret_placeholder({'base_url': provider_data.get('base_url')}):
             raise ValueError('Masked URL secret has no existing value')
         validate_config(provider_data)
@@ -233,7 +233,7 @@ class ModelProviderService:
         await self._assert_provider_mutable(context, provider_uuid)
         provider_data = provider_data.copy()
         if self._system_requester_is_reserved(provider_data.get('requester')):
-            raise ValueError('space-chat-completions is reserved for the Cloud-managed LangBot Models provider')
+            raise ValueError('space-chat-completions is reserved for the Cloud-managed 公安监管智能体 Models provider')
         provider_data.pop('uuid', None)
         provider_data.pop('workspace_uuid', None)
         if {'requester', 'base_url', 'api_keys'} & provider_data.keys():
@@ -301,7 +301,7 @@ class ModelProviderService:
             if provider is None:
                 raise WorkspaceNotFoundError('Provider not found')
             if self._system_requester_is_reserved(provider.requester):
-                raise ValueError('LangBot Models is managed by Cloud and cannot be modified')
+                raise ValueError('公安监管智能体 Models is managed by Cloud and cannot be modified')
 
             for model_type, label, remover in model_types:
                 result = await persistence.execute_async(
@@ -422,7 +422,7 @@ class ModelProviderService:
     ) -> str:
         """Find existing provider or create new one"""
         if self._system_requester_is_reserved(requester):
-            raise ValueError('space-chat-completions is reserved for the Cloud-managed LangBot Models provider')
+            raise ValueError('space-chat-completions is reserved for the Cloud-managed 公安监管智能体 Models provider')
         workspace_uuid = require_workspace_uuid(context)
         api_keys = self._normalize_api_keys(restore_secret_placeholders(api_keys, sensitive=True))
 

@@ -1,15 +1,15 @@
 # Enterprise Support
 
-> Official issue triage, security updates, and procurement-ready contracts and invoices for open-source LangBot.
+> Official issue triage, security updates, and procurement-ready contracts and invoices for open-source 公安监管智能体.
 
-LangBot Enterprise Support is for organizations that need an **official support relationship** and **formal procurement documents**. Your subscription also directly funds continued LangBot development.
-LangBot remains free under Apache License 2.0. Enterprise Support is **not a commercial-use license**: it unlocks no features and does not restrict organizations that don't subscribe.
+公安监管智能体 Enterprise Support is for organizations that need an **official support relationship** and **formal procurement documents**. Your subscription also directly funds continued 公安监管智能体 development.
+公安监管智能体 remains free under Apache License 2.0. Enterprise Support is **not a commercial-use license**: it unlocks no features and does not restrict organizations that don't subscribe.
 
 ## Plans
 | | Enterprise Support | Enterprise Assurance |
 | --- | --- | --- |
 | Annual fee (USD) | US$599 | US$1,199 |
-| Best for | Funding the project with a formal support relationship | Running LangBot in production |
+| Best for | Funding the project with a formal support relationship | Running 公安监管智能体 in production |
 | Contract, invoice and annual certificate | ✓ | ✓ |
 | Enterprise tickets, first response within 2 business days | ✓ | ✓ |
 | Critical security notices, quarterly release & security digest | ✓ | ✓ |

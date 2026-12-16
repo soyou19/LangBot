@@ -1,5 +1,5 @@
 id: langbot-fault-taxonomy-contract
-title: "LangBot fault taxonomy and cleanup contract"
+title: "公安监管智能体 fault taxonomy and cleanup contract"
 mode: probe
 area: reliability
 type: chaos

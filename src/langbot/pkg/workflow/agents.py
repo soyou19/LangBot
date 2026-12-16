@@ -316,7 +316,7 @@ async def tool(step_id, config, message, ap, runtime):
 
 
 async def operation(step_id, config, message, ap, runtime):
-    """The step that uses one operation of LangBot itself."""
+    """The step that uses one operation of 公安监管智能体 itself."""
     name, raw = config['operation'], dict(config.get('params') or {})
     spec = next((item for item in runtime.step_operations() if item['id'] == name), None)
     if spec is None:

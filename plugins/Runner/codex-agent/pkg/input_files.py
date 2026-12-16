@@ -86,7 +86,7 @@ async def _chunks(ctx: RunnerContext, api: typing.Any, attachment: typing.Any) -
             if chunk.is_last:
                 return
     if not getattr(available, "input_attachments", False):
-        raise _Unavailable("this LangBot version cannot transfer attachments")
+        raise _Unavailable("this 公安监管智能体 version cannot transfer attachments")
     # Older Hosts and SDKs: one read of at most 10 MiB.
     yield (await api.read_input_attachment(attachment.ref)).data
 

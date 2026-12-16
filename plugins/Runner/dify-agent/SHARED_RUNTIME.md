@@ -54,7 +54,7 @@ through this plugin's `user-id-source` legacy mode.
 
 ## Human-input continuation
 
-A paused Dify workflow is continued inside the same run: the runner asks LangBot
+A paused Dify workflow is continued inside the same run: the runner asks 公安监管智能体
 for the interaction (`ctx.request_interaction`, up to one hour) and submits it to
 Dify. The form token, workflow run id and field/action mapping live only in that
 run's local variables; nothing is kept in component fields, module globals or

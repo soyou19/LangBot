@@ -1,5 +1,5 @@
 ---
-title: "LangBot API"
+title: "公安监管智能体 API"
 ---
 
 模型、工具、知识库和存储等能力通过 `self.plugin` 访问。当前事件、回复和会话状态的访问方式见[上下文 API](/zh/plugin/dev/apis/agent-run)。
@@ -10,7 +10,7 @@ title: "LangBot API"
 本页大多数方法都需要相应的插件能力：插件在 `manifest.yaml` 中声明，工作区成员在安装后授予。例如 `invoke_llm` 需要 `models.invoke`，`send_message` 需要 `bot.message.send`。未获授权的调用会返回 `permission_denied`。每个方法需要哪项能力，见[插件权限](/zh/plugin/dev/permissions#插件能力)。如需管理 Agent、聊天、机器人等工作区资源，请使用[工作区 API](/zh/plugin/dev/apis/workspace)。存储、配置文件、模型调用、向量库、解析器、工具和沙盒等方法是插件专用的正式接口，会长期保留；少数与工作区操作重复的方法也会继续可用，对照见[插件权限](/zh/plugin/dev/permissions#插件能力)。
 </Info>
 
-## LangBot API
+## 公安监管智能体 API
 
 这些 API 可在所有组件中通过 `self.plugin` 调用。访问方式如下：
 
@@ -19,7 +19,7 @@ title: "LangBot API"
 
 ### 获取插件配置信息
 
-插件配置格式可在`manifest.yaml`中编写，用户需要在 LangBot 的插件管理中按照插件配置格式填写。之后插件代码可以调用此 API 获取插件配置信息。
+插件配置格式可在`manifest.yaml`中编写，用户需要在 公安监管智能体 的插件管理中按照插件配置格式填写。之后插件代码可以调用此 API 获取插件配置信息。
 
 ```python
 def get_config(self) -> dict[str, typing.Any]:
@@ -51,9 +51,9 @@ if binding is not None:
 
 它主要用于在共享运行的插件里给进程内缓存分区：以 `installation_uuid` 为键，并在 `on_installation_revoked(binding)` 中按同一个键释放。不要把它当作鉴权依据，也不要把它保存到 `self` 上跨调用使用。
 
-### 获取 LangBot 版本
+### 获取 公安监管智能体 版本
 
-获取 LangBot 版本号，返回格式为字符串`v<major>.<minor>.<patch>`。
+获取 公安监管智能体 版本号，返回格式为字符串`v<major>.<minor>.<patch>`。
 
 ```python
 async def get_langbot_version(self) -> str:
@@ -96,7 +96,7 @@ bot_info = await self.plugin.get_bot_info("de639861-be05-4018-859b-c2e2d3e0d603"
 {
     "uuid": "de639861-be05-4018-859b-c2e2d3e0d603",
     "name": "aiocqhttp",
-    "description": "由 LangBot v3 迁移而来",
+    "description": "由 公安监管智能体 v3 迁移而来",
     "adapter": "aiocqhttp",
     "enable": true,
     "use_pipeline_name": "ChatPipeline",
@@ -145,7 +145,7 @@ await self.plugin.send_message(
 )
 ```
 
-`timeout` 是插件等待 LangBot 完成发送的秒数，默认 60 秒，只能以关键字参数传入，必须为正数，否则抛出 `ValueError`。图片、文件、语音等媒体消息需要先上传到消息平台再发送，耗时可能更长，可按需调大。超时只表示插件不再等待，不会取消 LangBot 中正在进行的发送，因此超时后不要直接重发，以免重复发送。
+`timeout` 是插件等待 公安监管智能体 完成发送的秒数，默认 60 秒，只能以关键字参数传入，必须为正数，否则抛出 `ValueError`。图片、文件、语音等媒体消息需要先上传到消息平台再发送，耗时可能更长，可按需调大。超时只表示插件不再等待，不会取消 公安监管智能体 中正在进行的发送，因此超时后不要直接重发，以免重复发送。
 
 <Info>
 需要 0.7.22 之后发布的 `langbot-plugin`：插件使用该版本 SDK 才能传入 `timeout`，Plugin Runtime 升级到该版本后才会采用 60 秒默认值和插件指定的超时。0.7.22 及更早版本固定等待 15 秒。
@@ -191,18 +191,18 @@ class FeedPlugin(BasePlugin):
 
 注意事项：
 
-- 只适用于普通插件（专属运行）。[认证插件](/zh/plugin/certified-plugins)以共享方式运行，处理函数返回后就不能再调用 LangBot API，不要启动后台任务。
+- 只适用于普通插件（专属运行）。[认证插件](/zh/plugin/certified-plugins)以共享方式运行，处理函数返回后就不能再调用 公安监管智能体 API，不要启动后台任务。
 - 插件停用、卸载、升级或修改配置时，后台任务随插件进程一起结束，下次 `initialize()` 再重新启动，不需要自己清理。
 - 每一轮都要 `try/except`，否则一次网络异常就会让循环永久退出。
 - `target_id` 是消息平台的原始会话 ID（QQ 群号、QQ 官方机器人的群 openid 等），可以在目标群里用一个命令回复 `context.session.launcher_id` 让用户复制。
 - 主动消息受消息平台规则约束，部分平台（例如 QQ 官方机器人）对主动推送有限制。上线前先向目标会话发一条测试消息，确认平台放行。
-- 需要 Plugin Runtime 使用 `langbot-plugin` 0.7.30 及以上；更早版本中，专属插件的后台任务调用 LangBot API 会报 `Plugin invocation has ended`。
+- 需要 Plugin Runtime 使用 `langbot-plugin` 0.7.30 及以上；更早版本中，专属插件的后台任务调用 公安监管智能体 API 会报 `Plugin invocation has ended`。
 
-按固定时间运行的任务，更推荐下面的插件定时任务：由 LangBot 负责计时，插件重启不会丢失计划，认证插件也可以使用。
+按固定时间运行的任务，更推荐下面的插件定时任务：由 公安监管智能体 负责计时，插件重启不会丢失计划，认证插件也可以使用。
 
 ### 插件定时任务
 
-插件可以把一个异步方法注册为定时任务处理函数，再通过 `self.plugin.schedules` 创建属于自己的定时任务。到点时 LangBot 调用该处理函数，处理函数里可以像在其他处理函数中一样使用 `self.plugin` 的 API。
+插件可以把一个异步方法注册为定时任务处理函数，再通过 `self.plugin.schedules` 创建属于自己的定时任务。到点时 公安监管智能体 调用该处理函数，处理函数里可以像在其他处理函数中一样使用 `self.plugin` 的 API。
 
 ```python
 from langbot_plugin.api.definition.plugin import BasePlugin
@@ -273,7 +273,7 @@ class DigestPlugin(BasePlugin):
 | `enabled` | 是否启用 |
 | `timeout_seconds` | 单次运行超时，10–3600 秒，默认 300 |
 | `retry_policy` | 例如 `{"max_attempts": 2}`，`max_attempts` 为 0–3，默认 0（不重试） |
-| `misfire_policy` | LangBot 停机错过触发时间后的处理：`skip`（默认，跳过）或 `fire_once`（补跑一次） |
+| `misfire_policy` | 公安监管智能体 停机错过触发时间后的处理：`skip`（默认，跳过）或 `fire_once`（补跑一次） |
 | `jitter_seconds` | 每个 cron 任务的固定延迟上限（秒）。每次运行都顺延相同的时间，运行频率不变。 |
 | `remaining_runs` | 剩余运行次数，用完后任务结束；不传表示不限 |
 
@@ -283,7 +283,7 @@ class DigestPlugin(BasePlugin):
 - 只能在插件自己的调用中使用：命令、事件、工具等处理函数，定时任务处理函数本身，以及专属插件的 `initialize()`。认证插件的 `initialize()` 没有当前安装，请改在处理函数中调用。不能在运行器的 `run(ctx)` 内调用。
 - 插件停用时到点的运行会被跳过；插件卸载后运行失败。插件升级后如果找不到对应的处理函数，任务会进入 `needs_rebind` 状态并通知工作区，需要恢复处理函数或删除任务。
 - 定时任务处理函数是插件级方法。`self.plugin.workspace.call("schedule.self.upsert", key=..., schedule_data={...})` 与 `self.plugin.schedules.upsert(...)` 等价；这些操作不在生成的类型化方法 `self.plugin.workspace.schedule.*` 中。
-- 需要 LangBot 4.12.0 及以上，以及 `langbot-plugin` 0.7.29 及以上。
+- 需要 公安监管智能体 4.12.0 及以上，以及 `langbot-plugin` 0.7.29 及以上。
 
 ### 获取已配置的 LLM 模型列表
 
@@ -336,13 +336,13 @@ response = await self.plugin.invoke_llm(
 )
 ```
 
-可选值为 `provider_default`、`disabled`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`，具体取决于模型支持的等级。LangBot 校验能力并转换为供应商参数，不支持的等级会报错。
+可选值为 `provider_default`、`disabled`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`，具体取决于模型支持的等级。公安监管智能体 校验能力并转换为供应商参数，不支持的等级会报错。
 
 - 不传或传 `None`：保持原有行为，使用模型配置及 `extra_args`。
 - 传 `provider_default`：不额外指定思考等级。
 - 传其他等级：仅作用于本次调用；不要再通过 `extra_args` 重复设置供应商的思考参数。
 
-Runner 应读取自己的配置，在每次模型调用时显式传入对应等级，包括备用模型和工具调用后的续答。LangBot 不会自动读取 Runner 配置中的思考等级。旧插件无需修改；显式使用新参数时，如果 Host 不支持，SDK 会在调用模型前提示升级。
+Runner 应读取自己的配置，在每次模型调用时显式传入对应等级，包括备用模型和工具调用后的续答。公安监管智能体 不会自动读取 Runner 配置中的思考等级。旧插件无需修改；显式使用新参数时，如果 Host 不支持，SDK 会在调用模型前提示升级。
 
 ### 模型流式输出与用量
 
@@ -397,7 +397,7 @@ parsers = await self.plugin.list_parsers(mime_type="application/pdf")
 
 ### 获取所有可用工具
 
-列出当前 LangBot 实例中所有可用的工具（包括插件工具和 MCP 工具）。
+列出当前 公安监管智能体 实例中所有可用的工具（包括插件工具和 MCP 工具）。
 
 ```python
 async def list_tools(self) -> list[dict[str, Any]]:
@@ -479,10 +479,10 @@ print(result)
 ### 数据持久化约定
 
 <Warning>
-插件不要把需要保留的数据写入文件系统（插件目录、`data/`、当前工作目录、自建 SQLite / JSON 文件等）。凡是需要持久化的数据，一律通过 API 写入 LangBot Core 的持久化数据库。
+插件不要把需要保留的数据写入文件系统（插件目录、`data/`、当前工作目录、自建 SQLite / JSON 文件等）。凡是需要持久化的数据，一律通过 API 写入 公安监管智能体 Core 的持久化数据库。
 </Warning>
 
-插件运行在 Plugin Runtime 中，它的磁盘不属于持久化范围：插件升级或重装会替换插件目录，Runtime 可能运行在独立容器或其他机器上，重启、迁移、扩容后本地文件可能丢失；本地文件也不会按插件和工作空间隔离，不会随 LangBot 的数据一起备份。
+插件运行在 Plugin Runtime 中，它的磁盘不属于持久化范围：插件升级或重装会替换插件目录，Runtime 可能运行在独立容器或其他机器上，重启、迁移、扩容后本地文件可能丢失；本地文件也不会按插件和工作空间隔离，不会随 公安监管智能体 的数据一起备份。
 
 按数据类型选择 API：
 
@@ -596,11 +596,11 @@ file_bytes = await self.plugin.get_config_file("key")
 
 ## 知识库 API
 
-这些 API 可在提供 `self.plugin` 的普通组件中访问，用于列出和检索 LangBot 实例中的所有知识库，不受聊天配置限制。
+这些 API 可在提供 `self.plugin` 的普通组件中访问，用于列出和检索 公安监管智能体 实例中的所有知识库，不受聊天配置限制。
 
 ### 列出所有知识库
 
-列出 LangBot 实例中所有可用的知识库。
+列出 公安监管智能体 实例中所有可用的知识库。
 
 ```python
 async def list_knowledge_bases(self) -> list[dict[str, Any]]:
@@ -659,7 +659,7 @@ for entry in results:
 
 ## RAG API
 
-这些 API 供 `KnowledgeEngine` 组件调用，用于访问 LangBot 宿主的嵌入模型、向量数据库和文件存储。访问方式：
+这些 API 供 `KnowledgeEngine` 组件调用，用于访问 公安监管智能体 宿主的嵌入模型、向量数据库和文件存储。访问方式：
 
 - 在 `KnowledgeEngine` 组件类中：`self.plugin` 对象内部方法。
 

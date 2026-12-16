@@ -1,6 +1,6 @@
 # Real Pipeline calibration on 2026-11-16
 
-This run exercises public LoCoMo questions through installed LangBot plugins,
+This run exercises public LoCoMo questions through installed 公安监管智能体 plugins,
 LocalAgent and the normal Pipeline scheduler on Linux101. Its eight questions
 come from one conversation. The run establishes reproducible execution and
 identifies implementation and measurement defects. System ranking requires

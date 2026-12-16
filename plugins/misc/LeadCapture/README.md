@@ -60,7 +60,7 @@ Chat with the bot from your own account and ask about buying (price, contract, t
 
 ## Reviewing judgments (plugin page)
 
-The plugin ships a **Lead judgments** page, opened from the plugin pages in the LangBot sidebar.
+The plugin ships a **Lead judgments** page, opened from the plugin pages in the 公安监管智能体 sidebar.
 
 - **Totals**: conversations, judgments, asked for contact, contact captured, emailed.
 - **Conversation list**: one row per private-chat user, with:
@@ -105,7 +105,7 @@ A failed email is retried on later AI replies, **up to 3 attempts in total**.
 - Private chats only.
 - Each customer is asked once; state is kept per bot + user. Reinstalling the plugin clears the state of all customers.
 - Emails contain customers' contact details and full conversations; make sure that fits your privacy and data policy.
-- Transcripts come from LangBot's message records, up to 5,000 messages.
+- Transcripts come from 公安监管智能体's message records, up to 5,000 messages.
 
 ## For developers
 

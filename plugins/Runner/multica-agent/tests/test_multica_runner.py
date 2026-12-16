@@ -777,7 +777,7 @@ def test_reply_lost_to_a_runtime_restart_is_delivered_with_the_next_message():
     state = all_states(cut)
     assert state["multica.pending_task"]["task_id"]
 
-    # Multica keeps running the task while LangBot is down: the reply lands meanwhile.
+    # Multica keeps running the task while 公安监管智能体 is down: the reply lands meanwhile.
     session = fake.sessions["session-1"]
     task_id = session["pending"].pop(0)
     session["messages"].append({"role": "assistant", "content": "first answer", "task_id": task_id})

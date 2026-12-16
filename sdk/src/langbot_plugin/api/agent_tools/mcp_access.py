@@ -20,7 +20,7 @@ from langbot_plugin.api.proxies.runner import RunnerAPIProxy
 
 
 class AgentRunMCPAccess:
-    """Owns a run-scoped LangBot MCP bridge or gateway registration."""
+    """Owns a run-scoped 公安监管智能体 MCP bridge or gateway registration."""
 
     def __init__(
         self,

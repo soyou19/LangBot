@@ -2,7 +2,7 @@
 title: "Message Platform Entities"
 ---
 
-LangBot supports multiple messaging platforms, and each platform has different `message entity` formats. To abstract away these differences, we have implemented a unified standard. Plugin developers only need to master and use the message entities described on this page in plugins, and LangBot's internal message processing logic can automatically handle message parsing and conversion.
+公安监管智能体 supports multiple messaging platforms, and each platform has different `message entity` formats. To abstract away these differences, we have implemented a unified standard. Plugin developers only need to master and use the message entities described on this page in plugins, and 公安监管智能体's internal message processing logic can automatically handle message parsing and conversion.
 
 ## Message Chain
 
@@ -21,22 +21,22 @@ Please first import the `langbot_plugin.api.entities.builtin.platform.message` p
 ```python
 from langbot_plugin.api.entities.builtin.platform.message import *
 
-# Build a message containing text "Hello LangBot" and an image (from URL)
+# Build a message containing text "Hello 公安监管智能体" and an image (from URL)
 msg_chain = MessageChain([
-    Plain(text="Hello LangBot"),
+    Plain(text="Hello 公安监管智能体"),
     Image(url='https://qchatgpt.rockchin.top/langbot-logo.png')
 ])
 
-# Build a message containing @everyone and text "Hello LangBot"
+# Build a message containing @everyone and text "Hello 公安监管智能体"
 msg_chain = MessageChain([
     AtAll(),
-    Plain(text="Hello LangBot")
+    Plain(text="Hello 公安监管智能体")
 ])
 
-# Build a message containing @specific member and text "Hello LangBot"
+# Build a message containing @specific member and text "Hello 公安监管智能体"
 msg_chain = MessageChain([
     At(target=123456),
-    Plain(text="Hello LangBot")
+    Plain(text="Hello 公安监管智能体")
 ])
 ```
 
@@ -49,7 +49,7 @@ Currently supported message chain components:
 - `AtAll` - @everyone message
 - `At` - @specific member message
 - `Voice` - Voice message
-  - For WAV replies from text to speech, LangBot estimates the voice length in seconds from the audio samples, even when the provider streams the file without a final size.
+  - For WAV replies from text to speech, 公安监管智能体 estimates the voice length in seconds from the audio samples, even when the provider streams the file without a final size.
   - Need to check messaging platform support
 - `Forward` - Forward message
   - Not supported on many platforms, not recommended

@@ -1,6 +1,6 @@
-# Sharing content to LangBot Space (LANG-439)
+# Sharing content to 公安监管智能体 Space (LANG-439)
 
-Core lets members share Workspace content to LangBot Space and use the Space prompt library. Space owns review and publication; Core only packages, redacts and forwards.
+Core lets members share Workspace content to 公安监管智能体 Space and use the Space prompt library. Space owns review and publication; Core only packages, redacts and forwards.
 
 ## Core surface
 
@@ -8,7 +8,7 @@ Core lets members share Workspace content to LangBot Space and use the Space pro
 
 | Route | Purpose |
 | --- | --- |
-| `GET /context` | Bound LangBot Account and creator slug |
+| `GET /context` | Bound 公安监管智能体 Account and creator slug |
 | `GET /prompts/library`, `POST /prompts/library/<a>/<n>/use` | Proxy of the public Space prompt library |
 | `GET /prompts/favorites`, `PUT/DELETE /prompts/favorites/<a>/<n>` | Favorites of the bound account (requesting member first, then the Workspace owner) |
 | `POST /prompts/preview`, `POST /prompts` | Validate / submit a prompt (`kind`: `messaging` or `agent`) |

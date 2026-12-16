@@ -566,7 +566,7 @@ class TestEmailConfigMigration:
                     'public_web_url': 'https://cloud.example',
                     'email': {
                         'provider': 'resend',
-                        'from': 'LangBot <noreply@example.com>',
+                        'from': '公安监管智能体 <noreply@example.com>',
                         'resend': {'api_key': 're_secret'},
                     },
                 }

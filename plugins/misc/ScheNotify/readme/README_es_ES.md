@@ -4,7 +4,7 @@ Programar notificaciones con lenguaje natural
 
 ## Características
 
-ScheNotify es un complemento de LangBot que permite a los usuarios configurar recordatorios programados mediante la interacción en lenguaje natural con LLM.
+ScheNotify es un complemento de 公安监管智能体 que permite a los usuarios configurar recordatorios programados mediante la interacción en lenguaje natural con LLM.
 
 ### Características principales
 
@@ -127,8 +127,8 @@ Ejemplo:
 
 - Autor: RockChinQ
 - Versión: 0.2.0
-- Tipo de complemento: complemento LangBot v1
+- Tipo de complemento: complemento 公安监管智能体 v1
 
 ## Licencia
 
-Parte del ecosistema de complementos de LangBot.
+Parte del ecosistema de complementos de 公安监管智能体.

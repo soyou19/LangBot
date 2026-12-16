@@ -1,21 +1,21 @@
 ---
 title: "把 Langflow 接入LINE"
-description: "使用 LangBot 把 Langflow 应用接入LINE：Langflow 配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 把 Langflow 应用接入LINE：Langflow 配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把你的 Langflow 应用接到LINE机器人上。LangBot 接收LINE消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把你的 Langflow 应用接到LINE机器人上。公安监管智能体 接收LINE消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-Langflow 用拖拽方式搭建 Agent 和流程。LangBot 在每条消息到来时通过 Langflow API 运行你的流程。
+Langflow 用拖拽方式搭建 Agent 和流程。公安监管智能体 在每条消息到来时通过 Langflow API 运行你的流程。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- LangBot 能通过网络访问到的 Langflow 账号或实例。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 公安监管智能体 能通过网络访问到的 Langflow 账号或实例。
 - 在 [LINE Developers Console](https://developers.line.biz/) 创建的 Messaging API Channel：**Channel Secret** 和 **Channel Access Token**（点击 **Issue** 生成）。
 
 ## 网络要求
 
-LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带域名和 HTTPS。
+LINE 通过 Webhook 推送消息，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带域名和 HTTPS。
 
 ## 1. 准备 Langflow
 
@@ -25,19 +25,19 @@ LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot C
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [LangBot Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。如果列表里没有对应运行器，请先在 **插件** 或 [公安监管智能体 Space 插件市场](https://space.langbot.app/market) 安装官方运行器插件。
 
 | 配置项 | 填写 |
 | --- | --- |
 | 运行器 | **Langflow**（官方 Langflow Agent 运行器插件） |
-| Base URL | LangBot 能访问到的 Langflow 地址 |
+| Base URL | 公安监管智能体 能访问到的 Langflow 地址 |
 | API Key | Langflow API Key |
 | Flow ID | 要运行的流程 ID |
 
 ## 3. 创建LINE机器人
 
 1. 新建机器人，选择 **LINE** 适配器，填写 Channel Secret 和 Channel Access Token。
-2. 把 LangBot 中的 Webhook 回调地址填入 Channel 的 **Webhook URL**，验证后开启 **Use webhook**。
+2. 把 公安监管智能体 中的 Webhook 回调地址填入 Channel 的 **Webhook URL**，验证后开启 **Use webhook**。
 
 ## 4. 绑定并测试
 
@@ -47,7 +47,7 @@ LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot C
 
 ## 常见问题排查
 
-- 连接被拒绝：只有 Langflow 与 LangBot 在同一主机、同一网络命名空间时，`http://localhost:7860` 才可用。
+- 连接被拒绝：只有 Langflow 与 公安监管智能体 在同一主机、同一网络命名空间时，`http://localhost:7860` 才可用。
 - Webhook 验证失败：检查地址是否正确、HTTPS 能否从公网访问。
 - 没有回复：在 Official Account Manager 中关闭 LINE 自带的自动回复，避免它代替机器人回复。
 - 在 WebUI 的 **监控** 页面可以看到每条消息、每次聊天运行和错误详情。
@@ -56,7 +56,7 @@ LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot C
 
 ### 接入LINE需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带域名和 HTTPS。
+需要，或者直接使用 公安监管智能体 Cloud。LINE 通过 Webhook 推送消息，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带域名和 HTTPS。
 
 ### LINE机器人支持流式回复吗？
 

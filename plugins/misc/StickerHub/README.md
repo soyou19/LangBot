@@ -2,7 +2,7 @@
 
 [简体中文](readme/README_zh_Hans.md)
 
-A serverless sticker / image host for LangBot. Images are persisted in the
+A serverless sticker / image host for 公安监管智能体. Images are persisted in the
 plugin's own **plugin storage** (content-addressed, so identical uploads share
 one blob), and the plugin returns a **stable URL** for each stored sticker —
 usable from a human reply (the management page) and from AI replies alike.
@@ -15,7 +15,7 @@ usable from a human reply (the management page) and from AI replies alike.
   `materialize_to_assets`).
 - **Stable URLs**: `{public_base_url}/api/v1/plugins/langbot-team/StickerHub/assets/stickers/<slug>-<sha12>.<ext>`.
   The filename is derived from the sticker name and the content SHA-256, so the
-  same sticker returns the same URL every time it is fetched. The LangBot asset
+  same sticker returns the same URL every time it is fetched. The 公安监管智能体 asset
   route is public on a single-Workspace deployment, so IM platforms and the AI
   can pull the bytes directly.
 - **Human replies**: the management page (`components/pages/hub/`) uploads from
@@ -51,7 +51,7 @@ usable from a human reply (the management page) and from AI replies alike.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `public_base_url` | string | `""` | Optional public base URL of this LangBot instance. When set, returned URLs are absolute; when empty, a relative `/api/v1/plugins/...` path is returned. |
+| `public_base_url` | string | `""` | Optional public base URL of this 公安监管智能体 instance. When set, returned URLs are absolute; when empty, a relative `/api/v1/plugins/...` path is returned. |
 | `max_sticker_mb` | integer | `8` | Reject images larger than this. Matches the HumanTakeover 8 MiB message budget. |
 | `max_stickers` | integer | `2000` | Oldest stickers are evicted once storage exceeds this count. |
 | `materialize_to_assets` | boolean | `true` | Also write new stickers to `assets/stickers/` so the public asset route can serve them. |

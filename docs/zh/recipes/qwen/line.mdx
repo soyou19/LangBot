@@ -1,32 +1,32 @@
 ---
 title: "用 Qwen 搭建LINE AI 机器人"
-description: "使用 LangBot 搭建由 Qwen 驱动的LINE AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 Qwen 驱动的LINE AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 Qwen 模型接到LINE机器人上。LangBot 接收LINE消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 Qwen 模型接到LINE机器人上。公安监管智能体 接收LINE消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-通过阿里云百炼（DashScope）用 LangBot 内置 Agent 调用通义千问模型。
+通过阿里云百炼（DashScope）用 公安监管智能体 内置 Agent 调用通义千问模型。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 Qwen 账号或服务。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 Qwen 账号或服务。
 - 在 [LINE Developers Console](https://developers.line.biz/) 创建的 Messaging API Channel：**Channel Secret** 和 **Channel Access Token**（点击 **Issue** 生成）。
 
 ## 网络要求
 
-LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带域名和 HTTPS。
+LINE 通过 Webhook 推送消息，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带域名和 HTTPS。
 
 ## 1. 添加 Qwen 模型
 
 1. 在 Aliyun Bailian (DashScope) 控制台创建 API Key。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 Aliyun Bailian (DashScope)，请求地址填写 `https://dashscope.aliyuncs.com/compatible-mode/v1`，再填入 API Key 和模型名称。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 Aliyun Bailian (DashScope)，请求地址填写 `https://dashscope.aliyuncs.com/compatible-mode/v1`，再填入 API Key 和模型名称。
 3. 如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。
 4. 模型名使用百炼控制台中列出的通义千问模型 ID。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -38,7 +38,7 @@ LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot C
 ## 3. 创建LINE机器人
 
 1. 新建机器人，选择 **LINE** 适配器，填写 Channel Secret 和 Channel Access Token。
-2. 把 LangBot 中的 Webhook 回调地址填入 Channel 的 **Webhook URL**，验证后开启 **Use webhook**。
+2. 把 公安监管智能体 中的 Webhook 回调地址填入 Channel 的 **Webhook URL**，验证后开启 **Use webhook**。
 
 ## 4. 绑定并测试
 
@@ -57,7 +57,7 @@ LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot C
 
 ### 接入LINE需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。LINE 通过 Webhook 推送消息，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带域名和 HTTPS。
+需要，或者直接使用 公安监管智能体 Cloud。LINE 通过 Webhook 推送消息，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带域名和 HTTPS。
 
 ### LINE机器人支持流式回复吗？
 

@@ -1,4 +1,4 @@
-"""Integration tests for LangBot Box.
+"""Integration tests for 公安监管智能体 Box.
 
 These tests verify the end-to-end behavior of the Box sandbox execution
 system.  Tests decorated with ``requires_container`` need a real container

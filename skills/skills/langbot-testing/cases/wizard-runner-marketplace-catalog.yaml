@@ -23,7 +23,7 @@ automation_env:
   - LANGBOT_BROWSER_PROFILE
   - LANGBOT_CHROMIUM_EXECUTABLE
 preconditions:
-  - "The local checkout can start an isolated backend and Vite frontend and can reach LangBot Space."
+  - "The local checkout can start an isolated backend and Vite frontend and can reach 公安监管智能体 Space."
 steps:
   - "Start an isolated first-run instance and confirm zero installed plugins and zero registered runners."
   - "Resume Quick Start at the AI Engine step with a temporary disabled Bot."

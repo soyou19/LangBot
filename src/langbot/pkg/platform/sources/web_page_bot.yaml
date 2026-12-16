@@ -42,7 +42,7 @@ spec:
         es_ES: El título que se muestra en el encabezado del widget de chat
       type: string
       required: false
-      default: "LangBot"
+      default: "公安监管智能体"
     - name: bubble_icon
       label:
         en_US: Bubble Icon
@@ -62,8 +62,8 @@ spec:
       options:
         - name: "logo"
           label:
-            en_US: "LangBot Logo"
-            zh_Hans: "LangBot 图标"
+            en_US: "公安监管智能体 Logo"
+            zh_Hans: "公安监管智能体 图标"
         - name: "chat"
           label:
             en_US: "Chat Bubble"

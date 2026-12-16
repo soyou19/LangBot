@@ -2,7 +2,7 @@
 
 ## Tổng quan
 
-Chạy webhook quy trình n8n dưới dạng LangBot Runner.
+Chạy webhook quy trình n8n dưới dạng 公安监管智能体 Runner.
 
 ## Thông tin gói
 
@@ -48,13 +48,13 @@ Chạy webhook quy trình n8n dưới dạng LangBot Runner.
 
 ## Cài đặt và sử dụng
 
-1. Cài đặt plugin từ chợ plugin LangBot.
+1. Cài đặt plugin từ chợ plugin 公安监管智能体.
 2. Chọn Runner ID bên dưới trong bộ chọn Runner của Pipeline.
 3. Điền thông tin kết nối theo bảng và lưu giá trị nhạy cảm bằng trường secret trong giao diện quản trị.
 
 ## Bảo mật và giới hạn
 
-- Runner chỉ được dùng tài nguyên LangBot đã cấp quyền cho lần chạy hiện tại.
+- Runner chỉ được dùng tài nguyên 公安监管智能体 đã cấp quyền cho lần chạy hiện tại.
 - Tính sẵn sàng, khả năng mô hình và giới hạn tốc độ phụ thuộc vào dịch vụ bên ngoài.
 - Xem hành vi nâng cao và giới hạn riêng của sản phẩm trong README tiếng Trung ở thư mục gốc hoặc README_en_US.md tiếng Anh.
 

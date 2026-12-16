@@ -6,8 +6,8 @@ metadata:
     en_US: Codex
     zh_Hans: Codex
   description:
-    en_US: Run Codex CLI app-server as a LangBot Runner.
-    zh_Hans: 将 Codex CLI app-server 作为 LangBot 运行器运行。
+    en_US: Run Codex CLI app-server as a 公安监管智能体 Runner.
+    zh_Hans: 将 Codex CLI app-server 作为 公安监管智能体 运行器运行。
 spec:
   session_controls:
     owners_config: desktop-owners-json
@@ -117,8 +117,8 @@ spec:
         en_US: Advanced Settings
         zh_Hans: 高级设置
       description:
-        en_US: Show command, timeout, session, and LangBot bridge tuning controls.
-        zh_Hans: 显示命令、超时、会话和 LangBot 桥接调优选项。
+        en_US: Show command, timeout, session, and 公安监管智能体 bridge tuning controls.
+        zh_Hans: 显示命令、超时、会话和 公安监管智能体 桥接调优选项。
       type: boolean
       required: false
       default: false
@@ -306,8 +306,8 @@ spec:
       default: []
     - name: langbot-assets-enabled
       label:
-        en_US: Enable LangBot Tools and Knowledge
-        zh_Hans: 启用 LangBot 工具和知识库
+        en_US: Enable 公安监管智能体 Tools and Knowledge
+        zh_Hans: 启用 公安监管智能体 工具和知识库
       type: boolean
       required: false
       default: true
@@ -320,8 +320,8 @@ spec:
         en_US: Deliver local Codex output files
         zh_Hans: 回传 Codex 本地输出文件
       description:
-        en_US: Allow Codex to return files it explicitly selects from its local output directory. Requires LangBot tools and run output permission. Use OS isolation for mutually untrusted workspaces.
-        zh_Hans: 允许 Codex 从本次运行的本地输出目录选取文件回传。需要启用 LangBot 工具并取得本轮输出授权。互不信任的工作区应通过操作系统隔离。
+        en_US: Allow Codex to return files it explicitly selects from its local output directory. Requires 公安监管智能体 tools and run output permission. Use OS isolation for mutually untrusted workspaces.
+        zh_Hans: 允许 Codex 从本次运行的本地输出目录选取文件回传。需要启用 公安监管智能体 工具并取得本轮输出授权。互不信任的工作区应通过操作系统隔离。
       type: boolean
       required: false
       default: true

@@ -1,6 +1,6 @@
 # Developer & Agent Guide: Using QA Tools and Wiring CI Jobs
 
-When developing a feature in LangBot, **the feature PR owns its tests and CI job wiring**. Do not leave end-to-end tests, change-selection routing, or CI jobs for QA to backfill later, and do not write throwaway mock LLM servers or ad-hoc log greppers when standalone tools already exist.
+When developing a feature in 公安监管智能体, **the feature PR owns its tests and CI job wiring**. Do not leave end-to-end tests, change-selection routing, or CI jobs for QA to backfill later, and do not write throwaway mock LLM servers or ad-hoc log greppers when standalone tools already exist.
 
 ## 1. Standalone Tools for Local Dev & Self-Test
 

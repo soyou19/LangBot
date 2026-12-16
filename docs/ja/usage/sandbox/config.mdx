@@ -1,9 +1,9 @@
 ---
 title: "サンドボックス設定"
-description: "LangBot Box Runtime を設定し、Docker・nsjail・E2B・OpenSandbox、または明示的に有効化する非隔離 Host バックエンドを選択。"
+description: "公安监管智能体 Box Runtime を設定し、Docker・nsjail・E2B・OpenSandbox、または明示的に有効化する非隔離 Host バックエンドを選択。"
 ---
 
-Box の設定は LangBot メインプロセスが管理し、Box Runtime が実際の実行を担当します。通常のデプロイでは、バックエンド、ワークスペースディレクトリ、セキュリティプロファイルだけを決めれば十分です。Docker、nsjail、E2B、OpenSandbox はサンドボックス環境を提供し、Host バックエンドは Box Runtime のホスト上でコマンドを直接実行します。
+Box の設定は 公安监管智能体 メインプロセスが管理し、Box Runtime が実際の実行を担当します。通常のデプロイでは、バックエンド、ワークスペースディレクトリ、セキュリティプロファイルだけを決めれば十分です。Docker、nsjail、E2B、OpenSandbox はサンドボックス環境を提供し、Host バックエンドは Box Runtime のホスト上でコマンドを直接実行します。
 
 <Note>
 このページの `box.*` 設定はすべて `data/config.yaml` に記述します。ファイルの場所と読み込みの仕組みは[システム環境設定](../../deploy/settings)を参照してください。
@@ -35,8 +35,8 @@ Skill の管理、有効化、読み取り専用リソースは Core が提供�
 
 **設定 → 実行環境** を開きます。**再確認** を押すと検出結果が更新されます。Box の有効化や設定の保存は行われません。
 
-- **Box は無効です**。セルフホストの場合、インスタンス管理者が `data/config.yaml` の `box.enabled` を `true` に設定し、LangBot を再起動すると有効になります。
-- **実行環境が検出されませんでした**。Box は有効です。Box Runtime が起動し、LangBot に接続されていることを確認してから再確認してください。
+- **Box は無効です**。セルフホストの場合、インスタンス管理者が `data/config.yaml` の `box.enabled` を `true` に設定し、公安监管智能体 を再起動すると有効になります。
+- **実行環境が検出されませんでした**。Box は有効です。Box Runtime が起動し、公安监管智能体 に接続されていることを確認してから再確認してください。
 - **環境は表示されるものの、すべて利用できない場合**。E2B の API キーの未設定やプラットフォームの制限など、各カードに表示される理由を確認してください。
 - **環境の確認に失敗しました**。もう一度お試しください。リクエストに失敗した場合、Box が有効かどうかは判断できません。
 
@@ -108,18 +108,18 @@ box:
 WebUI、Agent ツール、呼び出し方法は変わりません。セッションスコープ、`exec/read/write/edit/glob/grep`、Skills、stdio MCP は既存の Box API をそのまま使います。違いは実行層だけです：
 
 - `/workspace`、`workdir`、Skill のマウントパスは Box Runtime ホスト上の実パスに変換されます。
-- 子プロセスは最小限のパス、ロケール、端末環境と、リクエストで明示的に渡された変数だけを継承します。LangBot / Box の制御シークレットは自動継承されません。これは意図しない漏えいを減らしますが、ファイルシステム隔離を提供するものではありません。
+- 子プロセスは最小限のパス、ロケール、端末環境と、リクエストで明示的に渡された変数だけを継承します。公安监管智能体 / Box の制御シークレットは自動継承されません。これは意図しない漏えいを減らしますが、ファイルシステム隔離を提供するものではありません。
 - `exec` と管理対象プロセスは個別のプロセスグループで起動します。タイムアウト、キャンセル、プロセス停止、セッション削除、Runtime 終了時には対応するプロセスツリーを終了します。
 - アイドルクリーンアップ、管理対象プロセスによる維持、`persistent` のルールは他のバックエンドと同じです。
 - ステータスレスポンスには `unsafe_direct_execution: true` が含まれ、サンドボックス隔離がないことを運用側で識別できます。
 
 <Note>
-Host は **Box Runtime が動作する環境**を指します。LangBot がローカル stdio Box Runtime を管理する場合は現在のマシンです。Box Runtime 自体がコンテナ内で動作している場合、コマンドはそのコンテナ内で直接実行され、物理ホストへ自動的に抜けることはありません。
+Host は **Box Runtime が動作する環境**を指します。公安监管智能体 がローカル stdio Box Runtime を管理する場合は現在のマシンです。Box Runtime 自体がコンテナ内で動作している場合、コマンドはそのコンテナ内で直接実行され、物理ホストへ自動的に抜けることはありません。
 </Note>
 
 Host MVP は `sh` を備えた POSIX システム（Linux / macOS）をサポートします。Windows では WSL を使用してください。Windows ネイティブのプロセスバックエンドはまだサポートされていません。
 
-外部 WebSocket Box Runtime で Host を使う場合、LangBot と Box Runtime の両方に同じ強力なランダム値の `LANGBOT_BOX_CONTROL_TOKEN` を設定してください。ローカル管理の stdio Runtime では、中継がループバック（既定）に留まる限り追加の token 設定は不要です。非ループバックの `--host` を指定する場合は `LANGBOT_BOX_CONTROL_TOKEN` が必要です。管理サンドボックス admission を有効にした Cloud 環境では、隔離能力と必須バックエンドの検証が継続され、Host がこれらを迂回することはありません。
+外部 WebSocket Box Runtime で Host を使う場合、公安监管智能体 と Box Runtime の両方に同じ強力なランダム値の `LANGBOT_BOX_CONTROL_TOKEN` を設定してください。ローカル管理の stdio Runtime では、中継がループバック（既定）に留まる限り追加の token 設定は不要です。非ループバックの `--host` を指定する場合は `LANGBOT_BOX_CONTROL_TOKEN` が必要です。管理サンドボックス admission を有効にした Cloud 環境では、隔離能力と必須バックエンドの検証が継続され、Host がこれらを迂回することはありません。
 
 ## Docker バックエンド設定（box.docker.*）
 
@@ -213,7 +213,7 @@ Box のデータディレクトリ、インスタンス ID、サービス側の�
 
 読み取り専用のテンプレート確認では、E2B のビルド状態または CubeSandbox が返すテンプレートの状態から利用可否を判定します。サンドボックスは作成しません。
 
-E2B はリモートで実行されるため、ホストに Docker や Nsjail は不要です。LangBot Cloud のワークスペース設定で「実行環境」を開き、E2B を選択します。公式サンドボックスが利用できる場合は、接続先を選んで保存し、グローバル Box を再取得してください。
+E2B はリモートで実行されるため、ホストに Docker や Nsjail は不要です。公安监管智能体 Cloud のワークスペース設定で「実行環境」を開き、E2B を選択します。公式サンドボックスが利用できる場合は、接続先を選んで保存し、グローバル Box を再取得してください。
 
 - **公式サンドボックス**はプラットフォームの認証情報を使用し、外部ネットワークには接続できません。接続テストは疎通確認のみで、サンドボックスの作成や課金はありません。切り替えても、保存済みの独自の認証情報は保持されます。
 - **独自 E2B（BYO）**では、API キーと公開 HTTPS アドレスを設定します。API の既定値は `https://api.e2b.app`、サンドボックスプロキシは `https://sandbox.e2b.app` です。CubeSandbox などの互換サービスも使用できます。接続先を変更する際はキーを再入力してください。接続テストでは一時サンドボックスを作成してコマンドを実行するため、プロバイダーの料金が発生する場合があります。ネットワーク設定は `box.local.profile` に従い、`default` では外部接続が許可されます。
@@ -244,7 +244,7 @@ Core と Box 間のファイル転送（添付ファイル、明示的エクス�
 
 ## Docker Compose デプロイ
 
-Docker Compose では、サンドボックス設定は `langbot` サービス側に記述します。LangBot は起動時に INIT RPC で設定を `langbot_box` に転送します。`langbot` 自身に Box ボリュームをマウントする必要はなく、`langbot_box` のみ自身の `LANGBOT_BOX_DATA_DIR` と `docker.sock` をマウントします。
+Docker Compose では、サンドボックス設定は `langbot` サービス側に記述します。公安监管智能体 は起動時に INIT RPC で設定を `langbot_box` に転送します。`langbot` 自身に Box ボリュームをマウントする必要はなく、`langbot_box` のみ自身の `LANGBOT_BOX_DATA_DIR` と `docker.sock` をマウントします。
 
 ```yaml
 services:
@@ -300,5 +300,5 @@ box:
 | `BOX__E2B__TEMPLATE` | `box.e2b.template` |
 
 <Note>
-`langbot_box` サービス側には `BOX__*` を設定しないでください。Box Runtime はこれらを直接読みません——設定は LangBot から INIT RPC 経由で渡されます。`langbot_box` 自身が参照するのは `LANGBOT_BOX_DATA_DIR`、`LANGBOT_BOX_INSTANCE_ID`、`LANGBOT_BOX_CONTROL_TOKEN` です。
+`langbot_box` サービス側には `BOX__*` を設定しないでください。Box Runtime はこれらを直接読みません——設定は 公安监管智能体 から INIT RPC 経由で渡されます。`langbot_box` 自身が参照するのは `LANGBOT_BOX_DATA_DIR`、`LANGBOT_BOX_INSTANCE_ID`、`LANGBOT_BOX_CONTROL_TOKEN` です。
 </Note>

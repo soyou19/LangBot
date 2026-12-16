@@ -1,21 +1,21 @@
 ---
 title: "Coze を Mattermost に接続する"
-description: "LangBot で Coze アプリを Mattermost のボットとして動かす手順：Coze の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Coze アプリを Mattermost のボットとして動かす手順：Coze の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Coze アプリを Mattermost のボットにつなぎます。LangBot が Mattermost のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Coze アプリを Mattermost のボットにつなぎます。公安监管智能体 が Mattermost のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Coze ではエージェントをビジュアルに作れます。LangBot は Coze API で Coze ボットを呼び出すため、Coze が直接公開できないプラットフォームにも同じボットを展開できます。
+Coze ではエージェントをビジュアルに作れます。公安监管智能体 は Coze API で Coze ボットを呼び出すため、Coze が直接公開できないプラットフォームにも同じボットを展開できます。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Coze のアカウントまたはインスタンス。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Coze のアカウントまたはインスタンス。
 - Mattermost の **ボットアカウント**（ロール `Member`）とアクセストークン、Mattermost サーバーの URL。
 
 ## ネットワーク
 
-LangBot から Mattermost サーバーに到達できれば十分で、Mattermost から LangBot への接続は不要です。
+公安监管智能体 から Mattermost サーバーに到達できれば十分で、Mattermost から 公安监管智能体 への接続は不要です。
 
 ## 1. Coze を準備する
 
@@ -24,7 +24,7 @@ LangBot から Mattermost サーバーに到達できれば十分で、Mattermos
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -55,7 +55,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### Mattermost には公開 IP のあるサーバーが必要ですか？
 
-いいえ。LangBot から Mattermost サーバーに到達できれば十分で、Mattermost から LangBot への接続は不要です。
+いいえ。公安监管智能体 から Mattermost サーバーに到達できれば十分で、Mattermost から 公安监管智能体 への接続は不要です。
 
 ### Mattermost のボットはストリーミング返信に対応していますか？
 

@@ -67,7 +67,7 @@ async def test_files_are_selected_by_run_tool_and_retried_by_stable_upload_id(tm
     ):
         assert first.path != second.path
         path_in_prompt = json.loads(
-            first.instructions().split("LangBot output directory: ")[1]
+            first.instructions().split("公安监管智能体 output directory: ")[1]
         )
         assert path_in_prompt == str(first.path)
         (first.path / "order.xlsx").write_bytes(b"approved order")

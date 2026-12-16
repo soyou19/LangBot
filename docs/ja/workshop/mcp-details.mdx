@@ -2,15 +2,15 @@
 title: "MCPエコシステムの詳細"
 ---
 
-[MCPプロトコル](https://modelcontextprotocol.io/)は、アプリケーションとLLM間のインタラクションを記述するプロトコルであり、さまざまな製品で採用されています。LangBotはMCPクライアントとして動作し、MCPサーバーに接続して、ユーザーとの会話中にLLMが使用する広範なツールを提供できます。
+[MCPプロトコル](https://modelcontextprotocol.io/)は、アプリケーションとLLM間のインタラクションを記述するプロトコルであり、さまざまな製品で採用されています。公安监管智能体はMCPクライアントとして動作し、MCPサーバーに接続して、ユーザーとの会話中にLLMが使用する広範なツールを提供できます。
 
 ## MCPサーバーの検索
 
-LangBotでMCPツールを使用するには、既存のMCPサーバーを見つけて接続する必要があります。
+公安监管智能体でMCPツールを使用するには、既存のMCPサーバーを見つけて接続する必要があります。
 市場には2種類のMCPサーバーがあります:
 
-- NodeまたはPythonで実装された実行可能ファイルで、`stdio`(標準入出力)を通じてLangBotと通信します
-- HTTPプロトコルに基づくWebサービスで、HTTPプロトコルを通じてLangBotと通信します
+- NodeまたはPythonで実装された実行可能ファイルで、`stdio`(標準入出力)を通じて公安监管智能体と通信します
+- HTTPプロトコルに基づくWebサービスで、HTTPプロトコルを通じて公安监管智能体と通信します
 
 <Info title="- 既存のMCPサーバーは[MCPサーバーリスト](https://github.com/punkpeye/awesome-mcp-servers)で確認できます。">
 - オンラインでホストされているMCPサーバーについては、[Composio MCP](https://mcp.composio.dev/)で見つけることができます。
@@ -22,4 +22,4 @@ LangBotでMCPツールを使用するには、既存のMCPサーバーを見つ�
 
 [システム設定ドキュメント](/en/deploy/settings.html)を参照してください
 
-設定後、チャットで`!func`コマンドを使用して、登録されたMCPツールを表示できます。Function Callingをサポートするモデルとチャットする際、LangBotは自動的にMCPツールを呼び出します。
+設定後、チャットで`!func`コマンドを使用して、登録されたMCPツールを表示できます。Function Callingをサポートするモデルとチャットする際、公安监管智能体は自動的にMCPツールを呼び出します。

@@ -1,4 +1,4 @@
-"""Instance-level ``/llms.txt`` for agents that reach a running LangBot.
+"""Instance-level ``/llms.txt`` for agents that reach a running 公安监管智能体.
 
 The file is a thin, generated index. Facts that change with the code (version,
 deployment mode, agent-facing endpoints) are rendered from the running process,
@@ -91,13 +91,13 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
         )
 
     if cloud:
-        kind = 'LangBot Cloud, the managed multi-tenant service'
+        kind = '公安监管智能体 Cloud, the managed multi-tenant service'
         key_step = (
             'Ask the user to sign in at the base URL, open the target Workspace and create an API key under '
             '**API Integration** with only the scopes the task needs. Keys are bound to one Workspace.'
         )
     else:
-        kind = f'a self-hosted LangBot ({edition} edition)'
+        kind = f'a self-hosted 公安监管智能体 ({edition} edition)'
         key_step = (
             'Ask the user to create an API key in the WebUI (**API Integration** in the sidebar) with only the scopes '
             'the task needs. For automated setups the instance owner may instead set `api.global_api_key` in '
@@ -105,9 +105,9 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
         )
 
     lines = [
-        '# LangBot instance',
+        '# 公安监管智能体 instance',
         '',
-        f'> This is {kind}, running LangBot {version}. LangBot is the open-source platform for AI agents that '
+        f'> This is {kind}, running 公安监管智能体 {version}. 公安监管智能体 is the open-source platform for AI agents that '
         'work in your chats. This file says how an agent reaches and operates this instance; product overview, '
         'deployment and how-to guides are in the online documentation linked below.',
         '',
@@ -117,7 +117,7 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
         '',
         f'1. Get an API key. {key_step} Pass it through an environment variable or secure input; never print it '
         'or paste it into chat.',
-        f'2. Prefer the LangBot CLI (`lbctl`) bound to the base URL: install it with '
+        f'2. Prefer the 公安监管智能体 CLI (`lbctl`) bound to the base URL: install it with '
         '`curl -fsSL https://langbot.app/install.sh | bash -s -- --lbctl-only` '
         '(Windows: `irm https://download.langbot.app/install.ps1 | iex`), then run `lbctl whoami` to confirm the '
         f'Workspace and `lbctl capabilities` before changing anything. Current syntax: {CLI_REPO}.',
@@ -132,7 +132,7 @@ def render(*, version: str, edition: str, cloud: bool, origin: str) -> str:
     ]
     for endpoint in AGENT_ENDPOINTS:
         lines.append(f'- `{endpoint.method} {base}{endpoint.path}` ({endpoint.auth}): {endpoint.summary}')
-    lines.append(f'- `{base}{MCP_PATH}` (API key): LangBot MCP server for bots, processors, workflows and monitoring.')
+    lines.append(f'- `{base}{MCP_PATH}` (API key): 公安监管智能体 MCP server for bots, processors, workflows and monitoring.')
     lines += [
         '',
         'Operation names, fields and permissions come from the live catalog above, so they always match this '

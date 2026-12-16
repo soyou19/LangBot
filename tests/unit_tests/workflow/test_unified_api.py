@@ -1,4 +1,4 @@
-"""Workflow steps reach LangBot only through the Execution and Application APIs."""
+"""Workflow steps reach 公安监管智能体 only through the Execution and Application APIs."""
 
 import base64
 import contextlib

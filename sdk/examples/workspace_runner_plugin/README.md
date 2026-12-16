@@ -1,6 +1,6 @@
 # Workspace Runner Plugin Example
 
-A minimal Runner plugin demonstrating listing and executing authorized LangBot Application API workspace operations.
+A minimal Runner plugin demonstrating listing and executing authorized 公安监管智能体 Application API workspace operations.
 
 ## Features
 

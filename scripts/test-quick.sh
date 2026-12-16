@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-echo "=== LangBot Quick Self-Test ==="
+echo "=== 公安监管智能体 Quick Self-Test ==="
 echo ""
 
 # 1. Ruff check

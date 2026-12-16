@@ -47,7 +47,7 @@ def main():
         paths = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).split(b'\0')
         for raw in filter(None, paths):
             rel = Path(raw.decode())
-            dest = output / 'LangBot' / rel
+            dest = output / '公安监管智能体' / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(root / rel, dest, follow_symlinks=False)
     print(' '.join(f'{name}=={version}' for name, version in sorted(versions.items())))

@@ -431,7 +431,7 @@ function AppearanceSection() {
   );
 }
 
-/** Applies immediately; it only concerns the launcher, not LangBot. */
+/** Applies immediately; it only concerns the launcher, not 公安监管智能体. */
 function TelemetrySection() {
   const [on, setOn] = useState<boolean | null>(null);
   useEffect(() => {
@@ -453,7 +453,7 @@ function TelemetrySection() {
   );
 }
 
-/** Versions of the launcher and of LangBot, the update check and its switch. */
+/** Versions of the launcher and of 公安监管智能体, the update check and its switch. */
 function UpdatesSection({
   info,
   busy,
@@ -478,7 +478,7 @@ function UpdatesSection({
   return (
     <Section title={u.title}>
       <VersionRow
-        name="LangBot Desktop"
+        name="公安监管智能体 Desktop"
         current={info.app.current}
         latest={info.app.latest}
         available={info.app.available}
@@ -496,7 +496,7 @@ function UpdatesSection({
         }
       />
       <VersionRow
-        name="LangBot"
+        name="公安监管智能体"
         current={info.core.current}
         latest={info.core.latest}
         available={info.core.available}

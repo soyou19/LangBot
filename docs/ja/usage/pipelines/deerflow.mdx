@@ -1,6 +1,6 @@
 ---
-title: "LangBot で DeerFlow を使用する"
-description: "DeerFlow を LangBot と組み合わせ、AI ボットのチャットを構築。"
+title: "公安监管智能体 で DeerFlow を使用する"
+description: "DeerFlow を 公安监管智能体 と組み合わせ、AI ボットのチャットを構築。"
 ---
 
 [DeerFlow](https://github.com/bytedance/deer-flow) は、ByteDance がオープンソース化した大規模言語モデル（LLM）ベースの AI エージェントフレームワークであり、深度研究、情報検索、マルチエージェントの協調オーケストレーションに焦点を当てています。  
@@ -8,7 +8,7 @@ description: "DeerFlow を LangBot と組み合わせ、AI ボットのチャッ
 
 現在の統合は DeerFlow **2.0 `main` ブランチ**を対象としています。DeerFlow 公式は元の Deep Research フレームワークを `main-1.x` ブランチに移管して継続的にメンテナンスしています。そのため、バージョン 2.0 を使用している場合は、`main` ブランチの公式ドキュメントとバックエンド API を参照してください。
 
-LangBot は現在、DeerFlow を `AI 機能` ランナーとしてチャットに接続し、深度研究とエージェントオーケストレーション機能を提供します。
+公安监管智能体 は現在、DeerFlow を `AI 機能` ランナーとしてチャットに接続し、深度研究とエージェントオーケストレーション機能を提供します。
 
 ## DeerFlow のデプロイ
 
@@ -23,14 +23,14 @@ LangBot は現在、DeerFlow を `AI 機能` ランナーとしてチャット�
 <Info title="ネットワーク設定のヒント">
 
 - `API ベース URL` は `http://` または `https://` で始まる必要があります。
-- LangBot と DeerFlow が同じホストにデプロイされ、どちらも Docker を使用してデプロイされている場合、次の記事を参照してください：[ネットワーク設定の詳細](/ja/workshop/network-details.html#langbot-およびメッセージプラットフォームが-docker-コンテナで実行されている場合)。DeerFlow を起動する際に、コンテナを `langbot-network` に追加し、LangBot 設定の `API ベース URL` をコンテナ相互接続アドレス（例：`http://deerflow-app:2026`）に設定してください。
+- 公安监管智能体 と DeerFlow が同じホストにデプロイされ、どちらも Docker を使用してデプロイされている場合、次の記事を参照してください：[ネットワーク設定の詳細](/ja/workshop/network-details.html#langbot-およびメッセージプラットフォームが-docker-コンテナで実行されている場合)。DeerFlow を起動する際に、コンテナを `langbot-network` に追加し、公安监管智能体 設定の `API ベース URL` をコンテナ相互接続アドレス（例：`http://deerflow-app:2026`）に設定してください。
 - 異なるホストやコンテナにデプロイされている場合は、`127.0.0.1` を DeerFlow が実際にアクセス可能な社内アドレス、ホスト名、またはドメインに置き換えてください。
 
 </Info>
 
-## LangBot の設定
+## 公安监管智能体 の設定
 
-LangBot WebUI ページを開き、新しいチャットを追加するか、既存のチャットで `AI 機能` 設定ページに切り替えます。
+公安监管智能体 WebUI ページを開き、新しいチャットを追加するか、既存のチャットで `AI 機能` 設定ページに切り替えます。
 
 ![deerflow](/images/zh/deploy/pipelines/deerflow/creat_langbot_pipeline.png)
 
@@ -50,7 +50,7 @@ LangBot WebUI ページを開き、新しいチャットを追加するか、既
 <Info title="設定の推奨事項">
 
 - DeerFlow 側で対応する機能が有効になっている場合にのみ、`計画モード` または `サブエージェント` 関連オプションを有効にすることをお勧めします。そうでない場合、期待される効果が得られない可能性があります。
-- LangBot は DeerFlow 2.0 が推奨する `config.configurable` ランタイムパラメータを送信すると同時に、上位の最新バージョンとの連携を容易にするために後方互換性の旧フィールドを保持します。
+- 公安监管智能体 は DeerFlow 2.0 が推奨する `config.configurable` ランタイムパラメータを送信すると同時に、上位の最新バージョンとの連携を容易にするために後方互換性の旧フィールドを保持します。
 
 </Info>
 
@@ -60,7 +60,7 @@ LangBot WebUI ページを開き、新しいチャットを追加するか、既
 
 - **保存に失敗するか、呼び出しでエラー**：`API キー` と `API ベース URL` が正しいか確認し、DeerFlow サービスが正常に起動していることを確認してください。
 - **期待されるコンテンツが返されない**：`Assistant ID` が DeerFlow で実際に使用可能なアシスタントと一致しているか確認してください。
-- **`DeerFlow API` を選択できない**：現在の LangBot バージョンがこのランナーをサポートしているか確認してください。サポートされていない場合は、DeerFlow ランナーを含むバージョンにアップグレードしてください。
+- **`DeerFlow API` を選択できない**：現在の 公安监管智能体 バージョンがこのランナーをサポートしているか確認してください。サポートされていない場合は、DeerFlow ランナーを含むバージョンにアップグレードしてください。
 - **DeerFlow 設定項目の意味**：ランタイムパラメータと機能に関する DeerFlow 公式ドキュメントを参照するか、DeerFlow コミュニティに推奨設定を相談してください。
 
 チャットの一般的な設定の詳細については、[チャット設定の変更](/ja/usage/pipelines/readme) を参照してください。

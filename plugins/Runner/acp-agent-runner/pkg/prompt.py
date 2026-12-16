@@ -10,11 +10,11 @@ import typing
 import urllib.parse
 
 LANGBOT_MCP_INSTRUCTIONS = (
-    "Use this server's advertised LangBot MCP tools. Discover authorized assets with langbot_list_assets. "
+    "Use this server's advertised 公安监管智能体 MCP tools. Discover authorized assets with langbot_list_assets. "
     "Use the returned mcp_tools to check which bridge tools are authorized. For ordinary and platform tools, "
     "inspect with langbot_get_tool_detail and invoke with langbot_call_tool when authorized. For knowledge retrieval, "
     "pass the kb_id from knowledge_bases to langbot_retrieve_knowledge when authorized. "
-    "LangBot binds and authorizes calls for the current run. Follow the tool schemas and stop and report rejected calls. "
+    "公安监管智能体 binds and authorizes calls for the current run. Follow the tool schemas and stop and report rejected calls. "
     "When Box tools are listed, select or acquire a Box and bind it before use. Write deliverable files to the "
     "returned outbox, creating it if needed. Export the selected files, then reply with the resulting handles "
     "when permitted."
@@ -304,7 +304,7 @@ def _append_multimodal_note(
             "did not advertise embedded context support and no URL link was available."
         )
     if notes:
-        blocks.append({"type": "text", "text": "LangBot attachment note: " + " ".join(notes)})
+        blocks.append({"type": "text", "text": "公安监管智能体 attachment note: " + " ".join(notes)})
 
 
 def _input_attachments(input_data: typing.Any) -> list[typing.Any]:

@@ -2,7 +2,7 @@ import type { PipelineConfigTab } from '@/app/infra/entities/pipeline';
 
 type Values = Record<string, unknown>;
 
-/** First model the Workspace can really call; LangBot Models need an account. */
+/** First model the Workspace can really call; 公安监管智能体 Models need an account. */
 export function firstModel(
   models: { uuid: string; provider?: { requester?: string } }[],
   langbotRequester: string,

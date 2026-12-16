@@ -6,7 +6,7 @@ Webhookを使用すると、ボットメッセージイベントを外部サー�
 
 ## Webhookの設定
 
-1. LangBot WebUIで、サイドバーの「API統合」をクリックします
+1. 公安监管智能体 WebUIで、サイドバーの「API統合」をクリックします
 2. 「Webhooks」タブに切り替えます
 3. 「+」をクリックして新しいWebhookを作成します
 4. 以下を入力します:
@@ -83,19 +83,19 @@ WebhookサービスはJSONを返す必要があります:
 ### パラメーター
 
 - **status**: 処理ステータス(「ok」を推奨)
-- **skip_pipeline**: LangBotのチャット処理をスキップするかどうか
+- **skip_pipeline**: 公安监管智能体のチャット処理をスキップするかどうか
   - `true`: メッセージはチャットに渡されません
   - `false`: メッセージは通常どおり続行されます
 
 <Tip>
-`skip_pipeline`を使用すると、メッセージ処理を完全に引き継ぐことができます。`true`の場合、メッセージはWebhookサービスによってのみ処理され、LangBotのAI機能はトリガーされません。
+`skip_pipeline`を使用すると、メッセージ処理を完全に引き継ぐことができます。`true`の場合、メッセージはWebhookサービスによってのみ処理され、公安监管智能体のAI機能はトリガーされません。
 </Tip>
 
 ## 統合例
 
 ### Dify Workflow
 
-[dify-plugin-langbot-trigger](https://github.com/langbot-app/dify-plugin-langbot-trigger)プラグインを使用して、LangBotのWebhookイベントを受信し、Difyでワークフローを作成できます。
+[dify-plugin-langbot-trigger](https://github.com/langbot-app/dify-plugin-langbot-trigger)プラグインを使用して、公安监管智能体のWebhookイベントを受信し、Difyでワークフローを作成できます。
 
 ## 注意事項
 

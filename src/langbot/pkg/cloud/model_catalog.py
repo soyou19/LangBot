@@ -15,7 +15,7 @@ from ..persistence.workspace_metadata import get_workspace_metadata, upsert_work
 
 
 LANGBOT_MODELS_PROVIDER_REQUESTER = 'space-chat-completions'
-LANGBOT_MODELS_PROVIDER_NAME = 'LangBot Models'
+LANGBOT_MODELS_PROVIDER_NAME = '公安监管智能体 Models'
 # WorkspaceMetadata key recording the catalog last committed to a Workspace.
 APPLIED_CATALOG_MARKER_KEY = 'cloud_model_catalog.applied'
 _APPLIED_CATALOG_MARKER_VERSION = 'v1'
@@ -229,7 +229,7 @@ class CloudModelCatalogSyncService:
         try:
             snapshot = await self.provider.fetch_model_catalog(self.instance_uuid)
             if snapshot.instance_uuid != self.instance_uuid:
-                raise ValueError('Cloud model catalog targets another LangBot instance')
+                raise ValueError('Cloud model catalog targets another 公安监管智能体 instance')
 
             bindings = await self.ap.workspace_service.list_active_execution_bindings()
             billing_by_workspace = {item.workspace_uuid: item for item in snapshot.workspaces}

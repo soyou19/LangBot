@@ -49,7 +49,7 @@ OWN_SCOPE_CONCURRENCY = 4
 EXPIRED_SCOPE_BATCH = 50
 # Expired scopes this instance may not reap (another instance, fenced) are retried later.
 FOREIGN_SCOPE_RETRY_SECONDS = 600
-INTERRUPTED_REASON = 'Execution interrupted: the LangBot host stopped renewing its lease.'
+INTERRUPTED_REASON = 'Execution interrupted: the 公安监管智能体 host stopped renewing its lease.'
 
 # (owner, workspace) -> monotonic time of the last registration persisted / requested.
 _scope_written_at: dict[tuple[str, str], float] = {}

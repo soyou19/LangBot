@@ -35,7 +35,7 @@ def login_process(token: str | None = None) -> None:
         return
 
     """
-    Implement LangBot CLI login process
+    Implement 公安监管智能体 CLI login process
 
     Process:
     1. Generate device code

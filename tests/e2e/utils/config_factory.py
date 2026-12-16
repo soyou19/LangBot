@@ -1,6 +1,6 @@
 """E2E test configuration factory.
 
-Generates minimal config.yaml for testing LangBot startup without external dependencies.
+Generates minimal config.yaml for testing 公安监管智能体 startup without external dependencies.
 """
 
 from __future__ import annotations
@@ -18,9 +18,9 @@ def create_minimal_config(tmpdir: Path, port: int = 15300, database_url: str | N
     """Create minimal config.yaml for E2E testing.
 
     Uses embedded databases (SQLite, Chroma) to avoid external dependencies.
-    Config is created at tmpdir/data/config.yaml (LangBot expects this location).
+    Config is created at tmpdir/data/config.yaml (公安监管智能体 expects this location).
     """
-    # LangBot expects config at data/config.yaml
+    # 公安监管智能体 expects config at data/config.yaml
     data_dir = tmpdir / 'data'
     data_dir.mkdir(parents=True, exist_ok=True)
 
@@ -190,11 +190,11 @@ def create_minimal_config(tmpdir: Path, port: int = 15300, database_url: str | N
         'llm': [],  # Empty LLM models
     }
 
-    # Ensure data directory exists (LangBot expects config at data/config.yaml)
+    # Ensure data directory exists (公安监管智能体 expects config at data/config.yaml)
     data_dir = tmpdir / 'data'
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    # Write config to data/config.yaml (LangBot's expected location)
+    # Write config to data/config.yaml (公安监管智能体's expected location)
     config_path = data_dir / 'config.yaml'
     with open(config_path, 'w', encoding='utf-8') as f:
         yaml.dump(config, f, default_flow_style=False)
@@ -203,7 +203,7 @@ def create_minimal_config(tmpdir: Path, port: int = 15300, database_url: str | N
 
 
 def create_test_directories(tmpdir: Path) -> dict[str, Path]:
-    """Create necessary directories for LangBot testing."""
+    """Create necessary directories for 公安监管智能体 testing."""
     directories = {
         'data': tmpdir / 'data',
         'labels': tmpdir / 'data' / 'labels',

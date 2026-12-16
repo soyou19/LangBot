@@ -27,9 +27,9 @@ spec:
         zh_Hans: IP 白名单
         zh_Hant: IP 白名單
       description:
-        en_US: Add these outbound IPs of the LangBot server to the IP whitelist in the development settings of the QQ Open Platform
-        zh_Hans: 请将这些 LangBot 服务器的出网 IP 添加到 QQ 开放平台开发设置中的 IP 白名单
-        zh_Hant: 請將這些 LangBot 伺服器的出網 IP 加入 QQ 開放平台開發設定中的 IP 白名單
+        en_US: Add these outbound IPs of the 公安监管智能体 server to the IP whitelist in the development settings of the QQ Open Platform
+        zh_Hans: 请将这些 公安监管智能体 服务器的出网 IP 添加到 QQ 开放平台开发设置中的 IP 白名单
+        zh_Hant: 請將這些 公安监管智能体 伺服器的出網 IP 加入 QQ 開放平台開發設定中的 IP 白名單
       type: array[string]
       required: false
       default: []
@@ -89,9 +89,9 @@ spec:
         zh_Hans: 启用 Webhook 模式
         zh_Hant: 啟用 Webhook 模式
       description:
-        en_US: If enabled, the bot receives messages through LangBot's unified webhook endpoint. Otherwise it uses the QQ WebSocket gateway.
-        zh_Hans: 启用后，机器人通过 LangBot 统一 Webhook 接收消息；否则使用 QQ WebSocket 网关。
-        zh_Hant: 啟用後，機器人透過 LangBot 統一 Webhook 接收訊息；否則使用 QQ WebSocket 閘道。
+        en_US: If enabled, the bot receives messages through 公安监管智能体's unified webhook endpoint. Otherwise it uses the QQ WebSocket gateway.
+        zh_Hans: 启用后，机器人通过 公安监管智能体 统一 Webhook 接收消息；否则使用 QQ WebSocket 网关。
+        zh_Hant: 啟用後，機器人透過 公安监管智能体 統一 Webhook 接收訊息；否則使用 QQ WebSocket 閘道。
       type: boolean
       required: true
       default: false

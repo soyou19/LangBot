@@ -100,7 +100,7 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         {
             'en_US': (
                 'Present a native interactive card in the current conversation. Define semantic buttons, selects, '
-                'and input fields; LangBot owns the target, callback token, validation, and platform rendering. '
+                'and input fields; 公安监管智能体 owns the target, callback token, validation, and platform rendering. '
                 'Each card is one step: provide either actions or fields, never both. '
                 'The tool waits for the user and returns the structured submission in this run.'
             ),
@@ -128,11 +128,11 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'write',
         {'zh_Hans': '设置提醒', 'en_US': 'Set a reminder'},
         {
-            'zh_Hans': '在当前会话设置提醒，到点时由你在这个会话里主动发言。目标由 LangBot 固定。'
+            'zh_Hans': '在当前会话设置提醒，到点时由你在这个会话里主动发言。目标由 公安监管智能体 固定。'
             '只有收到返回的确认后，才能答应用户会提醒。',
             'en_US': (
                 'Set a reminder in the current conversation; when it is due you are run again and speak there. '
-                'LangBot fixes the conversation. Give exactly one of at, after, every_minutes or cron. '
+                '公安监管智能体 fixes the conversation. Give exactly one of at, after, every_minutes or cron. '
                 'Promise the user a reminder only after this returns a confirmation, and repeat the time it states.'
             ),
         },
@@ -205,9 +205,9 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'write',
         {'zh_Hans': '回复当前会话', 'en_US': 'Reply to current conversation'},
         {
-            'zh_Hans': '向触发当前事件的会话发送回复或任务进度。目标由 LangBot 固定，Agent 无法改写。'
+            'zh_Hans': '向触发当前事件的会话发送回复或任务进度。目标由 公安监管智能体 固定，Agent 无法改写。'
             '需要显式发送消息时请调用此工具；独立 Agent 的文本输出也可能自动回复。',
-            'en_US': 'Send a reply or task progress to the conversation that triggered this run. LangBot fixes the target. '
+            'en_US': 'Send a reply or task progress to the conversation that triggered this run. 公安监管智能体 fixes the target. '
             'Call this tool to send an explicit message. Direct Agent text output may also be delivered automatically.',
         },
         _object_schema({'text': {**_TEXT, 'description': 'Reply text'}}, ['text']),
@@ -222,8 +222,8 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'dangerous',
         {'zh_Hans': '删除当前消息', 'en_US': 'Delete current message'},
         {
-            'zh_Hans': '删除触发当前事件的消息。消息与会话标识由 LangBot 固定。',
-            'en_US': 'Delete the message that triggered the run. Message and chat IDs are fixed by LangBot.',
+            'zh_Hans': '删除触发当前事件的消息。消息与会话标识由 公安监管智能体 固定。',
+            'en_US': 'Delete the message that triggered the run. Message and chat IDs are fixed by 公安监管智能体.',
         },
         _object_schema({}),
         ('message.received', 'message.edited'),
@@ -237,8 +237,8 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'read',
         {'zh_Hans': '查询事件发起者', 'en_US': 'Get event actor'},
         {
-            'zh_Hans': '查询当前事件发起者的用户资料。用户标识由 LangBot 固定。',
-            'en_US': 'Read the current event actor profile. LangBot fixes the user ID.',
+            'zh_Hans': '查询当前事件发起者的用户资料。用户标识由 公安监管智能体 固定。',
+            'en_US': 'Read the current event actor profile. 公安监管智能体 fixes the user ID.',
         },
         _object_schema({}),
         ('*',),
@@ -252,8 +252,8 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'read',
         {'zh_Hans': '查询当前群组', 'en_US': 'Get current group'},
         {
-            'zh_Hans': '查询当前事件所属群组的信息。群组标识由 LangBot 固定。',
-            'en_US': 'Read the group associated with the current event. LangBot fixes the group ID.',
+            'zh_Hans': '查询当前事件所属群组的信息。群组标识由 公安监管智能体 固定。',
+            'en_US': 'Read the group associated with the current event. 公安监管智能体 fixes the group ID.',
         },
         _object_schema({}),
         ('message.*', 'group.*', 'bot.invited_to_group', 'bot.removed_from_group', 'bot.muted', 'bot.unmuted'),
@@ -282,8 +282,8 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'dangerous',
         {'zh_Hans': '禁言相关群成员', 'en_US': 'Mute related group member'},
         {
-            'zh_Hans': '禁言当前事件关联的群成员，群组和成员标识由 LangBot 固定。',
-            'en_US': 'Mute the member related to this event. LangBot fixes group and user IDs.',
+            'zh_Hans': '禁言当前事件关联的群成员，群组和成员标识由 公安监管智能体 固定。',
+            'en_US': 'Mute the member related to this event. 公安监管智能体 fixes group and user IDs.',
         },
         _object_schema(
             {
@@ -332,8 +332,8 @@ PLATFORM_TOOL_DEFINITIONS: tuple[PlatformToolDefinition, ...] = (
         'dangerous',
         {'zh_Hans': '处理好友请求', 'en_US': 'Respond to friend request'},
         {
-            'zh_Hans': '同意或拒绝触发当前事件的好友请求。请求标识由 LangBot 固定。',
-            'en_US': 'Accept or reject the friend request that triggered this run. LangBot fixes the request ID.',
+            'zh_Hans': '同意或拒绝触发当前事件的好友请求。请求标识由 公安监管智能体 固定。',
+            'en_US': 'Accept or reject the friend request that triggered this run. 公安监管智能体 fixes the request ID.',
         },
         _object_schema({'approve': _APPROVE, 'remark': {'type': 'string'}}, ['approve']),
         ('friend.request_received',),
@@ -568,7 +568,7 @@ def platform_tool_catalog() -> list[dict[str, typing.Any]]:
             'description': item.description,
             'event_patterns': list(item.event_patterns),
             'parameters': copy.deepcopy(item.parameters),
-            # Reminders are served by LangBot for every bot, not by an adapter API.
+            # Reminders are served by 公安监管智能体 for every bot, not by an adapter API.
             'provided_by': 'langbot' if item.api == REMINDER_API else 'adapter',
         }
         for item in PLATFORM_TOOL_DEFINITIONS

@@ -230,7 +230,7 @@ class ActionContext(pydantic.BaseModel):
 
     Plugin-provided data must never be used to construct this object at the
     Runtime-to-Host boundary.  Runtime handlers bind it from the trusted
-    LangBot control connection and forward that binding unchanged.
+    公安监管智能体 control connection and forward that binding unchanged.
     """
 
     instance_uuid: str

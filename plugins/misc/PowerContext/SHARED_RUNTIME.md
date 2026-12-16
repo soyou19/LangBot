@@ -29,7 +29,7 @@ claim of live tenant acceptance.
 - None. This plugin keeps no process-local tenant state, no Host storage rows, and no detached
   tasks, so there is nothing to key by installation binding and nothing for
   `on_installation_revoked()` to release; the `BasePlugin` default no-op is correct.
-- Scope bindings live in the PowerContext Server, keyed by SHA-256 digests of the LangBot
+- Scope bindings live in the PowerContext Server, keyed by SHA-256 digests of the 公安监管智能体
   identity. The worker process caches neither bindings nor resolved scopes.
 
 ## Known limits

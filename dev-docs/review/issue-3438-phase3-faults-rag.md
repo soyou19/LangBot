@@ -24,7 +24,7 @@ extractor, encoding detector or document chunker. In
 storage handle to the engine. ZIP extraction is Core-owned. The
 `plugins/KnowledgeEngine/` directory (indeed the entire `plugins/` tree) is absent
 from this checkout. Installed third-party decoding libraries do not constitute a
-LangBot parser implementation. Parser/chunker testing requires the candidate
+公安监管智能体 parser implementation. Parser/chunker testing requires the candidate
 plugin sources and their own dependencies; an unrelated `/tmp` checkout was not
 used as a substitute for this candidate.
 

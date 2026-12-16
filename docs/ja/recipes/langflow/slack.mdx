@@ -1,21 +1,21 @@
 ---
 title: "Langflow を Slack に接続する"
-description: "LangBot で Langflow アプリを Slack のボットとして動かす手順：Langflow の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Langflow アプリを Slack のボットとして動かす手順：Langflow の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Langflow アプリを Slack のボットにつなぎます。LangBot が Slack のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Langflow アプリを Slack のボットにつなぎます。公安监管智能体 が Slack のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Langflow はドラッグ＆ドロップでエージェントやフローを作れます。LangBot はメッセージごとに Langflow API でフローを実行します。
+Langflow はドラッグ＆ドロップでエージェントやフローを作れます。公安监管智能体 はメッセージごとに Langflow API でフローを実行します。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Langflow のアカウントまたはインスタンス。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Langflow のアカウントまたはインスタンス。
 - アプリをインストールできる Slack ワークスペースと、[Slack アプリページ](https://api.slack.com/apps) で発行した **App Configuration Tokens**（クイックセットアップ用）。
 
 ## ネットワーク
 
-Socket Mode では LangBot から Slack へ接続するため公開イベント URL は不要です。Webhook モードでは公開 HTTPS エンドポイントが必要です。
+Socket Mode では 公安监管智能体 から Slack へ接続するため公開イベント URL は不要です。Webhook モードでは公開 HTTPS エンドポイントが必要です。
 
 ## 1. Langflow を準備する
 
@@ -25,19 +25,19 @@ Socket Mode では LangBot から Slack へ接続するため公開イベント 
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
 | ランナー | **Langflow**（公式 Langflow Agent ランナープラグイン） |
-| Base URL | LangBot から到達できる Langflow のアドレス |
+| Base URL | 公安监管智能体 から到達できる Langflow のアドレス |
 | API Key | Langflow の API キー |
 | Flow ID | 実行するフローの ID |
 
 ## 3. Slack のボットを作成する
 
 1. **Slack** アダプターでボットを作成し、**Slack クイックセットアップ** を使います。アプリ、スコープ、イベント購読が自動で作成されます。
-2. **Socket Mode**（推奨）を選んで App-Level Token（`xapp-...`）を追加するか、LangBot に公開 HTTPS アドレスがあれば **Webhook** を選びます。設定を反映してボットを有効にします。
+2. **Socket Mode**（推奨）を選んで App-Level Token（`xapp-...`）を追加するか、公安监管智能体 に公開 HTTPS アドレスがあれば **Webhook** を選びます。設定を反映してボットを有効にします。
 
 ## 4. 紐付けてテストする
 
@@ -47,7 +47,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ## トラブルシューティング
 
-- 接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と LangBot が同じホスト・同じネットワーク名前空間にあるときだけです。
+- 接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と 公安监管智能体 が同じホスト・同じネットワーク名前空間にあるときだけです。
 - App Configuration のアクセス/リフレッシュトークンを App-Level Token 欄に入れないでください。同じアプリの `xapp-` トークンが必要です。
 - App-Level Token のトークンローテーションは無効のままにします。
 - WebUI の **モニタリング** に、すべてのメッセージ、チャットの実行、エラーが記録されます。
@@ -56,7 +56,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### Slack には公開 IP のあるサーバーが必要ですか？
 
-必ずしも必要ではありません。Socket Mode では LangBot から Slack へ接続するため公開イベント URL は不要です。Webhook モードでは公開 HTTPS エンドポイントが必要です。
+必ずしも必要ではありません。Socket Mode では 公安监管智能体 から Slack へ接続するため公開イベント URL は不要です。Webhook モードでは公開 HTTPS エンドポイントが必要です。
 
 ### Slack のボットはストリーミング返信に対応していますか？
 

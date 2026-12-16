@@ -1,17 +1,17 @@
-//! Update checks for the launcher and for LangBot, and the launcher's
+//! Update checks for the launcher and for 公安监管智能体, and the launcher's
 //! self-update.
 //!
-//! - LangBot (Core): `lbctl upgrade --dry-run` names the release an upgrade
+//! - 公安监管智能体 (Core): `lbctl upgrade --dry-run` names the release an upgrade
 //!   would install; the upgrade itself stays the "upgrade" lifecycle operation.
 //! - Launcher: the Tauri updater reads a release manifest, downloads the
 //!   package for this OS and CPU, verifies its signature against the public key
 //!   in `tauri.conf.json`, and installs it: on macOS it swaps the `.app` bundle
 //!   in place, on Windows it runs the NSIS installer, which relaunches the app.
 //!
-//! LangBot is stopped before the launcher is replaced. On Windows that is
+//! 公安监管智能体 is stopped before the launcher is replaced. On Windows that is
 //! required: the detached `lbctl _native-run` supervisor runs from the bundled
 //! `lbctl.exe`, and the installer cannot overwrite a running executable. The
-//! relaunched app starts LangBot again, as every app start does.
+//! relaunched app starts 公安监管智能体 again, as every app start does.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -26,7 +26,7 @@ use crate::{instance, lbctl, settings, telemetry, AppState};
 
 /// How often an automatic check runs while the app stays open.
 const CHECK_INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
-/// The first automatic check waits for the app (and a LangBot start) to settle.
+/// The first automatic check waits for the app (and a 公安监管智能体 start) to settle.
 const FIRST_CHECK_DELAY: Duration = Duration::from_secs(20);
 
 #[derive(Default)]
@@ -124,7 +124,7 @@ fn updater(app: &AppHandle) -> Result<tauri_plugin_updater::Updater, String> {
         // stall detection below.
         .timeout(Duration::from_secs(20))
         .configure_client(|client| client.connect_timeout(Duration::from_secs(15)).read_timeout(Duration::from_secs(60)));
-    // Same network path as lbctl, uv and LangBot (Settings → System proxy).
+    // Same network path as lbctl, uv and 公安监管智能体 (Settings → System proxy).
     // A manifest served from this machine (the update test kit) is never
     // reachable through a proxy.
     let path = if local_endpoints(app) { settings::NetworkPath::Direct } else { settings::updater_proxy(app) };
@@ -169,7 +169,7 @@ async fn check_app(app: &AppHandle) -> Result<Option<Update>, String> {
     updater(app)?.check().await.map_err(|e| e.to_string())
 }
 
-/// The release `lbctl upgrade` would install. None when LangBot is not
+/// The release `lbctl upgrade` would install. None when 公安监管智能体 is not
 /// installed or another operation is running (the last result is kept).
 async fn check_core(app: &AppHandle) -> Option<Result<String, String>> {
     instance::read_installed(&instance::dir())?;
@@ -186,7 +186,7 @@ async fn check_core(app: &AppHandle) -> Option<Result<String, String>> {
     }))
 }
 
-/// Checks both the launcher and LangBot. `source` is who asked: "auto",
+/// Checks both the launcher and 公安监管智能体. `source` is who asked: "auto",
 /// "panel", "settings" or "tray".
 pub async fn check(app: &AppHandle, source: &str) -> Info {
     let state = app.state::<UpdateState>();
@@ -263,7 +263,7 @@ pub fn start_background(app: &AppHandle) {
     });
 }
 
-/// `LangBot.app` for `.../LangBot.app/Contents/MacOS/<binary>`.
+/// `公安监管智能体.app` for `.../公安监管智能体.app/Contents/MacOS/<binary>`.
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 fn bundle_of(executable: &Path) -> Option<PathBuf> {
     let bundle = executable.ancestors().nth(3)?;
@@ -420,7 +420,7 @@ async fn run_install(app: &AppHandle, update: &Update) -> Result<(), String> {
     emit_progress(app, "downloading", version, 0, None, None);
     let _ = app.emit("updates", snapshot(app));
 
-    // LangBot keeps running while the package downloads.
+    // 公安监管智能体 keeps running while the package downloads.
     let downloaded = AtomicU64::new(0);
     let total_seen = AtomicU64::new(0);
     let last_emit = Mutex::new(Instant::now());
@@ -444,7 +444,7 @@ async fn run_install(app: &AppHandle, update: &Update) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     let size = bytes.len() as u64;
 
-    // From here LangBot is affected, so no lifecycle operation may interleave.
+    // From here 公安监管智能体 is affected, so no lifecycle operation may interleave.
     let state = app.state::<AppState>();
     {
         let mut busy = state.busy.lock().unwrap();
@@ -478,7 +478,7 @@ async fn run_install(app: &AppHandle, update: &Update) -> Result<(), String> {
     .await;
 
     if let Err(message) = installed {
-        // Bring LangBot back if this update took it down.
+        // Bring 公安监管智能体 back if this update took it down.
         if was_running && record.is_some() {
             if lbctl::call(app, "start", &lbctl::dir_args("start")).await.is_ok() {
                 *state.starting_since.lock().unwrap() = Some(Instant::now());
@@ -489,7 +489,7 @@ async fn run_install(app: &AppHandle, update: &Update) -> Result<(), String> {
         return Err(message);
     }
 
-    // macOS: the new bundle is in place. LangBot is already stopped, so the
+    // macOS: the new bundle is in place. 公安监管智能体 is already stopped, so the
     // exit handler has nothing left to do.
     emit_progress(app, "restarting", version, size, Some(size), None);
     state.stopped_for_exit.store(true, Ordering::SeqCst);
@@ -560,8 +560,8 @@ mod tests {
     #[test]
     fn bundle_path_from_executable() {
         assert_eq!(
-            bundle_of(Path::new("/Applications/LangBot.app/Contents/MacOS/langbot-desktop")),
-            Some(PathBuf::from("/Applications/LangBot.app"))
+            bundle_of(Path::new("/Applications/公安监管智能体.app/Contents/MacOS/langbot-desktop")),
+            Some(PathBuf::from("/Applications/公安监管智能体.app"))
         );
         assert_eq!(bundle_of(Path::new("/usr/local/bin/langbot-desktop")), None);
         assert_eq!(bundle_of(Path::new("/a/b/target/release/langbot-desktop")), None);

@@ -61,7 +61,7 @@ async def test_box_service_fences_wrong_instance_and_stale_placement():
     app.workspace_service.get_execution_binding.return_value = SimpleNamespace(
         instance_uuid='instance-other', workspace_uuid='workspace-a', placement_generation=1
     )
-    with pytest.raises(BoxValidationError, match='another LangBot instance'):
+    with pytest.raises(BoxValidationError, match='another 公安监管智能体 instance'):
         await service.require_workspace_sandbox(_CONTEXT)
 
     app.workspace_service.get_execution_binding.return_value = SimpleNamespace(

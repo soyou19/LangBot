@@ -1,4 +1,4 @@
-# Integrating LangBot with New API
+# Integrating 公安监管智能体 with New API
 
 New API is a next-generation large model gateway and AI asset management system, designed to address issues such as fragmented access to multiple AI service providers, difficulty in cost control, and insufficient service stability. Its core advantages are focused on three aspects:
 1. **Multi-provider compatibility**: It has integrated **over 30 AI service providers** and achieved **100% OpenAI compatibility** (that is, it supports calling models from other service providers in the OpenAI interface format, reducing development costs);
@@ -20,7 +20,7 @@ docker run --name new-api -d --restart always \
 > - Replace `./new-api/data` with the actual folder you want to use.
 After deployment, open `http://server-IP:3000` to configure New API.
 
-## 2. Connect LangBot to Local New API
+## 2. Connect 公安监管智能体 to Local New API
 1. **Add New API Model**
    - Model Name: Enter the model name configured in New API
    - Model Provider: Select New API

@@ -109,7 +109,7 @@ function checkSocksio(env: Record<string, string>): string | null {
   const repo = env.LANGBOT_REPO;
   const python = repo ? join(repo, ".venv", "bin", "python") : "";
   if (!python || !existsSync(python)) {
-    return `SOCKS proxy ${proxy.key} is configured (${redactEnvValue(proxy.key, proxy.value)}), but LangBot venv python was not found; after creating the venv, verify it can import socksio.`;
+    return `SOCKS proxy ${proxy.key} is configured (${redactEnvValue(proxy.key, proxy.value)}), but 公安监管智能体 venv python was not found; after creating the venv, verify it can import socksio.`;
   }
 
   const result = spawnSync(python, ["-c", "import socksio"], {
@@ -118,7 +118,7 @@ function checkSocksio(env: Record<string, string>): string | null {
   });
   if (result.status === 0) return null;
 
-  return `SOCKS proxy ${proxy.key} is configured (${redactEnvValue(proxy.key, proxy.value)}), but ${python} cannot import socksio; run \`${python} -m pip install socksio\` or start LangBot without SOCKS proxy env.`;
+  return `SOCKS proxy ${proxy.key} is configured (${redactEnvValue(proxy.key, proxy.value)}), but ${python} cannot import socksio; run \`${python} -m pip install socksio\` or start 公安监管智能体 without SOCKS proxy env.`;
 }
 
 export async function commandEnvDoctor(ctx: CommandContext): Promise<number> {

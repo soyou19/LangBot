@@ -566,7 +566,7 @@ class SkillToolLoader(loader.ToolLoader):
             name=REGISTER_SKILL_TOOL_NAME,
             human_desc='Register a skill from sandbox',
             description=(
-                "Publish a skill draft from a directory under /workspace into LangBot's skill store. "
+                "Publish a skill draft from a directory under /workspace into 公安监管智能体's skill store. "
                 'Use this after creating or preparing the draft with exec/read/write/edit. '
                 'The directory must contain a SKILL.md file. '
                 'Updating an existing Skill requires its current base_revision; conflicting updates are rejected. '

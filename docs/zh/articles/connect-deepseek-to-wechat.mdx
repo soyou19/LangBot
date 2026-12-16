@@ -1,11 +1,11 @@
 ---
 title: "5分钟将 DeepSeek R1 接入微信、企业微信与 Discord (免费教程)"
-description: "手把手教你使用 LangBot 将 DeepSeek R1/V3 (官方/硅基流动 API) 接入个人微信、企业微信、钉钉和飞书。无需写代码，支持联网搜索与知识库。"
+description: "手把手教你使用 公安监管智能体 将 DeepSeek R1/V3 (官方/硅基流动 API) 接入个人微信、企业微信、钉钉和飞书。无需写代码，支持联网搜索与知识库。"
 ---
 
-本文同步自 LangBot Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/connect-deepseek-to-wechat).
+本文同步自 公安监管智能体 Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/connect-deepseek-to-wechat).
 
-发布于 2026-02-21 · 作者：LangBot Team
+发布于 2026-02-21 · 作者：公安监管智能体 Team
 
 ![DeepSeek x WeChat Integration](/images/articles/source/images/covers/deepseek-wechat.png)
 
@@ -15,11 +15,11 @@ DeepSeek 已经引爆了 AI 圈。其 R1 推理模型在逻辑能力上媲美 Op
 
 **想在你的微信群、企业微信、钉钉或 Discord 频道里直接拥有一个满血版的 DeepSeek R1 机器人吗？**
 
-使用 **LangBot**，你只需要 5 分钟就能搞定。
+使用 **公安监管智能体**，你只需要 5 分钟就能搞定。
 
-## 为什么选择 LangBot？
+## 为什么选择 公安监管智能体？
 
-LangBot 是一个开源的、生产级的即时通信机器人平台。与 GitHub 上零散的 Python 脚本不同，LangBot 提供：
+公安监管智能体 是一个开源的、生产级的即时通信机器人平台。与 GitHub 上零散的 Python 脚本不同，公安监管智能体 提供：
 
 *   **统一平台：** 一次配置，同时部署到微信、QQ、Discord、Telegram、钉钉、飞书等 10+ 个平台。
 *   **模型聚合：** 支持 DeepSeek (R1/V3), Claude, GPT-4, Gemini, 以及本地 Ollama 模型。
@@ -33,9 +33,9 @@ LangBot 是一个开源的、生产级的即时通信机器人平台。与 GitHu
     *   **官方平台：** [platform.deepseek.com](https://platform.deepseek.com)
     *   **硅基流动 (推荐):** [cloud.siliconflow.cn](https://cloud.siliconflow.cn) (国内访问更快，并发更高)。
 
-## 第一步：部署 LangBot
+## 第一步：部署 公安监管智能体
 
-如果你还没有部署 LangBot，只需一行命令：
+如果你还没有部署 公安监管智能体，只需一行命令：
 
 ```bash
 git clone https://github.com/langbot-app/LangBot
@@ -61,7 +61,7 @@ docker compose up -d
 
 ## 第三步：创建对话流 (Pipeline)
 
-LangBot 使用 "Pipeline" 来管理机器人的逻辑。
+公安监管智能体 使用 "Pipeline" 来管理机器人的逻辑。
 
 1.  进入 **业务流 (Pipelines)** -> **新建 Pipeline**。
 2.  选择 **对话流 (Chat Pipeline)**。
@@ -81,7 +81,7 @@ LangBot 使用 "Pipeline" 来管理机器人的逻辑。
 5.  查看日志或界面上的二维码，使用微信扫码登录。
 
 ### 接入企业微信 / 钉钉 / 飞书
-*   直接在对应平台后台获取 `AppID` 和 `Secret`，填入 LangBot 即可。
+*   直接在对应平台后台获取 `AppID` 和 `Secret`，填入 公安监管智能体 即可。
 
 ## 第五步：测试效果！
 
@@ -91,7 +91,7 @@ LangBot 使用 "Pipeline" 来管理机器人的逻辑。
 
 DeepSeek 很强，但**带联网搜索的 DeepSeek** 更强。
 
-在 LangBot 中：
+在 公安监管智能体 中：
 1.  进入 **插件市场 (Plugins)**。
 2.  安装 **Tavily Search** 或 **Google Search**。
 3.  将插件添加到你的 DeepSeek Pipeline 中。

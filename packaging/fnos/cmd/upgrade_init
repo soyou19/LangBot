@@ -1,6 +1,6 @@
 #!/bin/bash
 # cmd/upgrade_init - pre-upgrade hook (runs before files are replaced)
-# 1. Stop the running LangBot instance — whole process group, so stdio
+# 1. Stop the running 公安监管智能体 instance — whole process group, so stdio
 #    children (plugin runtime, Box) die with the parent.
 # 2. Sweep stray processes from a previous crash/upgrade: orphans whose
 #    parent was hard-killed keep running and hold the runtime/box ws ports,

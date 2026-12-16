@@ -27,10 +27,10 @@ spec:
         zh_Hans: IP 白名单
         zh_Hant: IP 白名單
       description:
-        en_US: Add these outbound IPs of the LangBot server to the IP whitelist in the "Basic Configuration" of the WeChat Official
+        en_US: Add these outbound IPs of the 公安监管智能体 server to the IP whitelist in the "Basic Configuration" of the WeChat Official
           Account platform
-        zh_Hans: 请将这些 LangBot 服务器的出网 IP 添加到微信公众平台「基本配置」中的 IP 白名单
-        zh_Hant: 請將這些 LangBot 伺服器的出網 IP 加入微信公眾平台「基本配置」中的 IP 白名單
+        zh_Hans: 请将这些 公安监管智能体 服务器的出网 IP 添加到微信公众平台「基本配置」中的 IP 白名单
+        zh_Hant: 請將這些 公安监管智能体 伺服器的出網 IP 加入微信公眾平台「基本配置」中的 IP 白名單
       type: array[string]
       required: false
       default: []
@@ -147,7 +147,7 @@ spec:
     - action: get_cached_response_status
       description: { en_US: "Inspect cached passive/drop reply state for diagnostics", zh_Hans: "查看被动回复缓存状态，用于诊断" }
     - action: menu.get
-      description: { en_US: "Return the custom menu saved in LangBot and the one WeChat serves", zh_Hans: "返回 LangBot 中保存的自定义菜单和微信当前生效的菜单" }
+      description: { en_US: "Return the custom menu saved in 公安监管智能体 and the one WeChat serves", zh_Hans: "返回 公安监管智能体 中保存的自定义菜单和微信当前生效的菜单" }
     - action: menu.import_console
       description: { en_US: "Read the account's current menu, including one edited in the WeChat web console", zh_Hans: "读取公众号当前菜单，包括在公众平台网页中编辑的菜单" }
     - action: menu.publish

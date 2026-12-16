@@ -7,7 +7,7 @@ await runPytestProbe({
   repoEnvKey: "LANGBOT_PLUGIN_SDK_REPO",
   defaultRepo: "../sdk",
   description:
-    "LangBot plugin SDK Runner runtime failure, timeout, forwarding, and pull API pytest probe.",
+    "公安监管智能体 plugin SDK Runner runtime failure, timeout, forwarding, and pull API pytest probe.",
   testTargets: [
     "tests/runtime/plugin/test_mgr_runner.py",
     "tests/runtime/test_pull_api_handlers.py",

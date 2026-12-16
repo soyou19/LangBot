@@ -1,8 +1,8 @@
 # LangRAG
 
-LangRAG は、LangBot 向けの RAG（Retrieval-Augmented Generation）ナレッジエンジンプラグインです。LangBot Host に組み込まれている Embedding モデルとベクトルデータベースを利用して、ドキュメントの取り込み、インデックス作成、ナレッジベース検索を行います。
+LangRAG は、公安监管智能体 向けの RAG（Retrieval-Augmented Generation）ナレッジエンジンプラグインです。公安监管智能体 Host に組み込まれている Embedding モデルとベクトルデータベースを利用して、ドキュメントの取り込み、インデックス作成、ナレッジベース検索を行います。
 
-LangBot の標準的な RAG エンジンとして利用できるほか、独自の KnowledgeEngine プラグインを開発する際の参考実装としても使えます。
+公安监管智能体 の標準的な RAG エンジンとして利用できるほか、独自の KnowledgeEngine プラグインを開発する際の参考実装としても使えます。
 
 ## 機能
 
@@ -14,7 +14,7 @@ LangBot の標準的な RAG エンジンとして利用できるほか、独自�
 - **設定可能なチャンク分割**: チャンクサイズとオーバーラップを指定した再帰的な文字分割に対応します
 - **構造を意識したチャンク分割**: Parser が sections を返す場合、見出し階層、ページ情報、表の境界をできるだけ保持します
 - **コンテキスト拡張**: 各ヒットに隣接チャンクを追加し、より完全な検索コンテキストを返せます
-- **再ランキング**: LangBot rerank モデルまたは LLM による候補結果の再ランキングに対応します
+- **再ランキング**: 公安监管智能体 rerank モデルまたは LLM による候補結果の再ランキングに対応します
 - **ドキュメント管理**: ドキュメント単位でインデックス済みベクトルを削除できます
 - **Observability ページ**: 取り込み、検索、削除、Embedding などの運用指標と診断情報を確認できます
 
@@ -22,7 +22,7 @@ LangBot の標準的な RAG エンジンとして利用できるほか、独自�
 
 ```text
 ┌─────────────────────────────────┐
-│         LangBot Core            │
+│         公安监管智能体 Core            │
 │  (Embedding / VDB / Storage)    │
 └──────────┬──────────────────────┘
            │ RPC (IPC)
@@ -38,14 +38,14 @@ LangBot の標準的な RAG エンジンとして利用できるほか、独自�
 
 ## ドキュメント取り込みフロー
 
-LangRAG は、LangBot Host が提供する Parser 出力を優先して利用します。
+LangRAG は、公安监管智能体 Host が提供する Parser 出力を優先して利用します。
 
-1. LangBot がアップロードされたファイルを読み取ります。
+1. 公安监管智能体 がアップロードされたファイルを読み取ります。
 2. GeneralParsers などの Parser プラグインが `text`、`sections`、`metadata` を抽出します。
 3. LangRAG がその構造化された解析結果を直接取り込みます。
 4. Parser 出力がない場合は、LangRAG の内蔵パーサーにフォールバックします。
 5. 選択されたインデックス戦略に従って chunks または Q&A ペアを作成します。
-6. LangBot Host が embedding を生成し、ベクトルデータベースへ保存します。
+6. 公安监管智能体 Host が embedding を生成し、ベクトルデータベースへ保存します。
 
 そのため、LangRAG は外部 Parser プラグインと組み合わせて使うことを推奨します。PDF、表、多ページ文書、OCR、画像説明を含むケースでは、外部 Parser によりチャンク品質と検索品質が向上しやすくなります。
 
@@ -74,7 +74,7 @@ LangRAG は、LangBot Host が提供する Parser 出力を優先して利用し
 | `query_rewrite` | クエリ書き換え戦略: `off`、`hyde`、`multi_query`、または `step_back` | `off` |
 | `rewrite_llm_model_uuid` | クエリ書き換えに使う LLM。書き換え有効時に使用 | 空 |
 | `rerank` | 再ランキング戦略: `off`、`rerank_model`、または `llm` | `off` |
-| `rerank_model_uuid` | 候補結果の再ランキングに使う LangBot rerank モデル | 空 |
+| `rerank_model_uuid` | 候補結果の再ランキングに使う 公安监管智能体 rerank モデル | 空 |
 | `rerank_llm_model_uuid` | LLM 再ランキングに使うモデル | 空 |
 | `context_window` | 各ヒットに追加する隣接チャンク数 | `0` |
 
@@ -117,7 +117,7 @@ LangRAG には **Observability** という WebUI ページがあります。最�
 
 直近の診断データは SDK のインストール単位のストレージに保存され、プラグインの再起動後も保持されます。履歴は最大 100 件、192 KiB に制限され、診断専用です。課金や監査の台帳には使用しないでください。このバージョンでは以前のローカル JSONL 履歴を読み込まず、`LANGRAG_OBSERVABILITY_DIR` も使用しません。ナレッジのドキュメントやベクトルには影響しません。
 
-ページバックエンドは LangBot Page API 経由で `/snapshot`、`/export`、`/clear`、`/metrics` も提供します。`/metrics` は Prometheus text format を返すため、外部監視スタックへ接続できます。
+ページバックエンドは 公安监管智能体 Page API 経由で `/snapshot`、`/export`、`/clear`、`/metrics` も提供します。`/metrics` は Prometheus text format を返すため、外部監視スタックへ接続できます。
 
 ## 開発
 
@@ -160,7 +160,7 @@ python3 -m benchmarks.run \
 
 ## リンク
 
-- [LangBot ドキュメント](https://langbot.app/docs/)
+- [公安监管智能体 ドキュメント](https://langbot.app/docs/)
 
 ## コントリビューション
 

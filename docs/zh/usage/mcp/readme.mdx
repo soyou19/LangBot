@@ -1,12 +1,12 @@
 ---
 title: "MCP 服务器"
-description: "为 LangBot 接入 MCP（Model Context Protocol）服务器，用外部工具与数据源扩展 AI 机器人能力。"
+description: "为 公安监管智能体 接入 MCP（Model Context Protocol）服务器，用外部工具与数据源扩展 AI 机器人能力。"
 ---
 
-LangBot 支持调用来自 MCP 服务器的工具。添加 MCP 后，启用了工具使用能力的内置 Agent 即可在对话中调用这些工具。
+公安监管智能体 支持调用来自 MCP 服务器的工具。添加 MCP 后，启用了工具使用能力的内置 Agent 即可在对话中调用这些工具。
 
 <Info title="MCP 支持本地（stdio）和远程两种模式。">
-  首选从 [LangBot Space](https://space.langbot.app) 安装：已上架的 MCP 服务器配置好、开箱即用。
+  首选从 [公安监管智能体 Space](https://space.langbot.app) 安装：已上架的 MCP 服务器配置好、开箱即用。
 
   也可以从 [ModelScope](https://modelscope.cn/mcp)、[mcp.so](https://mcp.so)、[composio.dev](https://composio.dev/toolkits) 等渠道获取，再按下文手动添加。
 </Info>
@@ -15,7 +15,7 @@ LangBot 支持调用来自 MCP 服务器的工具。添加 MCP 后，启用了�
 
 | 模式 | 适合场景 | 备注 |
 |------|----------|------|
-| 远程 (`mode: "remote"`) | 远程 MCP 服务，粘贴 URL 即可 | LangBot 直接连接远程 URL，自动探测传输协议（先试 Streamable HTTP，失败回退 SSE），无需手动选 |
+| 远程 (`mode: "remote"`) | 远程 MCP 服务，粘贴 URL 即可 | 公安监管智能体 直接连接远程 URL，自动探测传输协议（先试 Streamable HTTP，失败回退 SSE），无需手动选 |
 | 本地 / stdio (`mode: "stdio"`) | 本地命令启动的 MCP Server | 仅在 Box Runtime 可用时支持 |
 
 <Note>
@@ -28,9 +28,9 @@ MCP 工具需要聊天使用**内置 Agent**，并选择**已开启工具使用�
 
 ## 安装 MCP 服务器
 
-### 从 LangBot Space（首选）
+### 从 公安监管智能体 Space（首选）
 
-[LangBot Space](https://space.langbot.app) 是 LangBot 的官方市场，已上架多种 MCP 服务器。在 WebUI 的 `插件管理` → `MCP 管理` 页面浏览并一键安装，URL、命令、运行模式等参数由市场提供，无需手动填写。
+[公安监管智能体 Space](https://space.langbot.app) 是 公安监管智能体 的官方市场，已上架多种 MCP 服务器。在 WebUI 的 `插件管理` → `MCP 管理` 页面浏览并一键安装，URL、命令、运行模式等参数由市场提供，无需手动填写。
 
 适合大多数场景；接入未上架的服务再走下面的方式。
 
@@ -59,7 +59,7 @@ MCP 服务器添加后，还要在聊天的扩展配置里决定 Agent 能看到
 
 ## stdio MCP 高级配置
 
-stdio MCP 由 Box Runtime 托管，连接前 LangBot 会：
+stdio MCP 由 Box Runtime 托管，连接前 公安监管智能体 会：
 
 1. 创建或复用共享的 MCP Box session
 2. 在 Box 工作区（`/workspace`）内启动基于包管理器的 stdio 命令（如 `npx` 或 `uvx`）
@@ -96,7 +96,7 @@ stdio MCP 由 Box Runtime 托管，连接前 LangBot 会：
 stdio MCP 运行在纯网络 Box 模式下，不再支持通过 `box.host_path` 挂载宿主机项目目录；配置了 `box.host_path` 的服务会在启动时明确报错。请改用 `npx` / `uvx` 等包命令，或改用远程 HTTP/SSE MCP 服务。
 </Warning>
 
-## 分享到 LangBot Space
+## 分享到 公安监管智能体 Space
 
 远程 MCP 服务器可以在详情页点击「分享到 Space」投稿到扩展市场，目前只支持远程模式。
 
@@ -105,7 +105,7 @@ stdio MCP 运行在纯网络 Box 模式下，不再支持通过 `box.host_path` 
 - 其他用户从市场安装后，该 MCP 默认处于停用状态，详情页会提示需要填写的占位符，替换为自己的值并保存后再启用。
 - 投稿经过审核后才会公开。
 
-投稿时可以附上图标（PNG、JPEG、WebP 或 GIF，不超过 2 MB），审核通过后生效。发布后也可以在 LangBot Space「个人中心 → 我的投稿」中更换，立即生效。
+投稿时可以附上图标（PNG、JPEG、WebP 或 GIF，不超过 2 MB），审核通过后生效。发布后也可以在 公安监管智能体 Space「个人中心 → 我的投稿」中更换，立即生效。
 
 ## 常见问题
 

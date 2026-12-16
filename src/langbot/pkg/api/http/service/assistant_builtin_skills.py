@@ -110,7 +110,7 @@ def read_builtin_skill(
 def render_builtin_skills() -> str:
     """Render the assistant-owned Skill index; full contents are loaded on demand."""
     lines = [
-        'Built-in Workspace Assistant Skills (read-only, shipped with LangBot).',
+        'Built-in Workspace Assistant Skills (read-only, shipped with 公安监管智能体).',
         'Select relevant Skills yourself. Use assistant_skill_list to discover and assistant_skill_read to load one.',
         'A Skill with resources > 0 also bundles files; pass resource="INDEX.md" to assistant_skill_read to browse them.',
     ]

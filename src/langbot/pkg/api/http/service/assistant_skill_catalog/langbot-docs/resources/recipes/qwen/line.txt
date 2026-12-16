@@ -1,26 +1,26 @@
 # Build a LINE AI Bot with Qwen
 
-> Step-by-step guide to running a Qwen-powered AI bot on LINE with LangBot: model setup, bot credentials, networking, testing and troubleshooting.
+> Step-by-step guide to running a Qwen-powered AI bot on LINE with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting.
 
-This recipe puts a Qwen model behind a LINE bot. LangBot receives messages from LINE, runs them through a Chat, and sends the answer back, so you do not write any platform code.
-Use Alibaba Cloud's Qwen models through Model Studio (DashScope) with LangBot's built-in Agent.
+This recipe puts a Qwen model behind a LINE bot. 公安监管智能体 receives messages from LINE, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+Use Alibaba Cloud's Qwen models through Model Studio (DashScope) with 公安监管智能体's built-in Agent.
 
 ## What you need
-- A running LangBot instance: LangBot Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
-- A Qwen account or server you can call from LangBot.
+- A running 公安监管智能体 instance: 公安监管智能体 Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
+- A Qwen account or server you can call from 公安监管智能体.
 - A Messaging API channel in the LINE Developers Console (https://developers.line.biz/): **Channel Secret** and **Channel Access Token** (click **Issue**).
 
 ## Networking
-LINE calls a webhook, so LangBot needs a public HTTPS URL. LangBot Cloud includes a domain and HTTPS.
+LINE calls a webhook, so 公安监管智能体 needs a public HTTPS URL. 公安监管智能体 Cloud includes a domain and HTTPS.
 
 ## 1. Add the Qwen model
 1. Create an API key in the Aliyun Bailian (DashScope) console.
-2. In LangBot, open **Models**, add an LLM model with the provider set to Aliyun Bailian (DashScope) and request URL `https://dashscope.aliyuncs.com/compatible-mode/v1`, then paste the API key and the model ID.
+2. In 公安监管智能体, open **Models**, add an LLM model with the provider set to Aliyun Bailian (DashScope) and request URL `https://dashscope.aliyuncs.com/compatible-mode/v1`, then paste the API key and the model ID.
 3. Enable **Tool Use** if the model supports function calling; MCP tools, Skills and the sandbox need it.
 4. Use a Qwen model ID listed in Model Studio.
 
 ## 2. Create a Chat
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.
 | Field | Value |
 | --- | --- |
 | Runner | **Local Agent** (built-in Agent) |
@@ -30,7 +30,7 @@ Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and
 
 ## 3. Create the LINE bot
 1. Create a bot with the **LINE** adapter and enter the Channel Secret and Channel Access Token.
-2. Copy the webhook callback URL from LangBot into the channel's **Webhook URL**, verify it, and turn on **Use webhook**.
+2. Copy the webhook callback URL from 公安监管智能体 into the channel's **Webhook URL**, verify it, and turn on **Use webhook**.
 
 ## 4. Bind and test
 Open the bot, select the Chat you created, save and make sure the bot is enabled.
@@ -45,7 +45,7 @@ Add the official account as a friend with its QR code and send a message.
 ## FAQ
 
 ### Do I need a server with a public IP for LINE?
-Yes, or use LangBot Cloud. LINE calls a webhook, so LangBot needs a public HTTPS URL. LangBot Cloud includes a domain and HTTPS.
+Yes, or use 公安监管智能体 Cloud. LINE calls a webhook, so 公安监管智能体 needs a public HTTPS URL. 公安监管智能体 Cloud includes a domain and HTTPS.
 
 ### Does the LINE bot support streaming replies?
 Check the platform feature matrix for what this platform supports. Replies are delivered once the AI back end has finished.

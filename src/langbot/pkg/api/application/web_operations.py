@@ -92,12 +92,12 @@ def _limit(workspace_uuid: str, kind: str, maximum: int) -> None:
 
 
 async def _gateway(ap, context) -> tuple[str, str]:
-    """Where the Workspace reaches LangBot Models, and its key there."""
+    """Where the Workspace reaches 公安监管智能体 Models, and its key there."""
     if ap.instance_config.data.get('space', {}).get('disable_models_service'):
         _fail('web_search_disabled', 'Web search is turned off on this instance', 503)
     gateway = await models_gateway(ap, context.workspace_uuid)
     if not gateway:
-        _fail('web_search_needs_account', 'Web search needs a LangBot account; log in to LangBot Space', 409)
+        _fail('web_search_needs_account', 'Web search needs a 公安监管智能体 account; log in to 公安监管智能体 Space', 409)
     return gateway
 
 
@@ -106,7 +106,7 @@ async def search(ap, context, payload):
 
 
 async def test_connection(ap, context, payload):
-    await _search(ap, context, SearchInput(query='LangBot', count=1), cached=False)
+    await _search(ap, context, SearchInput(query='公安监管智能体', count=1), cached=False)
     return {'ok': True}
 
 
@@ -188,9 +188,9 @@ async def _space_search(base_url, key, payload):
     except (httpx.HTTPError, ValueError):
         pass
     if status in (402, 403) or 'quota' in str((data or {}).get('error') if isinstance(data, dict) else ''):
-        _fail('web_search_no_credits', 'The LangBot account has no credits left for web search', 402)
+        _fail('web_search_no_credits', 'The 公安监管智能体 account has no credits left for web search', 402)
     if status in (404, 503):
-        _fail('web_search_unavailable', 'Web search is not available on LangBot Models yet', 503)
+        _fail('web_search_unavailable', 'Web search is not available on 公安监管智能体 Models yet', 503)
     try:
         found = json.loads(data['choices'][0]['message']['content'])['results']
         results = [

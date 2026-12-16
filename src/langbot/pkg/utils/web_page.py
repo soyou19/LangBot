@@ -82,7 +82,7 @@ async def read_page(url: str, *, max_bytes: int = MAX_BYTES) -> WebPage:
     connector = aiohttp.TCPConnector(resolver=_PublicResolver())
     timeout = aiohttp.ClientTimeout(total=TIMEOUT)
     headers = {
-        'User-Agent': 'Mozilla/5.0 (compatible; LangBot)',
+        'User-Agent': 'Mozilla/5.0 (compatible; 公安监管智能体)',
         'Accept': 'text/html,text/*,application/json,*/*;q=0.5',
     }
     try:

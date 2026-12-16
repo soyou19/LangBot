@@ -1,5 +1,5 @@
 /**
- * LangBot Core version handling for the update prompt.
+ * 公安监管智能体 Core version handling for the update prompt.
  *
  * The backend reports `v` + the installed package version, which Python
  * normalizes to PEP 440 (`4.11.0b6`, `4.11.0rc1`, `4.12.0.dev0`,

@@ -1,6 +1,6 @@
 # GeneralParsers
 
-Complemento oficial de análisis (parser) de LangBot que extrae texto estructurado de archivos para los complementos de KnowledgeEngine (por ejemplo, LangRAG).
+Complemento oficial de análisis (parser) de 公安监管智能体 que extrae texto estructurado de archivos para los complementos de KnowledgeEngine (por ejemplo, LangRAG).
 
 ## Formatos compatibles
 
@@ -60,7 +60,7 @@ Si esta opción se deja vacía, GeneralParsers seguirá funcionando normalmente,
 
 ## Uso
 
-1. Instale este complemento en LangBot.
+1. Instale este complemento en 公安监管智能体.
 2. Opcionalmente, configure un modelo de visión si desea OCR para archivos PDF escaneados, reconocimiento de imágenes DOCX/PDF o análisis directo de imágenes.
 3. Al cargar archivos a una base de conocimiento, seleccione GeneralParsers como el analizador.
 4. Los resultados del análisis se pasan automáticamente al complemento KnowledgeEngine para su posterior procesamiento.

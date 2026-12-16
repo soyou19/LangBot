@@ -1,6 +1,6 @@
 """normalize mcp_servers transport mode to local/remote
 
-The MCP transport selection for servers LangBot connects to was simplified
+The MCP transport selection for servers 公安监管智能体 connects to was simplified
 from three persisted modes (``stdio`` / ``sse`` / ``http``) down to two:
 ``stdio`` (local, Box-sandboxed) and ``remote`` (the runtime auto-detects
 Streamable HTTP vs. legacy SSE from the URL). This migration rewrites any

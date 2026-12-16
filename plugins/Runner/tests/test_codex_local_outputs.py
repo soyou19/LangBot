@@ -195,9 +195,9 @@ async def test_local_output_defaults_and_grants(native, tmp_path, monkeypatch, f
         output = config.get("_local_outputs")
         seen.append(output is not None)
         if output is not None:
-            assert output.path.is_dir() and "LangBot output directory: " in prompt
+            assert output.path.is_dir() and "公安监管智能体 output directory: " in prompt
         else:
-            assert "LangBot output directory:" not in prompt
+            assert "公安监管智能体 output directory:" not in prompt
         yield RunnerResult.run_completed(ctx.run_id, finish_reason="stop")
 
     monkeypatch.setattr(runner, "_run_local_or_ssh", turn)
@@ -328,7 +328,7 @@ async def test_local_chat_survives_missing_output_sdk(monkeypatch, tmp_path):
     object.__setattr__(ctx.context.available_apis, "run_outputs", True)
 
     async def turn(ctx, config, prompt, session_id):
-        assert "_local_outputs" not in config and "LangBot output directory:" not in prompt
+        assert "_local_outputs" not in config and "公安监管智能体 output directory:" not in prompt
         yield RunnerResult.run_completed(ctx.run_id, finish_reason="stop")
 
     monkeypatch.setattr(runner, "_run_local_or_ssh", turn)

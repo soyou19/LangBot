@@ -1,6 +1,6 @@
 """DeerFlow Agent default runner implementation.
 
-Ported from LangBot's legacy deerflow-api provider runner and adapted to
+Ported from 公安监管智能体's legacy deerflow-api provider runner and adapted to
 Runner protocol v1.
 """
 

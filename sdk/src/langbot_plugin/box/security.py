@@ -53,7 +53,7 @@ BLOCKED_HOST_PATHS = (
 def normalize_instance_uuid(value: str) -> str:
     normalized = str(value or "").strip()
     if not _INSTANCE_ID_PATTERN.fullmatch(normalized):
-        raise ValueError("A valid trusted LangBot instance UUID is required")
+        raise ValueError("A valid trusted 公安监管智能体 instance UUID is required")
     return normalized
 
 

@@ -3,9 +3,9 @@
 //! An app started from Finder / the Start menu has no `*_PROXY` variables,
 //! yet uv (reqwest) on macOS and Windows still uses the system proxy, while
 //! lbctl's Go mirror probe does not: the probe and the real download took
-//! different paths (LANG-983). When "pass the system proxy to LangBot" is on,
+//! different paths (LANG-983). When "pass the system proxy to 公安监管智能体" is on,
 //! Desktop turns the system proxy into explicit variables for every lbctl
-//! call, so lbctl's probe, uv and LangBot itself all use the same path.
+//! call, so lbctl's probe, uv and 公安监管智能体 itself all use the same path.
 
 use serde::Serialize;
 

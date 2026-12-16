@@ -13,7 +13,7 @@ class Metadata(Base):
 
 
 class WorkspaceMetadata(Base):
-    """Metadata owned by one workspace rather than by the LangBot instance."""
+    """Metadata owned by one workspace rather than by the 公安监管智能体 instance."""
 
     __tablename__ = 'workspace_metadata'
 

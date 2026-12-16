@@ -242,7 +242,7 @@ def _apply_env_overrides_to_config(cfg: dict) -> dict:
         # e.g., CONCURRENCY__PIPELINE -> ['concurrency', 'pipeline']
         keys = [key.lower() for key in env_key.split('__')]
         # macOS and some launchers expose variables such as
-        # ``__CF_USER_TEXT_ENCODING``. They are not LangBot config paths and
+        # ``__CF_USER_TEXT_ENCODING``. They are not 公安监管智能体 config paths and
         # must not create an empty top-level YAML key when config is dumped.
         if any(not key for key in keys):
             continue
@@ -435,8 +435,8 @@ class LoadConfigStage(stage.BootingStage):
             ap.instance_id.data['instance_create_ts'] = instance_create_ts
         constants.instance_create_ts = instance_create_ts
 
-        print(f'LangBot instance id: {constants.instance_id}')
-        print(f'LangBot edition: {constants.edition}')
+        print(f'公安监管智能体 instance id: {constants.instance_id}')
+        print(f'公安监管智能体 edition: {constants.edition}')
 
         await ap.instance_id.dump_config()
 

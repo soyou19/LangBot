@@ -1,10 +1,10 @@
 ---
 title: "LINE"
-description: "LangBot で LINE AI ボットを構築。大規模言語モデルを LINE のチャットや公式アカウントに接続。"
+description: "公安监管智能体 で LINE AI ボットを構築。大規模言語モデルを LINE のチャットや公式アカウントに接続。"
 icon: "/images/platforms/line.svg"
 ---
 
-この記事では、LangBot を LINE プラットフォームと接続して LINE ボット機能を実装する方法について説明します。
+この記事では、公安监管智能体 を LINE プラットフォームと接続して LINE ボット機能を実装する方法について説明します。
 
 ## LINE ボットの作成
 
@@ -75,9 +75,9 @@ icon: "/images/platforms/line.svg"
 * アイコンをクリックしてコピーします
 ![alt text](/images/zh/deploy/bots/line/line21.png)
 
-## LangBot に接続
+## 公安监管智能体 に接続
 
-次に、LangBot 設定ページを開きます：
+次に、公安监管智能体 設定ページを開きます：
 
 1. 「Bots」をクリックし、次に「Add」をクリックします
 ![alt text](/images/zh/deploy/bots/line/line26.png)
@@ -95,16 +95,16 @@ icon: "/images/platforms/line.svg"
 ## Webhook の設定
 
 <Info>
-まず、[HTTP リバースプロキシの設定](/en/workshop/production/proxy-and-ssl)を参照して LangBot コールバックアドレスを設定することをお勧めします。
+まず、[HTTP リバースプロキシの設定](/en/workshop/production/proxy-and-ssl)を参照して 公安监管智能体 コールバックアドレスを設定することをお勧めします。
 
 </Info>
 
 
 <Tip>
-**パブリックサーバーとドメインの設定が不要です。** [LangBot Cloud](https://space.langbot.app/cloud) にはドメインと HTTPS が含まれており、すぐに使用できます。
+**パブリックサーバーとドメインの設定が不要です。** [公安监管智能体 Cloud](https://space.langbot.app/cloud) にはドメインと HTTPS が含まれており、すぐに使用できます。
 </Tip>
 
-* LangBot 設定ページから Webhook コールバック URL を取得します
+* 公安监管智能体 設定ページから Webhook コールバック URL を取得します
 ![alt text](/images/zh/deploy/bots/line/line30.png)
 
 * console をクリックするか、直接 [Console](https://developers.line.biz/console/) にアクセスします
@@ -141,7 +141,7 @@ LINE 開発者コンソールで、ボットの機能をさらに設定できま
 設定後、ユーザーは次の方法で LINE ボットとやり取りできます：
 
 1. LINE 開発者コンソールで提供される QR コードをスキャンして、ボットを友達として追加します
-2. チャットでメッセージを送信すると、ボットは LangBot を通じて処理して返信します
+2. チャットでメッセージを送信すると、ボットは 公安监管智能体 を通じて処理して返信します
 
 ## よくある問題
 
@@ -149,13 +149,13 @@ LINE 開発者コンソールで、ボットの機能をさらに設定できま
 
 - サーバーが HTTPS 経由でアクセスできることを確認してください
 - Webhook URL が正しいかどうかを確認してください
-- LangBot サービスが正常に実行されていることを確認してください
+- 公安监管智能体 サービスが正常に実行されていることを確認してください
 
 ### メッセージを受信できない
 
 - Channel Access Token が有効かどうかを確認してください
 - 「Use Webhook」オプションが有効になっていることを確認してください
-- LangBot ログでエラーメッセージを確認してください
+- 公安监管智能体 ログでエラーメッセージを確認してください
 
 ### 権限の問題
 

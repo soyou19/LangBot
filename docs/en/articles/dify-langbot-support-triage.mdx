@@ -1,36 +1,36 @@
 ---
-title: "Route Support Questions in Discord and LINE with Dify and LangBot"
-description: "Use GPT-6 Astra and a Dify Question Classifier to separate account help, product questions and requests for human review. Test each route through LangBot before connecting Discord or LINE."
+title: "Route Support Questions in Discord and LINE with Dify and 公安监管智能体"
+description: "Use GPT-6 Astra and a Dify Question Classifier to separate account help, product questions and requests for human review. Test each route through 公安监管智能体 before connecting Discord or LINE."
 ---
 
-This article is synchronized from the LangBot Blog. [Read the canonical version](https://langbot.app/en/blog/dify-langbot-support-triage).
+This article is synchronized from the 公安监管智能体 Blog. [Read the canonical version](https://langbot.app/en/blog/dify-langbot-support-triage).
 
-Published 2026-09-16 · Author: LangBot Team
+Published 2026-09-16 · Author: 公安监管智能体 Team
 
 A single support prompt can work surprisingly well—until the same bot receives an expired invitation, an export question, and an angry refund request. Those messages need different responses and different limits.
 
-We built a three-route support assistant in Dify, then connected it through LangBot. GPT-6 Astra classifies the request and writes a reply for the selected route. The result is small enough to inspect: one classifier, three response nodes, and three outputs.
+We built a three-route support assistant in Dify, then connected it through 公安监管智能体. GPT-6 Astra classifies the request and writes a reply for the selected route. The result is small enough to inspect: one classifier, three response nodes, and three outputs.
 
 ![The actual support Chatflow, with separate account, product, and human-review routes.](/images/articles/source/images/dify-langbot/039-triage-three-branch-overview.png)
 
 *The actual support Chatflow, with separate account, product, and human-review routes.*
 
 
-## Start with a working Dify and LangBot installation
+## Start with a working Dify and 公安监管智能体 installation
 
-Start Docker Compose and Git, then follow the [Dify Docker Compose guide](https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose) and the [LangBot Docker guide](https://langbot.app/docs/en/deploy/langbot/docker/) to bring up both services. For Dify, clone the repository, enter `docker`, copy `.env.example` to `.env`, and start Compose. The LangBot guide includes the application image and plugin runtime configuration.
+Start Docker Compose and Git, then follow the [Dify Docker Compose guide](https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose) and the [公安监管智能体 Docker guide](https://langbot.app/docs/en/deploy/langbot/docker/) to bring up both services. For Dify, clone the repository, enter `docker`, copy `.env.example` to `.env`, and start Compose. The 公安监管智能体 guide includes the application image and plugin runtime configuration.
 
-The screenshots come from a local installation of **Dify 1.17.1 and LangBot v4.10.11**. We mapped the browser ports to `8088` and `5368`. Those are custom demo ports; the default installations normally use `80` and `5300`. With the defaults, open `http://localhost` and `http://localhost:5300`. You do not need to change ports just to match a screenshot. Create your own administrator accounts and select **English** in both interfaces.
+The screenshots come from a local installation of **Dify 1.17.1 and 公安监管智能体 v4.10.11**. We mapped the browser ports to `8088` and `5368`. Those are custom demo ports; the default installations normally use `80` and `5300`. With the defaults, open `http://localhost` and `http://localhost:5300`. You do not need to change ports just to match a screenshot. Create your own administrator accounts and select **English** in both interfaces.
 
 ![The first-run screen of the local Dify deployment.](/images/articles/source/images/dify-langbot/00-dify-install.png)
 
 *The first-run screen of the local Dify deployment.*
 
-![The local LangBot installation before administrator setup.](/images/articles/source/images/dify-langbot/00-langbot-install.png)
+![The local 公安监管智能体 installation before administrator setup.](/images/articles/source/images/dify-langbot/00-langbot-install.png)
 
-*The local LangBot installation before administrator setup.*
+*The local 公安监管智能体 installation before administrator setup.*
 
-The important requirement is that **the LangBot container can reach Dify**. Our two services share a Docker network, so the Runner uses `http://nginx/v1`, where `nginx` is Dify's service name. You can attach Dify's `nginx` service and LangBot to the same external network in their Compose configurations. For separate hosts, use a Dify HTTPS address reachable from LangBot and append `/v1`. Every `http://nginx/v1` example below refers to our shared network; replace it for your own deployment. Inside a container, `localhost` points back to that container.
+The important requirement is that **the 公安监管智能体 container can reach Dify**. Our two services share a Docker network, so the Runner uses `http://nginx/v1`, where `nginx` is Dify's service name. You can attach Dify's `nginx` service and 公安监管智能体 to the same external network in their Compose configurations. For separate hosts, use a Dify HTTPS address reachable from 公安监管智能体 and append `/v1`. Every `http://nginx/v1` example below refers to our shared network; replace it for your own deployment. Inside a container, `localhost` points back to that container.
 
 ## Connect GPT-6 Astra to Dify
 
@@ -112,11 +112,11 @@ We ran an expired-invitation question, a CSV-export question, and a refund compl
 
 Expand the workflow process in Preview when a result looks odd. A plausible sentence can hide an incorrect route. That is why the output name is part of the test, rather than treating every fluent answer as a pass.
 
-## Put LangBot in front of the app
+## Put 公安监管智能体 in front of the app
 
 Publish the saved version in Dify. Open **Access Point → Backend Service API → API Key** and create a key for this app.
 
-In LangBot, choose **Create Pipelines**, name the pipeline `Astra Support Router`, and open **Configuration → AI**:
+In 公安监管智能体, choose **Create Pipelines**, name the pipeline `Astra Support Router`, and open **Configuration → AI**:
 
 | Field | Value |
 | --- | --- |
@@ -127,18 +127,18 @@ In LangBot, choose **Create Pipelines**, name the pipeline `Astra Support Router
 
 The Dify app key belongs here. The Astra provider key stays in Dify. Save the pipeline, then use **Debug Chat** to check the complete request and response path before adding a messaging platform.
 
-![The LangBot pipeline settings, captured before entering the app key.](/images/articles/source/images/dify-langbot/053-langbot-triage-dify-settings.png)
+![The 公安监管智能体 pipeline settings, captured before entering the app key.](/images/articles/source/images/dify-langbot/053-langbot-triage-dify-settings.png)
 
-*The LangBot pipeline settings, captured before entering the app key.*
+*The 公安监管智能体 pipeline settings, captured before entering the app key.*
 
 
-## Run it through LangBot
+## Run it through 公安监管智能体
 
-The same expired-invitation question in LangBot returned the workspace-owner recovery steps. A later refund request in Chinese reached the human-review guidance. LangBot did not need its own copy of the classification rules.
+The same expired-invitation question in 公安监管智能体 returned the workspace-owner recovery steps. A later refund request in Chinese reached the human-review guidance. 公安监管智能体 did not need its own copy of the classification rules.
 
-![An account-support response returned through LangBot.](/images/articles/source/images/dify-langbot/055-langbot-triage-account-english.png)
+![An account-support response returned through 公安监管智能体.](/images/articles/source/images/dify-langbot/055-langbot-triage-account-english.png)
 
-*An account-support response returned through LangBot.*
+*An account-support response returned through 公安监管智能体.*
 
 Before putting this in a busy Discord server or a LINE support account, add ambiguous examples such as “I cannot log in and want a refund.” If those repeatedly land in Product, refine the category descriptions and classifier instructions.
 
@@ -146,15 +146,15 @@ When you are ready for a real handoff, add your existing ticketing or notificati
 
 ## Connect it to Discord and LINE
 
-Choose **Create Bots** in LangBot, select your adapter, and enter credentials from that platform. After creating the bot, select the pipeline you just built. Check the pipeline's trigger rules for direct messages, group messages, and mentions before inviting it into a channel.
+Choose **Create Bots** in 公安监管智能体, select your adapter, and enter credentials from that platform. After creating the bot, select the pipeline you just built. Check the pipeline's trigger rules for direct messages, group messages, and mentions before inviting it into a channel.
 
-The measured path in this walkthrough is **LangBot → Dify → GPT-6 Astra → LangBot**. We inspected the real adapter forms below; we did not authorize a live Slack workspace, Discord server, Telegram bot, or LINE account for this demo.
+The measured path in this walkthrough is **公安监管智能体 → Dify → GPT-6 Astra → 公安监管智能体**. We inspected the real adapter forms below; we did not authorize a live Slack workspace, Discord server, Telegram bot, or LINE account for this demo.
 
 | Platform | Setup path |
 | --- | --- |
-| Slack | Create a Slack app, grant the required bot scopes, install it to the workspace, and enter the Bot Token and Signing Secret in LangBot. Configure event subscriptions with the public HTTPS callback from the bot setup, verify it, and invite the bot to the intended channel. |
+| Slack | Create a Slack app, grant the required bot scopes, install it to the workspace, and enter the Bot Token and Signing Secret in 公安监管智能体. Configure event subscriptions with the public HTTPS callback from the bot setup, verify it, and invite the bot to the intended channel. |
 | Discord | Create an application and bot in the Developer Portal. Enter Client ID and bot Token, enable the required message intents, then invite the bot with the appropriate channel permissions. |
-| Telegram | Create a bot with BotFather and enter its token. Start with a direct message; for groups, invite the bot and configure privacy mode and LangBot's trigger rules for the messages it should receive. |
+| Telegram | Create a bot with BotFather and enter its token. Start with a direct message; for groups, invite the bot and configure privacy mode and 公安监管智能体's trigger rules for the messages it should receive. |
 | LINE | Create a Messaging API channel. Enter the Channel access token and Channel secret, configure the public HTTPS webhook, enable webhook delivery, and avoid conflicting automatic replies. |
 | Mattermost | Enter the server URL and a Bot Account access token, then add that account to the relevant teams and channels. The adapter uses REST and WebSocket APIs. |
 
@@ -166,19 +166,19 @@ The measured path in this walkthrough is **LangBot → Dify → GPT-6 Astra → 
 
 *LINE requires its channel access token and channel secret.*
 
-The catalog also includes Matrix, Lark, DingTalk, WeCom, WeChat-related adapters, QQ, KOOK, OneBot v11, Satori, HTTP Bot, and Page Bot. See the [platform-specific LangBot guides](https://langbot.app/docs/en/usage/platforms/readme) for the permissions and networking required by each adapter. In particular, the local-only deployment above needs a suitable public HTTPS endpoint for webhook-based integrations such as Slack and LINE.
+The catalog also includes Matrix, Lark, DingTalk, WeCom, WeChat-related adapters, QQ, KOOK, OneBot v11, Satori, HTTP Bot, and Page Bot. See the [platform-specific 公安监管智能体 guides](https://langbot.app/docs/en/usage/platforms/readme) for the permissions and networking required by each adapter. In particular, the local-only deployment above needs a suitable public HTTPS endpoint for webhook-based integrations such as Slack and LINE.
 
 ## Troubleshooting
 
 
-When something fails, check the path in order: Dify preview, the published app version, LangBot's `/v1` base URL and app type, then the platform's event delivery. If you change Dify service passwords, keep Redis and Celery credentials aligned, and do the same for Sandbox and its code-execution client.
+When something fails, check the path in order: Dify preview, the published app version, 公安监管智能体's `/v1` base URL and app type, then the platform's event delivery. If you change Dify service passwords, keep Redis and Celery credentials aligned, and do the same for Sandbox and its code-execution client.
 
 Our local proxy initially returned fake DNS addresses that Dify's SSRF proxy rejected. Correcting DNS fixed the plugin download without disabling network protections. For external API calls, inspect the run record after a retry rather than assuming that a transport error means the app configuration is wrong.
 
-Project sources: [LangBot](https://github.com/langbot-app/LangBot) and [Dify](https://github.com/langgenius/dify). The deployment and screenshots are from September 16, 2026; later versions may move some controls.
+Project sources: [公安监管智能体](https://github.com/langbot-app/LangBot) and [Dify](https://github.com/langgenius/dify). The deployment and screenshots are from September 16, 2026; later versions may move some controls.
 
 
 ## Further reading
 
-- [A Dify Writing Assistant for Discord and Telegram with GPT-6 Astra and LangBot](https://langbot.app/en/blog/dify-langbot-writing-assistant)
-- [Turn GitHub Releases into Telegram Briefings with Dify and LangBot](https://langbot.app/en/blog/dify-langbot-github-release-briefing)
+- [A Dify Writing Assistant for Discord and Telegram with GPT-6 Astra and 公安监管智能体](https://langbot.app/en/blog/dify-langbot-writing-assistant)
+- [Turn GitHub Releases into Telegram Briefings with Dify and 公安监管智能体](https://langbot.app/en/blog/dify-langbot-github-release-briefing)

@@ -53,8 +53,8 @@ export default {
   },
   capability: {
     langbot_info: {
-      label: 'LangBot version',
-      description: 'Read the LangBot version',
+      label: '公安监管智能体 version',
+      description: 'Read the 公安监管智能体 version',
     },
     bot_read: {
       label: 'Read bots',

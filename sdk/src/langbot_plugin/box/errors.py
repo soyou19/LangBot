@@ -2,7 +2,7 @@ from __future__ import annotations
 
 
 class BoxError(RuntimeError):
-    """Base error for LangBot Box failures."""
+    """Base error for 公安监管智能体 Box failures."""
 
 
 class BoxExecutionInterruptedError(BoxError):

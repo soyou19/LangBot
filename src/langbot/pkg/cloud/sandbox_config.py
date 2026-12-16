@@ -151,7 +151,7 @@ class CloudSandboxConfigSyncService:
     async def sync_once(self) -> CloudSandboxConfigSnapshot:
         snapshot = await self.provider.fetch_sandbox_config(self.instance_uuid)
         if snapshot.instance_uuid != self.instance_uuid:
-            raise ValueError('Signed sandbox config targets another LangBot instance')
+            raise ValueError('Signed sandbox config targets another 公安监管智能体 instance')
         if self._config is not None and snapshot.revision < self._config.revision:
             raise ValueError('Cloud sandbox configuration revision rolled back')
         # Allow one missed poll, never extend the signed snapshot's five-minute lifetime.

@@ -46,7 +46,7 @@ def test_script_exists():
         ("PluginToRuntimeAction", "Runtime"),
         ("RuntimeToPluginAction", "Plugin"),
         ("LangBotToRuntimeAction", "Runtime"),
-        ("RuntimeToLangBotAction", "LangBot"),
+        ("RuntimeToLangBotAction", "公安监管智能体"),
         ("CommonAction", None),
         ("NotAnActionEnum", None),
     ],
@@ -62,7 +62,7 @@ def test_action_receiver(enum_name, expected):
         ("RuntimeToPluginAction", True),
         ("LangBotToRuntimeAction", True),
         ("CommonAction", True),
-        ("RuntimeToLangBotAction", False),  # receiver is the external LangBot host
+        ("RuntimeToLangBotAction", False),  # receiver is the external 公安监管智能体 host
     ],
 )
 def test_receiver_in_repo(enum_name, in_repo):

@@ -8,7 +8,7 @@ verification gates. Exact commands and observed results are recorded in the
 
 ## Scope guard
 
-- [x] LangBot uses branch feat/multi-tenants.
+- [x] 公安监管智能体 uses branch feat/multi-tenants.
 - [x] langbot-plugin-sdk uses branch feat/multi-tenants.
 - [x] langbot-space implements the greenfield Cloud v2 modular-monolith control plane without extending the legacy per-account Pod topology; the old Pod UI remains available when Cloud v2 is disabled and only retained Pods appear in the v2 view.
 - [x] Unrelated untracked files in either repository remain untouched.
@@ -265,11 +265,11 @@ Each row type must have a non-null Workspace UUID, scoped indexes, scoped unique
 
 ### Regression
 
-- [x] LangBot unit tests pass.
-- [x] LangBot integration tests pass.
+- [x] 公安监管智能体 unit tests pass.
+- [x] 公安监管智能体 integration tests pass.
 - [x] Frontend lint completes without errors and the production build passes.
 - [x] SDK focused and full relevant tests pass.
-- [x] LangBot is pinned to the exact pushed SDK commit and cross-repo tests pass against that revision.
+- [x] 公安监管智能体 is pinned to the exact pushed SDK commit and cross-repo tests pass against that revision.
 
 ## 9. Real browser E2E
 
@@ -286,7 +286,7 @@ Each row type must have a non-null Workspace UUID, scoped indexes, scoped unique
 
 ## 10. Completion evidence
 
-- [x] LangBot and SDK branch refs are recorded in the verification report.
+- [x] 公安监管智能体 and SDK branch refs are recorded in the verification report.
 - [x] Space contains the closed adapter package and Cloud v2 control plane, billing, migration, and Workspace UI changes; unrelated pre-existing files remain unstaged.
 - [x] Migration output is captured for SQLite and PostgreSQL.
 - [x] Test commands and results are recorded.

@@ -71,7 +71,7 @@ Owner code: `pkg/plugin/connector.py` (`_record_webhook_delivery`), `pkg/plugin/
   `event_type='plugin.webhook.received'`, `source='plugin_webhook'`, `event_id='webhook:<uuid>'`,
   `subject_id='<author>/<name>'`. `metadata_json` holds `status` (`completed` when the caller got
   < 400, else `failed`), `handled_by='plugin:<author>/<name>'`, `webhook_name`, `method`, `path`,
-  `response_status` (what LangBot returned), `error_code`, `reason`, `duration_ms`, byte counts and a
+  `response_status` (what 公安监管智能体 returned), `error_code`, `reason`, `duration_ms`, byte counts and a
   one-route `routes` entry with `target_type='plugin'`, so the existing event branch lists it with
   `handling='plugin'`. `input_json` is `webhook_request_preview()`: allowlisted headers only (no
   header containing auth/token/secret/signature/key/cookie), query parameter names with masked

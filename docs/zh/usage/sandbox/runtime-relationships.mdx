@@ -1,9 +1,9 @@
 ---
 title: "运行时与扩展关系"
-description: "理解 LangBot 运行时与扩展：Box Runtime、沙箱后端与 MCP 服务器如何协同工作。"
+description: "理解 公安监管智能体 运行时与扩展：Box Runtime、沙箱后端与 MCP 服务器如何协同工作。"
 ---
 
-LangBot 里同时存在**插件、MCP、Skills、沙箱**四种扩展机制，容易混淆。本页帮你区分它们的职责和适用场景。
+公安监管智能体 里同时存在**插件、MCP、Skills、沙箱**四种扩展机制，容易混淆。本页帮你区分它们的职责和适用场景。
 
 ## 一句话区分
 
@@ -18,7 +18,7 @@ LangBot 里同时存在**插件、MCP、Skills、沙箱**四种扩展机制，�
 |------|--------|----------------|---------|
 | Box 执行环境 | Box Runtime | 直接挂上 `exec/read/write/edit/glob/grep` 六件套 | Agent 要执行代码、读写文件 |
 | Skills | Box Runtime skill store | Agent 调 `activate` 后，指令通过 Tool Result 注入 | 想给 Agent 加一段流程/模板/脚本，按需触发 |
-| MCP Server | LangBot MCP Loader（stdio 模式由 Box 托管） | 工具直接进入可用工具列表 | 接入已有的 MCP 服务 |
+| MCP Server | 公安监管智能体 MCP Loader（stdio 模式由 Box 托管） | 工具直接进入可用工具列表 | 接入已有的 MCP 服务 |
 | 插件 | Plugin Runtime | 由插件系统暴露能力 | 长期能力、需要配置页/事件监听/知识库组件 |
 
 ## 聊天绑定
@@ -47,7 +47,7 @@ Box API、Agent 工具、会话作用域、生命周期、Skills 和 stdio MCP �
 | 文件读写失败 | Box Runtime 连接状态、工作区配额（`box.local.workspace_quota_mb`）以及会话写权限（`offline_readonly` 为只读） |
 | 后端选择不生效 | 确认 `BOX__BACKEND` 设在 `langbot` 服务上，不是 `langbot_box` |
 | Host 后端不可用 | 确认系统为 POSIX 且 `PATH` 中存在 `sh`；Windows 使用 WSL |
-| 外部 Host Box 连接被拒绝 | LangBot 与 Box Runtime 两侧设置相同的 `LANGBOT_BOX_CONTROL_TOKEN` |
+| 外部 Host Box 连接被拒绝 | 公安监管智能体 与 Box Runtime 两侧设置相同的 `LANGBOT_BOX_CONTROL_TOKEN` |
 
 <Note>
 沙箱内置工具和 Skills 当前面向内置 Agent。外部运行器（Dify、n8n、Langflow、Coze 等）应使用各自平台的工具和执行机制。

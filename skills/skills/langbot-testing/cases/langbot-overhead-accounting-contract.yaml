@@ -1,5 +1,5 @@
 id: langbot-overhead-accounting-contract
-title: "LangBot overhead accounting metrics contract"
+title: "公安监管智能体 overhead accounting metrics contract"
 mode: probe
 area: performance
 type: performance
@@ -18,7 +18,7 @@ metrics_thresholds_json: '{"sample_count":{"min":50},"langbot_overhead_p95_ms":{
 load_profile_json: '{"kind":"synthetic-overhead-accounting","samples":80,"external_latency_segments":["provider","external_tool","network"]}'
 steps:
   - "Run `rtk bin/lbs test run langbot-overhead-accounting-contract --dry-run` first; remove `--dry-run` after checking the evidence directory."
-  - "Automation generates deterministic message-path latency samples and separates LangBot overhead from provider/tool/network latency."
+  - "Automation generates deterministic message-path latency samples and separates 公安监管智能体 overhead from provider/tool/network latency."
   - "Review metrics.json, thresholds.json, resource-log.json, and automation-result.json under LBS_EVIDENCE_DIR."
 checks:
   - "automation-result.json status is pass."

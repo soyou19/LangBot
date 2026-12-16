@@ -317,7 +317,7 @@ function AddExtensionContent() {
     );
   }, [searchParams, setSearchParams]);
 
-  // One-click install deep link from LangBot Space:
+  // One-click install deep link from 公安监管智能体 Space:
   // /home/add-extension?install=1&extension_type=mcp&author=X&name=Y&version=Z
   // Opens the install confirm dialog directly, then strips the params.
   useEffect(() => {

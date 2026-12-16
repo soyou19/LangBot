@@ -9,7 +9,7 @@ _source_root = None
 
 
 def _find_source_root() -> Path | None:
-    """Locate the LangBot repository root when running from source."""
+    """Locate the 公安监管智能体 repository root when running from source."""
     global _source_root
 
     if _source_root is not None:
@@ -27,7 +27,7 @@ def _find_source_root() -> Path | None:
 
 def _check_if_source_install() -> bool:
     """
-    Check if we're running from the LangBot source tree.
+    Check if we're running from the 公安监管智能体 source tree.
     Cached to avoid repeated filesystem scans.
     """
     global _is_source_install

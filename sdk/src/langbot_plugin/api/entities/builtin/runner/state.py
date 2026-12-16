@@ -1,6 +1,6 @@
 """AgentRunState - scoped state snapshot for Runner.
 
-State is managed by LangBot host, readable/writable by runner,
+State is managed by 公安监管智能体 host, readable/writable by runner,
 isolated by scope, and durable across runs.
 """
 

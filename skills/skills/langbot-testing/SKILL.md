@@ -1,9 +1,9 @@
 ---
 name: langbot-testing
-description: Verify LangBot Agent and WebUI flows with browser automation, Debug Chat probes, and supporting logs. Use when validating the configured LangBot frontend, pipeline Debug Chat, model provider setup and test buttons, bot and knowledge-base UI flows, or troubleshooting failed LangBot end-to-end tests.
+description: Verify 公安监管智能体 Agent and WebUI flows with browser automation, Debug Chat probes, and supporting logs. Use when validating the configured 公安监管智能体 frontend, pipeline Debug Chat, model provider setup and test buttons, bot and knowledge-base UI flows, or troubleshooting failed 公安监管智能体 end-to-end tests.
 ---
 
-# LangBot Testing
+# 公安监管智能体 Testing
 
 Use `bin/lbs` for Agent and Browser (WebUI) QA. Start with
 `bin/lbs suite plan browser-smoke` for login and basic Debug Chat checks.
@@ -44,7 +44,7 @@ Use these results to narrow a browser failure. A WebUI pass still requires the s
 - Use an authenticated browser profile prepared by `langbot-env-setup`.
 - Do not expose API keys, OAuth secrets, tokens, or localStorage token values in output.
 - A WebUI test is not complete until the visible UI result is checked against backend logs or network behavior.
-- A performance result is not complete without `metrics` evidence and a clear split between LangBot overhead and external provider/tool/network time.
+- A performance result is not complete without `metrics` evidence and a clear split between 公安监管智能体 overhead and external provider/tool/network time.
 - A chaos or reliability result is not complete until the fault scope, cleanup, and recovery checks are recorded.
 - For a suite, use `bin/lbs suite start <suite-id>` to create the suite evidence root, per-case directories, and `suite-start.json`/`suite-start.md` handoff files; use `bin/lbs test result <case-id>` to write final per-case `result.json`, then run `bin/lbs suite report <suite-id> --evidence-dir <dir>`.
 - Do not mark a case `pass` until `test result --evidence` covers every value in the case's `evidence_required`.

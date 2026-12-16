@@ -1,32 +1,32 @@
 ---
 title: "用 DeepSeek 搭建飞书 AI 机器人"
-description: "使用 LangBot 搭建由 DeepSeek 驱动的飞书 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 DeepSeek 驱动的飞书 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 DeepSeek 模型接到飞书机器人上。LangBot 接收飞书消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 DeepSeek 模型接到飞书机器人上。公安监管智能体 接收飞书消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-直接用 LangBot 内置 Agent 调用 DeepSeek 模型，不需要额外的智能体平台，还可以按需加知识库、MCP 工具和 Skills。
+直接用 公安监管智能体 内置 Agent 调用 DeepSeek 模型，不需要额外的智能体平台，还可以按需加知识库、MCP 工具和 Skills。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 DeepSeek 账号或服务。
-- 飞书或 Lark 自建应用（`app_id` 与 `app_secret`）。可以直接用 LangBot 的一键创建完成创建与授权。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 DeepSeek 账号或服务。
+- 飞书或 Lark 自建应用（`app_id` 与 `app_secret`）。可以直接用 公安监管智能体 的一键创建完成创建与授权。
 
 ## 网络要求
 
-默认的 WebSocket 长连接模式不需要公网 IP。长连接不可用时（例如部分国际版 Lark），需要改用 Webhook 模式，此时需要公网 HTTPS 地址；LangBot Cloud 自带该地址。
+默认的 WebSocket 长连接模式不需要公网 IP。长连接不可用时（例如部分国际版 Lark），需要改用 Webhook 模式，此时需要公网 HTTPS 地址；公安监管智能体 Cloud 自带该地址。
 
 ## 1. 添加 DeepSeek 模型
 
 1. 在 DeepSeek 控制台创建 API Key。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 DeepSeek，请求地址填写 `https://api.deepseek.com`，再填入 API Key 和模型名称。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 DeepSeek，请求地址填写 `https://api.deepseek.com`，再填入 API Key 和模型名称。
 3. 如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。
 4. 常用模型名为 `deepseek-chat` 和 `deepseek-reasoner`，以 DeepSeek 官方文档的最新列表为准。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -49,14 +49,14 @@ description: "使用 LangBot 搭建由 DeepSeek 驱动的飞书 AI 机器人：�
 ## 常见问题排查
 
 - 返回 401：API Key 错误，或 DeepSeek 账户余额不足。
-- 收不到消息：确认应用版本已发布，且事件订阅方式（长连接或 Webhook）与 LangBot 配置一致。
+- 收不到消息：确认应用版本已发布，且事件订阅方式（长连接或 Webhook）与 公安监管智能体 配置一致。
 - 在 WebUI 的 **监控** 页面可以看到每条消息、每次聊天运行和错误详情。
 
 ## 常见问题
 
 ### 接入飞书需要有公网 IP 的服务器吗？
 
-不一定。默认的 WebSocket 长连接模式不需要公网 IP。长连接不可用时（例如部分国际版 Lark），需要改用 Webhook 模式，此时需要公网 HTTPS 地址；LangBot Cloud 自带该地址。
+不一定。默认的 WebSocket 长连接模式不需要公网 IP。长连接不可用时（例如部分国际版 Lark），需要改用 Webhook 模式，此时需要公网 HTTPS 地址；公安监管智能体 Cloud 自带该地址。
 
 ### 飞书机器人支持流式回复吗？
 

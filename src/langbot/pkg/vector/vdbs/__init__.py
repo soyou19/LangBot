@@ -1,1 +1,1 @@
-"""Vector database implementations for LangBot."""
+"""Vector database implementations for 公安监管智能体."""

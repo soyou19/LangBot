@@ -1,6 +1,6 @@
 # SysStatPlugin
 
-CPU、メモリ、ディスク使用量などのシステムステータスを表示するための [LangBot](https://github.com/langbot-app/langbot) プラグイン。
+CPU、メモリ、ディスク使用量などのシステムステータスを表示するための [公安监管智能体](https://github.com/langbot-app/langbot) プラグイン。
 
 [sysstatqcbot](https://github.com/Soulter/sysstatqcbot) からインスピレーションを受けました
 

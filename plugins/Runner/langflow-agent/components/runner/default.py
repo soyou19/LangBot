@@ -135,12 +135,12 @@ class DefaultRunner(Runner):
         ctx: RunnerContext,
         config: dict[str, typing.Any],
     ):
-        """Register a run-scoped LangBot asset token in the shared MCP gateway.
+        """Register a run-scoped 公安监管智能体 asset token in the shared MCP gateway.
 
         The token is injected into the flow via a ``tweaks`` override that sets
         the ``input_value`` of the component named by ``langbot-assets-input-name``.
         The flow wires that component into the Agent so it passes the token as the
-        ``run_token`` argument on LangBot Asset Gateway MCP tool calls. The
+        ``run_token`` argument on 公安监管智能体 Asset Gateway MCP tool calls. The
         registration must be stopped when the run ends.
         """
         return await register_assets(self, self.get_run_api(ctx), ctx, config)
@@ -215,10 +215,10 @@ class DefaultRunner(Runner):
 
         is_stream = self._should_stream(ctx)
 
-        # Optionally register a run-scoped LangBot asset token and inject it into
+        # Optionally register a run-scoped 公安监管智能体 asset token and inject it into
         # the flow via a tweak that sets the target component's input_value. The
         # flow wires that component into the Agent so it passes the token as the
-        # run_token argument on LangBot Asset Gateway MCP tool calls. The token is
+        # run_token argument on 公安监管智能体 Asset Gateway MCP tool calls. The token is
         # stopped in finally when the run ends.
         tweaks = config["tweaks"]
         asset_registration = None

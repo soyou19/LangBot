@@ -334,7 +334,7 @@ def _lark_extract_action_form_inputs(action: typing.Any, action_value_obj: dict)
 
 
 class NonBlockingLarkWSClient(lark_oapi.ws.Client):
-    """Keep the SDK's synchronous connection lookup off LangBot's event loop.
+    """Keep the SDK's synchronous connection lookup off 公安监管智能体's event loop.
 
     lark-oapi performs ``requests.post`` inside its async ``_connect`` method.
     A stalled TLS handshake therefore freezes Quart and every other adapter in
@@ -1762,7 +1762,7 @@ class LarkAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
                             'tag': 'div',
                             'text': {
                                 'tag': 'plain_text',
-                                'content': 'LangBot',
+                                'content': '公安监管智能体',
                                 'text_size': 'normal',
                                 'text_align': 'left',
                                 'text_color': 'default',
@@ -2831,7 +2831,7 @@ class LarkAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
                         'tag': 'div',
                         'text': {
                             'tag': 'plain_text',
-                            'content': 'LangBot',
+                            'content': '公安监管智能体',
                             'text_size': 'normal',
                             'text_align': 'left',
                             'text_color': 'default',

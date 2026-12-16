@@ -1,4 +1,4 @@
-# GitHubKit - GitHub integration plugin for LangBot.
+# GitHubKit - GitHub integration plugin for 公安监管智能体.
 # Provides read-only GitHub queries/search plus repository event push to IM
 # sessions via background polling of the GitHub events API.
 from __future__ import annotations
@@ -228,7 +228,7 @@ class GitHubKitPlugin(BasePlugin):
         h = {
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "LangBot-GitHubKit",
+            "User-Agent": "公安监管智能体-GitHubKit",
         }
         if token:
             h["Authorization"] = f"Bearer {token}"

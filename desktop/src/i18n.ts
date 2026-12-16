@@ -8,7 +8,7 @@ import vi from './locales/vi';
 import zhHans, { type Dict } from './locales/zh-Hans';
 import zhHant from './locales/zh-Hant';
 
-/** UI languages, the same set the LangBot web UI ships. */
+/** UI languages, the same set the 公安监管智能体 web UI ships. */
 export const LANGUAGES = [
   { code: 'zh-Hans', label: '简体中文' },
   { code: 'zh-Hant', label: '繁體中文' },

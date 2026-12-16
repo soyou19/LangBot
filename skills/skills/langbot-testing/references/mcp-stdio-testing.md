@@ -47,7 +47,7 @@ the result as MCP coverage.
 7. Submit the server.
 8. Confirm the server page shows `Tools: 1` and `qa_mcp_echo`.
 
-Do not paste `python ...` into the command field as one string. LangBot stores `command` and `args` separately.
+Do not paste `python ...` into the command field as one string. 公安监管智能体 stores `command` and `args` separately.
 
 ## Tool Discovery Checks
 
@@ -64,12 +64,12 @@ node scripts/e2e/mcp-stdio-fixture.mjs
 ```
 
 It launches the bundled stdio server directly, lists tools over MCP, and calls
-`qa_mcp_echo` without invoking a LangBot model. A pass proves the fixture and MCP
+`qa_mcp_echo` without invoking a 公安监管智能体 model. A pass proves the fixture and MCP
 stdio framing work; it does not prove the provider-backed Local Agent tool loop.
 
-## LangBot Runtime Registration Check
+## 公安监管智能体 Runtime Registration Check
 
-Use this diagnostic when the direct fixture passes but LangBot still lists an old
+Use this diagnostic when the direct fixture passes but 公安监管智能体 still lists an old
 tool name or the saved MCP server may be stale:
 
 ```bash
@@ -78,7 +78,7 @@ node scripts/e2e/mcp-stdio-register.mjs
 
 It upserts `qa-local-stdio` through the authenticated WebUI session, points it at
 the bundled `qa_mcp_echo_server.py`, then checks `/api/v1/tools` and the MCP
-runtime info. A pass proves LangBot has refreshed the saved server and exposes
+runtime info. A pass proves 公安监管智能体 has refreshed the saved server and exposes
 `qa_mcp_echo` before any model provider is involved. It also writes the resolved
 server UUID to `LANGBOT_MCP_QA_STDIO_SERVER_UUID` in `skills/.env.local`; pipeline
 extension binding uses this UUID, not the human-readable server name.
@@ -118,5 +118,5 @@ That proves a plugin tool was called, not the MCP server.
 If the provider returns `model_not_found` or `no available channel` only when tools are supplied, switch to a known-good function-calling model before diagnosing MCP or local-agent. That failure means the selected model route is unavailable for the requested tool-call shape.
 
 Run a real-provider tool smoke separately when validating a particular model
-route. It measures provider tool-use behavior in addition to the LangBot path
+route. It measures provider tool-use behavior in addition to the 公安监管智能体 path
 and is therefore not the deterministic release gate.

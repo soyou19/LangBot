@@ -170,6 +170,6 @@ Pipeline 的配置、Debug Chat 和 Monitoring 继续使用 Pipeline 页面；Ag
 
 ## 7. 版本与迁移边界
 
-此功能按当前 4.x schema 直接实现，不提供 LangBot 3.x 数据库或配置升级路径，也不读取旧 Runner 字段作为 fallback。旧 Pipeline 中的 runner 配置不会生成独立 Agent；用户按新产品模型添加 Agent 即可。
+此功能按当前 4.x schema 直接实现，不提供 公安监管智能体 3.x 数据库或配置升级路径，也不读取旧 Runner 字段作为 fallback。旧 Pipeline 中的 runner 配置不会生成独立 Agent；用户按新产品模型添加 Agent 即可。
 
 详见 [07-agent-orchestration.md](./07-agent-orchestration.md) 与 [08-agent-page-and-event-orchestration.md](./08-agent-page-and-event-orchestration.md)。

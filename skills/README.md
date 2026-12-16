@@ -1,8 +1,8 @@
-# LangBot Skills
+# 公安监管智能体 Skills
 
-This directory is the **single source of truth** for LangBot's agent skills —
+This directory is the **single source of truth** for 公安监管智能体's agent skills —
 reusable, on-demand instruction packs for AI agents (Claude Code, Codex, Cursor,
-and LangBot's own Local Agent) working with the LangBot ecosystem.
+and 公安监管智能体's own Local Agent) working with the 公安监管智能体 ecosystem.
 
 > These skills were consolidated here from the former `langbot-app/langbot-skills`
 > repository (now archived). Documentation and the landing page link here; do not
@@ -12,7 +12,7 @@ and LangBot's own Local Agent) working with the LangBot ecosystem.
 > directory. Start from <https://langbot.app/llms.txt>, then manage the instance
 > with the [`lbctl`](https://github.com/langbot-app/langbot-cli) CLI or the
 > instance's MCP server ([`langbot-mcp-ops`](skills/langbot-mcp-ops)). The other
-> skills here are for developing, testing and deploying LangBot itself.
+> skills here are for developing, testing and deploying 公安监管智能体 itself.
 
 ## Skill catalog
 
@@ -23,8 +23,8 @@ and LangBot's own Local Agent) working with the LangBot ecosystem.
 | [`langbot-deploy`](skills/langbot-deploy) | Docker / Compose / Kubernetes deployment, config.yaml, Box runtime, global API key |
 | [`langbot-testing`](skills/langbot-testing) | Agent and Browser (WebUI) QA cases, fixtures, and troubleshooting (the `bin/lbs` CLI) |
 | [`langbot-env-setup`](skills/langbot-env-setup) | Local dev/test environment, browser access, OAuth, proxy, startup |
-| [`langbot-mcp-ops`](skills/langbot-mcp-ops) | Operating a LangBot instance through its MCP server (`/mcp`) |
-| [`langbot-space-ops`](skills/langbot-space-ops) | Browsing the LangBot Space marketplaces through the Space MCP server |
+| [`langbot-mcp-ops`](skills/langbot-mcp-ops) | Operating a 公安监管智能体 instance through its MCP server (`/mcp`) |
+| [`langbot-space-ops`](skills/langbot-space-ops) | Browsing the 公安监管智能体 Space marketplaces through the Space MCP server |
 | [`langbot-eba-adapter-dev`](skills/langbot-eba-adapter-dev) | Building platform adapters for the Event-Based Agents architecture |
 | [`langbot-skills-maintenance`](skills/langbot-skills-maintenance) | Adding, deduplicating, and auditing skills in this directory |
 
@@ -68,6 +68,6 @@ bin/lbs suite plan langbot-debug-chat-load-gate
 
 ## Maintenance rule
 
-When a LangBot / LangBot Space **API, Application API operation or MCP tool
+When a 公安监管智能体 / 公安监管智能体 Space **API, Application API operation or MCP tool
 changes**, the corresponding skill here MUST be updated in the same change. See
 the Unified API rules in the repository root `AGENTS.md`.

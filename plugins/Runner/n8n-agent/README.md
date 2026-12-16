@@ -1,12 +1,12 @@
 # n8n Workflow Agent
 
-Run an n8n workflow webhook as a LangBot Runner.
+Run an n8n workflow webhook as a 公安监管智能体 Runner.
 
 [简体中文](readme/README_zh_Hans.md) · [日本語](readme/README_ja_JP.md)
 
 ## Files
 
-For an authorized attachment, the JSON request keeps `attachments` metadata and adds `binary[ref]` containing `data` (base64), `fileName`, and `mimeType`. For example, an n8n Code node can return `[{ json: {}, binary: $json.body.binary }]` to pass these files to nodes that use n8n binary data. Requests are limited to 20 files, 10 MiB per file and 50 MiB total. Set `input-files-enabled=false` for workflows that only need refs, including workflows that read through the existing LangBot gateway.
+For an authorized attachment, the JSON request keeps `attachments` metadata and adds `binary[ref]` containing `data` (base64), `fileName`, and `mimeType`. For example, an n8n Code node can return `[{ json: {}, binary: $json.body.binary }]` to pass these files to nodes that use n8n binary data. Requests are limited to 20 files, 10 MiB per file and 50 MiB total. Set `input-files-enabled=false` for workflows that only need refs, including workflows that read through the existing 公安监管智能体 gateway.
 
 To return a workbook, choose **Binary File** in n8n's **Respond to Webhook** node and set `Content-Disposition: attachment; filename="summary.xlsx"` to name it. The runner reads the response bytes (up to 10 MiB) and sends them to the original conversation if authorized. For smaller payloads, a JSON response may instead contain `{"binary":{"out":{"fileName":"summary.xlsx","mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","data":"<base64>"}}}`; the existing 1 Mi-character JSON response limit still applies. n8n storage IDs cannot be read as inline bytes. Set `output-files-enabled=false` to disable file replies. `response-handling=ignore` still closes the response without reading its body.
 
@@ -31,9 +31,9 @@ To return a workbook, choose **Binary File** in n8n's **Respond to Webhook** nod
 | timeout | integer | no | 120 | Request timeout (seconds) |
 | output-key | string | no | response | Response output key |
 | response-handling | select | no | reply | `reply` forwards HTTP 200 output; `ignore` accepts any HTTP 2xx without reading or forwarding its body |
-| langbot-assets-enabled | boolean | no | false | Register a short-lived LangBot asset token for each run and inject it into the webhook payload |
-| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local LangBot Asset Gateway |
-| langbot-assets-gateway-port | integer | no | 8765 | Port for the local LangBot Asset Gateway |
+| langbot-assets-enabled | boolean | no | false | Register a short-lived 公安监管智能体 asset token for each run and inject it into the webhook payload |
+| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local 公安监管智能体 Asset Gateway |
+| langbot-assets-gateway-port | integer | no | 8765 | Port for the local 公安监管智能体 Asset Gateway |
 | langbot-assets-gateway-request-timeout | integer | no | 60 | Timeout for individual gateway tool calls |
 | langbot-assets-token-ttl | integer | no | 3600 | Lifetime of each run token in seconds |
 | langbot-assets-input-name | string | no | langbot_asset_run_token | Webhook payload field that receives the run token |
@@ -51,7 +51,7 @@ To return a workbook, choose **Binary File** in n8n's **Respond to Webhook** nod
   headers and reply body, in addition to HTTPX's per-phase timeout. Reply data is
   capped at 1,048,576 characters, matching the native runner's runtime limit.
 - Ignored responses end the run immediately after acceptance. Asset tokens are
-  revoked then, so a background workflow **cannot** keep using the run's LangBot
+  revoked then, so a background workflow **cannot** keep using the run's 公安监管智能体
   resources. Leave `langbot-assets-enabled=false` unless callbacks are explicitly
   authorized and finish before the webhook responds.
 
@@ -92,11 +92,11 @@ The modern Host/SDK architecture is retained, with these explicit differences:
   not local-agent history. Host history/tools/knowledge callbacks are a separate,
   opt-in capability; migration must not silently enable them.
 
-## LangBot Asset Callback Through n8n MCP Client Tool
+## 公安监管智能体 Asset Callback Through n8n MCP Client Tool
 
-n8n can call back into LangBot assets through the SDK Asset Gateway, the same
+n8n can call back into 公安监管智能体 assets through the SDK Asset Gateway, the same
 mechanism the Dify runner uses. The gateway is a run-token-authorized MCP server
-(`POST /mcp`, JSON-RPC) that exposes the run-authorized LangBot tools:
+(`POST /mcp`, JSON-RPC) that exposes the run-authorized 公安监管智能体 tools:
 `langbot_list_assets`, `langbot_get_current_event`, `langbot_history_page`,
 `langbot_retrieve_knowledge`, `langbot_get_tool_detail`, and `langbot_call_tool`.
 
@@ -106,7 +106,7 @@ mechanism the Dify runner uses. The gateway is a run-token-authorized MCP server
    run-scoped token before calling the webhook and injects it into the webhook
    payload under `langbot-assets-input-name` (default `langbot_asset_run_token`).
 2. The n8n workflow consumes the webhook, reads that field, and passes it as the
-   `run_token` argument on every LangBot MCP tool call.
+   `run_token` argument on every 公安监管智能体 MCP tool call.
 3. The runner removes the token when the run ends. Tool calls without a valid
    token are rejected by the gateway.
 
@@ -119,7 +119,7 @@ carry a per-run header, use the **`run_token` argument** approach (same as Dify)
 The n8n workflow behind the webhook must use an **AI Agent** node with an
 **MCP Client Tool** node attached:
 
-1. **Webhook** trigger node — receives the LangBot payload, including
+1. **Webhook** trigger node — receives the 公安监管智能体 payload, including
    `langbot_asset_run_token`. Respond when the last node finishes so the asset
    callbacks happen inside the request window (before the token is revoked).
 2. **MCP Client Tool** node (n8n version >= 1.2, `defaultVersion` 1.3):
@@ -128,12 +128,12 @@ The n8n workflow behind the webhook must use an **AI Agent** node with an
      `https://example.com/mcp`.
    - Authentication: **None** (the token travels as a tool argument, not a header).
 3. **AI Agent** node — attach the MCP Client Tool. In the system prompt, instruct
-   the agent to pass `run_token` on every LangBot tool call, for example:
+   the agent to pass `run_token` on every 公安监管智能体 tool call, for example:
 
    ```text
-   For every LangBot MCP tool call, set run_token exactly to:
+   For every 公安监管智能体 MCP tool call, set run_token exactly to:
    {{ $json.langbot_asset_run_token }}
-   Call langbot_list_assets first when you need to discover available LangBot
+   Call langbot_list_assets first when you need to discover available 公安监管智能体
    assets for the current run.
    ```
 
@@ -143,9 +143,9 @@ The n8n workflow behind the webhook must use an **AI Agent** node with an
    A streaming `type: error` chunk fails the run with code `n8n.workflow_error`.
    Previously streamed text may remain visible on streaming channels.
 
-### Configure LangBot
+### Configure 公安监管智能体
 
-Select the n8n runner on the LangBot pipeline and set:
+Select the n8n runner on the 公安监管智能体 pipeline and set:
 
 ```text
 webhook-url = <your n8n webhook URL>
@@ -167,7 +167,7 @@ the webhook payload; it does not create or update the n8n MCP Client Tool node.
 
 - n8n Cloud (and any n8n that cannot reach `localhost`) needs a public HTTPS URL
   for the gateway `/mcp` endpoint. Temporary tunnel URLs are for testing only.
-- The run token is short-lived and run-scoped, injected only while LangBot calls
+- The run token is short-lived and run-scoped, injected only while 公安监管智能体 calls
   the webhook and revoked when the run finishes. The workflow must complete its
   asset callbacks within the webhook request.
 - The gateway exposes only the assets permitted by the current run: current
@@ -178,7 +178,7 @@ the webhook payload; it does not create or update the n8n MCP Client Tool node.
 
 ## Legacy Runner
 
-Migrated from `n8n-service-api` in LangBot.
+Migrated from `n8n-service-api` in 公安监管智能体.
 
 ### Provider identity compatibility (`user-id-source`)
 

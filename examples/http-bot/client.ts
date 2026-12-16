@@ -1,5 +1,5 @@
 /**
- * LangBot HTTP Bot adapter — reference client (TypeScript / Node 18+).
+ * 公安监管智能体 HTTP Bot adapter — reference client (TypeScript / Node 18+).
  *
  * Zero runtime dependencies (uses global `fetch`, `crypto`, and `http`).
  *

@@ -2,7 +2,7 @@
 
 [English](../README.md)
 
-LangBot 的无服务器表情包 / 图片图床。图片存放在插件自己的 **plugin storage**
+公安监管智能体 的无服务器表情包 / 图片图床。图片存放在插件自己的 **plugin storage**
 中（按内容寻址，相同图片只存一份），插件为每个表情包返回**稳定 URL**，
 人工回复与 AI 回复都可以直接使用。
 
@@ -13,7 +13,7 @@ LangBot 的无服务器表情包 / 图片图床。图片存放在插件自己的
   `materialize_to_assets`）。
 - **稳定 URL**：
   `{public_base_url}/api/v1/plugins/langbot-team/StickerHub/assets/stickers/<slug>-<sha12>.<ext>`。
-  文件名由昵称与内容 SHA-256 派生，同一张图每次返回同一地址。LangBot 的 asset
+  文件名由昵称与内容 SHA-256 派生，同一张图每次返回同一地址。公安监管智能体 的 asset
   路由在单 Workspace 部署下公开可访问，因此 IM 平台与 AI 都可以直接拉取。
 - **人工回复**：管理 Page（`components/pages/hub/`）支持文件选择、data URL、
   图片 URL 上传，提供画廊、复制地址、删除与清理。
@@ -31,7 +31,7 @@ LangBot 的无服务器表情包 / 图片图床。图片存放在插件自己的
 
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `public_base_url` | string | `""` | 可选的 LangBot 实例对外基础地址。填写后返回绝对 URL；留空则返回相对的 `/api/v1/plugins/...` 路径。 |
+| `public_base_url` | string | `""` | 可选的 公安监管智能体 实例对外基础地址。填写后返回绝对 URL；留空则返回相对的 `/api/v1/plugins/...` 路径。 |
 | `max_sticker_mb` | integer | `8` | 超过该大小的图片将被拒绝，与 HumanTakeover 的 8 MiB 预算一致。 |
 | `max_stickers` | integer | `2000` | 超过该数量后淘汰最早的表情包，限制存储增长。 |
 | `materialize_to_assets` | boolean | `true` | 是否把新表情包同时写入 `assets/stickers/`，以便 asset 路由对外提供访问。 |

@@ -1,6 +1,6 @@
 ---
 title: "Feishu"
-description: "Build a Feishu/Lark AI bot with LangBot. Connect GPT, Claude, Dify and more to Feishu groups and messaging."
+description: "Build a Feishu/Lark AI bot with 公安监管智能体. Connect GPT, Claude, Dify and more to Feishu groups and messaging."
 icon: "/images/platforms/lark.svg"
 ---
 
@@ -20,9 +20,9 @@ If you select overseas Lark, make sure to use the `open.larksuite.com` domain, o
 
 ## One-Click Setup (Recommended)
 
-LangBot supports one-click Feishu app creation with automatic credential filling — no manual copy-paste needed.
+公安监管智能体 supports one-click Feishu app creation with automatic credential filling — no manual copy-paste needed.
 
-1. Open LangBot WebUI, go to **Bots > Create Bot**
+1. Open 公安监管智能体 WebUI, go to **Bots > Create Bot**
 2. Enter a bot name, select `Feishu` as the platform/adapter
 3. In the **One-Click Create App** section that appears, click the **Start** button
 
@@ -37,7 +37,7 @@ If you choose an existing app, a list of your apps will be shown:
 
 ![Select Existing App](/images/zh/deploy/bots/lark/lark_select_existing.png)
 
-6. After authorization, the phone will show "Configuration Successful", and app_id / app_secret will be **auto-filled** in the LangBot WebUI
+6. After authorization, the phone will show "Configuration Successful", and app_id / app_secret will be **auto-filled** in the 公安监管智能体 WebUI
 
 ![Config Success](/images/zh/deploy/bots/lark/lark_config_success.png)
 
@@ -55,14 +55,14 @@ An app created or authorized by QR code may not have all the permissions and eve
 
 1. Open the [Feishu developer console](https://open.feishu.cn/app) or [Lark developer console](https://open.larksuite.com/app). Select the app you created or authorized, using its App ID to confirm.
 2. Under **Permissions**, add the permissions required for your features. Permissions control which data and operations the bot can access.
-3. Under **Events & Callbacks > Event Configuration**, subscribe to the events you need. Subscriptions control which notifications are sent to LangBot; granting permissions does not automatically subscribe to events.
+3. Under **Events & Callbacks > Event Configuration**, subscribe to the events you need. Subscriptions control which notifications are sent to 公安监管智能体; granting permissions does not automatically subscribe to events.
 4. Save the changes and complete any release or administrator approval requested by the platform. Once effective, trigger a new event to verify delivery; earlier actions are not replayed by adding a subscription.
 
 <Warning>
-**Remember to publish a new app version after adding events.** Complete the release under **Version Management & Release**, and wait for administrator approval if required. Adding and saving an event does not activate changes that are still pending release. LangBot may show a healthy connection while these events are not delivered.
+**Remember to publish a new app version after adding events.** Complete the release under **Version Management & Release**, and wait for administrator approval if required. Adding and saving an event does not activate changes that are still pending release. 公安监管智能体 may show a healthy connection while these events are not delivered.
 </Warning>
 
-If member join/leave events still do not arrive after subscribing, first check for changes pending release or approval. Once the new version is effective, have a member join or leave a group containing the bot again, then check the event records in LangBot.
+If member join/leave events still do not arrive after subscribing, first check for changes pending release or approval. Once the new version is effective, have a member join or leave a group containing the bot again, then check the event records in 公安监管智能体.
 
 To receive group membership changes, the bot must be in the group and the app must subscribe to:
 
@@ -71,7 +71,7 @@ To receive group membership changes, the bot must be in the group and the app mu
 | User joins a group | `im.chat.member.user.added_v1` |
 | User leaves or is removed from a group | `im.chat.member.user.deleted_v1` |
 
-The bot joining a group (`im.chat.member.bot.added_v1`) is a separate event and does not cover other members. Also configure **Event Routing** in LangBot to send these events to an Agent or plugin processor; Chats only process message events.
+The bot joining a group (`im.chat.member.bot.added_v1`) is a separate event and does not cover other members. Also configure **Event Routing** in 公安监管智能体 to send these events to an Agent or plugin processor; Chats only process message events.
 
 ---
 
@@ -98,7 +98,7 @@ If card streaming permissions are required, additionally add the following card 
 If you need to change the default card template, you need to modify the card template in the platform adapter's code yourself.
 </Warning>
 
-### Connect to LangBot
+### Connect to 公安监管智能体
 
 Find `app_id` and `app_secret` on the `Credentials and Basic Information` page.
 
@@ -106,7 +106,7 @@ Find `app_id` and `app_secret` on the `Credentials and Basic Information` page.
 
 
 
-Open LangBot's Webui configuration page, create a new bot
+Open 公安监管智能体's Webui configuration page, create a new bot
 
 Fill in the relevant information in the form
 
@@ -115,7 +115,7 @@ Fill in the relevant information in the form
 Streaming related:
 ![Streaming related](../../../images/zh/deploy/bots/lark/connect_to_langbot01.png)
 
-After filling in, start LangBot. If configured successfully, the log will show `[01-29 23:42:56.796] manager.py (68) - [INFO] : Initializing platform adapter 1: lark`, keep LangBot running.
+After filling in, start 公安监管智能体. If configured successfully, the log will show `[01-29 23:42:56.796] manager.py (68) - [INFO] : Initializing platform adapter 1: lark`, keep 公安监管智能体 running.
 
 <Warning title="">
 By default, WebSocket long connection mode is used, corresponding to the long connection subscription below. But in some cases (such as international version of Feishu), long connection mode is not available, in which case you need to use Webhook mode, corresponding to the `Send events to developer server` mode, please refer to the following configuration:
@@ -123,11 +123,11 @@ By default, WebSocket long connection mode is used, corresponding to the long co
 - `enable-webhook`: Set to `true`
 - `encrypt-key`: Set to `Encrypt Key` in the `Encryption Strategy` of the `Events and Callbacks` page
 
-Note that in Webhook mode, LangBot needs to be deployed on a server with a public IP, and ensure that the firewall has opened the port configured above.
+Note that in Webhook mode, 公安监管智能体 needs to be deployed on a server with a public IP, and ensure that the firewall has opened the port configured above.
 
 </Warning>
 <Tip>
-**No public server?** [LangBot Cloud](https://space.langbot.app/cloud) includes built-in domain and HTTPS — get Lark bots working out of the box.
+**No public server?** [公安监管智能体 Cloud](https://space.langbot.app/cloud) includes built-in domain and HTTPS — get Lark bots working out of the box.
 </Tip>
 
 ### Configure Event Subscription
@@ -154,7 +154,7 @@ Webhook mode configuration method:
 
 ![alt text](/images/zh/deploy/bots/lark/lark_13.png)
 
-Please start LangBot first, fill in the Webhook address obtained from LangBot here.
+Please start 公安监管智能体 first, fill in the Webhook address obtained from 公安监管智能体 here.
 
 </Warning>
 

@@ -2,7 +2,7 @@
 title: "消息平台实体"
 ---
 
-LangBot 支持多种消息平台，每个消息平台的`消息实体`格式均不相同。为了屏蔽这些差异，我们实现了一套统一的标准。插件开发者只需要掌握并在插件中使用此页所述的消息实体，LangBot 内部的消息处理逻辑能够自动完成消息的解析和转换。
+公安监管智能体 支持多种消息平台，每个消息平台的`消息实体`格式均不相同。为了屏蔽这些差异，我们实现了一套统一的标准。插件开发者只需要掌握并在插件中使用此页所述的消息实体，公安监管智能体 内部的消息处理逻辑能够自动完成消息的解析和转换。
 
 ## 消息链
 
@@ -21,22 +21,22 @@ LangBot 支持多种消息平台，每个消息平台的`消息实体`格式均�
 ```python
 from langbot_plugin.api.entities.builtin.platform.message import *
 
-# 构建一个包含文字 Hello LangBot 和图片（从URL获取）的消息
+# 构建一个包含文字 Hello 公安监管智能体 和图片（从URL获取）的消息
 msg_chain = MessageChain([
-    Plain(text="Hello LangBot"),
+    Plain(text="Hello 公安监管智能体"),
     Image(url='https://qchatgpt.rockchin.top/langbot-logo.png')
 ])
 
-# 构建一个包含 @全体成员 和文字 Hello LangBot 的消息
+# 构建一个包含 @全体成员 和文字 Hello 公安监管智能体 的消息
 msg_chain = MessageChain([
     AtAll(),
-    Plain(text="Hello LangBot")
+    Plain(text="Hello 公安监管智能体")
 ])
 
-# 构建一个包含 @指定成员 和文字 Hello LangBot 的消息
+# 构建一个包含 @指定成员 和文字 Hello 公安监管智能体 的消息
 msg_chain = MessageChain([
     At(target=123456),
-    Plain(text="Hello LangBot")
+    Plain(text="Hello 公安监管智能体")
 ])
 ```
 
@@ -49,7 +49,7 @@ msg_chain = MessageChain([
 - `AtAll` @全体成员消息
 - `At` @指定成员消息
 - `Voice` 语音消息
-  - 对于语音合成返回的 WAV 文件，即使服务商以流式传输方式发送且未写入最终大小，LangBot 也会根据音频数据估算语音时长（秒）。
+  - 对于语音合成返回的 WAV 文件，即使服务商以流式传输方式发送且未写入最终大小，公安监管智能体 也会根据音频数据估算语音时长（秒）。
   - 需要检查消息平台支持性
 - `Forward` 转发消息
   - 在很多平台不受支持，不建议使用

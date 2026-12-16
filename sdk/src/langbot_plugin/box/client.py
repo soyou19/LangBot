@@ -288,7 +288,7 @@ class ActionRPCBoxClient(BoxRuntimeClient):
     async def initialize(self) -> None:
         try:
             await self._call(LangBotToBoxAction.HEALTH, {})
-            self._logger.info("LangBot Box runtime connected via action RPC.")
+            self._logger.info("公安监管智能体 Box runtime connected via action RPC.")
         except Exception as exc:
             raise BoxRuntimeUnavailableError(f"box runtime unavailable: {exc}") from exc
 

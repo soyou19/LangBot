@@ -1,14 +1,14 @@
 # DifyDatasetsConnector
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 Retrieve knowledge from or store files into Dify knowledge bases using the Dify API.
 
 ## Configuration
 
-Please add an external knowledge base in LangBot and select "DifyDatasetsConnector" as the knowledge retriever type.
+Please add an external knowledge base in 公安监管智能体 and select "DifyDatasetsConnector" as the knowledge retriever type.
 
 ### Creation Settings (set when creating a knowledge base)
 
@@ -50,7 +50,7 @@ Please add an external knowledge base in LangBot and select "DifyDatasetsConnect
 1. In the Dify console, go to your dataset settings
 2. Enable reranking and select a reranking model (e.g., `cohere/rerank-v3.5`)
 3. Save the settings
-4. In LangBot, enable the "Enable Reranking" toggle — the plugin will automatically use the model configured in Dify
+4. In 公安监管智能体, enable the "Enable Reranking" toggle — the plugin will automatically use the model configured in Dify
 
 ## API Reference
 

@@ -43,7 +43,7 @@ def test_importing_worker_does_not_load_optional_clients():
 def test_help_prints_usage(monkeypatch, capsys):
     _run(monkeypatch, ["help"])
 
-    assert "LangBot Plugin CLI" in capsys.readouterr().out
+    assert "公安监管智能体 Plugin CLI" in capsys.readouterr().out
 
 
 def test_ver_prints_version(monkeypatch):

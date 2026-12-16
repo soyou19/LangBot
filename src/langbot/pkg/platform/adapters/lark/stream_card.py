@@ -69,7 +69,7 @@ def build_card(content: str = '', *, streaming: bool = False, finished: bool = T
                     'elements': [
                         {
                             'tag': 'markdown',
-                            'content': '[LangBot](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)',
+                            'content': '[公安监管智能体](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)',
                             'text_size': 'notation',
                             'text_align': 'right',
                             'icon': {

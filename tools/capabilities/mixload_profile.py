@@ -1,4 +1,4 @@
-"""Strict, opt-in settings for the existing LangBot traffic scheduler.
+"""Strict, opt-in settings for the existing 公安监管智能体 traffic scheduler.
 
 The configurable profile selects built-in catalogue cases, never defining a
 command, endpoint, credential, or case expectation. A compiled phase carries

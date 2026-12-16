@@ -314,7 +314,7 @@ class ModelManager:
             expected_generation=expected_generation,
         )
         if supplied_instance_uuid is not None and supplied_instance_uuid != binding.instance_uuid:
-            raise WorkspaceInvariantError('Runtime context belongs to another LangBot instance')
+            raise WorkspaceInvariantError('Runtime context belongs to another 公安监管智能体 instance')
 
         execution_context = self._context_from_binding(binding, trigger_principal=trigger_principal)
         scope = (
@@ -347,7 +347,7 @@ class ModelManager:
 
         space_config = self.ap.instance_config.data.get('space', {})
         if space_config.get('disable_models_service', False):
-            self.ap.logger.info('LangBot Space Models service is disabled, skipping sync.')
+            self.ap.logger.info('公安监管智能体 Space Models service is disabled, skipping sync.')
             return
 
         # Space model synchronization is a legacy OSS-singleton facility. Cloud
@@ -356,13 +356,13 @@ class ModelManager:
         persistence_mgr = getattr(self.ap, 'persistence_mgr', None)
         cloud_runtime = getattr(getattr(persistence_mgr, 'mode', None), 'value', None) == 'cloud_runtime'
         if cloud_runtime:
-            self.ap.logger.info('Skipping legacy LangBot Space model sync in Cloud Runtime.')
+            self.ap.logger.info('Skipping legacy 公安监管智能体 Space model sync in Cloud Runtime.')
             return
 
         try:
             binding = await self.ap.workspace_service.get_local_execution_binding()
         except WorkspaceError as exc:
-            self.ap.logger.info(f'Skipping LangBot Space model sync outside an OSS local Workspace: {exc}')
+            self.ap.logger.info(f'Skipping 公安监管智能体 Space model sync outside an OSS local Workspace: {exc}')
             return
 
         sync_context = self._context_from_binding(
@@ -379,9 +379,9 @@ class ModelManager:
             else:
                 await self.sync_new_models_from_space(sync_context)
         except asyncio.TimeoutError:
-            self.ap.logger.warning(f'LangBot Space model sync timed out after {sync_timeout}s, skipping startup sync.')
+            self.ap.logger.warning(f'公安监管智能体 Space model sync timed out after {sync_timeout}s, skipping startup sync.')
         except Exception as exc:
-            self.ap.logger.warning('Failed to sync new models from LangBot Space, model list may not be updated.')
+            self.ap.logger.warning('Failed to sync new models from 公安监管智能体 Space, model list may not be updated.')
             self.ap.logger.warning(f'  - Error: {exc}')
 
     async def load_models_from_db(self) -> None:
@@ -666,7 +666,7 @@ class ModelManager:
         )
         space_model_provider = space_model_provider_result.first()
         if space_model_provider is None:
-            raise provider_errors.ProviderNotFoundError('LangBot Models')
+            raise provider_errors.ProviderNotFoundError('公安监管智能体 Models')
 
         space_models = await self.ap.space_service.get_models()
         existing_llm_models = {
@@ -812,7 +812,7 @@ class ModelManager:
                     updated += 1
 
         if created or updated:
-            self.ap.logger.info(f'Synced models from LangBot Space: {created} added, {updated} updated.')
+            self.ap.logger.info(f'Synced models from 公安监管智能体 Space: {created} added, {updated} updated.')
 
     async def init_temporary_runtime_llm_model(
         self,

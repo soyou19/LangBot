@@ -1,8 +1,8 @@
-"""Spanish translations for LangBot Plugin CLI"""
+"""Spanish translations for 公安监管智能体 Plugin CLI"""
 
 messages = {
     # General messages
-    "version_info": "LangBot Plugin CLI v{}",
+    "version_info": "公安监管智能体 Plugin CLI v{}",
     "unknown_command": "Comando desconocido: {}",
     "running_plugin": "Ejecutando plugin en el directorio actual",
     # Plugin initialization
@@ -34,7 +34,7 @@ messages = {
     "plugin_built": "Plugin compilado exitosamente: {}",
     "plugin_build_error": "Error al compilar el plugin: {}",
     # Login
-    "starting_login": "Iniciando proceso de inicio de sesión de LangBot CLI...",
+    "starting_login": "Iniciando proceso de inicio de sesión de 公安监管智能体 CLI...",
     "generating_device_code": "Generando código de dispositivo...",
     "device_code_failed": "No se pudo generar el código de dispositivo: {}",
     "copy_user_code": "Por favor copie el código de usuario y complete la verificación en su navegador:",

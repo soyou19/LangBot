@@ -1,25 +1,25 @@
 # Local Runner
 
-Official LangBot Runner plugin for the local, LangBot-hosted agent path.
+Official 公安监管智能体 Runner plugin for the local, 公安监管智能体-hosted agent path.
 
-This runner is a consumer of LangBot Runner Protocol v1. LangBot provides
+This runner is a consumer of 公安监管智能体 Runner Protocol v1. 公安监管智能体 provides
 the host infrastructure, authorization, facts, and pull APIs; the runner owns
 the model-facing agent behavior such as prompt assembly, history selection,
 tool loop, RAG orchestration, and optional context compaction.
 
 ## Compatibility
 
-This plugin tracks the LangBot 4.11.x Runner integration work. Test it with:
+This plugin tracks the 公安监管智能体 4.11.x Runner integration work. Test it with:
 
 - `langbot-app/LangBot` branch `dev/4.11.x`
 - `langbot-app/langbot-plugin-sdk` branch `dev/4.11.x`
-- `plugins/Runner` in the same LangBot checkout
+- `plugins/Runner` in the same 公安监管智能体 checkout
 - `langbot-app/langbot-agent-control-plane` branch `main`
 
 ## Scope
 
-This repository does not define the LangBot host protocol. It consumes the
-Protocol v1 run context produced by LangBot. The canonical protocol source is
+This repository does not define the 公安监管智能体 host protocol. It consumes the
+Protocol v1 run context produced by 公安监管智能体. The canonical protocol source is
 `LangBot/docs/agent-runner-pluginization/PROTOCOL_V1.md`; this README only
 documents how Local Agent consumes that contract:
 
@@ -41,7 +41,7 @@ documents how Local Agent consumes that contract:
   a place for prompt, history, RAG results, tool schemas, or authorized
   resources.
 
-LangBot does not inline full conversation history by default. When the runner
+公安监管智能体 does not inline full conversation history by default. When the runner
 needs more context, it should use authorized Host APIs through
 `RunnerAPIProxy`, for example model, prompt, history, tool,
 knowledge-base, state, and storage APIs.
@@ -62,7 +62,7 @@ The SDK proxy import path is
 | --- | --- | --- | --- | --- |
 | model | model-fallback-selector | yes | primary: '', fallbacks: [], reasoning: {} | LLM model with fallbacks |
 | timeout | integer | no | 300 | Total runner execution timeout in seconds. Set to `0` or `null` to disable only the plugin-local timeout; Host deadlines still apply. |
-| prompt | prompt-editor | yes | system: "You are a helpful assistant." | Default system prompt edited in LangBot UI |
+| prompt | prompt-editor | yes | system: "You are a helpful assistant." | Default system prompt edited in 公安监管智能体 UI |
 | remove-think | boolean | no | false | Ask Host model APIs to remove provider thinking output when supported |
 | knowledge-bases | knowledge-base-multi-selector | no | [] | Knowledge bases for RAG |
 | advanced-settings | boolean | no | false | Show advanced retrieval, tool, timeout, and context controls; affects form visibility only |
@@ -79,7 +79,7 @@ The SDK proxy import path is
 | context-keep-recent-tokens | integer | no | 20000 | Recent history tokens to retain when compaction triggers |
 | context-summary-tokens | integer | no | 8000 | Maximum deterministic summary tokens inserted for compacted older history |
 
-`prompt` is the static binding default. When LangBot exposes
+`prompt` is the static binding default. When 公安监管智能体 exposes
 `ctx.context.available_apis.prompt_get`, Local Agent pulls the
 post-preprocessing effective prompt through `RunnerAPIProxy.get_prompt()` and
 uses it instead of the static default so `PromptPreProcessing` changes are
@@ -93,7 +93,7 @@ only requests provider thinking output removal when the active Host model
 adapter supports that flag.
 
 Skill support is Host-mediated. When Local Agent advertises
-`skill_authoring`, LangBot lists the current pipeline-visible skill facts in
+`skill_authoring`, 公安监管智能体 lists the current pipeline-visible skill facts in
 `ctx.resources.skills` and exposes the Host-owned `activate` and
 `register_skill` tools according to the same visibility policy. Calling
 `activate` returns the full `SKILL.md` instructions as a tool result and
@@ -102,7 +102,7 @@ registers the skill package for Box mount resolution under
 through Host APIs; it decides how tool schemas, tool results, prompt context,
 or MCP surfaces are presented to the model.
 
-Legacy singular `knowledge-base` values must be normalized by LangBot
+Legacy singular `knowledge-base` values must be normalized by 公安监管智能体
 configuration migration before runner execution. Local Agent only reads the
 manifest-defined `knowledge-bases` binding config.
 
@@ -136,7 +136,7 @@ only.
 
 The local agent should be treated as a runner-owned or hybrid-context runner:
 
-- LangBot inlines the current event/input and context handles.
+- 公安监管智能体 inlines the current event/input and context handles.
 - The runner pulls transcript history through the authorized Host history API.
 - The runner decides whether to page history, summarize, compact, or construct
   a model request from scratch.
@@ -153,7 +153,7 @@ Local Agent currently uses a runner-owned context pipeline:
    metadata is unavailable, `context-window-tokens` is the fallback window and
    defaults to 200k tokens.
 3. Count the final provider-shaped messages through the Host `count_tokens`
-   API. LangBot implements this with the active model requester; the LiteLLM
+   API. 公安监管智能体 implements this with the active model requester; the LiteLLM
    requester uses `litellm.token_counter` with the same messages and tool
    schemas used for the real model request. Runtime context budgeting fails
    closed if the Host does not expose token counting.
@@ -197,7 +197,7 @@ and Host APIs over adapter fields.
 ## Host APIs Consumed
 
 Model, prompt, history, state, storage, tool, knowledge-base, rerank, and
-steering access go through `RunnerAPIProxy`. LangBot validates these calls
+steering access go through `RunnerAPIProxy`. 公安监管智能体 validates these calls
 with the current `run_id`, run-scoped resource policy / available APIs, and
 caller plugin identity.
 
@@ -205,7 +205,7 @@ Local Agent must not expose the runner process filesystem as an agent
 capability. In sandboxed deployments, file access is mediated by Host/sandbox
 tools registered in `ctx.resources.tools`; the model can request those tools,
 and the runner invokes them through `RunnerAPIProxy.call_tool()`. "Local" here
-means the agent loop runs locally as a LangBot plugin, not that the model can
+means the agent loop runs locally as a 公安监管智能体 plugin, not that the model can
 read or write arbitrary files on the runner machine.
 
 Skill activation uses the same tool path. If Host exposes `activate` in the
@@ -215,7 +215,7 @@ runner action is required for skill activation.
 
 Typical local-agent usage:
 
-- Invoke authorized LangBot-hosted models.
+- Invoke authorized 公安监管智能体-hosted models.
 - Call authorized tools.
 - Retrieve authorized knowledge bases and rerank results.
 - Page transcript history for the model request.
@@ -239,7 +239,7 @@ polls the current run through `RunnerAPIProxy.run_get()` at run boundaries and
 streaming event boundaries. If Host has recorded `cancel_requested_at`, the
 runner stops and emits `run.failed` with `code="cancelled"`.
 
-`skill_authoring` means Local Agent can receive LangBot's Host-owned
+`skill_authoring` means Local Agent can receive 公安监管智能体's Host-owned
 `ctx.resources.skills` facts plus `activate`/`register_skill` tools when skills
 are available. Skills remain owned by LangBot/Box; the runner owns how
 model-facing prompts, tool schemas, tool results, or MCP adapters are assembled
@@ -254,15 +254,15 @@ runner-owned memory outside Host-managed state/storage.
 
 ## Event System Boundary
 
-This plugin does not implement LangBot EventGateway, event subscription, event
-notification, scheduler, or event fanout. Those systems belong to LangBot host
+This plugin does not implement 公安监管智能体 EventGateway, event subscription, event
+notification, scheduler, or event fanout. Those systems belong to 公安监管智能体 host
 or separate event-focused branches. This runner only consumes the run context
-that LangBot delivers through Runner Protocol v1.
+that 公安监管智能体 delivers through Runner Protocol v1.
 
 ## Current Boundary
 
-This plugin is the target external implementation of LangBot's local agent
-runner. LangBot's internal runner code can be used as reference material, but
+This plugin is the target external implementation of 公安监管智能体's local agent
+runner. 公安监管智能体's internal runner code can be used as reference material, but
 its host-private structures must not become plugin API.
 
 ## Contributing

@@ -4,7 +4,7 @@ title: "Discord 适配器架构设计"
 
 ## 概述
 
-本文档详细描述 LangBot Discord 适配器的架构设计，包括消息处理、图像管理、语音功能等完整系统的设计理念和实现架构。
+本文档详细描述 公安监管智能体 Discord 适配器的架构设计，包括消息处理、图像管理、语音功能等完整系统的设计理念和实现架构。
 
 ## 整体架构
 
@@ -12,7 +12,7 @@ title: "Discord 适配器架构设计"
 
 ```mermaid
 graph TB
-    subgraph "LangBot 框架层"
+    subgraph "公安监管智能体 框架层"
         A[EventContext] --> B[DiscordAdapter]
         A --> C[MessageEvent]
         A --> D[Plugin System]
@@ -99,21 +99,21 @@ class DiscordAdapter(MessagePlatformAdapter):
 ```
 
 #### 设计模式
-- **适配器模式**: 将 Discord API 适配到 LangBot 接口
+- **适配器模式**: 将 Discord API 适配到 公安监管智能体 接口
 - **单例模式**: 每个 Discord 配置对应一个适配器实例
 - **观察者模式**: 事件监听和分发机制
 
 ### 2. 消息转换器 (DiscordMessageConverter)
 
 #### 设计目标
-- **格式无关**: 屏蔽 Discord 和 LangBot 格式差异
+- **格式无关**: 屏蔽 Discord 和 公安监管智能体 格式差异
 - **类型安全**: 保证消息元素类型转换的正确性
 - **性能优化**: 减少不必要的数据复制和转换
 - **错误恢复**: 优雅处理格式错误和网络异常
 
 #### 转换策略
 
-##### LangBot → Discord (yiri2target)
+##### 公安监管智能体 → Discord (yiri2target)
 ```python
 转换流程:
 MessageChain → 解析元素 → 分类处理 → (text: str, files: List[discord.File])
@@ -125,7 +125,7 @@ MessageChain → 解析元素 → 分类处理 → (text: str, files: List[disco
 - Forward → 递归展开
 ```
 
-##### Discord → LangBot (target2yiri)
+##### Discord → 公安监管智能体 (target2yiri)
 ```python
 转换流程:
 discord.Message → 提取内容 → 构建元素 → MessageChain
@@ -225,7 +225,7 @@ graph TD
 ### 4. 事件转换器 (DiscordEventConverter)
 
 #### 转换策略
-- **事件映射**: Discord 事件到 LangBot 事件的标准化
+- **事件映射**: Discord 事件到 公安监管智能体 事件的标准化
 - **上下文构建**: 构建完整的事件上下文信息
 - **用户信息**: 提取和标准化用户身份信息
 - **频道信息**: 处理频道和服务器相关信息
@@ -356,7 +356,7 @@ class TestDiscordAdapter:
 ## 部署架构
 
 ### 环境要求
-- 与LangBot相同
+- 与公安监管智能体相同
 
 ## 监控和维护
 

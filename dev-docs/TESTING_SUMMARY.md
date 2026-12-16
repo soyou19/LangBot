@@ -1,6 +1,6 @@
 # Pipeline unit test notes
 
-For the test layout and tool commands, see [LangBot quality tools](../tools/README.md).
+For the test layout and tool commands, see [公安监管智能体 quality tools](../tools/README.md).
 For workflow selection and required integration evidence, see
 [Cross-component acceptance](CROSS_COMPONENT_TESTING.md#ci-tiers-and-evidence).
 

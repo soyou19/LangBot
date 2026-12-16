@@ -6,8 +6,8 @@ metadata:
     en_US: Langflow
     zh_Hans: Langflow
   description:
-    en_US: Run a Langflow flow as a LangBot Runner.
-    zh_Hans: 将 Langflow 流程作为 LangBot 运行器运行。
+    en_US: Run a Langflow flow as a 公安监管智能体 Runner.
+    zh_Hans: 将 Langflow 流程作为 公安监管智能体 运行器运行。
 spec:
   usages: [agent]
   config:
@@ -91,8 +91,8 @@ spec:
         value: true
     - name: langbot-assets-enabled
       label:
-        en_US: Enable LangBot Assets
-        zh_Hans: 启用 LangBot 资产
+        en_US: Enable 公安监管智能体 Assets
+        zh_Hans: 启用 公安监管智能体 资产
       type: boolean
       required: false
       default: false
@@ -109,8 +109,8 @@ spec:
         value: true
     - name: langbot-assets-gateway-host
       label:
-        en_US: LangBot Asset Gateway Host
-        zh_Hans: LangBot 资产网关监听地址
+        en_US: 公安监管智能体 Asset Gateway Host
+        zh_Hans: 公安监管智能体 资产网关监听地址
       type: string
       required: false
       default: '0.0.0.0'
@@ -120,8 +120,8 @@ spec:
         value: true
     - name: langbot-assets-gateway-port
       label:
-        en_US: LangBot Asset Gateway Port
-        zh_Hans: LangBot 资产网关端口
+        en_US: 公安监管智能体 Asset Gateway Port
+        zh_Hans: 公安监管智能体 资产网关端口
       type: integer
       required: false
       default: 8765
@@ -131,8 +131,8 @@ spec:
         value: true
     - name: langbot-assets-gateway-request-timeout
       label:
-        en_US: LangBot Asset Gateway Request Timeout
-        zh_Hans: LangBot 资产网关请求超时
+        en_US: 公安监管智能体 Asset Gateway Request Timeout
+        zh_Hans: 公安监管智能体 资产网关请求超时
       type: integer
       required: false
       default: 60
@@ -142,8 +142,8 @@ spec:
         value: true
     - name: langbot-assets-token-ttl
       label:
-        en_US: LangBot Asset Token TTL
-        zh_Hans: LangBot 资产令牌有效期
+        en_US: 公安监管智能体 Asset Token TTL
+        zh_Hans: 公安监管智能体 资产令牌有效期
       type: integer
       required: false
       default: 3600
@@ -153,8 +153,8 @@ spec:
         value: true
     - name: langbot-assets-input-name
       label:
-        en_US: LangBot Asset Token Input Name
-        zh_Hans: LangBot 资产令牌输入组件名
+        en_US: 公安监管智能体 Asset Token Input Name
+        zh_Hans: 公安监管智能体 资产令牌输入组件名
       type: string
       required: false
       default: 'langbot_asset_run_token'

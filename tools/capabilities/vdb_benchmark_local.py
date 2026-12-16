@@ -1,4 +1,4 @@
-"""Run opt-in public RAG experiments on a disposable Linux LangBot and Chroma."""
+"""Run opt-in public RAG experiments on a disposable Linux 公安监管智能体 and Chroma."""
 
 from contextlib import ExitStack, contextmanager
 from hashlib import file_digest, sha256

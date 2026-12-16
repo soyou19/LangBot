@@ -1,16 +1,16 @@
 # WeKnora Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
-`agent-id` 在两种模式下均为可选项。未设置时，`chat` 使用 `builtin-quick-answer`，`agent` 使用 `builtin-smart-reasoning`；显式空值不发送智能体 ID。已保存的 ID 不会被替换。`knowledge-base-ids` 是两种模式均可使用的远端 WeKnora ID，不是 LangBot 知识库 UUID。
+`agent-id` 在两种模式下均为可选项。未设置时，`chat` 使用 `builtin-quick-answer`，`agent` 使用 `builtin-smart-reasoning`；显式空值不发送智能体 ID。已保存的 ID 不会被替换。`knowledge-base-ids` 是两种模式均可使用的远端 WeKnora ID，不是 公安监管智能体 知识库 UUID。
 
-WeKnora Agent 将 WeKnora 智能体或知识库问答应用接入 LangBot 运行器。插件支持 Agent 智能推理模式和 Knowledge Base Chat 模式，并在 LangBot 会话状态中维护外部 WeKnora session。
+WeKnora Agent 将 WeKnora 智能体或知识库问答应用接入 公安监管智能体 运行器。插件支持 Agent 智能推理模式和 Knowledge Base Chat 模式，并在 公安监管智能体 会话状态中维护外部 WeKnora session。
 
 ## 聊天中的文件收发
 
-Agent 和知识问答均可在本轮请求中接收有权读取的附件原件。图片走 WeKnora 的图片字段，文档走内联附件字段，每次最多五份文档。Agent 完成后，LangBot 按会话、助手消息 ID 和产物序号下载生成的文件。知识引用和正文链接沿用原来的回复形式。
+Agent 和知识问答均可在本轮请求中接收有权读取的附件原件。图片走 WeKnora 的图片字段，文档走内联附件字段，每次最多五份文档。Agent 完成后，公安监管智能体 按会话、助手消息 ID 和产物序号下载生成的文件。知识引用和正文链接沿用原来的回复形式。
 
 Host 授予本轮文件交付权限时，回传默认开启。设置 `output-files-enabled: false` 可单独关闭回传，输入附件仍可处理。文件收发需要相应版本的 SDK 和上游服务支持。
 
@@ -53,15 +53,15 @@ Host 授予本轮文件交付权限时，回传默认开启。设置 `output-fil
 
 ## 会话状态
 
-首次运行创建外部 session，并通过 `state.updated` 保存为会话级 `external.session_id`。后续 LangBot 消息复用该 session，实现连续问答。session ID 不应放入静态 pipeline 配置。
+首次运行创建外部 session，并通过 `state.updated` 保存为会话级 `external.session_id`。后续 公安监管智能体 消息复用该 session，实现连续问答。session ID 不应放入静态 pipeline 配置。
 
 ## 限制与安全
 
 - API key 使用密钥字段保存。
-- 当前 runner 不声明 LangBot Host 知识库检索能力；配置的是 WeKnora 自身知识库。
+- 当前 runner 不声明 公安监管智能体 Host 知识库检索能力；配置的是 WeKnora 自身知识库。
 - 当前不支持图片等多模态输入。
 - Web Search 的可用性取决于 WeKnora Agent 与服务端配置。
-- 远程 WeKnora 部署需要 LangBot 运行环境可访问其 API 地址。
+- 远程 WeKnora 部署需要 公安监管智能体 运行环境可访问其 API 地址。
 
 ## 开发检查
 

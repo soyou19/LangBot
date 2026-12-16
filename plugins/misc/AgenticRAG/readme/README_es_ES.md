@@ -25,7 +25,7 @@ Este diseño existe para resolver un problema específico: la recuperación inge
 
 ## Detalles del diseño
 
-Este complemento es intencionadamente ligero. No implementa un nuevo motor de RAG, sino que envuelve las API de recuperación de conocimiento integradas de LangBot:
+Este complemento es intencionadamente ligero. No implementa un nuevo motor de RAG, sino que envuelve las API de recuperación de conocimiento integradas de 公安监管智能体:
 
 - `list_pipeline_knowledge_bases()` para enumerar las bases de conocimiento visibles para la consulta actual.
 - `retrieve_knowledge()` para recuperar las mejores k entradas de una o más bases de conocimiento seleccionadas.
@@ -94,7 +94,7 @@ Juntos, sesgan el modelo hacia la recuperación para preguntas sobre hechos, pol
 
 Este complemento está optimizado para un compromiso específico:
 
-- Mantener la infraestructura de base de conocimiento y recuperación existente de LangBot.
+- Mantener la infraestructura de base de conocimiento y recuperación existente de 公安监管智能体.
 - Eliminar la recuperación innecesaria siempre activa.
 - Permitir que el modelo tome decisiones de recuperación explícitas.
 - Mantener el comportamiento de recuperación restringido al flujo actual.
@@ -113,7 +113,7 @@ Esta es también la razón por la cual el complemento ahora detecta la capacidad
 
 Esta herramienta está restringida al flujo actual.
 
-- El entorno de ejecución de LangBot también valida que el `kb_id` solicitado pertenezca al flujo actual antes de ejecutar la recuperación.
+- El entorno de ejecución de 公安监管智能体 también valida que el `kb_id` solicitado pertenezca al flujo actual antes de ejecutar la recuperación.
 
 Esto significa que la inyección de mensajes por sí sola no debería permitir al agente consultar bases de conocimiento arbitrarias fuera de la configuración del flujo.
 

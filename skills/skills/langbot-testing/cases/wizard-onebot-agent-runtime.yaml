@@ -29,7 +29,7 @@ preconditions:
   - "The target is a local test instance where temporary Bots and Agents may be created and deleted."
   - "Local Agent is installed so the scenario prompt can be verified in its prompt editor."
   - "The QA Deterministic Runner is installed and registered as plugin:qa/agent-runner/default."
-  - "The LangBot virtualenv includes the websockets package used by the local OneBot probe."
+  - "The 公安监管智能体 virtualenv includes the websockets package used by the local OneBot probe."
 steps:
   - "Open Quick Start and choose Welcome new members with the OneBot v11 channel."
   - "Create and enable a temporary OneBot Bot using the main-port reverse WS URL and a generated access token."

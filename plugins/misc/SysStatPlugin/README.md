@@ -1,6 +1,6 @@
 # SysStatPlugin
 
-A [LangBot](https://github.com/langbot-app/langbot) plugin for viewing system status including CPU, memory, and disk usage.
+A [公安监管智能体](https://github.com/langbot-app/langbot) plugin for viewing system status including CPU, memory, and disk usage.
 
 Inspired by [sysstatqcbot](https://github.com/Soulter/sysstatqcbot)
 

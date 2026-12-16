@@ -121,7 +121,7 @@ class DummyAPIClient:
                     aget=AsyncMock(return_value=DummyResponse(SimpleNamespace(items=[]))),
                 ),
                 chat=SimpleNamespace(
-                    aget=AsyncMock(return_value=DummyResponse(SimpleNamespace(chat_id='chat-1', name='LangBot Team')))
+                    aget=AsyncMock(return_value=DummyResponse(SimpleNamespace(chat_id='chat-1', name='公安监管智能体 Team')))
                 ),
                 image=SimpleNamespace(
                     acreate=AsyncMock(return_value=DummyResponse(SimpleNamespace(image_key='img-key')))
@@ -775,7 +775,7 @@ async def test_lark_streaming_card_uses_strictly_increasing_sequences():
     assert 'header' not in final_card
     assert (
         final_card['body']['elements'][-1]['columns'][1]['elements'][0]['content']
-        == '[LangBot](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)'
+        == '[公安监管智能体](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)'
     )
     assert not final_card['config'].get('streaming_mode', False)
     assert 'response-1' not in adapter.card_id_dict
@@ -1110,7 +1110,7 @@ async def test_lark_stream_card_creation_is_async_and_branded():
     assert 'header' not in card
     assert (
         card['body']['elements'][-1]['columns'][1]['elements'][0]['content']
-        == '[LangBot](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)'
+        == '[公安监管智能体](https://langbot.app?utm_source=feishu&utm_medium=bot_card&utm_campaign=langbot)'
     )
     assert card['config']['streaming_mode'] is True
     assert card['body']['elements'][0]['element_id'] == 'streaming_txt'

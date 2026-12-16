@@ -1,4 +1,4 @@
-"""In-process JSON-RPC contract tests for the mounted LangBot MCP server."""
+"""In-process JSON-RPC contract tests for the mounted 公安监管智能体 MCP server."""
 
 import json
 from contextlib import asynccontextmanager

@@ -1,4 +1,4 @@
-"""LangBot Box runtime package."""
+"""公安监管智能体 Box runtime package."""
 
 from .workspace import BoxWorkspaceSession
 

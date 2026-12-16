@@ -41,10 +41,10 @@ spec:
       en_US: Public base URL
       zh_Hans: 对外基础地址
     description:
-      en_US: Optional public base URL of this LangBot instance, e.g. https://bot.example.com.
+      en_US: Optional public base URL of this 公安监管智能体 instance, e.g. https://bot.example.com.
         When set, media URLs are absolute. Leave empty to return relative /api/plugin
         paths.
-      zh_Hans: 可选：本 LangBot 实例的对外基础地址，如 https://bot.example.com。填写后返回绝对 URL；留空则返回相对的
+      zh_Hans: 可选：本 公安监管智能体 实例的对外基础地址，如 https://bot.example.com。填写后返回绝对 URL；留空则返回相对的
         /api/plugin 路径。
     default: ''
     required: false
@@ -77,9 +77,9 @@ spec:
       zh_Hans: 将文件写入 assets/ 目录
     description:
       en_US: When enabled, new stickers are also written to the plugin assets directory
-        so the LangBot asset route can serve them. The writer restores the owner
+        so the 公安监管智能体 asset route can serve them. The writer restores the owner
         write bit on read-only installed artifacts, so this works on normal installs.
-      zh_Hans: 启用后，新表情包会同时写入插件 assets 目录，以便 LangBot 的 asset 路由对外提供访问。写入前会为只读的安装产物补上属主写权限，因此正常安装下即可生效。
+      zh_Hans: 启用后，新表情包会同时写入插件 assets 目录，以便 公安监管智能体 的 asset 路由对外提供访问。写入前会为只读的安装产物补上属主写权限，因此正常安装下即可生效。
     default: true
     required: false
   components:

@@ -2,7 +2,7 @@
 title: "消息生命周期事件和 API"
 ---
 
-LangBot 插件可通过[组件：事件监听器](/zh/plugin/dev/components/event-listener)监听机器人收到消息后的各个阶段（消息生命周期）。这些钩子挂在**机器人**上，不论消息最终交给聊天、Agent 还是插件命令处理，都按同一套规则触发。
+公安监管智能体 插件可通过[组件：事件监听器](/zh/plugin/dev/components/event-listener)监听机器人收到消息后的各个阶段（消息生命周期）。这些钩子挂在**机器人**上，不论消息最终交给聊天、Agent 还是插件命令处理，都按同一套规则触发。
 
 <Info>
 本页原名「流水线事件」。事件类名和字段没有变化，旧插件无需修改。
@@ -58,7 +58,7 @@ LangBot 插件可通过[组件：事件监听器](/zh/plugin/dev/components/even
 
 ## 可监听的事件列表
 
-某些事件具有`可设置的属性`，这些属性可以被插件代码修改，并在之后被用在 LangBot 后续的处理中。
+某些事件具有`可设置的属性`，这些属性可以被插件代码修改，并在之后被用在 公安监管智能体 后续的处理中。
 
 ### \*MessageReceived
 
@@ -353,7 +353,7 @@ class PromptPreProcessing(BaseEventModel):
 
 #### 在监控中的显示
 
-插件对消息类事件调用 `prevent_default()` 接管消息后，LangBot 的监控页会把这条消息标记为「插件处理 · 作者/插件名」，聊天或 Agent 不会再显示为处理者。插件在处理事件时发出的内容也会记入监控：
+插件对消息类事件调用 `prevent_default()` 接管消息后，公安监管智能体 的监控页会把这条消息标记为「插件处理 · 作者/插件名」，聊天或 Agent 不会再显示为处理者。插件在处理事件时发出的内容也会记入监控：
 
 - `event_context.reply()` 发出的回复，记为这条消息的回复；发送失败会记一条 `PluginReplyError` 错误。
 - `self.plugin.send_message()` 发出的消息，记为插件发送的消息；发送失败会记一条 `PluginSendError` 错误。

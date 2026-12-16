@@ -11,11 +11,11 @@ Usage:
 Commands:
     help: Show the help of the CLI
     ver: Show the version of the CLI
-    login: Login to LangBot account
-    logout: Logout from LangBot account
+    login: Login to 公安监管智能体 account
+    logout: Logout from 公安监管智能体 account
     build: Build the plugin
         - [--output]: The output directory, default is `dist`
-    publish: Publish the plugin to LangBot Marketplace
+    publish: Publish the plugin to 公安监管智能体 Marketplace
     init: Initialize a new plugin
         - <plugin_name>: The name of the plugin
     comp: Generate a component
@@ -35,7 +35,7 @@ Commands:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="LangBot Plugin CLI")
+    parser = argparse.ArgumentParser(description="公安监管智能体 Plugin CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
     # help command
@@ -88,13 +88,13 @@ def main():
     )
 
     # login command
-    login_parser = subparsers.add_parser("login", help="Login to LangBot account")
+    login_parser = subparsers.add_parser("login", help="Login to 公安监管智能体 account")
     login_parser.add_argument(
         "--token", "-t", help="Login with a personal access token", default=None
     )
 
     # logout command
-    subparsers.add_parser("logout", help="Logout from LangBot account")
+    subparsers.add_parser("logout", help="Logout from 公安监管智能体 account")
 
     # build command
     build_parser = subparsers.add_parser("build", help="Build the plugin to a zip file")
@@ -104,7 +104,7 @@ def main():
 
     # publish command
     publish_parser = subparsers.add_parser(
-        "publish", help="Publish the plugin to LangBot Marketplace"
+        "publish", help="Publish the plugin to 公安监管智能体 Marketplace"
     )
     publish_parser.add_argument(
         "-o", "--output", help="The output directory", default="dist"

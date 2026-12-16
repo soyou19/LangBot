@@ -1,6 +1,6 @@
 # GeneralParsers
 
-Plugin phân tích cú pháp (parser) chính thức của LangBot, chuyên trích xuất văn bản có cấu trúc từ các tệp cho các plugin KnowledgeEngine (ví dụ: LangRAG).
+Plugin phân tích cú pháp (parser) chính thức của 公安监管智能体, chuyên trích xuất văn bản có cấu trúc từ các tệp cho các plugin KnowledgeEngine (ví dụ: LangRAG).
 
 ## Các định dạng hỗ trợ
 
@@ -58,7 +58,7 @@ Nếu tùy chọn này để trống, GeneralParsers vẫn hoạt động bình 
 
 ## Cách sử dụng
 
-1. Cài đặt plugin này trong LangBot.
+1. Cài đặt plugin này trong 公安监管智能体.
 2. Tùy chọn cấu hình một mô hình thị giác nếu bạn muốn OCR cho các bản PDF quét, nhận dạng hình ảnh DOCX/PDF hoặc phân tích hình ảnh trực tiếp.
 3. Khi tải tệp lên cơ sở kiến thức, hãy chọn GeneralParsers làm bộ phân tích cú pháp.
 4. Kết quả phân tích sẽ tự động được chuyển đến plugin KnowledgeEngine để xử lý thêm.

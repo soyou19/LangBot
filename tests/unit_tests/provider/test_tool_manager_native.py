@@ -127,8 +127,8 @@ async def test_tool_manager_catalog_labels_tool_sources():
     catalog = await manager.get_tool_catalog(_CONTEXT, include_skill_authoring=True)
 
     assert [(item['name'], item['source'], item['source_name']) for item in catalog] == [
-        ('exec', 'builtin', 'LangBot'),
-        ('activate', 'skill', 'LangBot'),
+        ('exec', 'builtin', '公安监管智能体'),
+        ('activate', 'skill', '公安监管智能体'),
         ('plugin_tool', 'plugin', 'fixture-plugin'),
         ('mcp_tool', 'mcp', 'fixture-server'),
     ]

@@ -48,7 +48,7 @@ class WorkflowRuntime:
     api: typing.Callable[[str, dict, dict], typing.Awaitable[dict]] | None = None
     """Invoke one operation of the Execution API as this run."""
     step_operations: typing.Callable[[], list[dict]] | None = None
-    """Operations the "use LangBot" step may choose from."""
+    """Operations the "use 公安监管智能体" step may choose from."""
     operations: frozenset[str] = frozenset()
     """Workspace operations the saved definition may use."""
     state: typing.Any = None

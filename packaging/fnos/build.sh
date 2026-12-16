@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# packaging/fnos/build.sh - Build LangBot fnOS FPK package (in-repo version)
-# 在 LangBot 仓库内直接打包飞牛 fnOS 应用
+# packaging/fnos/build.sh - Build 公安监管智能体 fnOS FPK package (in-repo version)
+# 在 公安监管智能体 仓库内直接打包飞牛 fnOS 应用
 # Usage:
 #   bash packaging/fnos/build.sh                    # 版本取 manifest 中 version=
 #   FPK_VERSION=4.10.9 bash packaging/fnos/build.sh # 注入版本（CI 用 release tag）
@@ -8,10 +8,10 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"   # LangBot 仓库根
+SRC_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"   # 公安监管智能体 仓库根
 FPK_DIR="${SCRIPT_DIR}"
 
-echo "==> LangBot fnOS FPK builder (in-repo)"
+echo "==> 公安监管智能体 fnOS FPK builder (in-repo)"
 echo "    Source root: ${SRC_ROOT}"
 echo "    FPK dir:     ${FPK_DIR}"
 

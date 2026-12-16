@@ -1,6 +1,6 @@
 # Agent Browser QA Principles
 
-This document fixes the direction of LangBot agent testing so the project does not drift into a backend API smoke-test framework.
+This document fixes the direction of 公安监管智能体 agent testing so the project does not drift into a backend API smoke-test framework.
 
 ## Primary Goal
 

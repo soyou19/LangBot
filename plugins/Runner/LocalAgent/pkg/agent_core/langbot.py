@@ -1,4 +1,4 @@
-"""LangBot Host adapters used by the local-agent loop."""
+"""公安监管智能体 Host adapters used by the local-agent loop."""
 
 from __future__ import annotations
 
@@ -437,7 +437,7 @@ class LangBotToolExecutor:
 
 
 class LangBotContextHooks(AgentLoopHooks):
-    """LangBot-specific loop hooks for Pi-style per-turn context management."""
+    """公安监管智能体-specific loop hooks for Pi-style per-turn context management."""
 
     def __init__(
         self,

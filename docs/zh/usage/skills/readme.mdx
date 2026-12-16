@@ -1,6 +1,6 @@
 ---
 title: "技能 (Skills)"
-description: "在 LangBot 中使用技能（Skills），按需加载专业知识，扩展 AI Agent 而不撑爆上下文。"
+description: "在 公安监管智能体 中使用技能（Skills），按需加载专业知识，扩展 AI Agent 而不撑爆上下文。"
 ---
 
 Skill 是一个**按需激活**的指令包：用户描述匹配时，Agent 调用 `activate` 工具把这个技能的指令拉进上下文，然后按指令完成任务。未激活的技能不占用上下文。
@@ -35,9 +35,9 @@ lbctl skill push demo --dir ./demo --base-revision <revision>
 技能的管理、激活和只读资源访问由 Core 提供，不要求 Box。执行脚本、操作沙箱草稿和 `register_skill` 需要可用的 Box。详见[沙箱配置](../sandbox/config)。
 </Note>
 
-### 从 LangBot Space（首选）
+### 从 公安监管智能体 Space（首选）
 
-[LangBot Space](https://space.langbot.app) 是 LangBot 的官方市场，已上架多种技能。在 WebUI 的 Skills 页面浏览并一键安装，无需自己编写 `SKILL.md` 或准备资源文件。
+[公安监管智能体 Space](https://space.langbot.app) 是 公安监管智能体 的官方市场，已上架多种技能。在 WebUI 的 Skills 页面浏览并一键安装，无需自己编写 `SKILL.md` 或准备资源文件。
 
 适合大多数场景。需要自定义流程再走下面的方式。
 
@@ -116,7 +116,7 @@ description: 审查代码并给出改进建议；用户提到 review、评审、
 3. 给出按优先级排序的改进建议
 ```
 
-LangBot 当前读取以下三个字段：
+公安监管智能体 当前读取以下三个字段：
 
 | 字段 | 必需 | 说明 |
 |------|------|------|
@@ -137,11 +137,11 @@ LangBot 当前读取以下三个字段：
 | `activate` | Agent 判断匹配时自动调用，把 SKILL.md 拉进上下文 |
 | `register_skill` | 把沙箱里准备好的目录注册为新技能 |
 
-## 分享到 LangBot Space
+## 分享到 公安监管智能体 Space
 
-在技能详情页点击「分享到 Space」，可以把当前版本的 Skill 包投稿到扩展市场。弹窗会列出将要提交的文件；文件中包含 API Key、令牌等凭据时无法提交。投稿会以你的 LangBot Space 创作者身份发布，审核会检查脚本与外部请求，通过后公开。同一作者再次分享同名 Skill 会发布为新版本。
+在技能详情页点击「分享到 Space」，可以把当前版本的 Skill 包投稿到扩展市场。弹窗会列出将要提交的文件；文件中包含 API Key、令牌等凭据时无法提交。投稿会以你的 公安监管智能体 Space 创作者身份发布，审核会检查脚本与外部请求，通过后公开。同一作者再次分享同名 Skill 会发布为新版本。
 
-投稿时可以附上图标（PNG、JPEG、WebP 或 GIF，不超过 2 MB），审核通过后生效。发布后也可以在 LangBot Space「个人中心 → 我的投稿」中更换，立即生效。
+投稿时可以附上图标（PNG、JPEG、WebP 或 GIF，不超过 2 MB），审核通过后生效。发布后也可以在 公安监管智能体 Space「个人中心 → 我的投稿」中更换，立即生效。
 
 ## 常见问题
 

@@ -6,7 +6,7 @@
 APP_DIR="${TRIM_APPDEST}/langbot"
 
 # --- Resolve data directory ---
-# LangBot loads config CWD-relative (data/config.yaml); cmd/main replaces
+# 公安监管智能体 loads config CWD-relative (data/config.yaml); cmd/main replaces
 # APP_DIR/data with a symlink to this persistent dir on every start.
 DATA_DIR="${TRIM_DATA_SHARE_PATHS%%:*}"
 if [ -z "${DATA_DIR}" ]; then
@@ -47,7 +47,7 @@ DEBUG_LOG="${DATA_DIR}/logs/install-debug.log"
 # --- Pre-seed config.yaml with the user-selected web port ---
 # Data root points at the persistent share (LANGBOT_DATA_ROOT is exported by
 # cmd/main at start), so this config survives app upgrades.
-# LangBot copies templates/config.yaml there on first boot only if missing,
+# 公安监管智能体 copies templates/config.yaml there on first boot only if missing,
 # so we seed it ourselves with the chosen port.
 PORT="${wizard_port:-5300}"
 case "${PORT}" in

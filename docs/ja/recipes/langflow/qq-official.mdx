@@ -1,21 +1,21 @@
 ---
 title: "Langflow を QQ 公式ボット に接続する"
-description: "LangBot で Langflow アプリを QQ 公式ボット のボットとして動かす手順：Langflow の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Langflow アプリを QQ 公式ボット のボットとして動かす手順：Langflow の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Langflow アプリを QQ 公式ボット のボットにつなぎます。LangBot が QQ 公式ボット のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Langflow アプリを QQ 公式ボット のボットにつなぎます。公安监管智能体 が QQ 公式ボット のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Langflow はドラッグ＆ドロップでエージェントやフローを作れます。LangBot はメッセージごとに Langflow API でフローを実行します。
+Langflow はドラッグ＆ドロップでエージェントやフローを作れます。公安监管智能体 はメッセージごとに Langflow API でフローを実行します。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Langflow のアカウントまたはインスタンス。
-- QQ オープンプラットフォームで登録したボット：**AppID**、**Token**、**AppSecret**。LangBot サーバーの IP を IP ホワイトリストに追加します。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Langflow のアカウントまたはインスタンス。
+- QQ オープンプラットフォームで登録したボット：**AppID**、**Token**、**AppSecret**。公安监管智能体 サーバーの IP を IP ホワイトリストに追加します。
 
 ## ネットワーク
 
-QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。LangBot Cloud には公開ドメインがあります。
+QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。公安监管智能体 Cloud には公開ドメインがあります。
 
 ## 1. Langflow を準備する
 
@@ -25,12 +25,12 @@ QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。L
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
 | ランナー | **Langflow**（公式 Langflow Agent ランナープラグイン） |
-| Base URL | LangBot から到達できる Langflow のアドレス |
+| Base URL | 公安监管智能体 から到達できる Langflow のアドレス |
 | API Key | Langflow の API キー |
 | Flow ID | 実行するフローの ID |
 
@@ -47,7 +47,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ## トラブルシューティング
 
-- 接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と LangBot が同じホスト・同じネットワーク名前空間にあるときだけです。
+- 接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と 公安监管智能体 が同じホスト・同じネットワーク名前空間にあるときだけです。
 - リクエストアドレスの保存に失敗する場合は、ドメインが HTTPS で到達できないか、パスが `/bots/<ボット ID>` で終わっていません。
 - WebUI の **モニタリング** に、すべてのメッセージ、チャットの実行、エラーが記録されます。
 
@@ -55,7 +55,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### QQ 公式ボット には公開 IP のあるサーバーが必要ですか？
 
-必要です。または LangBot Cloud を使えます。QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。LangBot Cloud には公開ドメインがあります。
+必要です。または 公安监管智能体 Cloud を使えます。QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。公安监管智能体 Cloud には公開ドメインがあります。
 
 ### QQ 公式ボット のボットはストリーミング返信に対応していますか？
 

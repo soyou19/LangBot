@@ -1,6 +1,6 @@
 ---
 title: "Kubernetes デプロイ"
-description: "Kubernetes 上に LangBot をデプロイし、スケーラブルで本番グレードの AI ボットホスティングを実現。"
+description: "Kubernetes 上に 公安监管智能体 をデプロイし、スケーラブルで本番グレードの AI ボットホスティングを実現。"
 ---
 
 <Warning>
@@ -10,7 +10,7 @@ description: "Kubernetes 上に LangBot をデプロイし、スケーラブル�
   - コンテナ間ネットワークと永続ストレージの設定方法
 </Warning>
 
-LangBot リポジトリの `docker/` ディレクトリには、すぐに使える Kubernetes マニフェスト [`kubernetes.yaml`](https://github.com/langbot-app/LangBot/blob/master/docker/kubernetes.yaml) が用意されています。本ページはこのマニフェストのデプロイガイドで、Docker Compose デプロイと最も異なる部分である **Box サンドボックスランタイム** に焦点を当てます。
+公安监管智能体 リポジトリの `docker/` ディレクトリには、すぐに使える Kubernetes マニフェスト [`kubernetes.yaml`](https://github.com/langbot-app/LangBot/blob/master/docker/kubernetes.yaml) が用意されています。本ページはこのマニフェストのデプロイガイドで、Docker Compose デプロイと最も異なる部分である **Box サンドボックスランタイム** に焦点を当てます。
 
 ## コンポーネント構成
 
@@ -59,7 +59,7 @@ kubectl port-forward -n langbot svc/langbot 5300:5300
 
 ### 仕組みと重要な制約
 
-LangBot 公式イメージには **nsjail と Docker CLI** が含まれ、dockerd は含まれません。このマニフェストは Docker バックエンド用にノードの Docker socket（`/var/run/docker.sock`）をマウントし、ノードのデーモンがサンドボックスコンテナを作成します。Pod 内で dockerd は実行しません。
+公安监管智能体 公式イメージには **nsjail と Docker CLI** が含まれ、dockerd は含まれません。このマニフェストは Docker バックエンド用にノードの Docker socket（`/var/run/docker.sock`）をマウントし、ノードのデーモンがサンドボックスコンテナを作成します。Pod 内で dockerd は実行しません。
 
 ここから**重要な制約**が生じます：実際にサンドボックスコンテナを作成するのは**ノード上の Docker デーモン**であり、bind-mount のパスを**ノードのファイルシステム**視点で解決します。したがって Box ワークスペースのルートは、以下の 3 か所で**同一の絶対パス**でなければなりません：
 

@@ -1,8 +1,8 @@
-"""Vietnamese translations for LangBot Plugin CLI"""
+"""Vietnamese translations for 公安监管智能体 Plugin CLI"""
 
 messages = {
     # General messages
-    "version_info": "LangBot Plugin CLI v{}",
+    "version_info": "公安监管智能体 Plugin CLI v{}",
     "unknown_command": "Lệnh không xác định: {}",
     "running_plugin": "Đang chạy plugin trong thư mục hiện tại",
     # Plugin initialization
@@ -34,7 +34,7 @@ messages = {
     "plugin_built": "Build plugin thành công: {}",
     "plugin_build_error": "Build plugin thất bại: {}",
     # Login
-    "starting_login": "Đang bắt đầu quá trình đăng nhập LangBot CLI...",
+    "starting_login": "Đang bắt đầu quá trình đăng nhập 公安监管智能体 CLI...",
     "generating_device_code": "Đang tạo mã thiết bị...",
     "device_code_failed": "Không thể tạo mã thiết bị: {}",
     "copy_user_code": "Vui lòng sao chép mã người dùng và hoàn tất xác minh trong trình duyệt:",

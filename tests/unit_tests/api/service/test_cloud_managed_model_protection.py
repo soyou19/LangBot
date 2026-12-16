@@ -1,4 +1,4 @@
-"""Cloud Runtime write protection for the managed LangBot Models catalog."""
+"""Cloud Runtime write protection for the managed 公安监管智能体 Models catalog."""
 
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -59,7 +59,7 @@ async def test_all_model_types_reject_creation_under_managed_provider(
     create_method: str,
     model_data: dict,
 ) -> None:
-    guard = AsyncMock(side_effect=ValueError('LangBot Models is managed by Cloud and cannot be modified'))
+    guard = AsyncMock(side_effect=ValueError('公安监管智能体 Models is managed by Cloud and cannot be modified'))
     monkeypatch.setattr(model_service_module, '_assert_cloud_managed_provider_mutable', guard)
     application = SimpleNamespace(
         persistence_mgr=SimpleNamespace(),
@@ -95,7 +95,7 @@ async def test_all_model_types_reject_update_and_delete_for_managed_provider(
     write_method: str,
     payload: dict | None,
 ) -> None:
-    guard = AsyncMock(side_effect=ValueError('LangBot Models is managed by Cloud and cannot be modified'))
+    guard = AsyncMock(side_effect=ValueError('公安监管智能体 Models is managed by Cloud and cannot be modified'))
     monkeypatch.setattr(model_service_module, '_assert_cloud_managed_provider_mutable', guard)
     application = SimpleNamespace(persistence_mgr=SimpleNamespace(mode=SimpleNamespace(value='cloud_runtime')))
     service = service_type(application)

@@ -1,4 +1,4 @@
-"""LangBot - Production-grade platform for building agentic IM bots"""
+"""公安监管智能体 - Production-grade platform for building agentic IM bots"""
 
 from importlib.metadata import version
 

@@ -364,7 +364,7 @@ class ContextSummarizer(typing.Protocol):
 
 
 class LLMContextSummarizer:
-    """Generate Pi-style structured summaries through LangBot Host model APIs."""
+    """Generate Pi-style structured summaries through 公安监管智能体 Host model APIs."""
 
     def __init__(
         self,

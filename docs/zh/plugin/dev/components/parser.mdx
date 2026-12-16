@@ -2,7 +2,7 @@
 title: "组件：解析器"
 ---
 
-解析器（Parser）组件允许插件为 LangBot 提供文档解析能力。在用户上传文档到知识库时，LangBot 会在 RAG 引擎摄取（`ingest`）之前调用解析器，将 PDF、Word、Markdown 等二进制文件提取为结构化文本。
+解析器（Parser）组件允许插件为 公安监管智能体 提供文档解析能力。在用户上传文档到知识库时，公安监管智能体 会在 RAG 引擎摄取（`ingest`）之前调用解析器，将 PDF、Word、Markdown 等二进制文件提取为结构化文本。
 
 Parser 与 KnowledgeEngine 的关系：
 - **Parser** 负责将文件转换为文本（file → text）
@@ -45,7 +45,7 @@ kind: Parser  # 请勿修改
 metadata:
   name: pdf_parser  # 解析器名称，用于标识该解析器
   label:
-    en_US: PDF Parser  # 解析器显示名称，用于显示在 LangBot 的 UI 上，支持多语言
+    en_US: PDF Parser  # 解析器显示名称，用于显示在 公安监管智能体 的 UI 上，支持多语言
     zh_Hans: PDF 解析器
   description:
     en_US: 'A PDF document parser'
@@ -127,7 +127,7 @@ async def parse(self, context: ParseContext) -> ParseResult:
 
 ```python
 class ParseContext(pydantic.BaseModel):
-    file_content: bytes          # 原始文件字节（由 LangBot 从存储中读取）
+    file_content: bytes          # 原始文件字节（由 公安监管智能体 从存储中读取）
     mime_type: str               # 检测到的文件 MIME 类型
     filename: str                # 原始文件名
     metadata: dict[str, Any]     # FileObject 中的额外元数据
@@ -155,9 +155,9 @@ class TextSection(pydantic.BaseModel):
 
 ## 与 KnowledgeEngine 的协作
 
-当用户上传文档时，LangBot 会根据以下逻辑决定解析流程：
+当用户上传文档时，公安监管智能体 会根据以下逻辑决定解析流程：
 
-- 若用户选择了外部 Parser 插件，LangBot 会先调用 Parser 的 `parse` 方法，然后将解析结果通过 `IngestionContext.parsed_content` 传递给 RAG 引擎的 `ingest` 方法。
+- 若用户选择了外部 Parser 插件，公安监管智能体 会先调用 Parser 的 `parse` 方法，然后将解析结果通过 `IngestionContext.parsed_content` 传递给 RAG 引擎的 `ingest` 方法。
 - 若 RAG 引擎声明了 `DOC_PARSING` 能力且用户未选择外部解析器，则由 RAG 引擎自行处理文档解析。
 
 KnowledgeEngine 可通过检查 `IngestionContext.parsed_content` 来判断是否存在预解析内容：
@@ -214,7 +214,7 @@ result = await self.plugin.invoke_parser(
 
 ## 测试解析器
 
-创建完成后，在插件目录执行命令 `lbp run`，启动调试。然后在 LangBot 中：
+创建完成后，在插件目录执行命令 `lbp run`，启动调试。然后在 公安监管智能体 中：
 
 1. 进入"知识库"页面
 2. 选择一个知识库并进入文档管理

@@ -2,7 +2,7 @@
 title: "Component: Webhook"
 ---
 
-A Webhook component gives a plugin a public HTTP URL. External systems (order systems, CI, monitoring alerts, form services, ...) can push requests to it when something happens, and the plugin can then call LangBot APIs, for example to [send a proactive message](/en/plugin/dev/apis/common#send-proactive-message) to a user.
+A Webhook component gives a plugin a public HTTP URL. External systems (order systems, CI, monitoring alerts, form services, ...) can push requests to it when something happens, and the plugin can then call 公安监管智能体 APIs, for example to [send a proactive message](/en/plugin/dev/apis/common#send-proactive-message) to a user.
 
 ## Use Cases
 
@@ -121,7 +121,7 @@ Sending in the background requires a Plugin Runtime on `langbot-plugin` 0.7.30 o
 | `query` | Query parameters (the last value wins for repeated keys) |
 | `headers` | Request headers with lower-case names; `Cookie` is never forwarded |
 | `body` | Raw request body (`bytes`) for signature verification |
-| `remote_addr` | Client address as seen by LangBot (may be a reverse proxy) |
+| `remote_addr` | Client address as seen by 公安监管智能体 (may be a reverse proxy) |
 
 Helpers: `request.json_body()` parses the body as JSON and `request.text()` decodes it as text.
 
@@ -135,7 +135,7 @@ Return `WebhookResponse.json(data, status)`, `WebhookResponse.text(text, status)
 Webhook URLs are public: anyone who knows the URL can call it. Verify every caller in the plugin, for example with a shared token or the HMAC signature a third-party platform provides (computed over `request.body`), and never trust unverified request content.
 </Warning>
 
-- Request bodies are limited to 1 MiB; larger requests get `413` from LangBot.
+- Request bodies are limited to 1 MiB; larger requests get `413` from 公安监管智能体.
 - Response bodies are limited to 1 MiB; a handler that runs longer than about 30 seconds yields `504`.
 - A disabled plugin returns `403`, an unknown URL `404`, and a handler error `502`.
 - Each plugin installation may receive 10 requests per second on average, with bursts of 60 and at most 16 in progress; beyond that callers get `429`.
@@ -146,12 +146,12 @@ Webhook URLs are public: anyone who knows the URL can call it. Verify every call
 
 The **Webhook URLs** card on the plugin detail page shows each URL's successes and failures over the last 24 hours, plus the most recent requests. Opening a request shows:
 
-- the method, path, the status LangBot returned to the caller and the duration;
+- the method, path, the status 公安监管智能体 returned to the caller and the duration;
 - the headers (only `Content-Type`, `User-Agent` and event ID headers such as `X-GitHub-Event`), the query parameter names and the first 4 KB of a text body;
 - the exception when the handler failed (kept only here, never returned to the caller);
 - the messages the plugin sent while handling the request.
 
-LangBot never keeps credentials: authorization, signature and cookie headers and all query values are dropped. The same records appear in **Monitoring → Executions** (kind Webhook), and messages a plugin sends without a triggering user message are listed there as **Proactive send**. HTTP API: `GET /api/v1/plugins/<author>/<name>/webhooks/deliveries`; MCP tool: `list_plugin_webhook_deliveries`.
+公安监管智能体 never keeps credentials: authorization, signature and cookie headers and all query values are dropped. The same records appear in **Monitoring → Executions** (kind Webhook), and messages a plugin sends without a triggering user message are listed there as **Proactive send**. HTTP API: `GET /api/v1/plugins/<author>/<name>/webhooks/deliveries`; MCP tool: `list_plugin_webhook_deliveries`.
 
 ## Looking Up URLs
 

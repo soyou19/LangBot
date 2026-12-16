@@ -1,13 +1,13 @@
 # Build a Discord AI Bot with Ollama
 
-> Step-by-step guide to running a Ollama-powered AI bot on Discord with LangBot: model setup, bot credentials, networking, testing and troubleshooting.
+> Step-by-step guide to running a Ollama-powered AI bot on Discord with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting.
 
-This recipe puts a Ollama model behind a Discord bot. LangBot receives messages from Discord, runs them through a Chat, and sends the answer back, so you do not write any platform code.
-Run open models locally with Ollama and serve them through LangBot's built-in Agent, so conversations never leave your machines.
+This recipe puts a Ollama model behind a Discord bot. 公安监管智能体 receives messages from Discord, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+Run open models locally with Ollama and serve them through 公安监管智能体's built-in Agent, so conversations never leave your machines.
 
 ## What you need
-- A running LangBot instance: LangBot Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
-- A Ollama account or server you can call from LangBot.
+- A running 公安监管智能体 instance: 公安监管智能体 Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
+- A Ollama account or server you can call from 公安监管智能体.
 - A Discord application with a bot: its **Client ID** and **bot token** from the Developer Portal (https://discord.com/developers/applications), with **Server Members Intent** and **Message Content Intent** enabled.
 
 ## Networking
@@ -15,11 +15,11 @@ Discord bots connect out to the Discord gateway, so no public webhook URL is req
 
 ## 1. Add the Ollama model
 1. Install Ollama and pull a model (for example `ollama pull` followed by the model name).
-2. In LangBot, open **Models** and add an LLM model with the provider set to Ollama and the request URL pointing at your Ollama server (by default port `11434`).
-3. If LangBot runs in Docker, `localhost` is the container itself: use the host's address (for example `host.docker.internal`) instead.
+2. In 公安监管智能体, open **Models** and add an LLM model with the provider set to Ollama and the request URL pointing at your Ollama server (by default port `11434`).
+3. If 公安监管智能体 runs in Docker, `localhost` is the container itself: use the host's address (for example `host.docker.internal`) instead.
 
 ## 2. Create a Chat
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.
 | Field | Value |
 | --- | --- |
 | Runner | **Local Agent** (built-in Agent) |

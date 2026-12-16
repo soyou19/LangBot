@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WebSocket test client for LangBot GroupChatSummary plugin debugging."""
+"""WebSocket test client for 公安监管智能体 GroupChatSummary plugin debugging."""
 
 import asyncio
 import json

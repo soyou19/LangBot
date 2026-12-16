@@ -1235,7 +1235,7 @@ async def test_snapshot_for_another_instance_is_rejected(projection_context):
     other = _snapshot(1).model_copy(update={'instance_uuid': 'other-instance'})
     service = DirectoryProjectionService(application, _Provider([other]), INSTANCE_UUID)
 
-    with pytest.raises(DirectoryProjectionUnavailableError, match='another LangBot instance'):
+    with pytest.raises(DirectoryProjectionUnavailableError, match='another 公安监管智能体 instance'):
         await service.initialize()
 
 

@@ -11,7 +11,7 @@ export function formatBytes(bytes: number | null | undefined): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-/** Badge of the HTTP status LangBot returned to a webhook caller. */
+/** Badge of the HTTP status 公安监管智能体 returned to a webhook caller. */
 export function HttpStatusBadge({ status }: { status: number | null }) {
   const { t } = useTranslation();
   if (status == null) return null;
@@ -41,7 +41,7 @@ function prettyBody(body: string): string {
 }
 
 /**
- * The credential-free copy LangBot keeps of one public plugin webhook
+ * The credential-free copy 公安监管智能体 keeps of one public plugin webhook
  * request: request line, returned status, caller, allowlisted headers,
  * query parameter names and a text body preview.
  */

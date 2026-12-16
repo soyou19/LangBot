@@ -2,7 +2,7 @@
 title: "组件：Webhook"
 ---
 
-Webhook 组件为插件开放一个公开的 HTTP 地址。外部系统（订单系统、CI、监控告警、表单服务等）可以在事件发生时向这个地址推送请求，插件收到后可以调用 LangBot API，例如[主动给用户发消息](/zh/plugin/dev/apis/common#发送主动消息)。
+Webhook 组件为插件开放一个公开的 HTTP 地址。外部系统（订单系统、CI、监控告警、表单服务等）可以在事件发生时向这个地址推送请求，插件收到后可以调用 公安监管智能体 API，例如[主动给用户发消息](/zh/plugin/dev/apis/common#发送主动消息)。
 
 ## 适用场景
 
@@ -121,7 +121,7 @@ async def handle(self, request: WebhookRequest) -> WebhookResponse:
 | `query` | 查询参数（重复的键取最后一个值） |
 | `headers` | 请求头，键为小写；`Cookie` 不会转发 |
 | `body` | 原始请求体（`bytes`），用于签名校验 |
-| `remote_addr` | LangBot 看到的客户端地址，可能是反向代理 |
+| `remote_addr` | 公安监管智能体 看到的客户端地址，可能是反向代理 |
 
 辅助方法：`request.json_body()` 把请求体解析为 JSON，`request.text()` 解码为文本。
 
@@ -135,7 +135,7 @@ async def handle(self, request: WebhookRequest) -> WebhookResponse:
 Webhook 地址无需登录即可访问，知道地址的人都可以调用。请在插件中校验来源，例如共享令牌或第三方平台提供的 HMAC 签名（使用 `request.body` 计算），不要信任未校验的请求内容。
 </Warning>
 
-- 请求体上限 1 MiB，超过时 LangBot 直接返回 `413`。
+- 请求体上限 1 MiB，超过时 公安监管智能体 直接返回 `413`。
 - 响应体上限 1 MiB；插件处理超时（约 30 秒）返回 `504`。
 - 插件停用时返回 `403`，地址不存在返回 `404`，插件处理出错返回 `502`。
 - 每个插件安装平均每秒最多处理 10 个请求，允许短时突发 60 个，同时处理中的请求最多 16 个，超过时返回 `429`。
@@ -146,12 +146,12 @@ Webhook 地址无需登录即可访问，知道地址的人都可以调用。请
 
 插件详情页的 **Webhook 地址** 卡片会显示每个地址近 24 小时的成功、失败次数，以及最近收到的请求。点开一条请求可以看到：
 
-- 请求方法、路径、LangBot 返回给调用方的状态码和耗时；
+- 请求方法、路径、公安监管智能体 返回给调用方的状态码和耗时；
 - 请求头（只保留 `Content-Type`、`User-Agent` 和 `X-GitHub-Event` 这类事件 ID 头）、查询参数名和文本请求体的前 4 KB；
 - 插件处理出错时的异常信息（只记录在这里，不会返回给调用方）；
 - 插件在处理这次请求时发出的消息。
 
-LangBot 不会保存凭证：鉴权、签名、Cookie 请求头和所有查询参数的值都会被丢弃。同样的记录也会出现在 **监控 → 执行记录** 中（类型为 Webhook）；插件在没有用户消息触发时主动发送的消息，会作为「主动发送」单独列出。HTTP API：`GET /api/v1/plugins/<author>/<name>/webhooks/deliveries`；MCP 工具：`list_plugin_webhook_deliveries`。
+公安监管智能体 不会保存凭证：鉴权、签名、Cookie 请求头和所有查询参数的值都会被丢弃。同样的记录也会出现在 **监控 → 执行记录** 中（类型为 Webhook）；插件在没有用户消息触发时主动发送的消息，会作为「主动发送」单独列出。HTTP API：`GET /api/v1/plugins/<author>/<name>/webhooks/deliveries`；MCP 工具：`list_plugin_webhook_deliveries`。
 
 ## 查询地址
 

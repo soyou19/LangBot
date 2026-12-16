@@ -1,6 +1,6 @@
 # Component: Page
 
-The Page component allows plugins to register custom visual pages in the LangBot WebUI sidebar. Pages run inside an iframe sandbox, communicate with the host via the Page SDK, and can call the plugin's backend API.
+The Page component allows plugins to register custom visual pages in the 公安监管智能体 WebUI sidebar. Pages run inside an iframe sandbox, communicate with the host via the Page SDK, and can call the plugin's backend API.
 
 ## Use Cases
 - **Admin panels**: Provide visual configuration and data management interfaces (e.g., FAQ management, analytics dashboards)
@@ -75,7 +75,7 @@ class DashboardPage(Page):
 | `PageResponse.fail(error)` | Error response. `error` is a human-readable error string |
 
 ## Frontend Page Development
-The Page SDK connects your HTML to the plugin backend and synchronizes the WebUI theme. To use LangBot styles in plain HTML, add the optional Page UI stylesheet. This dashboard loads the entry count and lets the user refresh it.
+The Page SDK connects your HTML to the plugin backend and synchronizes the WebUI theme. To use 公安监管智能体 styles in plain HTML, add the optional Page UI stylesheet. This dashboard loads the entry count and lets the user refresh it.
 ```html
 <!DOCTYPE html>
 <html lang="en">

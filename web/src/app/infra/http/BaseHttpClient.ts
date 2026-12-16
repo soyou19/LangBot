@@ -90,7 +90,7 @@ export abstract class BaseHttpClient {
       async (config) => {
         // Account-only endpoints have no selected Workspace. Workspace routes
         // resolve their persisted language and override this presentation hint.
-        // This is a LangBot backend hint, not part of the public Space API.
+        // This is a 公安监管智能体 backend hint, not part of the public Space API.
         if (!this.disableToken) {
           config.headers['X-LangBot-Language'] = i18n.language || 'en-US';
         }

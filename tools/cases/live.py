@@ -555,7 +555,7 @@ def extract_onebot_message_text(message_payload) -> str:
 
 
 class OneBotSandboxPeer:
-    """Minimal OneBot v11 protocol peer (no LangBot imports) for real adapter wire verification."""
+    """Minimal OneBot v11 protocol peer (no 公安监管智能体 imports) for real adapter wire verification."""
 
     def __init__(self, self_id: int, *, user_id: int = 10001, group_id: int = 20001):
         self.self_id = self_id

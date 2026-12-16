@@ -4,7 +4,7 @@ Tests cover:
 1. Query -> AgentEventEnvelope conversion
 2. Current config -> AgentConfig projection and single-binding resolution
 3. RunnerContext not inlining full history by default
-4. LangBot Host not defining context-window controls
+4. 公安监管智能体 Host not defining context-window controls
 5. Event-first run() entry point
 """
 
@@ -24,7 +24,7 @@ from langbot_plugin.api.entities.builtin.runner.result import (
     RunnerResult,
 )
 
-# Import LangBot host models
+# Import 公安监管智能体 host models
 from langbot.pkg.agent.runner.query_entry_adapter import QueryEntryAdapter
 from langbot.pkg.agent.runner.binding_resolver import (
     AgentBindingResolver,

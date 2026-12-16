@@ -1,6 +1,6 @@
 # GeneralParsers
 
-Official LangBot parser plugin that extracts structured text from files for KnowledgeEngine plugins (e.g. LangRAG).
+Official 公安监管智能体 parser plugin that extracts structured text from files for KnowledgeEngine plugins (e.g. LangRAG).
 
 ## Supported Formats
 
@@ -60,7 +60,7 @@ If vision is disabled or no model is selected, GeneralParsers still works normal
 
 ## Usage
 
-1. Install this plugin in LangBot
+1. Install this plugin in 公安监管智能体
 2. Optionally configure a vision model if you want OCR for scanned PDFs, DOCX/PDF image recognition, or direct image parsing
 3. When uploading files to a knowledge base, select GeneralParsers as the parser
 4. Parse results are automatically passed to the KnowledgeEngine plugin for further processing

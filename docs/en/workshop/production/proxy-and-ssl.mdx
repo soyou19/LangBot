@@ -1,13 +1,13 @@
 ---
-title: "Configure HTTP Reverse Proxy or Access LangBot Through Gateway"
+title: "Configure HTTP Reverse Proxy or Access 公安监管智能体 Through Gateway"
 ---
 
-LangBot does not have built-in SSL support for HTTPS services. If you need to resolve a domain name to a LangBot instance, or need to use HTTPS to access LangBot WebUI and webhook addresses for various bots, please refer to this document to deploy NGINX or Caddy to implement HTTP reverse proxy.
+公安监管智能体 does not have built-in SSL support for HTTPS services. If you need to resolve a domain name to a 公安监管智能体 instance, or need to use HTTPS to access 公安监管智能体 WebUI and webhook addresses for various bots, please refer to this document to deploy NGINX or Caddy to implement HTTP reverse proxy.
 
-You need to deploy LangBot on a host with a public IP address, purchase a domain name, and resolve the domain name to the host's public IP.
+You need to deploy 公安监管智能体 on a host with a public IP address, purchase a domain name, and resolve the domain name to the host's public IP.
 
 <Tip>
-**Too much hassle?** [LangBot Cloud](https://space.langbot.app/cloud) comes with built-in domain and HTTPS — no need to buy a server, domain, or configure reverse proxies. Sign up and start using webhook-based platforms like Slack, LINE, and WeCom immediately.
+**Too much hassle?** [公安监管智能体 Cloud](https://space.langbot.app/cloud) comes with built-in domain and HTTPS — no need to buy a server, domain, or configure reverse proxies. Sign up and start using webhook-based platforms like Slack, LINE, and WeCom immediately.
 </Tip>
 
 <Warning>
@@ -22,7 +22,7 @@ Caddy is a modern HTTP server that supports automatic HTTPS certificate applicat
 
 ### Configure Caddyfile
 
-This document assumes using the Ubuntu system to deploy LangBot. In the system, the default location of Caddyfile is `/etc/caddy/Caddyfile`.
+This document assumes using the Ubuntu system to deploy 公安监管智能体. In the system, the default location of Caddyfile is `/etc/caddy/Caddyfile`.
 Use vim or nano to edit Caddyfile, and fill in the Caddyfile as follows:
 
 ```json
@@ -32,10 +32,10 @@ your.domain.com {
 ```
 
 <Info>
-If your Caddy and LangBot are deployed using containers, please check [Container Network Configuration Details](/en/workshop/network-details)
+If your Caddy and 公安监管智能体 are deployed using containers, please check [Container Network Configuration Details](/en/workshop/network-details)
 </Info>
 
-Now, you can access LangBot WebUI through your browser at `https://your.domain.com`.
+Now, you can access 公安监管智能体 WebUI through your browser at `https://your.domain.com`.
 
 ### Set Bot Callback Address Prefix
 
@@ -45,7 +45,7 @@ After that, you will see the correctly displayed callback address on the bot man
 
 ## NGINX
 
-NGINX is also a commonly used HTTP server and reverse proxy tool that can be used to implement HTTPS access to LangBot.
+NGINX is also a commonly used HTTP server and reverse proxy tool that can be used to implement HTTPS access to 公安监管智能体.
 
 ### Install NGINX
 
@@ -69,7 +69,7 @@ Follow the prompts to enter your domain name, and certificate application and NG
 
 ### Configure NGINX Reverse Proxy
 
-LangBot's Chat debugging feature requires using WebSocket connections, so NGINX needs to be configured to support WebSocket.
+公安监管智能体's Chat debugging feature requires using WebSocket connections, so NGINX needs to be configured to support WebSocket.
 
 Edit the NGINX configuration file `/etc/nginx/sites-available/langbot` (you can use vim or nano editor):
 
@@ -97,7 +97,7 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
 
-    # Reverse proxy to LangBot instance
+    # Reverse proxy to 公安监管智能体 instance
     location / {
         proxy_pass http://127.0.0.1:5300;
         proxy_set_header Host $host;
@@ -128,4 +128,4 @@ sudo systemctl reload nginx
 
 Similarly, set `api.webhook_prefix` to `https://your.domain.com` in the `data/config.yaml` configuration file, so that the bot Webhook callback address will be correct.
 
-After completing the above configuration, you can securely access LangBot WebUI and bot Webhook services through `https://your.domain.com`.
+After completing the above configuration, you can securely access 公安监管智能体 WebUI and bot Webhook services through `https://your.domain.com`.

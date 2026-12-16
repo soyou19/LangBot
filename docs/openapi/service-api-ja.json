@@ -1,11 +1,11 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "LangBot Service API",
-    "description": "LangBot external service API documentation. These endpoints support API Key authentication for programmatic access to LangBot resources.\n\n**Authentication:**\n- User Token (via `Authorization: Bearer <token>`)\n- API Key (via `X-API-Key: <key>` or `Authorization: Bearer <key>`)\n\nAll endpoints in this document support both authentication methods unless otherwise noted.\n",
+    "title": "公安监管智能体 Service API",
+    "description": "公安监管智能体 external service API documentation. These endpoints support API Key authentication for programmatic access to 公安监管智能体 resources.\n\n**Authentication:**\n- User Token (via `Authorization: Bearer <token>`)\n- API Key (via `X-API-Key: <key>` or `Authorization: Bearer <key>`)\n\nAll endpoints in this document support both authentication methods unless otherwise noted.\n",
     "version": "4.9.5",
     "contact": {
-      "name": "LangBot",
+      "name": "公安监管智能体",
       "url": "https://langbot.app"
     },
     "license": {
@@ -80,7 +80,7 @@
           "System"
         ],
         "summary": "获取系统信息",
-        "description": "获取 LangBot 实例的版本、版本类型等基本信息。此接口无需认证。",
+        "description": "获取 公安监管智能体 实例的版本、版本类型等基本信息。此接口无需认证。",
         "security": [],
         "responses": {
           "200": {
@@ -2647,7 +2647,7 @@
           "Plugins"
         ],
         "summary": "从 Marketplace 安装插件",
-        "description": "LangBot Marketplace からプラグインをインストールします。非同期処理で、POST リクエストは直ちに `task_id` を返します。現在の LangBot と互換性のあるバージョンが存在しない場合、非同期タスクは直ちに失敗します（`allow_incompatible` はこれに対して無効です）。`allow_incompatible` はパッケージの manifest に対する互換性チェックのみをスキップします。互換性エラー発生時は、タスク照会 API からエラーコード `plugin_incompatible_langbot_version` および `details`（`current`、`min`、`max`、`status`: `\"incompatible\" | \"invalid\"`）を取得できます。",
+        "description": "公安监管智能体 Marketplace からプラグインをインストールします。非同期処理で、POST リクエストは直ちに `task_id` を返します。現在の 公安监管智能体 と互換性のあるバージョンが存在しない場合、非同期タスクは直ちに失敗します（`allow_incompatible` はこれに対して無効です）。`allow_incompatible` はパッケージの manifest に対する互換性チェックのみをスキップします。互換性エラー発生時は、タスク照会 API からエラーコード `plugin_incompatible_langbot_version` および `details`（`current`、`min`、`max`、`status`: `\"incompatible\" | \"invalid\"`）を取得できます。",
         "requestBody": {
           "required": true,
           "content": {
@@ -2666,7 +2666,7 @@
                   "allow_incompatible": {
                     "type": "boolean",
                     "default": false,
-                    "description": "パッケージ manifest の LangBot 互換性チェックをスキップするかどうか（デフォルト false）。ユーザーの明示的な確認後にのみ使用してください（マーケットプレイスに互換バージョンがない場合は回避できません）。"
+                    "description": "パッケージ manifest の 公安监管智能体 互換性チェックをスキップするかどうか（デフォルト false）。ユーザーの明示的な確認後にのみ使用してください（マーケットプレイスに互換バージョンがない場合は回避できません）。"
                   }
                 }
               }
@@ -2707,7 +2707,7 @@
           "Plugins"
         ],
         "summary": "从 GitHub 安装插件",
-        "description": "GitHub リポジトリからプラグインをインストールします。非同期処理で、POST リクエストは直ちに `task_id` を返します。宣言された LangBot バージョン範囲が現在のバージョンと互換性がない（または宣言が無効な）場合、`allow_incompatible: true` が指定されていなければ非同期タスクは失敗し、タスク照会 API からエラーコード `plugin_incompatible_langbot_version` および `details`（`current`、`min`、`max`、`status`: `\"incompatible\" | \"invalid\"`）を取得できます。",
+        "description": "GitHub リポジトリからプラグインをインストールします。非同期処理で、POST リクエストは直ちに `task_id` を返します。宣言された 公安监管智能体 バージョン範囲が現在のバージョンと互換性がない（または宣言が無効な）場合、`allow_incompatible: true` が指定されていなければ非同期タスクは失敗し、タスク照会 API からエラーコード `plugin_incompatible_langbot_version` および `details`（`current`、`min`、`max`、`status`: `\"incompatible\" | \"invalid\"`）を取得できます。",
         "requestBody": {
           "required": true,
           "content": {
@@ -2726,7 +2726,7 @@
                   "allow_incompatible": {
                     "type": "boolean",
                     "default": false,
-                    "description": "現在の LangBot バージョンと互換性のないプラグインのインストールを許可するかどうか（デフォルト false）。ユーザーの明示的な確認後にのみ使用してください。"
+                    "description": "現在の 公安监管智能体 バージョンと互換性のないプラグインのインストールを許可するかどうか（デフォルト false）。ユーザーの明示的な確認後にのみ使用してください。"
                   }
                 }
               }
@@ -2767,7 +2767,7 @@
           "ツール"
         ],
         "summary": "利用可能なツール一覧を取得",
-        "description": "現在の LangBot インスタンスで利用可能なすべてのツール（プラグインツールおよび MCP ツール）を取得します。",
+        "description": "現在の 公安监管智能体 インスタンスで利用可能なすべてのツール（プラグインツールおよび MCP ツール）を取得します。",
         "operationId": "listTools",
         "security": [
           {

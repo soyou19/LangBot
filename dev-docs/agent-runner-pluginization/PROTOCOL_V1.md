@@ -1,6 +1,6 @@
-# LangBot Runner Protocol v1
+# 公安监管智能体 Runner Protocol v1
 
-本文档是 LangBot Host 与插件 SDK / Runtime / Runner 之间协议合同的**唯一规范来源（single source of truth）**。
+本文档是 公安监管智能体 Host 与插件 SDK / Runtime / Runner 之间协议合同的**唯一规范来源（single source of truth）**。
 
 - 本文件描述当前 Protocol v1 稳定合同，不混入验收流水。当前实现状态见 [STATUS.md](./STATUS.md)，测试执行入口见 [AGENT_RUNNER_QA_GUIDE.md](./AGENT_RUNNER_QA_GUIDE.md)，安全发布门槛见 [SECURITY_HARDENING.md](./SECURITY_HARDENING.md)。
 - 本文件之外的任何文档**不得重新定义这里的数据结构**，只能引用，例如"见 PROTOCOL_V1 §4.2"。
@@ -10,14 +10,14 @@
 
 Protocol v1 只解决四件事：
 
-- LangBot 如何发现插件提供的 Runner。
-- LangBot 如何把一次事件调用封装成 `RunnerContext`。
+- 公安监管智能体 如何发现插件提供的 Runner。
+- 公安监管智能体 如何把一次事件调用封装成 `RunnerContext`。
 - Runner 如何以事件流形式返回运行结果。
-- Runner 如何通过受限 API 访问 LangBot host 能力。
+- Runner 如何通过受限 API 访问 公安监管智能体 host 能力。
 
 Protocol v1 **不定义**：
 
-- LangBot 内部如何持久化 `AgentBinding`（见 HOST_SDK）。
+- 公安监管智能体 内部如何持久化 `AgentBinding`（见 HOST_SDK）。
 - Runner 内部如何组装 prompt、压缩历史、管理 memory（见 [AGENT_CONTEXT_PROTOCOL.md](./AGENT_CONTEXT_PROTOCOL.md)）。
 - 官方 runner 的具体实现（见 [OFFICIAL_RUNNER_PLUGINS.md](./OFFICIAL_RUNNER_PLUGINS.md)）。
 - Pipeline 的长期配置模型。
@@ -27,7 +27,7 @@ Protocol v1 **不定义**：
 
 | 名称 | 职责 |
 | --- | --- |
-| LangBot Host | 事件入口、绑定解析、权限、资源、存储、生命周期、结果投递。 |
+| 公安监管智能体 Host | 事件入口、绑定解析、权限、资源、存储、生命周期、结果投递。 |
 | Plugin Runtime | 加载插件，响应 Host 的 runner discovery 和 run 调用。 |
 | Runner | 插件提供的 agent 执行组件。 |
 | RunnerAPIProxy | Runner 访问 Host 能力的受限 API。 |
@@ -89,7 +89,7 @@ class RunnerManifest(BaseModel):
 - `name` 是插件内 runner 名称，例如 `default`。
 - `config_schema` 只描述绑定配置表单，不代表插件实例状态。
 - `capabilities` 是 Host 用于 UI 和资源投影的 typed bool model；它不是权限授予。
-- `permissions` 是 runner 申请的 LangBot 资源访问上限；实际授权仍必须与 binding policy 求交。
+- `permissions` 是 runner 申请的 公安监管智能体 资源访问上限；实际授权仍必须与 binding policy 求交。
 - `metadata` 只放展示、诊断、非稳定扩展信息。
 
 ### 4.3 Capabilities
@@ -112,7 +112,7 @@ class RunnerCapabilities(BaseModel):
 - `tool_calling`: runner 可能调用 Host tool API。
 - `knowledge_retrieval`: runner 可能调用 Host knowledge API。
 - `multimodal_input`: runner 可以处理非纯文本 input / attachment。
-- `skill_authoring`:（降级为便捷开关，非访问硬前提）声明该 runner 期望使用 LangBot skill 工具链。skill 本身通过**统一 tool 授权**获得——发现走 `list_skills` / `langbot_list_assets`，激活/注册走 `activate` / `register_skill`，操作走 native exec/read/write，全部计入 `resource_policy.allowed_tool_names`。该 capability 仅作为「一键授权这组 skill tool + sandbox」的便捷开关，不再单独决定 skill 是否可用。
+- `skill_authoring`:（降级为便捷开关，非访问硬前提）声明该 runner 期望使用 公安监管智能体 skill 工具链。skill 本身通过**统一 tool 授权**获得——发现走 `list_skills` / `langbot_list_assets`，激活/注册走 `activate` / `register_skill`，操作走 native exec/read/write，全部计入 `resource_policy.allowed_tool_names`。该 capability 仅作为「一键授权这组 skill tool + sandbox」的便捷开关，不再单独决定 skill 是否可用。
 - `interrupt`: runner 支持取消或中断。
 - `steering`: runner 支持在 turn 边界通过 Host pull API 消费同 conversation 在途追加消息。
 - `interactions`: runner 可以请求 Host 展示结构化交互，并处理后续 `interaction.submitted` 事件。
@@ -140,7 +140,7 @@ class RunnerPermissions(BaseModel):
 当前 binding delivery policy、run authorization snapshot 和 adapter delivery capability 求交。
 其它 `action.requested` 动作仍只记录 telemetry，不得作为任意平台动作执行器。平台语义动作已经通过 `ctx.resources.tools` 中 `tool_type="platform"` 的工具提供：Runner 需具备 `tool_calling` capability 和 `permissions.tools` 的 `call` 操作，Host 再与 Agent 工具策略、适配器能力和当前事件目标求交。`event_*` 的目标由 Host 冻结，`platform_*` 需显式选择；调用仍走统一 `call_tool`。这不新增 manifest permission 字段，规则见 [PLATFORM_ACTION_TOOLS.md](./PLATFORM_ACTION_TOOLS.md)。
 
-Runner 实际可用 LangBot 资源来自 Host 在 run 前冻结的授权快照：
+Runner 实际可用 公安监管智能体 资源来自 Host 在 run 前冻结的授权快照：
 
 ```text
 effective_access = manifest.permissions ∩ binding.resource_policy ∩ current scope/config
@@ -153,7 +153,7 @@ effective_access = manifest.permissions ∩ binding.resource_policy ∩ current 
 3. `AgentRunSessionRegistry` 冻结 run-scoped resources 与 available APIs。
 4. Runtime handler / `RunnerAPIProxy` 按 active `run_id`、runner identity、caller plugin identity、resource id、scope、payload size、rate limit 和 deadline 校验每次调用。
 
-反承诺：manifest permissions **只约束 LangBot 持有的资源访问**。它不承诺限制外部 harness 的 native shell、文件系统、CLI、MCP、网络或本机权限；这些能力由 operator/runtime/sandbox 另行约束，见 HOST_SDK §4.8 与 SECURITY_HARDENING。
+反承诺：manifest permissions **只约束 公安监管智能体 持有的资源访问**。它不承诺限制外部 harness 的 native shell、文件系统、CLI、MCP、网络或本机权限；这些能力由 operator/runtime/sandbox 另行约束，见 HOST_SDK §4.8 与 SECURITY_HARDENING。
 
 默认原则：
 
@@ -239,7 +239,7 @@ class AgentEventContext(BaseModel):
     data: dict[str, Any] = {}
 ```
 
-- `event_type` 使用 LangBot 稳定协议名，例如 `message.received`。稳定事件名清单见 [EVENT_BASED_AGENT.md](./EVENT_BASED_AGENT.md)。
+- `event_type` 使用 公安监管智能体 稳定协议名，例如 `message.received`。稳定事件名清单见 [EVENT_BASED_AGENT.md](./EVENT_BASED_AGENT.md)。
 - 平台原始事件名放入 `source_event_type`。
 - 大型原始 payload 必须放入 `raw_ref` 或 staged file，不应直接塞入 `data`。
 
@@ -789,7 +789,7 @@ Protocol v1 的安全边界在 Host：
 
 Host 不负责业务编排：不拼接全量历史、不替 runner 做 prompt assembly、不内置 agent memory / tool loop / 上下文压缩策略。这些由官方或第三方 Runner 插件实现。
 
-外部 harness runner 的边界统一见 HOST_SDK §4.8。简言之：harness native permission mode、allowed/disallowed tools、shell/MCP 权限只是额外执行约束，不能替代 Host 对 LangBot 资源的授权。
+外部 harness runner 的边界统一见 HOST_SDK §4.8。简言之：harness native permission mode、allowed/disallowed tools、shell/MCP 权限只是额外执行约束，不能替代 Host 对 公安监管智能体 资源的授权。
 
 > 发布级路径隔离、MCP allowlist、secret redaction、配额、workspace 清理等**不属于** v1 协议闭环，是生产默认启用前的 release gate，见 [SECURITY_HARDENING.md](./SECURITY_HARDENING.md)。
 

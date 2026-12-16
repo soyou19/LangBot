@@ -1,6 +1,6 @@
 """WeKnora Agent default runner implementation.
 
-Ported from LangBot's legacy weknora-api provider runner and adapted to
+Ported from 公安监管智能体's legacy weknora-api provider runner and adapted to
 Runner protocol v1.
 """
 
@@ -31,7 +31,7 @@ class DefaultRunner(Runner):
     so host-side migration can map old pipeline configs directly.
 
     Runtime state:
-    - external.session_id: WeKnora session id for the current LangBot conversation.
+    - external.session_id: WeKnora session id for the current 公安监管智能体 conversation.
     """
 
     def _validate_config(self, ctx: RunnerContext) -> dict[str, typing.Any]:

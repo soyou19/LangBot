@@ -1,4 +1,4 @@
-"""What the "use LangBot" step offers: Workspace operations and a few execution operations.
+"""What the "use 公安监管智能体" step offers: Workspace operations and a few execution operations.
 
 Execution operations that have a step of their own (models, tools, messages,
 memory, knowledge search) are left to that step.
@@ -34,7 +34,7 @@ EXECUTION = {
     'get_bots': (_BOT, '列出机器人', 'List bots', 'List the bots of this workspace.'),
     'get_bot_info': (_BOT, '查看机器人', 'Get bot', 'Read one bot without its credentials.'),
     'get_box_status': (_SYSTEM, '沙箱状态', 'Sandbox status', 'Whether the sandbox is available.'),
-    'get_langbot_version': (_SYSTEM, 'LangBot 版本', 'LangBot version', 'The running LangBot version.'),
+    'get_langbot_version': (_SYSTEM, '公安监管智能体 版本', '公安监管智能体 version', 'The running 公安监管智能体 version.'),
 }
 
 

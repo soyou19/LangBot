@@ -95,10 +95,10 @@ class AdaptersRouterGroup(group.RouterGroup):
                     quart.request.args.get('code', ''),
                     quart.request.args.get('error'),
                 )
-                message = t('Slack authorization completed. Return to LangBot to finish setup.', locale=locale)
+                message = t('Slack authorization completed. Return to 公安监管智能体 to finish setup.', locale=locale)
                 status = 200
             except SlackSetupError:
-                message = t('Slack authorization failed or expired. Return to LangBot for details.', locale=locale)
+                message = t('Slack authorization failed or expired. Return to 公安监管智能体 for details.', locale=locale)
                 status = 400
             return quart.Response(
                 message,

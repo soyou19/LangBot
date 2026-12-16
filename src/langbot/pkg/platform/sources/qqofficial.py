@@ -43,7 +43,7 @@ def _is_base64_data(value: str) -> bool:
 class QQOfficialMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
     @staticmethod
     async def yiri2target(message_chain: platform_message.MessageChain):
-        """将 LangBot 消息链转换为 QQ Official 消息格式列表。"""
+        """将 公安监管智能体 消息链转换为 QQ Official 消息格式列表。"""
         content_list = []
         for msg in message_chain:
             if type(msg) is platform_message.Plain:

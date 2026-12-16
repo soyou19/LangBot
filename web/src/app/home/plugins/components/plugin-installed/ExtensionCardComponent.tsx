@@ -39,7 +39,7 @@ type ExtensionCardComponentProps = {
   onCardClick: () => void;
   onDeleteClick: (cardVO: ExtensionCardVO) => void;
   onUpgradeClick?: (cardVO: ExtensionCardVO) => void;
-  /** Upload a debug-connected plugin to LangBot Space. */
+  /** Upload a debug-connected plugin to 公安监管智能体 Space. */
   onUploadToSpace?: (cardVO: ExtensionCardVO) => void;
   /** Reinstall a plugin that was unloaded for Workspace inactivity. */
   onRestoreClick?: (cardVO: ExtensionCardVO) => void;
@@ -73,7 +73,7 @@ export default function ExtensionCardComponent({
   useEffect(() => {
     setIconFailed(false);
   }, [iconSrc]);
-  // Debug plugins can always be uploaded to LangBot Space; surface the same
+  // Debug plugins can always be uploaded to 公安监管智能体 Space; surface the same
   // persistent red-dot reminder as an available plugin update.
   const hasSpaceUpload = cardVO.type === 'plugin' && !!cardVO.debug;
   const tombstoned = cardVO.type === 'plugin' && !!cardVO.tombstone;

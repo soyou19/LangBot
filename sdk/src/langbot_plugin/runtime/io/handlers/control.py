@@ -1,4 +1,4 @@
-# handle connection from LangBot
+# handle connection from 公安监管智能体
 from __future__ import annotations
 
 import asyncio
@@ -40,7 +40,7 @@ INSTANCE_SCOPED_CONTROL_ACTIONS = frozenset(
 )
 
 # Keep this list explicit. The action-consistency test requires every newly
-# added LangBot-to-Runtime action to choose a scope before it can ship.
+# added 公安监管智能体-to-Runtime action to choose a scope before it can ship.
 TENANT_SCOPED_CONTROL_ACTIONS = frozenset(
     {
         LangBotToRuntimeAction.GET_DEBUG_INFO.value,
@@ -100,7 +100,7 @@ def _optional_tool_call_timeout(value: Any) -> float | None:
     """Return the host-requested tool call timeout, or ``None`` for the default.
 
     ``timeout_seconds`` is an optional ``call_tool`` field sent by newer
-    LangBot Core releases (``plugin.tool_call_timeout_seconds``). Older Core
+    公安监管智能体 Core releases (``plugin.tool_call_timeout_seconds``). Older Core
     releases omit it and keep the Runtime's built-in default.
     """
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -810,7 +810,7 @@ class ControlConnectionHandler(handler.Handler):
             plugin_name = data["plugin_name"]
             context_data = data["context"]
 
-            # Read file from local temp storage (transferred via FILE_CHUNK from LangBot)
+            # Read file from local temp storage (transferred via FILE_CHUNK from 公安监管智能体)
             file_key = context_data.pop("file_key", "")
             if file_key:
                 file_bytes = await self.read_local_file(file_key)
@@ -861,14 +861,14 @@ class ControlConnectionHandler(handler.Handler):
         )
         self._runtime_configured = True
 
-        # LangBot pushes its configured marketplace URL so this Runtime uses
+        # 公安监管智能体 pushes its configured marketplace URL so this Runtime uses
         # the same trusted source without maintaining another config source.
         if config.cloud_service_url:
             from langbot_plugin.runtime.settings import settings as runtime_settings
 
             runtime_settings.cloud_service_url = config.cloud_service_url
             logger.info(
-                "Runtime cloud_service_url set by LangBot: %s",
+                "Runtime cloud_service_url set by 公安监管智能体: %s",
                 runtime_settings.cloud_service_url,
             )
         return config

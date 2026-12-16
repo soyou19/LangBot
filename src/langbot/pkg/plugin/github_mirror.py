@@ -13,7 +13,7 @@ _SHA_PATTERN = re.compile('[0-9a-f]{40}')
 _GITHUB_API_HEADERS = {
     'Accept': 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'LangBot-Plugin-Installer',
+    'User-Agent': '公安监管智能体-Plugin-Installer',
 }
 _GITHUB_ARCHIVE_HOSTS = frozenset({'github.com', 'codeload.github.com'})
 

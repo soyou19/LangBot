@@ -1,20 +1,20 @@
 # AI Assistant Context
 
-> A single, copy-paste-the-whole-page context for AI coding assistants: LangBot's directory layout, how components are organized, how they connect at runtime, and how to set up the dev environment.
+> A single, copy-paste-the-whole-page context for AI coding assistants: 公安监管智能体's directory layout, how components are organized, how they connect at runtime, and how to set up the dev environment.
 
-Copy the **entire content** of this page and paste it to your AI assistant. It will then understand LangBot's overall architecture, how each component is organized, how they connect at runtime, and how to configure the dev environment — without you having to explain it piece by piece.
-This page mirrors the `AGENTS.md` (with `CLAUDE.md` as a symlink) at each repository root, and serves as LangBot's "one-page onboarding" for developers and AI assistants.
+Copy the **entire content** of this page and paste it to your AI assistant. It will then understand 公安监管智能体's overall architecture, how each component is organized, how they connect at runtime, and how to configure the dev environment — without you having to explain it piece by piece.
+This page mirrors the `AGENTS.md` (with `CLAUDE.md` as a symlink) at each repository root, and serves as 公安监管智能体's "one-page onboarding" for developers and AI assistants.
 
 ## Project Overview
-LangBot is an open-source, LLM-native instant-messaging bot development platform. It provides an out-of-the-box IM bot development experience with built-in Agent, RAG, MCP and other LLM application capabilities, supports mainstream global IM platforms, and exposes rich APIs for custom development.
-LangBot has a comprehensive web frontend — almost every operation can be performed through it.
+公安监管智能体 is an open-source, LLM-native instant-messaging bot development platform. It provides an out-of-the-box IM bot development experience with built-in Agent, RAG, MCP and other LLM application capabilities, supports mainstream global IM platforms, and exposes rich APIs for custom development.
+公安监管智能体 has a comprehensive web frontend — almost every operation can be performed through it.
 - **Backend**: Python (`>=3.11,<4.0`), dependencies managed by `uv`; the web framework is Quart (the async flavour of Flask). Both the HTTP API and the pre-built frontend are served by the backend on `http://127.0.0.1:5300`.
 - **Frontend**: `web/` is a **Vite + React Router 7 + shadcn/ui + Tailwind CSS** SPA, managed by `pnpm` (note: this is **not** Next.js — the `dev` script is literally `vite`).
-- **Plugin system**: The Plugin SDK, CLI (`lbp`), Plugin Runtime, Box (sandbox) Runtime, and the entity/API definitions shared between LangBot and plugins all live in the `sdk/` (https://github.com/langbot-app/LangBot/tree/master/sdk) directory of the LangBot repository and are released separately as the PyPI package `langbot-plugin`. Root `uv sync` uses the same checkout's `sdk/`. Source, Docker, ZIP and fnOS deployments can use coordinated changes before SDK publication; standalone Core PyPI installs retain the published SDK dependency.
+- **Plugin system**: The Plugin SDK, CLI (`lbp`), Plugin Runtime, Box (sandbox) Runtime, and the entity/API definitions shared between 公安监管智能体 and plugins all live in the `sdk/` (https://github.com/langbot-app/LangBot/tree/master/sdk) directory of the 公安监管智能体 repository and are released separately as the PyPI package `langbot-plugin`. Root `uv sync` uses the same checkout's `sdk/`. Source, Docker, ZIP and fnOS deployments can use coordinated changes before SDK publication; standalone Core PyPI installs retain the published SDK dependency.
 
 ## Repository Layout
 ```
-LangBot/
+公安监管智能体/
 ├── main.py                     # Entrypoint shim -> langbot.__main__.main()
 ├── pyproject.toml              # Python project + deps (uv), local SDK source
 ├── src/langbot/
@@ -47,7 +47,7 @@ The core backend package `src/langbot/pkg/` is split into loosely-coupled submod
 | `platform` | Adapters for each IM platform (Discord, Telegram, QQ, WeCom, Lark, etc.); send/receive messages, manage bots and sessions. |
 | `provider` | LLM providers and requesters (OpenAI-compatible and native APIs), plus tool providers callable by the Agent. |
 | `pipeline` | The Chat processor: routes one message through AI processing and output stages; trigger, safety, and general output settings belong to the bot's message policy. |
-| `plugin` | Bridge between the LangBot main process and the plugin runtime — connect, exchange actions, forward events. |
+| `plugin` | Bridge between the 公安监管智能体 main process and the plugin runtime — connect, exchange actions, forward events. |
 | `box` | Code-sandbox subsystem providing isolated code execution for skills/tools; selects Docker / nsjail / E2B by availability. |
 | `skill` / `rag` / `vector` | Skill, retrieval-augmented generation, and vector-store capabilities. |
 | `persistence` | ORM entity definitions and Alembic migrations; a single set of scripts works on both SQLite and PostgreSQL. |
@@ -57,14 +57,14 @@ On the plugin side (defined in the SDK under `sdk/`, generated by `lbp comp`), c
 - **EventListener**: handlers for events in the bot's message lifecycle (e.g. auto-reply, content filtering).
 - **KnowledgeEngine**: a custom knowledge-base retrieval/integration implementation used by RAG.
 - **Parser**: custom parsing of messages/content.
-- **Page**: a custom web page provided by the plugin, embeddable in the LangBot admin panel.
+- **Page**: a custom web page provided by the plugin, embeddable in the 公安监管智能体 admin panel.
 Each plugin runs in its own process, with its lifecycle managed by the plugin runtime (discover → install deps → load → initialize → register components → ready → terminate).
 
 ## How Things Connect at Runtime
 ```
 ┌──────────────┐   HTTP/API    ┌──────────────┐
 │ Browser/Web  │ ────────────► │              │
-│ (Vite SPA)   │ :3000/origin  │   LangBot    │
+│ (Vite SPA)   │ :3000/origin  │   公安监管智能体    │
 └──────────────┘               │   backend    │
                                │  (Quart)     │
    ┌───────────────────────────┤  :5300       ├─────────────────────────┐
@@ -78,8 +78,8 @@ Each plugin runs in its own process, with its lifecycle managed by the plugin ru
 ```
 - **Frontend ↔ Backend**: In dev, the frontend runs standalone on `:3000` and reaches the backend `:5300` via `VITE_API_BASE_URL` in `web/.env`; in production the frontend is pre-built into static files served by the backend on the same origin.
 - **Backend ↔ Plugin Runtime**:
-  - When LangBot is **started directly** (not in a container), the backend **spawns** the runtime itself and talks over **stdio** (lightweight/personal use). stdio **cannot auto-reconnect** — after a disconnect you must restart LangBot; a common failure is an **orphan runtime process** from a previous backend still holding `5400`/`5401` — kill it and restart.
-  - When LangBot runs in a **container**, it connects to a standalone runtime over **WebSocket** (production). Control port defaults to `5400`, debug port to `5401`. Config: `plugin.runtime_ws_url` in `data/config.yaml` (e.g. `ws://langbot_plugin_runtime:5400/control/ws`).
+  - When 公安监管智能体 is **started directly** (not in a container), the backend **spawns** the runtime itself and talks over **stdio** (lightweight/personal use). stdio **cannot auto-reconnect** — after a disconnect you must restart 公安监管智能体; a common failure is an **orphan runtime process** from a previous backend still holding `5400`/`5401` — kill it and restart.
+  - When 公安监管智能体 runs in a **container**, it connects to a standalone runtime over **WebSocket** (production). Control port defaults to `5400`, debug port to `5401`. Config: `plugin.runtime_ws_url` in `data/config.yaml` (e.g. `ws://langbot_plugin_runtime:5400/control/ws`).
 - **Backend ↔ Box Runtime**: The Box subsystem connects to the Box runtime over a control channel (default port `5410`), which executes sandboxed code in Docker / nsjail / E2B. Config (`box:` section of `data/config.yaml`): `box.enabled` (master switch), `box.backend` (`'local'`/`'docker'`/`'nsjail'`/`'e2b'`), `box.runtime.endpoint` (external Box runtime URL, e.g. `ws://127.0.0.1:5410`; empty = local auto-managed). As with the plugin runtime, set that endpoint and start with `--standalone-box` to connect to an external Box runtime.
 - The full guide for debugging the runtime, CLI and SDK is in Debugging Plugin Runtime, CLI, SDK; detailed flags and architecture are in `sdk/AGENTS.md` and `sdk/ARCHITECTURE.md`.
 
@@ -120,15 +120,15 @@ uv run python -m langbot.pkg.persistence.alembic_runner autogenerate "describe y
 `autogenerate` detects schema changes (add/drop columns and tables, type changes), but **data migrations** (e.g. mutating JSON field contents) must be hand-written into the generated script. `env.py` sets `render_as_batch=True`, so SQLite's ALTER TABLE limits are handled automatically — no per-database branching needed. Migrations execute automatically on startup.
 
 ## Development Standards
-- LangBot is a global project: **all code comments and docstrings must be in English**, and every user-facing string must support **i18n** (`en_US` + `zh_Hans` at minimum, plus `ja_JP` where the repo already has it).
-- LangBot is adopted in both toC and toB scenarios — always consider compatibility and security.
+- 公安监管智能体 is a global project: **all code comments and docstrings must be in English**, and every user-facing string must support **i18n** (`en_US` + `zh_Hans` at minimum, plus `ja_JP` where the repo already has it).
+- 公安监管智能体 is adopted in both toC and toB scenarios — always consider compatibility and security.
 - **Commit message format**: `<type>(<scope>): <subject>`
   - `type`: one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, etc.
   - `scope`: the affected package/module/file/class.
   - `subject`: a concise description of the change.
 
 ## Agent-Facing Surfaces (MCP + Skills)
-LangBot is built to be **agent-friendly**, with three agent-facing surfaces that
+公安监管智能体 is built to be **agent-friendly**, with three agent-facing surfaces that
 are kept in lockstep with the HTTP API:
 1. **MCP server** — `src/langbot/pkg/api/mcp/` exposes a curated subset of the API
    as MCP tools at `/mcp` (API-key authenticated, including `api.global_api_key`
@@ -136,7 +136,7 @@ are kept in lockstep with the HTTP API:
    (bots, processors, workflows and their runs, versions and data tables, scheduled
    tasks, …); `server.py` serves them and `mount.py` is the ASGI dispatcher.
 2. **In-repo skills** — the `skills/` directory is the **single source of truth**
-   for all LangBot agent skills (plugin dev, core dev, deployment, e2e, MCP
+   for all 公安监管智能体 agent skills (plugin dev, core dev, deployment, e2e, MCP
    operations). Docs and the landing page link here rather than copying content.
 3. **API-key auth** — `api.global_api_key` (config.yaml) authenticates the API and
    MCP without a login session; see `docs/API_KEY_AUTH.md`.

@@ -347,7 +347,7 @@ async def test_mcp_execution_context_requires_fenced_instance_and_generation(con
 async def test_mcp_execution_context_rejects_a_binding_for_another_instance():
     service, ap = _mcp_service(binding_instance_uuid='instance-b')
 
-    with pytest.raises(ValueError, match='belongs to another LangBot instance'):
+    with pytest.raises(ValueError, match='belongs to another 公安监管智能体 instance'):
         await service._execution_context(_mcp_context())
 
     ap.workspace_service.get_execution_binding.assert_awaited_once_with(_WORKSPACE, expected_generation=1)

@@ -174,10 +174,10 @@ test("repo root detects the skills tree before generated bin exists", () => {
   }
 });
 
-test("e2e helpers resolve embedded LangBot repo from skills cwd", async () => {
+test("e2e helpers resolve embedded 公安监管智能体 repo from skills cwd", async () => {
   const tmp = mkdtempSync(join(tmpdir(), "lbs-langbot-repo-detect-"));
   try {
-    const repo = join(tmp, "LangBot");
+    const repo = join(tmp, "公安监管智能体");
     const skills = join(repo, "skills");
     mkdirSync(join(repo, "data"), { recursive: true });
     mkdirSync(skills, { recursive: true });
@@ -253,7 +253,7 @@ test("e2e helper can inject a local login token into a fresh browser context", a
   const previousFetch = globalThis.fetch;
   const previousRepo = process.env.LANGBOT_REPO;
   try {
-    const repo = join(tmp, "LangBot");
+    const repo = join(tmp, "公安监管智能体");
     mkdirSync(join(repo, "data"), { recursive: true });
     writeFileSync(
       join(repo, "data", "config.yaml"),
@@ -2348,7 +2348,7 @@ test("env doctor explains a missing backend listener with a startup hint", async
   const tmp = mkdtempSync(join(tmpdir(), "lbs-env-doctor-"));
   try {
     const skillsDir = join(tmp, "skills");
-    const repoDir = join(tmp, "LangBot");
+    const repoDir = join(tmp, "公安监管智能体");
     const webDir = join(repoDir, "web");
     const browserProfile = join(tmp, "browser-profile");
     const chromium = join(tmp, "chromium");
@@ -2402,7 +2402,7 @@ test("env doctor does not require proxy variables", async () => {
   const tmp = mkdtempSync(join(tmpdir(), "lbs-env-doctor-no-proxy-"));
   try {
     const skillsDir = join(tmp, "skills");
-    const repoDir = join(tmp, "LangBot");
+    const repoDir = join(tmp, "公安监管智能体");
     const webDir = join(repoDir, "web");
     const browserProfile = join(tmp, "browser-profile");
     const chromium = join(tmp, "chromium");
@@ -2445,7 +2445,7 @@ test("env doctor reports missing socksio for active SOCKS proxy", async () => {
     delete process.env.ALL_PROXY;
     delete process.env.all_proxy;
     const skillsDir = join(tmp, "skills");
-    const repoDir = join(tmp, "LangBot");
+    const repoDir = join(tmp, "公安监管智能体");
     const webDir = join(repoDir, "web");
     const venvBin = join(repoDir, ".venv", "bin");
     const browserProfile = join(tmp, "browser-profile");
@@ -2748,7 +2748,7 @@ test("test recommend keeps git status paths intact", () => {
     LANGBOT_LOCAL_AGENT_REPO: process.env.LANGBOT_LOCAL_AGENT_REPO,
   };
   try {
-    const repo = join(tmp, "LangBot");
+    const repo = join(tmp, "公安监管智能体");
     mkdirSync(join(repo, "src", "langbot", "pkg", "agent", "runner"), {
       recursive: true,
     });
@@ -5306,7 +5306,7 @@ test("log guard start and stop bound a QA log window", () => {
   }
 });
 
-test("log watch observes appended LangBot backend lines", async () => {
+test("log watch observes appended 公安监管智能体 backend lines", async () => {
   const tmp = mkdtempSync(join(tmpdir(), "lbs-log-watch-"));
   try {
     const logPath = join(tmp, "backend.log");

@@ -147,7 +147,7 @@ async def test_sync_new_models_from_space_creates_rerank_models(mock_app_for_mod
     app = mock_app_for_modelmgr
     provider = persistence_model.ModelProvider(
         uuid='space-provider',
-        name='LangBot Space',
+        name='公安监管智能体 Space',
         requester='space-chat-completions',
         base_url='https://api.langbot.cloud/v1',
         api_keys=['space-key'],

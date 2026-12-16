@@ -40,7 +40,7 @@ def authorize(ctx, owners, config, shared):
     ):
         raise DesktopError(
             "Desktop mode requires dedicated local execution, session reuse, inherited model, effort, "
-            "approval and sandbox settings, and no LangBot assets or extra MCP servers."
+            "approval and sandbox settings, and no 公安监管智能体 assets or extra MCP servers."
         )
     chat = ctx.conversation
     if not (

@@ -25,7 +25,7 @@ const DEFAULT_LOCAL_PASSWORD = "LangBotE2ELocalPass!2026";
 const DEFAULT_MODEL_TEST_LIMIT = 8;
 const DEFAULT_MODEL_FALLBACK_COUNT = 3;
 const DEFAULT_FAKE_MODEL_UUID = "langbot-e2e-fake-local-agent-model";
-const DEFAULT_FAKE_PROVIDER_NAME = "LangBot E2E Fake OpenAI Provider";
+const DEFAULT_FAKE_PROVIDER_NAME = "公安监管智能体 E2E Fake OpenAI Provider";
 const caseId = "ensure-local-agent-pipeline";
 
 await loadEnvFiles();
@@ -277,7 +277,7 @@ async function ensureLocalRunner({ backendUrl, token }) {
   } catch (error) {
     return {
       status: "env_issue",
-      reason: `Could not reach LangBot Space for ${pluginId}: ${error.message}`,
+      reason: `Could not reach 公安监管智能体 Space for ${pluginId}: ${error.message}`,
     };
   }
   const detail = await detailResponse.json().catch(() => ({}));
@@ -287,7 +287,7 @@ async function ensureLocalRunner({ backendUrl, token }) {
       status: "env_issue",
       reason:
         detail.msg ||
-        `LangBot Space did not return an installable version for ${pluginId}.`,
+        `公安监管智能体 Space did not return an installable version for ${pluginId}.`,
     };
   }
 
@@ -670,7 +670,7 @@ async function ensureLocalAgentPipeline({
     reason: selectedModelId
       ? `Local-agent pipeline is configured for Debug Chat with Space model ${selected.selected_model_name || selectedModelId} and ${selected.fallback_model_ids.length} fallback(s).`
       : selected.reason ||
-        "No working Space LLM model is configured in this LangBot instance.",
+        "No working Space LLM model is configured in this 公安监管智能体 instance.",
     pipeline_id: pipeline.uuid,
     pipeline_name: pipelineName,
     model_count: models.length,
@@ -887,7 +887,7 @@ function isSpaceModel(model) {
     model?.provider_uuid === SPACE_PROVIDER_UUID ||
     provider.uuid === SPACE_PROVIDER_UUID ||
     provider.requester === "space-chat-completions" ||
-    provider.name === "LangBot Models"
+    provider.name === "公安监管智能体 Models"
   );
 }
 

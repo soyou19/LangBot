@@ -126,9 +126,9 @@ def main():
             output_dir = Path(
                 json.loads(
                     next(
-                        row.removeprefix('LangBot output directory: ')
+                        row.removeprefix('公安监管智能体 output directory: ')
                         for row in text.splitlines()
-                        if row.startswith('LangBot output directory: ')
+                        if row.startswith('公安监管智能体 output directory: ')
                     )
                 )
             )

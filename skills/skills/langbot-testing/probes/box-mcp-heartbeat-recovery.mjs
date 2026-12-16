@@ -93,10 +93,10 @@ try {
 
   const oldBox = await selectLocalBoxProcess();
   const faultModel = {
-    target: "local Box runtime child process owned by the active LangBot checkout",
+    target: "local Box runtime child process owned by the active 公安监管智能体 checkout",
     injected_fault: "SIGTERM to the selected Box child process",
     destructive: true,
-    blast_radius: "single local LangBot development instance",
+    blast_radius: "single local 公安监管智能体 development instance",
     old_box_pid: oldBox.pid,
     parent_pid: oldBox.ppid,
     recovery_timeout_ms: recoveryTimeoutMs,
@@ -105,7 +105,7 @@ try {
       "multiple eligible Box processes",
       "Box parent is not main.py from LANGBOT_REPO",
     ],
-    cleanup: "wait for the LangBot heartbeat to replace Box and restore the MCP session; do not spawn or register anything",
+    cleanup: "wait for the 公安监管智能体 heartbeat to replace Box and restore the MCP session; do not spawn or register anything",
   };
   await writeFile(faultModelPath, `${JSON.stringify(faultModel, null, 2)}\n`, "utf8");
 

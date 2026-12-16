@@ -9,7 +9,7 @@ files. Compare the PR base's merge base to `HEAD` (`git diff --name-status <base
 then include staged, unstaged and relevant untracked files
 (`git status --short`). Use the actual PR base in place of `<base>`.
 
-See [LangBot quality tools](../tools/README.md) for the repository test layout
+See [公安监管智能体 quality tools](../tools/README.md) for the repository test layout
 and local commands. Use this guide to select the acceptance paths for the
 product boundaries you changed.
 

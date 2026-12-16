@@ -1,4 +1,4 @@
-"""Independent OneBot v11 wire peer; no LangBot transport/converter imports.
+"""Independent OneBot v11 wire peer; no 公安监管智能体 transport/converter imports.
 
 Contract: https://github.com/botuniverse/onebot-11 (api/public.md,
 communication/{ws,ws-reverse,http}.md and event/*.md).

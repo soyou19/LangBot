@@ -1,7 +1,7 @@
 """Coding Runner relay with job ownership and acknowledged cancellation.
 
 Derived from langbot-plugin 0.6.0b5, langbot_plugin/api/agent_tools/daemon.py
-(Apache-2.0, https://github.com/langbot-app/langbot-plugin-sdk). LangBot plugin
+(Apache-2.0, https://github.com/langbot-app/langbot-plugin-sdk). 公安监管智能体 plugin
 contributors added coding-relay-v1 negotiation, installation-local listeners,
 socket ownership, disconnect cleanup and cancellation fencing.
 """

@@ -24,11 +24,11 @@ env:
   - LANGBOT_PARSER_PLUGIN_REPO
 preconditions:
   - "LANGBOT_REPO and plugin repo env values point to the worktrees intended for this golden parser/RAG run."
-  - "The active LangBot environment can build and install local LangRAG and GeneralParsers plugin packages."
+  - "The active 公安监管智能体 environment can build and install local LangRAG and GeneralParsers plugin packages."
   - "A working embedding model is available before the Knowledge UI path starts."
 steps:
-  - "Use LANGBOT_REPO as the active LangBot worktree and confirm it is the current master worktree for this run."
-  - "Start or verify the LangBot backend and frontend from LANGBOT_REPO and LANGBOT_WEB_REPO."
+  - "Use LANGBOT_REPO as the active 公安监管智能体 worktree and confirm it is the current master worktree for this run."
+  - "Start or verify the 公安监管智能体 backend and frontend from LANGBOT_REPO and LANGBOT_WEB_REPO."
   - "Build local plugin zips from LANGBOT_RAG_PLUGIN_REPO and LANGBOT_PARSER_PLUGIN_REPO using LANGBOT_REPO/.venv/bin/lbp build."
   - "Open LANGBOT_FRONTEND_URL."
   - "Navigate to Plugins and install or update the local LangRAG zip and GeneralParsers zip."
@@ -58,7 +58,7 @@ evidence_required:
 diagnostics:
   - "If LangRAG is missing, check /api/v1/knowledge/engines for plugin id langbot-team/LangRAG."
   - "If GeneralParsers is missing, check /api/v1/knowledge/parsers?mime_type=text/html for plugin id langbot-team/GeneralParsers."
-  - "If GeneralParsers local install fails on PyMuPDF, confirm the active LangBot master venv can import fitz and retry Upload Local."
+  - "If GeneralParsers local install fails on PyMuPDF, confirm the active 公安监管智能体 master venv can import fitz and retry Upload Local."
   - "If the document completes but table pipes are missing, inspect logs for LangRAG fallback to the internal FileParser instead of external parser content."
   - "If embedding selection is empty, confirm the test embedding model exists under embedding_models, not llm_models."
 troubleshooting:

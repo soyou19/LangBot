@@ -97,7 +97,7 @@ async function collectOpenApiAlternateGroups(root = ROOT, base = BASE) {
 
 async function loadSource(source) {
   if (/^https?:\/\//.test(source)) {
-    const response = await fetch(source, { headers: { "user-agent": "LangBot docs alternate-sitemap generator" } });
+    const response = await fetch(source, { headers: { "user-agent": "公安监管智能体 docs alternate-sitemap generator" } });
     if (!response.ok) throw new Error(`Unable to fetch ${source}: ${response.status}`);
     return response.text();
   }

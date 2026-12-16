@@ -2,7 +2,7 @@
 title: "Component: Runner"
 ---
 
-Runner implements Agent execution or typed event handlers for a **Plugin processor**. Both styles receive `RunnerContext`. After installation, users select and configure the component in LangBot.
+Runner implements Agent execution or typed event handlers for a **Plugin processor**. Both styles receive `RunnerContext`. After installation, users select and configure the component in 公安监管智能体.
 
 Scope a [Command](/en/plugin/dev/components/command) to this Runner with `spec.runner` in the Command manifest.
 
@@ -52,7 +52,7 @@ async def ask_agent(ctx, client):
 - If `ctx.context.available_apis.interactions` is false, ask for missing information in the next turn. If `ctx.delivery.supports_streaming` is false, send only the final reply. Set both `spec.resume: true` and `spec.resume_checkpoint: committed_events` only if the Runner can resume without message deltas, progress updates and logs. The checkpoint omits those events.
 - If your Runner can ask again during recovery, also declare `spec.resume_questions: true` with interaction access. Explicit resume can restore one unanswered text question for the original user. Request a fresh reply with a new interaction ID. Never reuse approval decisions. The SDK helper `steering.run_with_steering` handles the new request. Custom loops can read `title` and `label` from `ctx.runtime.metadata.get("recovery", {}).get("interrupted_question")` and wait for a new answer before continuing.
 
-To verify the template and MCP tools, run these tests from `sdk/` in the LangBot repository.
+To verify the template and MCP tools, run these tests from `sdk/` in the 公安监管智能体 repository.
 
 ```bash
 uv run pytest -q tests/cli/test_gencomponent.py tests/api/test_agent_tools_mcp_bridge.py
@@ -201,7 +201,7 @@ See the SDK's [events.py](https://github.com/langbot-app/LangBot/blob/master/sdk
 
 ## Testing the Event Processor
 
-Configure the debug connection following the [plugin development tutorial](/en/plugin/dev/tutor), then run `lbp run` in the plugin directory. In LangBot:
+Configure the debug connection following the [plugin development tutorial](/en/plugin/dev/tutor), then run `lbp run` in the plugin directory. In 公安监管智能体:
 
 1. Create a **Plugin processor**, select **Welcome members** on its detail page, configure it, and save.
 2. Select **Member joined** on the left, enter the member nickname, member ID, and group ID, then click **Run test**.
@@ -252,7 +252,7 @@ For `describe`, return a read-only map in `SessionReply.settings`. Each `Session
 ## Next Steps
 
 - See the [`RunnerContext` API reference](/en/plugin/dev/apis/agent-run#runner).
-- See [LangBot API](/en/plugin/dev/apis/common) for models, tools, knowledge bases, and storage.
+- See [公安监管智能体 API](/en/plugin/dev/apis/common) for models, tools, knowledge bases, and storage.
 - See [Platform API](/en/plugin/dev/apis/platform) for messaging and other platform operations.
 - Explore more examples in [RunnerDemo](https://github.com/langbot-app/LangBot/tree/master/plugins/Runner/RunnerDemo).
 - To extend Chat steps such as preprocessing or completion of a model call, use [Event Listener](/en/plugin/dev/components/event-listener).

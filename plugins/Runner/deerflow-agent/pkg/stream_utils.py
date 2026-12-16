@@ -1,6 +1,6 @@
 """Utilities for parsing DeerFlow LangGraph stream events.
 
-Ported from LangBot's legacy core DeerFlow stream parser.
+Ported from 公安监管智能体's legacy core DeerFlow stream parser.
 """
 
 from __future__ import annotations

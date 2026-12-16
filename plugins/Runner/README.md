@@ -1,12 +1,12 @@
-# LangBot 官方运行器插件
+# 公安监管智能体 官方运行器插件
 
-本目录包含 LangBot 官方维护的外部服务运行器插件。每个插件负责把第三方智能体、工作流或应用平台接入 LangBot 运行器协议 v1。
+本目录包含 公安监管智能体 官方维护的外部服务运行器插件。每个插件负责把第三方智能体、工作流或应用平台接入 公安监管智能体 运行器协议 v1。
 
-这些插件是协议消费者。LangBot 宿主端负责运行封套、资源授权、事实存储、拉取接口、结果归一化和投递生命周期；插件只负责对应服务的请求/响应映射和状态交接。
+这些插件是协议消费者。公安监管智能体 宿主端负责运行封套、资源授权、事实存储、拉取接口、结果归一化和投递生命周期；插件只负责对应服务的请求/响应映射和状态交接。
 
 ## 兼容分支
 
-本仓库跟随 LangBot 4.11.x Runner 集成工作。联合测试时使用：
+本仓库跟随 公安监管智能体 4.11.x Runner 集成工作。联合测试时使用：
 
 - `langbot-app/LangBot` 分支 `dev/4.11.x`
 - 插件 SDK：本仓库 `sdk/` 目录（PyPI 包 `langbot-plugin`），与 Core 同一提交联调
@@ -15,9 +15,9 @@
 
 ## 仓库边界
 
-本目录不实现 LangBot EventGateway、事件订阅、事件通知、调度器或事件分发。这些系统属于 LangBot 宿主端或独立的事件相关分支。
+本目录不实现 公安监管智能体 EventGateway、事件订阅、事件通知、调度器或事件分发。这些系统属于 公安监管智能体 宿主端或独立的事件相关分支。
 
-本目录中的插件消费 LangBot 传入的 `RunnerContext`：
+本目录中的插件消费 公安监管智能体 传入的 `RunnerContext`：
 
 - `ctx.event`：事件优先的触发元数据。
 - `ctx.conversation`、`ctx.actor`、`ctx.subject`：当前运行范围的元数据。
@@ -30,15 +30,15 @@
 - `ctx.config`：运行器绑定配置。
 - `ctx.adapter`：迁移期入口适配字段；它不是协议 v1 核心字段。当前仅允许承载一次性入口元数据，例如 `ctx.adapter.extra.params` 里的业务参数；不应承载提示词、历史、RAG 结果、工具结构或已授权资源。
 
-LangBot 默认不会内联完整历史。如果运行器需要更多上下文，应使用已授权的拉取接口，例如历史、事件、状态或存储接口。
+公安监管智能体 默认不会内联完整历史。如果运行器需要更多上下文，应使用已授权的拉取接口，例如历史、事件、状态或存储接口。
 
-## 外部执行器访问 LangBot 资产
+## 外部执行器访问 公安监管智能体 资产
 
 进程内运行器，例如 `local-agent`，应直接调用 `RunnerAPIProxy`。
 
 外部执行器通过 SDK 提供的 MCP 桥访问本轮资产。先调用 `langbot_list_assets` 看当前可用项。需要工具参数时传 `include_schemas=true`，宿主只返回有详情权限的参数。历史记录等接口还需要对应的 `ctx.context.available_apis` 授权。
 
-- 知识库由处理器选择。Dify、Coze、Langflow、n8n 和 DashScope 需要启用 LangBot 资产并配置回调地址。
+- 知识库由处理器选择。Dify、Coze、Langflow、n8n 和 DashScope 需要启用 公安监管智能体 资产并配置回调地址。
 - 用 `langbot_activate_skill` 读取选中的 Skill，还要授权宿主的 `activate` 工具。独立 Agent 的 `allowed_skills` 缺省或为 `null` 时沿用全部可见 Skill，空列表表示禁用。
 - 上述五个工作流和三个编码 Runner 都通过 `workspace_operations: ['*']` 提供 Core 公开给插件的全部工作区操作。在「插件权限」勾选允许该安装使用的操作，再在 Agent 或聊天中选取模型可用的子集。自动安装不新增工作区授权，升级保留有效选择。模型通过 `langbot_call_workspace_operation` 调用，自建桥使用 `ctx.api.workspace.call_selected`。旧版 Core 无法识别这个声明，请先升级 Core。
 - 在 Agent 监控里展开运行详情，查看 `runner_diagnostics` 中的实际能力、已授权数量和所选资源中不可用的数量。`skill_activation` 表示本轮同时具备可见技能和激活工具。实际调用次数请查看工具事件。
@@ -68,11 +68,11 @@ LangBot 默认不会内联完整历史。如果运行器需要更多上下文，
 | `tbox-agent` | `plugin:langbot-team/TboxAgent/default` | `tbox-app-api` | 蚂蚁 Tbox（百宝箱）集成 |
 | `weknora-agent` | `plugin:langbot-team/WeKnoraAgent/default` | `weknora-api` | WeKnora 智能体和知识库问答集成 |
 
-官方 [LocalAgent](LocalAgent/README.md) 与 [RunnerDemo](RunnerDemo/README.md) 也维护在本目录。LocalAgent 直接调用 LangBot 托管的模型和工具，并保留独立测试。
+官方 [LocalAgent](LocalAgent/README.md) 与 [RunnerDemo](RunnerDemo/README.md) 也维护在本目录。LocalAgent 直接调用 公安监管智能体 托管的模型和工具，并保留独立测试。
 
 ## 协议 v1 对齐
 
-外部服务运行器通常把 LangBot 输入映射为远端平台调用：
+外部服务运行器通常把 公安监管智能体 输入映射为远端平台调用：
 
 - 从 `ctx.input` 读取文本和多模态输入。
 - 当目标平台需要时，从 `ctx.event`、`ctx.actor` 和 `ctx.subject` 读取事件、操作者和对象元数据。
@@ -91,18 +91,18 @@ Pipeline 适配字段只用于适配层：
 
 不要依赖顶层 `ctx.params`、`ctx.prompt`、`ctx.messages` 或 `ctx.bootstrap` 作为协议 v1 字段。新的运行器代码应优先使用事件优先字段和拉取接口。
 
-第三方智能体平台通常有自己的提示词、应用、机器人或工作流配置。除非某个具体平台集成明确需要这种映射，运行器不应把 LangBot 提示词重新解释为第三方平台提示词。
+第三方智能体平台通常有自己的提示词、应用、机器人或工作流配置。除非某个具体平台集成明确需要这种映射，运行器不应把 公安监管智能体 提示词重新解释为第三方平台提示词。
 
 ## 状态和历史
 
-外部会话标识、会话期标识、工作流运行标识和检查点应存储在插件存储或宿主端状态接口中。运行器不应依赖 LangBot 内部会话 UUID 结构作为私有实现细节。
+外部会话标识、会话期标识、工作流运行标识和检查点应存储在插件存储或宿主端状态接口中。运行器不应依赖 公安监管智能体 内部会话 UUID 结构作为私有实现细节。
 
 推荐模式：
 
 - 使用 `RunnerAPIProxy.state_set(...)` 等宿主端状态接口或插件存储保存外部会话期标识。
 - 只在需要时分页或搜索转录历史。
-- 大型载荷应由 sandbox 或目标平台保存为 path、URL 或平台原生引用，不应通过 LangBot 额外维护一套文件持久化接口。
-- 当运行器希望 LangBot 持久化小型 JSON 状态时，返回 `state.updated`。
+- 大型载荷应由 sandbox 或目标平台保存为 path、URL 或平台原生引用，不应通过 公安监管智能体 额外维护一套文件持久化接口。
+- 当运行器希望 公安监管智能体 持久化小型 JSON 状态时，返回 `state.updated`。
 - 当运行器生成文件或大型输出时，返回 sandbox path、URL 或平台原生引用。
 
 ## 运行中的追问与恢复
@@ -151,10 +151,10 @@ uv run ruff check .
 - 每个插件声明一个或多个 Runner 组件。
 - 所有运行器都使用 Runner 协议 v1。
 - 宿主端授权限定在单次运行范围内，并通过 `run_id`、`ctx.resources` 和调用方插件身份执行校验。
-- Pipeline 适配转换由 LangBot 宿主端在调用运行器前完成；本仓库不拥有 Pipeline 内部逻辑。
+- Pipeline 适配转换由 公安监管智能体 宿主端在调用运行器前完成；本仓库不拥有 Pipeline 内部逻辑。
 
 ## 相关仓库
 
-- [LangBot Plugin SDK](../../sdk/)：插件开发 SDK 和运行时（LangBot 仓库 `sdk/`，PyPI 包 `langbot-plugin`）。
-- [LangBot](https://github.com/langbot-app/LangBot)：LangBot 主应用和 Host 实现。
-- Runner Protocol v1：见 LangBot 仓库中的 `LangBot/docs/agent-runner-pluginization/PROTOCOL_V1.md`。
+- [公安监管智能体 Plugin SDK](../../sdk/)：插件开发 SDK 和运行时（公安监管智能体 仓库 `sdk/`，PyPI 包 `langbot-plugin`）。
+- [公安监管智能体](https://github.com/langbot-app/LangBot)：公安监管智能体 主应用和 Host 实现。
+- Runner Protocol v1：见 公安监管智能体 仓库中的 `LangBot/docs/agent-runner-pluginization/PROTOCOL_V1.md`。

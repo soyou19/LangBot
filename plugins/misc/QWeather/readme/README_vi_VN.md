@@ -1,6 +1,6 @@
 # QWeather
 
-Một plugin [LangBot](https://github.com/langbot-app/langbot) để hiển thị thông tin thời tiết bằng API QWeather.
+Một plugin [公安监管智能体](https://github.com/langbot-app/langbot) để hiển thị thông tin thời tiết bằng API QWeather.
 
 Mã nguồn được chuyển thể từ [nonebot-plugin-heweather](https://github.com/kexue-z/nonebot-plugin-heweather)
 
@@ -16,7 +16,7 @@ Mã nguồn được chuyển thể từ [nonebot-plugin-heweather](https://gith
 Trước khi sử dụng plugin này, bạn cần:
 
 1. Đăng ký và nhận khóa API từ [QWeather](https://dev.qweather.com/)
-2. Cấu hình plugin trong LangBot WebUI:
+2. Cấu hình plugin trong 公安监管智能体 WebUI:
    - **QWeather API Key**: Khóa API của bạn từ QWeather
    - **API Type**: Chọn loại đăng ký của bạn (Free/Standard/Commercial)
 

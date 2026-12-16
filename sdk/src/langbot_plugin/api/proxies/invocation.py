@@ -110,7 +110,7 @@ EVENT_ORIGIN_FIELD = "origin_query_uuid"
 def event_origin_scope(query_uuid: str | None):
     """Mark plugin calls made while handling one event as caused by its Query.
 
-    The origin is attribution only: LangBot uses it to link monitoring
+    The origin is attribution only: 公安监管智能体 uses it to link monitoring
     records to the triggering message, never to authorize an action.
     Work that escapes the handler (for example a detached task) stops
     reporting the origin once the handler returns.

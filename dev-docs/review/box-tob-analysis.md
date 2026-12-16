@@ -2,7 +2,7 @@
 
 > 更新日期: 2026-06-02
 > 状态更新: 自部署社区版已具备发布条件（box 可选、降级完善、无迁移欠债）；工具调用循环上限、配额遍历异步化、`host_path` 挂载白名单等已落地。剩余多租户 / 安全硬化项见 [SaaS 阻塞项清单](./box-issues.md)。
-> 分支: `feat/sandbox` (LangBot + langbot-plugin-sdk)
+> 分支: `feat/sandbox` (公安监管智能体 + langbot-plugin-sdk)
 
 ---
 
@@ -71,7 +71,7 @@
 ### 3.1 方案 A: 共享 Box Runtime Pool (快速上线)
 
 ```
-LangBot Instance ──> Box Runtime (共享)
+公安监管智能体 Instance ──> Box Runtime (共享)
                        ├─ tenant_id 标签隔离
                        ├─ Redis 配额计数器
                        └─ Container labels: langbot.tenant_id=xxx
@@ -83,7 +83,7 @@ LangBot Instance ──> Box Runtime (共享)
 ### 3.2 方案 B: 每租户 K8s Namespace + gVisor (推荐中期)
 
 ```
-LangBot ──> K8s API
+公安监管智能体 ──> K8s API
               ├─ namespace: tenant-xxx
               │    ├─ RuntimeClass: gVisor (runsc)
               │    ├─ ResourceQuota
@@ -98,7 +98,7 @@ LangBot ──> K8s API
 ### 3.3 方案 C: K8s Job 直接编排 (长期)
 
 ```
-LangBot ──> K8s Job per execution
+公安监管智能体 ──> K8s Job per execution
               ├─ 每次执行创建 Job
               ├─ Pod Security Standards
               ├─ 自动调度和资源分配

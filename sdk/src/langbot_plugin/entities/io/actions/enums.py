@@ -32,7 +32,7 @@ class PluginToRuntimeAction(ActionType):
     GET_QUERY_VARS = "get_query_vars"
     CREATE_NEW_CONVERSATION = "create_new_conversation"
 
-    """LangBot APIs"""
+    """公安监管智能体 APIs"""
     GET_LANGBOT_VERSION = "get_langbot_version"
 
     GET_BOX_STATUS = "get_box_status"
@@ -182,7 +182,7 @@ class RuntimeToPluginAction(ActionType):
     WEBHOOK_REQUEST = "webhook_request"
 
     # Plugin source packaging / GitHub synchronisation, used by the
-    # "upload a debug plugin to LangBot Space" flow. The plugin process owns
+    # "upload a debug plugin to 公安监管智能体 Space" flow. The plugin process owns
     # its working directory, so it builds the package and performs git work
     # on behalf of the Runtime.
     BUILD_PLUGIN_PACKAGE = "build_plugin_package"
@@ -217,7 +217,7 @@ class LangBotToRuntimeAction(ActionType):
     LIST_RUNNERS = "list_runners"
     RUN_RUNNER = "run_runner"
 
-    # Knowledge Engine actions (LangBot -> Runtime -> Plugin)
+    # Knowledge Engine actions (公安监管智能体 -> Runtime -> Plugin)
     LIST_KNOWLEDGE_ENGINES = "list_knowledge_engines"
     RAG_INGEST_DOCUMENT = "rag_ingest_document"
     RAG_DELETE_DOCUMENT = "rag_delete_document"
@@ -226,7 +226,7 @@ class LangBotToRuntimeAction(ActionType):
     GET_RAG_CREATION_SETTINGS_SCHEMA = "get_rag_creation_settings_schema"
     GET_RAG_RETRIEVAL_SETTINGS_SCHEMA = "get_rag_retrieval_settings_schema"
 
-    # Parser actions (LangBot -> Runtime -> Plugin)
+    # Parser actions (公安监管智能体 -> Runtime -> Plugin)
     LIST_PARSERS = "list_parsers"
     PARSE_DOCUMENT = "parse_document"
 
@@ -237,7 +237,7 @@ class LangBotToRuntimeAction(ActionType):
     # this in its single-Workspace maintenance surface.
     GET_STORAGE_ANALYSIS = "get_storage_analysis"
 
-    # Runtime configuration pushed by LangBot at connection init (e.g. the
+    # Runtime configuration pushed by 公安监管智能体 at connection init (e.g. the
     # marketplace / cloud service URL), so the runtime does not rely on its own
     # env/default.
     SET_RUNTIME_CONFIG = "set_runtime_config"

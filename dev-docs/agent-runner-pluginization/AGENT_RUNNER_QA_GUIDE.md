@@ -69,7 +69,7 @@ event -> binding -> runner.run(ctx) -> result stream
 
 ### 4.1 单测基线
 
-在 LangBot 仓库运行：
+在 公安监管智能体 仓库运行：
 
 ```bash
 uv run --frozen pytest tests/unit_tests/agent
@@ -163,7 +163,7 @@ Rerank、remove-think、文件输入等场景只在本次改动直接涉及时�
 
 这些测试用于验证 ACP、Claude Code、Codex 这类自管 runtime 能走同一条 Host 协议路径。若目标 harness 没有 CLI/daemon、登录态、代理配置或远端 workspace，标记 BLOCKED，不要伪造 PASS。
 
-Smoke 前应优先保留一层轻量单测或 fixture 测试：session 创建/复用、消息发送、结果解析、`run_id` 注入和 LangBot MCP gateway 必须有稳定测试覆盖。WebUI smoke 证明真实链路可用，但不能替代转换层和错误映射测试。
+Smoke 前应优先保留一层轻量单测或 fixture 测试：session 创建/复用、消息发送、结果解析、`run_id` 注入和 公安监管智能体 MCP gateway 必须有稳定测试覆盖。WebUI smoke 证明真实链路可用，但不能替代转换层和错误映射测试。
 
 ### 7.1 外部 harness runner
 
@@ -173,12 +173,12 @@ Smoke 前应优先保留一层轻量单测或 fixture 测试：session 创建/�
 2. 绑定目标 runner，例如 `plugin:langbot-team/ACPRunner/default`、`plugin:langbot-team/ClaudeCodeAgent/default` 或 `plugin:langbot-team/CodexAgent/default`。
 3. 配置 runner 必要字段，例如 remote target、workspace、provider、startup timeout、reuse session 等。
 4. 在 Debug Chat 执行一次确定性真实 smoke。
-5. 检查 LangBot MCP gateway、`run_id` 回填和 host-owned state。
+5. 检查 公安监管智能体 MCP gateway、`run_id` 回填和 host-owned state。
 
 通过条件：
 
 - WebUI 可见回复包含预期 sentinel。
-- 发送给 harness 的消息包含当前 LangBot `run_id` 和可访问资源摘要。
+- 发送给 harness 的消息包含当前 公安监管智能体 `run_id` 和可访问资源摘要。
 - Harness 通过 gateway 调用 `langbot_history_page`、`langbot_retrieve_knowledge` 或 `langbot_call_tool` 时必须携带正确 `run_id`；错误 run id 被拒绝。
 - `external.session_id` 写入 host-owned state。
 - 外部 harness 错误、timeout、empty output 都转成受控 `run.failed`。
@@ -217,7 +217,7 @@ Dify、n8n、Coze、DashScope、Langflow、Tbox 等外部服务 runner 不作为
 
 每轮测试报告至少记录：
 
-- LangBot commit、SDK commit、相关 runner 插件 commit。
+- 公安监管智能体 commit、SDK commit、相关 runner 插件 commit。
 - Pipeline UUID/name、runner id、关键 runner config 摘要。
 - WebUI 截图或 Playwright 操作记录。
 - 后端日志中对应 query id / run id 的关键行。

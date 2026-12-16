@@ -1,4 +1,4 @@
-"""Runner examples activated by explicit LangBot processor instances."""
+"""Runner examples activated by explicit 公安监管智能体 processor instances."""
 
 from langbot_plugin.api.definition.plugin import BasePlugin
 

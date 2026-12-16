@@ -30,7 +30,7 @@ setup_automation:
 setup_provides_env:
   - LANGBOT_LOCAL_AGENT_RAG_KB_UUID
 preconditions:
-  - "LangRAG is installed and initialized in the active LangBot instance."
+  - "LangRAG is installed and initialized in the active 公安监管智能体 instance."
   - "A working embedding model is available, preferably chroma-all-MiniLM-L6-v2 for local repeatability."
   - "LANGBOT_LOCAL_AGENT_RAG_KB_UUID points to a LangRAG knowledge base containing azalea-cobalt-7421."
 steps:

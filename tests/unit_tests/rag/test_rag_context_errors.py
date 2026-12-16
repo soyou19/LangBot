@@ -77,7 +77,7 @@ async def test_rag_runtime_rejects_wrong_instance_before_database_lookup():
     app = _runtime_app(binding='instance-b', kb_result='kb-a')
     service = RAGRuntimeService(app)
 
-    with pytest.raises(WorkspaceRequiredError, match='another LangBot instance'):
+    with pytest.raises(WorkspaceRequiredError, match='another 公安监管智能体 instance'):
         await service._resolve_knowledge_base_uuid(CONTEXT, 'kb-a')
 
     app.persistence_mgr.execute_async.assert_not_awaited()

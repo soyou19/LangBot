@@ -247,8 +247,8 @@ export async function resolveLangBotRepo(repo = env.LANGBOT_REPO || "", cwd = pr
   const candidates = [
     resolve(cwd),
     basename(cwd) === "skills" ? resolve(cwd, "..") : "",
-    resolve(cwd, "../LangBot"),
-    resolve(cwd, "LangBot"),
+    resolve(cwd, "../公安监管智能体"),
+    resolve(cwd, "公安监管智能体"),
   ].filter(Boolean);
 
   const seen = new Set();
@@ -258,7 +258,7 @@ export async function resolveLangBotRepo(repo = env.LANGBOT_REPO || "", cwd = pr
     if (await pathExists(resolve(candidate, "data/config.yaml"))) return candidate;
   }
 
-  return resolve(cwd, "../LangBot");
+  return resolve(cwd, "../公安监管智能体");
 }
 
 export async function readRecoveryKey(repo = env.LANGBOT_REPO || "") {
@@ -386,7 +386,7 @@ export async function checkBackendToken(backendUrl, token) {
 
 export async function resetAndAuthLocalUser({ backendUrl, user, password, recoveryKey = "" }) {
   const key = recoveryKey || await readRecoveryKey();
-  if (!key) throw new Error("Could not read recovery_key from LangBot config.");
+  if (!key) throw new Error("Could not read recovery_key from 公安监管智能体 config.");
 
   const reset = await apiJson(backendUrl, "/api/v1/user/reset-password", {
     method: "POST",

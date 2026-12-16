@@ -1,14 +1,14 @@
 ---
 title: "页面机器人"
-description: "在网页中嵌入 LangBot AI 聊天机器人，为任意网站添加大模型驱动的聊天组件。"
+description: "在网页中嵌入 公安监管智能体 AI 聊天机器人，为任意网站添加大模型驱动的聊天组件。"
 icon: "/images/platforms/webpage.svg"
 ---
 
-通过一行脚本标签将 LangBot 聊天组件嵌入到任何网站。
+通过一行脚本标签将 公安监管智能体 聊天组件嵌入到任何网站。
 
 ## 创建机器人
 
-打开 LangBot WebUI，进入**机器人 > 创建机器人**，填写机器人名称，平台/适配器选择 `页面机器人`。
+打开 公安监管智能体 WebUI，进入**机器人 > 创建机器人**，填写机器人名称，平台/适配器选择 `页面机器人`。
 
 ![创建页面机器人](/images/zh/deploy/bots/web_page/webpage_01.png)
 
@@ -16,7 +16,7 @@ icon: "/images/platforms/webpage.svg"
 
 | 配置项 | 说明 |
 |--------|------|
-| 组件标题 | 显示在聊天组件顶部的标题，默认为 LangBot |
+| 组件标题 | 显示在聊天组件顶部的标题，默认为 公安监管智能体 |
 | 气泡图标 | 浮动聊天气泡上显示的图标 |
 | 组件语言 | 聊天组件的显示语言，支持简体中文、English 等 |
 | Turnstile 站点密钥 | Cloudflare Turnstile 站点密钥。嵌入聊天组件必填，需与服务端密钥一起配置 |
@@ -31,11 +31,11 @@ icon: "/images/platforms/webpage.svg"
 复制此代码并粘贴到你的网站 HTML 中（通常放在 `</body>` 前），保存后页面右下角将出现聊天气泡，访客即可与机器人对话。
 
 ```html
-<script data-title="LangBot" src="http://localhost:5300/api/v1/embed/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></script>
+<script data-title="公安监管智能体" src="http://localhost:5300/api/v1/embed/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></script>
 ```
 
 <Warning>
-嵌入代码中的 URL 默认为 `localhost`，如果你的 LangBot 部署在服务器上，请将 `localhost:5300` 替换为你的实际访问地址。
+嵌入代码中的 URL 默认为 `localhost`，如果你的 公安监管智能体 部署在服务器上，请将 `localhost:5300` 替换为你的实际访问地址。
 </Warning>
 
 ## Cloudflare Turnstile（必填）
@@ -53,14 +53,14 @@ icon: "/images/platforms/webpage.svg"
 
 ## 本地预览 / 演示
 
-如果你想在接入自己网站前先体验一下嵌入组件的效果，LangBot 主仓的
+如果你想在接入自己网站前先体验一下嵌入组件的效果，公安监管智能体 主仓的
 [`examples/web-page-bot/`](https://github.com/langbot-app/LangBot/tree/master/examples/web-page-bot)
-提供了一个自包含的单文件演示页 `index.html`：在浏览器中打开它，填上你的 LangBot
+提供了一个自包含的单文件演示页 `index.html`：在浏览器中打开它，填上你的 公安监管智能体
 地址和页面机器人 UUID，它就会加载真实的嵌入组件，让你像网站访客一样和机器人对话，
 并实时生成可直接粘贴到自己网站的 `<script>` 代码片段。
 
 ```bash
-# 在 LangBot 仓库根目录起一个静态服务，然后在浏览器中打开
+# 在 公安监管智能体 仓库根目录起一个静态服务，然后在浏览器中打开
 python3 -m http.server 8930
 # 访问 http://localhost:8930/examples/web-page-bot/
 ```

@@ -9,13 +9,13 @@ metadata:
     en_US: Search A tool for performing a Google SERP search and extracting snippets
       and webpages.Input should be a search query.
     zh_Hans: 一个用于执行 Google SERP 搜索并提取片段和网页的工具。输入应该是一个搜索查询。
-    zh_Hant: Google 搜尋插件，將 Google 自訂搜尋暴露為 LangBot Tool。
-    ja_JP: Google検索プラグイン。Googleカスタム検索をLangBot Toolとして公開します。
-    vi_VN: Plugin tìm kiếm Google, cung cấp tìm kiếm tùy chỉnh Google dưới dạng LangBot
+    zh_Hant: Google 搜尋插件，將 Google 自訂搜尋暴露為 公安监管智能体 Tool。
+    ja_JP: Google検索プラグイン。Googleカスタム検索を公安监管智能体 Toolとして公開します。
+    vi_VN: Plugin tìm kiếm Google, cung cấp tìm kiếm tùy chỉnh Google dưới dạng 公安监管智能体
       Tool.
-    th_TH: ปลั๊กอินค้นหา Google เปิด Google Custom Search เป็น LangBot Tool
+    th_TH: ปลั๊กอินค้นหา Google เปิด Google Custom Search เป็น 公安监管智能体 Tool
     es_ES: Plugin de búsqueda Google que expone la búsqueda personalizada de Google
-      como una herramienta LangBot Tool.
+      como una herramienta 公安监管智能体 Tool.
   label:
     en_US: GoogleSearch
     zh_Hans: GoogleSearch

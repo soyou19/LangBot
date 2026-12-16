@@ -1,9 +1,9 @@
 ---
 title: "WeCom Customer Service"
-description: "Set up WeCom Customer Service with LangBot to power AI-driven support conversations."
+description: "Set up WeCom Customer Service with 公安监管智能体 to power AI-driven support conversations."
 ---
 
-<Info title="This article details the process of deploying LangBot to a WeCom customer service account, which allows conversations between the customer service account and regular WeChat. If you only need to use it within WeCom, please refer to [WeCom Internal Application Implementation](wecom).">
+<Info title="This article details the process of deploying 公安监管智能体 to a WeCom customer service account, which allows conversations between the customer service account and regular WeChat. If you only need to use it within WeCom, please refer to [WeCom Internal Application Implementation](wecom).">
 
 **Deploying a WeCom customer service account requires enterprise qualifications**. Please check the [WeCom Customer Service Integration Guide](https://developer.work.weixin.qq.com/document/path/94638) and provide the corresponding enterprise qualification certificates according to this document.
 
@@ -21,23 +21,23 @@ Open the [WeCom Customer Service Admin](https://kf.weixin.qq.com/kf), log in, cl
 
 ![Home Page](/images/zh/deploy/bots/wecom/wecomcs/wecomcs_03.png)
 
-Save the Enterprise ID, then click on `Developer Settings`, click on `Start Using`, and randomly generate a Token and EncodingAESKey. Fill these three items into the LangBot configuration page. The Secret can be filled in arbitrarily, as shown below:
+Save the Enterprise ID, then click on `Developer Settings`, click on `Start Using`, and randomly generate a Token and EncodingAESKey. Fill these three items into the 公安监管智能体 configuration page. The Secret can be filled in arbitrarily, as shown below:
 
 ![connect](/images/zh/deploy/bots/wecom/wecomcs/connect_to_langbot.png)
 
-Click Submit on the LangBot configuration page to enable the robot, copy the Webhook callback address, and fill it into the URL in the WeCom Customer Service admin backend (remember to change it to your own IP or domain name), then click Save. If it saves successfully, it means the connection is working.
+Click Submit on the 公安监管智能体 configuration page to enable the robot, copy the Webhook callback address, and fill it into the URL in the WeCom Customer Service admin backend (remember to change it to your own IP or domain name), then click Save. If it saves successfully, it means the connection is working.
 
 <Tip>
-**Domain setup too complicated?** [LangBot Cloud](https://space.langbot.app/cloud) includes built-in domain and HTTPS — no configuration needed.
+**Domain setup too complicated?** [公安监管智能体 Cloud](https://space.langbot.app/cloud) includes built-in domain and HTTPS — no configuration needed.
 </Tip>
 
-Copy the Secret from the page, then open the newly created LangBot WeCom Customer Service robot, fill in the new Secret, and restart.
+Copy the Secret from the page, then open the newly created 公安监管智能体 WeCom Customer Service robot, fill in the new Secret, and restart.
 
 ## Get the customer service link and QR code
 
 After configuring the callback, obtain an entry point that WeChat users can use to start a conversation.
 
-1. Return to the [WeChat Customer Service console](https://kf.weixin.qq.com/kf), open **Customer Service Accounts** (`客服帐号`), and create or select the account you want to connect to LangBot.
+1. Return to the [WeChat Customer Service console](https://kf.weixin.qq.com/kf), open **Customer Service Accounts** (`客服帐号`), and create or select the account you want to connect to 公安监管智能体.
 2. Open its integration page, scroll to **Integrate into apps or websites outside WeChat** (`在微信外App/网页中接入`), and click **Integrate** (`去接入`).
 
 ![Find the integration entry for apps and websites outside WeChat](/images/zh/deploy/bots/wecom/wecomcs/customer-service-entry.png)
@@ -47,14 +47,14 @@ After configuring the callback, obtain an entry point that WeChat users can use 
 ![Copy the customer service link or generate a QR code](/images/zh/deploy/bots/wecom/wecomcs/customer-service-link.png)
 
 <Note>
-The link in the screenshot is an example. Use the link or QR code generated for your own account. The Webhook callback URL delivers events to LangBot; the customer service link and QR code let users start a conversation.
+The link in the screenshot is an example. Use the link or QR code generated for your own account. The Webhook callback URL delivers events to 公安监管智能体; the customer service link and QR code let users start a conversation.
 </Note>
 
 ## Test with WeChat
 
-1. Enable the bot in LangBot and configure **Event Routing** to send **Message Received** events to the processor you want to use.
+1. Enable the bot in 公安监管智能体 and configure **Event Routing** to send **Message Received** events to the processor you want to use.
 2. Scan the generated QR code with regular WeChat, enter the customer service conversation, and send a message.
-3. Check the bot logs, session monitor, and the processor's execution logs in LangBot to confirm receipt and processing, then check for a reply in WeChat.
+3. Check the bot logs, session monitor, and the processor's execution logs in 公安监管智能体 to confirm receipt and processing, then check for a reply in WeChat.
 
 For a QR-code test, you do not need to configure the app association shown further down the integration page.
 

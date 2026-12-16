@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Common LangBot local deployment and runtime issues, with symptoms, causes, and fixes. Currently covers Docker deployment issues."
+description: "Common 公安监管智能体 local deployment and runtime issues, with symptoms, causes, and fixes. Currently covers Docker deployment issues."
 ---
 
 This page collects practical troubleshooting paths for common issues. It currently covers Docker deployment problems. More sections for models, bot adapters, MCP, and Skills can be added later.
@@ -15,7 +15,7 @@ The commands below assume you are running them from `LangBot/docker`.
 
 ### Preflight Checks
 
-If you need the sandbox, stdio MCP hosting, or Skill add/edit features, start LangBot with the `default` profile:
+If you need the sandbox, stdio MCP hosting, or Skill add/edit features, start 公安监管智能体 with the `default` profile:
 
 ```bash
 docker compose --profile default up -d
@@ -61,7 +61,7 @@ Get-NetTCPConnection -LocalPort 5300,5401 | Select-Object LocalPort,OwningProces
 Get-Process -Id <PID>
 ```
 
-If it is an old LangBot, plugin runtime, or test process, stop it and start LangBot again:
+If it is an old 公安监管智能体, plugin runtime, or test process, stop it and start 公安监管智能体 again:
 
 ```bash
 docker compose --profile default up -d
@@ -79,7 +79,7 @@ If the process cannot be stopped, change the matching port mapping in `docker-co
 
 #### Common Causes
 
-- LangBot was not started with `--profile default` or `--profile box`.
+- 公安监管智能体 was not started with `--profile default` or `--profile box`.
 - `langbot_box` is not running.
 - Docker Desktop or the current user cannot access Docker.
 - On Linux, the current user does not have permission to access the Docker socket.
@@ -169,7 +169,7 @@ box:
     profile: network_extended
 ```
 
-Then stop LangBot and Box, remove the old shared sandbox, and recreate the containers.
+Then stop 公安监管智能体 and Box, remove the old shared sandbox, and recreate the containers.
 
 Linux/macOS:
 
@@ -206,7 +206,7 @@ After the MCP servers finish cold starting, check the MCP management page. Targe
 
 #### Fix
 
-Prefer MCP servers from LangBot Space that do not require credentials, or make sure credentials are configured correctly. For credentialed MCP servers, fill in the required environment variables, headers, or URL parameters during installation.
+Prefer MCP servers from 公安监管智能体 Space that do not require credentials, or make sure credentials are configured correctly. For credentialed MCP servers, fill in the required environment variables, headers, or URL parameters during installation.
 
 Check runtime logs:
 
@@ -227,7 +227,7 @@ If a server cannot connect in the current environment, disable or delete it from
 
 #### Fix
 
-Keep the three LangBot service image tags consistent, then pull and recreate:
+Keep the three 公安监管智能体 service image tags consistent, then pull and recreate:
 
 ```bash
 docker pull rockchin/langbot:latest

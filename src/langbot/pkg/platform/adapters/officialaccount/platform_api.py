@@ -31,7 +31,7 @@ PLATFORM_API_MAP: dict[str, typing.Callable[[typing.Any, dict], typing.Awaitable
 
 
 async def menu_get(adapter, params: dict) -> dict:
-    """Return the menu saved in LangBot and the menu WeChat currently serves through the API."""
+    """Return the menu saved in 公安监管智能体 and the menu WeChat currently serves through the API."""
     published = await adapter.menu_api().get_menu()
     return {
         'saved': adapter.config.get(custom_menu.CONFIG_KEY) or {'buttons': []},
@@ -47,7 +47,7 @@ async def menu_import_console(adapter, params: dict) -> dict:
 
 
 async def menu_publish(adapter, params: dict) -> dict:
-    """Publish the saved LangBot menu, or a raw WeChat ``menu`` body when one is given."""
+    """Publish the saved 公安监管智能体 menu, or a raw WeChat ``menu`` body when one is given."""
     raw = params.get('menu')
     if raw is not None:
         if not isinstance(raw, dict) or not isinstance(raw.get('button'), list):

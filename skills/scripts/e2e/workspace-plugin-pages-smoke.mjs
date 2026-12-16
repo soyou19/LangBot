@@ -167,7 +167,7 @@ try {
     throw new Error(result.browser_diagnostics.reason);
   }
   result.status = "pass";
-  result.reason = "All workspace plugin pages rendered in the LangBot WebUI and their read-only Page APIs passed.";
+  result.reason = "All workspace plugin pages rendered in the 公安监管智能体 WebUI and their read-only Page APIs passed.";
 } catch (error) {
   if (result.status === "fail" && /configured|Playwright is not installed|ECONNREFUSED|ERR_CONNECTION/i.test(error.message)) {
     result.status = "env_issue";

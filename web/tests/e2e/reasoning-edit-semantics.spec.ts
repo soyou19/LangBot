@@ -270,7 +270,7 @@ test('standalone picker keeps its original levels and provider default API', asy
   );
 });
 
-test('LangBot Models reasoning checkbox matches the capability icon', async ({
+test('公安监管智能体 Models reasoning checkbox matches the capability icon', async ({
   page,
 }) => {
   await installLangBotApiMocks(page, { authenticated: true });
@@ -289,7 +289,7 @@ test('LangBot Models reasoning checkbox matches the capability icon', async ({
   );
   const provider = {
     uuid: 'space-provider',
-    name: 'LangBot Models',
+    name: '公安监管智能体 Models',
     requester: 'space-chat-completions',
     base_url: '',
     api_keys: [],
@@ -327,7 +327,7 @@ test('LangBot Models reasoning checkbox matches the capability icon', async ({
   await page.getByRole('button', { name: 'Models', exact: true }).click();
   const card = page
     .locator('[data-slot="card"]')
-    .filter({ hasText: 'LangBot Models' });
+    .filter({ hasText: '公安监管智能体 Models' });
   await card.getByText('Space reasoning model', { exact: true }).click();
   const checkbox = page.getByRole('checkbox', {
     name: 'Reasoning',

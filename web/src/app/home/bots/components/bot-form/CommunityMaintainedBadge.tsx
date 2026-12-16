@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 // Marks adapters whose manifest sets `spec.community_maintained: true`. These
-// adapters stay usable but are not maintained or tested by the LangBot team.
+// adapters stay usable but are not maintained or tested by the 公安监管智能体 team.
 export default function CommunityMaintainedBadge({
   className,
 }: {

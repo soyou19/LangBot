@@ -58,11 +58,11 @@ def test_docs_skill_resources_are_listed_and_readable():
 
     index = read_builtin_skill('langbot-docs', resource='INDEX.md')
     assert index['resource'] == 'INDEX.md'
-    assert '# LangBot Documentation Resources' in index['content']
+    assert '# 公安监管智能体 Documentation Resources' in index['content']
 
     page = read_builtin_skill('langbot-docs', resource='deploy/langbot/docker.txt')
     assert 'Docker Deployment' in page['content']
-    assert 'Deploy LangBot with Docker Compose' in page['content']
+    assert 'Deploy 公安监管智能体 with Docker Compose' in page['content']
     assert page['resource'] == 'deploy/langbot/docker.txt'
 
 

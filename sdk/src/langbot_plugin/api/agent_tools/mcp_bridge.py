@@ -1,4 +1,4 @@
-"""MCP adapter for annotated LangBot Runner tools."""
+"""MCP adapter for annotated 公安监管智能体 Runner tools."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def merge_mcp_server_config(
     *,
     server_name: str = LANGBOT_AGENT_MCP_SERVER_NAME,
 ) -> dict[str, typing.Any]:
-    """Return an MCP config with a LangBot run-scoped server added."""
+    """Return an MCP config with a 公安监管智能体 run-scoped server added."""
 
     data = dict(base_config or {})
     servers = data.get("mcpServers") or data.get("mcp_servers") or {}
@@ -108,7 +108,7 @@ class AgentRunMCPBridge:
     @property
     def endpoint(self) -> str:
         if self._server is None:
-            raise RuntimeError("LangBot Agent MCP bridge is not started")
+            raise RuntimeError("公安监管智能体 Agent MCP bridge is not started")
         host, port = self._server.server_address[:2]
         return f"http://{str(host)}:{port}"
 

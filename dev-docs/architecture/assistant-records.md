@@ -1,6 +1,6 @@
 # Workspace assistant turn records
 
-Each turn of a workspace-assistant conversation (one `AssistantService.turn` call: a message, an approval, a setup choice or a continuation) leaves one row in `assistant_turns`, so conversations can be reviewed and the assistant improved. Records never leave the instance by themselves: self-hosted LangBot has no upload path; LangBot Cloud may use them to improve the assistant (stated in the settings UI).
+Each turn of a workspace-assistant conversation (one `AssistantService.turn` call: a message, an approval, a setup choice or a continuation) leaves one row in `assistant_turns`, so conversations can be reviewed and the assistant improved. Records never leave the instance by themselves: self-hosted 公安监管智能体 has no upload path; 公安监管智能体 Cloud may use them to improve the assistant (stated in the settings UI).
 
 ## What a row holds
 

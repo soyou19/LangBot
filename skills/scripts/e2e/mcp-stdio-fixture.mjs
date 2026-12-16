@@ -135,7 +135,7 @@ async function run() {
   const messages = parseJsonLines(stdout);
   if (/No module named ['"]mcp['"]|ModuleNotFoundError/i.test(stderr)) {
     result.status = "env_issue";
-    result.reason = `Python environment cannot import mcp. Set LANGBOT_MCP_FIXTURE_PYTHON to a LangBot venv Python. stderr=${stderr.trim()}`;
+    result.reason = `Python environment cannot import mcp. Set LANGBOT_MCP_FIXTURE_PYTHON to a 公安监管智能体 venv Python. stderr=${stderr.trim()}`;
     return;
   }
   const listResult = messages.find((message) => message.id === 2)?.result;

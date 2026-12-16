@@ -330,7 +330,7 @@ def test_workflow_payload_allows_setting_references_and_plain_fields():
                 'url': 'https://api.example.com/v1?token={{ settings.token }}&city=Paris',
                 'headers': [
                     {'key': 'Authorization', 'value': 'Bearer {{ settings.token }}'},
-                    {'key': 'User-Agent', 'value': 'Mozilla/5.0 (compatible; LangBot digest)'},
+                    {'key': 'User-Agent', 'value': 'Mozilla/5.0 (compatible; 公安监管智能体 digest)'},
                 ],
                 'body': '{"api_key": "{{ settings.token }}", "city": "Paris", "max_tokens": 5, "token_type": "Bearer"}',
             },

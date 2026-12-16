@@ -1,6 +1,6 @@
 """E2E tests for pluginized Runner execution.
 
-This module starts the real LangBot backend with the plugin system enabled and
+This module starts the real 公安监管智能体 backend with the plugin system enabled and
 loads a deterministic Runner plugin through the real SDK Plugin Runtime.
 """
 
@@ -586,7 +586,7 @@ def test_http_bot_builtin_commands(runner_client):
     no_route = '当前没有处理这条消息的处理器'
     for group in (None, 'qa-group'):
         assert 'Token 数：' in send('!usage', 'admin', group)
-        assert 'LangBot ' in send('!version', 'admin', group)
+        assert '公安监管智能体 ' in send('!version', 'admin', group)
         assert send('!plugins', 'admin', group)
         for command in ('model', 'tools', 'stop', 'retry', 'undo'):
             assert send('!' + command, 'admin', group) == no_route

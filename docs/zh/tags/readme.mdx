@@ -2,7 +2,7 @@
 title: "Service API 概述"
 ---
 
-LangBot 提供了一套供外部服务使用的 RESTful API 接口，便于集成和自动化管理。这些接口以 API Key 鉴权，是目前 HTTP API 的子集。
+公安监管智能体 提供了一套供外部服务使用的 RESTful API 接口，便于集成和自动化管理。这些接口以 API Key 鉴权，是目前 HTTP API 的子集。
 
 <Warning>
 Service API 目前处于 Beta 阶段，部分接口可能会频繁变动。
@@ -68,7 +68,7 @@ API Key 可通过 `plugin.permissions.update` 或现有插件权限路由确认�
 
 ### Provider + Model 架构
 
-LangBot 采用 **供应商（Provider）+ 模型（Model）** 的两层架构来管理 AI 模型：
+公安监管智能体 采用 **供应商（Provider）+ 模型（Model）** 的两层架构来管理 AI 模型：
 
 - **供应商（Provider）**：定义 API 地址（base_url）、请求器类型（requester）和 API 密钥（api_keys）。一个供应商可以关联多个模型。
 - **模型（Model）**：关联到一个供应商（通过 `provider_uuid`），定义具体的模型名称和参数。模型继承供应商的 API 地址和密钥。

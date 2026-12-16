@@ -1,25 +1,25 @@
 # Build a Lark (Feishu) AI Bot with Ollama
 
-> Step-by-step guide to running a Ollama-powered AI bot on Lark (Feishu) with LangBot: model setup, bot credentials, networking, testing and troubleshooting.
+> Step-by-step guide to running a Ollama-powered AI bot on Lark (Feishu) with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting.
 
-This recipe puts a Ollama model behind a Lark (Feishu) bot. LangBot receives messages from Lark (Feishu), runs them through a Chat, and sends the answer back, so you do not write any platform code.
-Run open models locally with Ollama and serve them through LangBot's built-in Agent, so conversations never leave your machines.
+This recipe puts a Ollama model behind a Lark (Feishu) bot. 公安监管智能体 receives messages from Lark (Feishu), runs them through a Chat, and sends the answer back, so you do not write any platform code.
+Run open models locally with Ollama and serve them through 公安监管智能体's built-in Agent, so conversations never leave your machines.
 
 ## What you need
-- A running LangBot instance: LangBot Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
-- A Ollama account or server you can call from LangBot.
-- A Feishu or Lark custom app (`app_id` and `app_secret`). The one-click setup in LangBot can create and authorize it for you.
+- A running 公安监管智能体 instance: 公安监管智能体 Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
+- A Ollama account or server you can call from 公安监管智能体.
+- A Feishu or Lark custom app (`app_id` and `app_secret`). The one-click setup in 公安监管智能体 can create and authorize it for you.
 
 ## Networking
-The default WebSocket long connection needs no public IP. Where long connection is unavailable (for example some Lark international setups), webhook mode requires a public HTTPS address; LangBot Cloud includes one.
+The default WebSocket long connection needs no public IP. Where long connection is unavailable (for example some Lark international setups), webhook mode requires a public HTTPS address; 公安监管智能体 Cloud includes one.
 
 ## 1. Add the Ollama model
 1. Install Ollama and pull a model (for example `ollama pull` followed by the model name).
-2. In LangBot, open **Models** and add an LLM model with the provider set to Ollama and the request URL pointing at your Ollama server (by default port `11434`).
-3. If LangBot runs in Docker, `localhost` is the container itself: use the host's address (for example `host.docker.internal`) instead.
+2. In 公安监管智能体, open **Models** and add an LLM model with the provider set to Ollama and the request URL pointing at your Ollama server (by default port `11434`).
+3. If 公安监管智能体 runs in Docker, `localhost` is the container itself: use the host's address (for example `host.docker.internal`) instead.
 
 ## 2. Create a Chat
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.
 | Field | Value |
 | --- | --- |
 | Runner | **Local Agent** (built-in Agent) |
@@ -37,13 +37,13 @@ Search for the bot in Feishu/Lark, send it a direct message, then add it to a gr
 
 ## Troubleshooting
 - Small local models may not support tool calling well; leave **Tool Use** off for models that do not support it.
-- No messages arrive: confirm the app version is published and the event subscription uses the same mode (long connection or webhook) as LangBot.
+- No messages arrive: confirm the app version is published and the event subscription uses the same mode (long connection or webhook) as 公安监管智能体.
 - Check **Monitoring** in the WebUI: every message, Chat run and error is recorded there.
 
 ## FAQ
 
 ### Do I need a server with a public IP for Lark (Feishu)?
-Not necessarily. The default WebSocket long connection needs no public IP. Where long connection is unavailable (for example some Lark international setups), webhook mode requires a public HTTPS address; LangBot Cloud includes one.
+Not necessarily. The default WebSocket long connection needs no public IP. Where long connection is unavailable (for example some Lark international setups), webhook mode requires a public HTTPS address; 公安监管智能体 Cloud includes one.
 
 ### Does the Lark (Feishu) bot support streaming replies?
 Yes. Enable streaming on the bot; the AI back end must also stream. See the platform feature matrix for details.

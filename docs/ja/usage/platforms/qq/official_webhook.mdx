@@ -1,6 +1,6 @@
 ---
 title: "QQ 公式ボット API（Webhook）"
-description: "QQ 公式ボット API（Webhook）を LangBot に接続し、QQ で準拠した AI ボットを運用。"
+description: "QQ 公式ボット API（Webhook）を 公安监管智能体 に接続し、QQ で準拠した AI ボットを運用。"
 ---
 
 この記事では、テストボットのデプロイのみを提供します。ボットの正式な起動については、[リリースプロセス](https://q.qq.com/qqbot/#/home)に従ってください。
@@ -35,31 +35,31 @@ QQ チャンネルにデプロイする場合は、「チャンネル ID」の�
 
 ![Development Management Page](/images/zh/deploy/bots/qq/official/qqofficial2.png)
 
-「AppID」、「Token」、「AppSecret」を記録し、LangBot が配置されているサーバーの IP アドレスを IP ホワイトリストに追加します。
+「AppID」、「Token」、「AppSecret」を記録し、公安监管智能体 が配置されているサーバーの IP アドレスを IP ホワイトリストに追加します。
 
-## LangBot に接続
+## 公安监管智能体 に接続
 
-次に、LangBot 設定ページを開きます
+次に、公安监管智能体 設定ページを開きます
 
 Bots をクリックし、次に Add をクリックします
 
 `Platform/Adapter Selection` で `QQ Official API` を選択します
 
-![QQ Official Bot Integration with LangBot](/images/zh/deploy/bots/qq/official/qqofficial3.png)
+![QQ Official Bot Integration with 公安监管智能体](/images/zh/deploy/bots/qq/official/qqofficial3.png)
 
 
 ## コールバックアドレスの設定
 
-LangBot は、パブリック IP アドレスを持つサーバーにデプロイする必要があり、HTTPS が正常に有効になっている必要があります。ドキュメント [HTTP リバースプロキシと SSL の設定](/en/workshop/production/proxy-and-ssl)に従って設定してください。
+公安监管智能体 は、パブリック IP アドレスを持つサーバーにデプロイする必要があり、HTTPS が正常に有効になっている必要があります。ドキュメント [HTTP リバースプロキシと SSL の設定](/en/workshop/production/proxy-and-ssl)に従って設定してください。
 
 <Tip>
-**パブリック IP と HTTPS の設定が面倒ですか？** [LangBot Cloud](https://space.langbot.app/cloud) にはドメイン解決が組み込まれており、登録するだけで QQ 公式ボットをすぐに使用できます。
+**パブリック IP と HTTPS の設定が面倒ですか？** [公安监管智能体 Cloud](https://space.langbot.app/cloud) にはドメイン解決が組み込まれており、登録するだけで QQ 公式ボットをすぐに使用できます。
 </Tip>
 
 
 #### 後続の設定
 
-Caddy の起動に失敗した場合は、[Caddy ドキュメント](https://caddy2.dengxiaolong.com/docs/quick-starts/caddyfile)を読むか、LangBot コミュニティグループに参加してヘルプを求めてください。<br />
+Caddy の起動に失敗した場合は、[Caddy ドキュメント](https://caddy2.dengxiaolong.com/docs/quick-starts/caddyfile)を読むか、公安监管智能体 コミュニティグループに参加してヘルプを求めてください。<br />
 
 以下は、考えられる問題の一部です：
 
@@ -70,11 +70,11 @@ Caddy の起動に失敗した場合は、[Caddy ドキュメント](https://cad
 ### 管理ポータルのコールバックアドレスの設定
 
 
-まず **LangBot を起動します**。
+まず **公安监管智能体 を起動します**。
 
 ボット管理ポータルの「コールバック設定」をクリックし、「イベントを追加」の下のすべてのイベントをチェックします。
 
-LangBot 設定ページに移動し、対応する QQ ボットを有効にして選択し、対応するボット設定ページから Webhook コールバックアドレスをコピーし、IP アドレスとポートを Caddy で設定したドメイン名に置き換えて、リクエストアドレスに入力します。
+公安监管智能体 設定ページに移動し、対応する QQ ボットを有効にして選択し、対応するボット設定ページから Webhook コールバックアドレスをコピーし、IP アドレスとポートを Caddy で設定したドメイン名に置き換えて、リクエストアドレスに入力します。
 
 画像に示されているように：
 ![Caddy Documentation](/images/zh/deploy/bots/qq/official/qqofficial4.png)
@@ -86,7 +86,7 @@ LangBot 設定ページに移動し、対応する QQ ボットを有効にし�
 
 QQ Official Omni の `Enable Markdown Rendering` は初期状態で無効です。グループのプレーンテキスト返信では、タグがそのまま表示されないよう At コンポーネントを省略し、元のメッセージの `msg_id` を保持します。QQ クライアントでのメンション通知を保証するものではありません。
 
-明示的なメンションには、QQ ボットの Markdown 権限を確認してからこの設定を有効にしてください。表示名や QQ 番号ではなく、メンバーの元の OpenID を使用します。実際の QQ クライアントで表示を確認してください。LangBot が自動的に Markdown に切り替えることはありません。公式文書にはプレーンテキスト対応の記載がありますが、[アダプターでの検証](https://github.com/nonebot/adapter-qq/issues/220)とユーザーの確認ではタグがそのまま表示されています。
+明示的なメンションには、QQ ボットの Markdown 権限を確認してからこの設定を有効にしてください。表示名や QQ 番号ではなく、メンバーの元の OpenID を使用します。実際の QQ クライアントで表示を確認してください。公安监管智能体 が自動的に Markdown に切り替えることはありません。公式文書にはプレーンテキスト対応の記載がありますが、[アダプターでの検証](https://github.com/nonebot/adapter-qq/issues/220)とユーザーの確認ではタグがそのまま表示されています。
 
 ## 公開方法
 

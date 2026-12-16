@@ -15,7 +15,7 @@ title: "コンテキスト API"
 | Parser | `parse(context)` | `ParseContext` |
 | Page | `handle_api(request)` | `PageRequest` |
 
-このページでは、コンテキストのデータとメソッドのみを説明します。モデル、ナレッジベース、ストレージなどの LangBot 機能には `self.plugin` を使用します。詳細は [LangBot API](/ja/plugin/dev/apis/common) を参照してください。プラットフォーム操作は[プラットフォーム API](/ja/plugin/dev/apis/platform)に記載しています。
+このページでは、コンテキストのデータとメソッドのみを説明します。モデル、ナレッジベース、ストレージなどの 公安监管智能体 機能には `self.plugin` を使用します。詳細は [公安监管智能体 API](/ja/plugin/dev/apis/common) を参照してください。プラットフォーム操作は[プラットフォーム API](/ja/plugin/dev/apis/platform)に記載しています。
 
 `EventContext`、`ExecuteContext`、`Session` には `instance_uuid`、`workspace_uuid`、`placement_generation` も含まれます。これらは現在の実行に対応するインスタンスとワークスペースを示すためのもので、プラグイン側の認可情報として使用しないでください。
 
@@ -118,7 +118,7 @@ sender_id = session.sender_id
 | --- | --- |
 | `params` | ツールの JSON Schema に基づいてモデルまたは呼び出し元が生成した引数 |
 | `session` | 現在のセッションデータ |
-| `query_id` | 現在のリクエスト ID。リクエストコンテキストが必要な LangBot API にそのまま渡します |
+| `query_id` | 現在のリクエスト ID。リクエストコンテキストが必要な 公安监管智能体 API にそのまま渡します |
 
 `Session` の主なプロパティは次のとおりです。
 
@@ -133,7 +133,7 @@ sender_id = session.sender_id
 | `use_prompt_name` | 使用中のプロンプト名 |
 | `create_time`、`update_time` | Session の作成時刻と更新時刻 |
 
-`session` はデータオブジェクトであり、`reply()` などのコンテキストメソッドはありません。ツールの戻り値は呼び出し元へ返され、チャットプラットフォームには自動送信されません。LangBot とプラットフォームの機能には `self.plugin` を使用します。API が `session` と `query_id` を要求する場合は、現在の呼び出しで受け取った値を渡してください。
+`session` はデータオブジェクトであり、`reply()` などのコンテキストメソッドはありません。ツールの戻り値は呼び出し元へ返され、チャットプラットフォームには自動送信されません。公安监管智能体 とプラットフォームの機能には `self.plugin` を使用します。API が `session` と `query_id` を要求する場合は、現在の呼び出しで受け取った値を渡してください。
 
 ## Runner
 
@@ -160,7 +160,7 @@ event_type = ctx.event.event_type
 | `resources` | `AgentResources` | 今回の実行で許可されたモデル、ツール、ナレッジベース、スキル、ストレージ |
 | `context` | `ContextAccess` | 会話カーソル、インライン方針、利用可能なコンテキスト API |
 | `state` | `AgentRunState` | 実行開始時に読み込まれたスコープ別状態のスナップショット |
-| `runtime` | `AgentRuntimeContext` | LangBot バージョン、トレース ID、期限 |
+| `runtime` | `AgentRuntimeContext` | 公安监管智能体 バージョン、トレース ID、期限 |
 | `config` | `dict[str, Any]` | 現在の Agent またはプラグインプロセッサーの設定 |
 | `adapter` | `AdapterContext \| None` | エントリーアダプターの追加データ |
 | `variables` | `dict[str, Any]` | Runner テンプレートで使える公開リクエスト変数 |
@@ -240,18 +240,18 @@ spec:
 
 | メソッド | 戻り値 | 説明 |
 | --- | --- | --- |
-| `await ctx.read_input_attachment(attachment)` | `InputAttachmentData \| None` | `ref` で添付ファイルのバイト列を読み取り、`data`、`name`、`mime_type`、`size` を返します。引数には `ref` 文字列も指定できます。LangBot がこの API を提供しない場合は `None` を返します |
+| `await ctx.read_input_attachment(attachment)` | `InputAttachmentData \| None` | `ref` で添付ファイルのバイト列を読み取り、`data`、`name`、`mime_type`、`size` を返します。引数には `ref` 文字列も指定できます。公安监管智能体 がこの API を提供しない場合は `None` を返します |
 
 添付ファイル 1 件あたりの上限は 10 MiB、1 回の実行で読み取れる合計は 50 MiB です。内容読み取りAPIは初回に元データをrun専用の一時Artifactとして保存します。バイナリは会話履歴やツールイベントに保存しません。この API が使えるかどうかは `ctx.context.available_apis.input_attachments` で確認できます。steering で現在の実行に取り込まれた後続メッセージの添付ファイルはメタデータのみで、`ref` を持ちません。
 
-このメソッドには `langbot-plugin` 0.7.23 以降が必要です。古い LangBot や SDK にも対応する場合は、メソッドの有無を確認してから従来の処理にフォールバックします：
+このメソッドには `langbot-plugin` 0.7.23 以降が必要です。古い 公安监管智能体 や SDK にも対応する場合は、メソッドの有無を確認してから従来の処理にフォールバックします：
 
 ```python
 data = None
 if hasattr(ctx, "read_input_attachment"):
     data = await ctx.read_input_attachment(attachment)
 if data is None:
-    ...  # 古い LangBot：attachment.content、attachment.url、ctx.input.contents を使用
+    ...  # 古い 公安监管智能体：attachment.content、attachment.url、ctx.input.contents を使用
 ```
 
 `await ctx.read_input_attachment_content(ref, mode="auto", offset=0, max_chars=8192, page_start=1, page_end=None)` は同じrun権限で、制限付きテキストまたは構造化メディアを返します。モードと制限は [Artifactの読み取り](/ja/develop/artifacts) を参照してください。新メソッドには対応するCore、SDK、Runtimeが必要です。LocalAgentと一緒に更新してください。
@@ -260,7 +260,7 @@ if data is None:
 
 ### Box と添付ファイル
 
-Box の有効化、取得、再利用方針は Runner が決めます。リソースの取得には [LangBot API](/ja/plugin/dev/apis/common#box-サンドボックス)、実行中の操作には以下を使います。
+Box の有効化、取得、再利用方針は Runner が決めます。リソースの取得には [公安监管智能体 API](/ja/plugin/dev/apis/common#box-サンドボックス)、実行中の操作には以下を使います。
 
 | メソッド | 戻り値 | 説明 |
 | --- | --- | --- |
@@ -276,7 +276,7 @@ Runner は自身の実行ディレクトリで生成したファイルを、Box 
 
 対応する SDK と Core では、Codex、Claude Code、ACP のローカルモードで、実行に権限があればファイルの返信が既定で有効になります。`local-output-files-enabled` を `false` にすると返信を無効にできます。ローカルモードでは Runner とエージェントのプロセスが同じ作業ディレクトリを使用します。
 
-リモート Runner は接続先サービスのファイル API を利用します。Dify、n8n、Multica、DeerFlow、Langflow、WeKnora は今回の応答に含まれる成果物を返信できます。Langflow が添付ファイルを受け取るには入力用のコンポーネントを指定します。Coze と DashScope のワークフローでは、設定済みの LangBot Asset Gateway の `deliver_output_bytes` で 512 KiB 以下のファイルを明示的に返せます。TBox は対応する画像の返信を扱えます。入力と設定の条件は各プラグインの README を参照してください。`output-files-enabled` を `false` にするとリモートファイルの返信を無効にできます。
+リモート Runner は接続先サービスのファイル API を利用します。Dify、n8n、Multica、DeerFlow、Langflow、WeKnora は今回の応答に含まれる成果物を返信できます。Langflow が添付ファイルを受け取るには入力用のコンポーネントを指定します。Coze と DashScope のワークフローでは、設定済みの 公安监管智能体 Asset Gateway の `deliver_output_bytes` で 512 KiB 以下のファイルを明示的に返せます。TBox は対応する画像の返信を扱えます。入力と設定の条件は各プラグインの README を参照してください。`output-files-enabled` を `false` にするとリモートファイルの返信を無効にできます。
 
 `BoxFile` は `id`、`name`、`type`、`size`、任意の `path` を含みます。出力ファイルには `artifact_id`、`mime_type`、`digest`、`lifecycle`、`expires_at` も含まれます。`id` は従来どおり run 内の UUID ハンドルで、読み取り、commit、返信にはこの値を使います。`artifact_id` はアカウントの Artifact API の権限を与えません。入力添付ファイルのメタデータは変わらず、明示的にインポートして初めてサンドボックスのパスが生成されます。出力ハンドルは今回の run に属し、重複送信できません。
 
@@ -349,7 +349,7 @@ Runner の実行中に `self.plugin` から呼び出すモデル、ツール、�
 
 次のメソッドも実行中に `self.plugin` または `ctx.api` から呼び出せます。これらは特定の実行に紐づかないため、インストールに付与された[プラグインの機能](/ja/plugin/dev/permissions#機能)で認可され、`ctx.resources` の制限は受けません：`get_bots`、`get_bot_info`、`get_config_file`、`list_plugins_manifest`、`list_commands`、`vector_upsert`、`vector_search`、`vector_delete`、`vector_list`、`get_knowledge_file_stream`、`list_parsers`、`invoke_parser`。実行中の `send_message` も `timeout` を受け付けますが、実行の期限を超えることはありません。省略時の既定は 180 秒です。`langbot-plugin` 0.7.31 以降が必要です。それ以前のバージョンでは、実行中にこれらのメソッドを呼ぶと `AttributeError` になります。
 
-`ctx.api` は低レベルの実行スコーププロキシです。通常のコンポーネントコードでは、このページに記載した `ctx` メソッドと、LangBot API 用の `self.plugin` を使用してください。このほか同期メソッド `ctx.api.get_allowed_models()`、`ctx.api.get_allowed_tools()`、`ctx.api.get_allowed_knowledge_bases()` があり、この実行に許可されたリソースのコピーを返します。内容は `ctx.resources.models`、`ctx.resources.tools`、`ctx.resources.knowledge_bases` と同じです。
+`ctx.api` は低レベルの実行スコーププロキシです。通常のコンポーネントコードでは、このページに記載した `ctx` メソッドと、公安监管智能体 API 用の `self.plugin` を使用してください。このほか同期メソッド `ctx.api.get_allowed_models()`、`ctx.api.get_allowed_tools()`、`ctx.api.get_allowed_knowledge_bases()` があり、この実行に許可されたリソースのコピーを返します。内容は `ctx.resources.models`、`ctx.resources.tools`、`ctx.resources.knowledge_bases` と同じです。
 
 ## データ専用コンテキスト
 
@@ -365,11 +365,11 @@ Runner の実行中に `self.plugin` から呼び出すモデル、ツール、�
 
 ## ACP daemon のファイル返信
 
-LangBot アセットを有効にすると、ACP daemon の MCP ブリッジ、SDK Asset Gateway、およびサーバーからの指示に対応する SDK の一時 MCP ブリッジは、`initialize.instructions` にツールの検索方法と Box の利用手順を返します。OpenCode v1.17.10 以降の安定版はこのフィールドを読み取り、ブリッジの対応が確認できる場合に元のユーザーメッセージを受け取ります。daemon モードでこの動作を有効にするには、ACPAgentRunner プラグインとホスト上の daemon スクリプトの両方を更新してください。
+公安监管智能体 アセットを有効にすると、ACP daemon の MCP ブリッジ、SDK Asset Gateway、およびサーバーからの指示に対応する SDK の一時 MCP ブリッジは、`initialize.instructions` にツールの検索方法と Box の利用手順を返します。OpenCode v1.17.10 以降の安定版はこのフィールドを読み取り、ブリッジの対応が確認できる場合に元のユーザーメッセージを受け取ります。daemon モードでこの動作を有効にするには、ACPAgentRunner プラグインとホスト上の daemon スクリプトの両方を更新してください。
 
-`append-run-scope-prompt` の既定値は `true` で、LangBot アセットが有効な場合に適用されます。MCP ブリッジがサーバーからの指示を返さない場合や、ブリッジまたは ACP Agent の対応を確認できない場合は、LangBot run ごとに最初のユーザーメッセージの先頭に簡潔なガイダンスを追加します。リモート SSH の stdio ブリッジや、OpenCode の旧版とプレリリース版が該当します。Claude Code には、フォアグラウンドでツールを呼び出して結果を待ち、拒否された場合は呼び出しを中止して報告するよう短い指示も追加します。`false` に設定すると、すべてのモードで元のユーザーメッセージを送信します。
+`append-run-scope-prompt` の既定値は `true` で、公安监管智能体 アセットが有効な場合に適用されます。MCP ブリッジがサーバーからの指示を返さない場合や、ブリッジまたは ACP Agent の対応を確認できない場合は、公安监管智能体 run ごとに最初のユーザーメッセージの先頭に簡潔なガイダンスを追加します。リモート SSH の stdio ブリッジや、OpenCode の旧版とプレリリース版が該当します。Claude Code には、フォアグラウンドでツールを呼び出して結果を待ち、拒否された場合は呼び出しを中止して報告するよう短い指示も追加します。`false` に設定すると、すべてのモードで元のユーザーメッセージを送信します。
 
-SDK Asset Gateway の `tools/list` は、`Authorization` ヘッダーに有効な run token がある場合、現在の run で許可されたツールの定義だけを返します。run token がない場合は検索用の全カタログを返し、無効な token が指定された場合はリクエストを拒否します。現在の run で許可されたブリッジツールは、`langbot_list_assets` が返す `mcp_tools` で確認してください。通常のツールやプラットフォームツールを呼び出すには、許可された `langbot_call_tool` を使います。`langbot_get_tool_detail` も利用できる場合は、先に引数を確認してください。ナレッジベースを検索するには、`knowledge_bases` 内の `kb_id` を許可された `langbot_retrieve_knowledge` に渡します。ACP セッションを再利用する場合も、ブリッジは各呼び出しを現在の LangBot run に結び付けます。
+SDK Asset Gateway の `tools/list` は、`Authorization` ヘッダーに有効な run token がある場合、現在の run で許可されたツールの定義だけを返します。run token がない場合は検索用の全カタログを返し、無効な token が指定された場合はリクエストを拒否します。現在の run で許可されたブリッジツールは、`langbot_list_assets` が返す `mcp_tools` で確認してください。通常のツールやプラットフォームツールを呼び出すには、許可された `langbot_call_tool` を使います。`langbot_get_tool_detail` も利用できる場合は、先に引数を確認してください。ナレッジベースを検索するには、`knowledge_bases` 内の `kb_id` を許可された `langbot_retrieve_knowledge` に渡します。ACP セッションを再利用する場合も、ブリッジは各呼び出しを現在の 公安监管智能体 run に結び付けます。
 
 Box が利用可能で `event_reply` が許可されている場合、Box をバインドしてファイルを生成し、`langbot_export_box_files` で選択した絶対パスをエクスポートしてから、返された ID を `langbot_reply_files` に渡します。メディアのアップロードと配信はプラットフォームアダプターが担当し、ACP Agent にプラットフォーム認証情報は不要です。
 

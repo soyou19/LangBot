@@ -1,21 +1,21 @@
 ---
 title: "Connect Dify to DingTalk"
-description: "Step-by-step guide to running your Dify app as a DingTalk bot with LangBot: Dify setup, bot credentials, networking, testing and troubleshooting."
+description: "Step-by-step guide to running your Dify app as a DingTalk bot with 公安监管智能体: Dify setup, bot credentials, networking, testing and troubleshooting."
 ---
 
-This recipe puts your Dify app behind a DingTalk bot. LangBot receives messages from DingTalk, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+This recipe puts your Dify app behind a DingTalk bot. 公安监管智能体 receives messages from DingTalk, runs them through a Chat, and sends the answer back, so you do not write any platform code.
 
-Dify builds chat assistants, Chatflows, Agents and Workflows. LangBot calls the published app through its Service API, so prompts, tools and knowledge stay in Dify.
+Dify builds chat assistants, Chatflows, Agents and Workflows. 公安监管智能体 calls the published app through its Service API, so prompts, tools and knowledge stay in Dify.
 
 ## What you need
 
-- A running LangBot instance: [LangBot Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
-- A Dify account or instance that LangBot can reach over the network.
+- A running 公安监管智能体 instance: [公安监管智能体 Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
+- A Dify account or instance that 公安监管智能体 can reach over the network.
 - A DingTalk app robot (**Client ID** and **Client Secret**). The one-click setup fills both after you authorize on your phone.
 
 ## Networking
 
-In Stream Mode LangBot connects out to DingTalk, so no public callback URL is needed.
+In Stream Mode 公安监管智能体 connects out to DingTalk, so no public callback URL is needed.
 
 ## 1. Prepare Dify
 
@@ -25,7 +25,7 @@ In Stream Mode LangBot connects out to DingTalk, so no public callback URL is ne
 
 ## 2. Create a Chat
 
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the [LangBot Space marketplace](https://space.langbot.app/market).
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the [公安监管智能体 Space marketplace](https://space.langbot.app/market).
 
 | Field | Value |
 | --- | --- |
@@ -36,7 +36,7 @@ Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and
 ## 3. Create the DingTalk bot
 
 1. Create a bot with the **DingTalk** adapter and use **One-Click Setup**, or create the robot manually and enter its credentials.
-2. Use **Stream Mode** for event delivery. For streaming replies, import LangBot's `dingtalk_stream_card.json` card template, enable **Use Card Replies** and paste the Card Template ID.
+2. Use **Stream Mode** for event delivery. For streaming replies, import 公安监管智能体's `dingtalk_stream_card.json` card template, enable **Use Card Replies** and paste the Card Template ID.
 
 ## 4. Bind and test
 
@@ -56,7 +56,7 @@ Message the robot directly, then add it to a group and @mention it.
 
 ### Do I need a server with a public IP for DingTalk?
 
-No. In Stream Mode LangBot connects out to DingTalk, so no public callback URL is needed.
+No. In Stream Mode 公安监管智能体 connects out to DingTalk, so no public callback URL is needed.
 
 ### Does the DingTalk bot support streaming replies?
 

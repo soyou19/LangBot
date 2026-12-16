@@ -1,4 +1,4 @@
-# Docker Compose configuration for LangBot
+# Docker Compose configuration for 公安监管智能体
 # For Kubernetes deployment, see kubernetes.yaml and the deployment guide at https://langbot.app/docs
 name: langbot
 
@@ -50,7 +50,7 @@ services:
       - langbot_network
 
   # The Box sandbox runtime is optional. It is only started when you run
-  # the default, box, or all profile. With Box off, LangBot keeps skill management, activation, and
+  # the default, box, or all profile. With Box off, 公安监管智能体 keeps skill management, activation, and
   # read-only resources available but disables execution tools and stdio MCP —
   # set ``box.enabled: false`` in ``data/config.yaml`` (or
   # ``BOX__ENABLED=false`` in the langbot service env below) to match.
@@ -88,7 +88,7 @@ services:
     # Launched through the same CLI entry point as the plugin runtime
     # (`langbot_plugin.cli.__init__ <subcommand>`). WebSocket is the default
     # control transport — mirrors `rt`, which also runs with no flag. Pass
-    # `-s` / `--stdio-control` only for the stdio mode LangBot uses outside
+    # `-s` / `--stdio-control` only for the stdio mode 公安监管智能体 uses outside
     # containers.
     command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box", "--host", "0.0.0.0"]
     # Box serves GET /healthz (liveness) and GET /readyz (readiness, 503 until

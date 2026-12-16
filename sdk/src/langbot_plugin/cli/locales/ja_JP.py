@@ -1,8 +1,8 @@
-"""日本語翻訳 for LangBot Plugin CLI"""
+"""日本語翻訳 for 公安监管智能体 Plugin CLI"""
 
 messages = {
     # 一般メッセージ
-    "version_info": "LangBot Plugin CLI v{}",
+    "version_info": "公安监管智能体 Plugin CLI v{}",
     "unknown_command": "不明なコマンド：{}",
     "running_plugin": "現在のディレクトリでプラグインを実行中",
     # プラグイン初期化
@@ -34,7 +34,7 @@ messages = {
     "plugin_built": "プラグインビルドが完了しました：{}",
     "plugin_build_error": "プラグインのビルドに失敗しました：{}",
     # ログイン
-    "starting_login": "LangBot CLI ログイン処理を開始中...",
+    "starting_login": "公安监管智能体 CLI ログイン処理を開始中...",
     "generating_device_code": "デバイスコードを生成中...",
     "device_code_failed": "デバイスコードの生成に失敗しました：{}",
     "copy_user_code": "ユーザーコードをコピーしてブラウザで認証を完了してください：",

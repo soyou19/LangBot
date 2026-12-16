@@ -18,7 +18,7 @@ _RESPONSE_HEADERS = frozenset(
     {'content-type', 'content-language', 'cache-control', 'etag', 'retry-after', 'allow', 'www-authenticate'}
 )
 _RESPONSE_HEADER_PREFIXES = ('x-', 'webhook-')
-# Instructions to a reverse proxy, or browser policy owned by LangBot.
+# Instructions to a reverse proxy, or browser policy owned by 公安监管智能体.
 _BLOCKED_RESPONSE_PREFIXES = (
     'x-accel-',
     'x-sendfile',
@@ -28,7 +28,7 @@ _BLOCKED_RESPONSE_PREFIXES = (
     'x-frame-options',
     'x-xss-protection',
 )
-# The response is authored by a plugin but shares LangBot's origin, where the
+# The response is authored by a plugin but shares 公安监管智能体's origin, where the
 # WebUI keeps its session. An opaque, script-less sandbox keeps it inert.
 _FORCED_RESPONSE_HEADERS = {
     'Content-Security-Policy': "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:",

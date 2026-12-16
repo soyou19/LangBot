@@ -1,6 +1,6 @@
 # WordFSRS — 在 IM 里背单词
 
-基于 [FSRS 间隔重复算法](https://github.com/open-spaced-repetition/py-fsrs)（**墨墨背单词同款记忆模型**）的 LangBot 插件。在任意聊天里用 `!word` 命令建立自己的单词本，按科学的遗忘曲线复习。
+基于 [FSRS 间隔重复算法](https://github.com/open-spaced-repetition/py-fsrs)（**墨墨背单词同款记忆模型**）的 公安监管智能体 插件。在任意聊天里用 `!word` 命令建立自己的单词本，按科学的遗忘曲线复习。
 
 [English](../README.md)
 

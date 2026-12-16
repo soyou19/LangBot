@@ -1,8 +1,8 @@
 # Knowledge Base
 
-> Build RAG knowledge bases in LangBot. Give your AI bot document retrieval and grounded answers across messaging platforms.
+> Build RAG knowledge bases in 公安监管智能体. Give your AI bot document retrieval and grounded answers across messaging platforms.
 
-LangBot natively supports RAG (Retrieval-Augmented Generation). You can create a knowledge base and bind it to a Chat, allowing the Chat to answer questions based on the contents of the knowledge base.
+公安监管智能体 natively supports RAG (Retrieval-Augmented Generation). You can create a knowledge base and bind it to a Chat, allowing the Chat to answer questions based on the contents of the knowledge base.
 Knowledge bases are powered by Knowledge Engine plugins, with different Knowledge Engines providing different indexing and retrieval strategies. You can find available Knowledge Engine plugins in the Plugin Marketplace (https://space.langbot.app/market).
 
 ## Creating a Knowledge Base
@@ -12,7 +12,7 @@ On the knowledge base page, click the `Create Knowledge Base` button:
 3. Fill in the relevant parameters based on the selected engine's configuration form (e.g., embedding model, chunk size, etc.)
 4. Click the `Create` button
 Different Knowledge Engines have different configuration parameters, depending on the engine's `creation_schema` definition. Some engines may require configuring an embedding model first. Please read Configure Models.
-If the selected Knowledge Engine supports document upload (declares `DOC_INGESTION` capability), after creation go to the "Documents" tab of your knowledge base and upload documents. LangBot will automatically parse and index these in the background.
+If the selected Knowledge Engine supports document upload (declares `DOC_INGESTION` capability), after creation go to the "Documents" tab of your knowledge base and upload documents. 公安监管智能体 will automatically parse and index these in the background.
 LangRAG's internal text parser recognizes UTF-8 and Unicode byte-order marks before using legacy encoding detection. This preserves punctuation and accented characters in UTF-8 files. Corrected decoding applies during ingestion, so affected documents already in an index require re-ingestion.
 
 ## Using the Knowledge Base
@@ -23,7 +23,7 @@ After selecting a knowledge base, you can configure a **Rerank Model** below to 
 - **Rerank Model**: Select a configured rerank model (if none available, add one in Model Configuration first)
 - **Rerank Top-K**: Number of most relevant results to keep after reranking, default is 5
 Rerank models are optional. When configured, candidate documents from knowledge base retrieval are re-scored by the rerank model, keeping only the top-K most relevant results before passing them to the LLM, significantly reducing noise from irrelevant content.
-LangBot's built-in knowledge base can be used only when the runner is set to `Local Agent`. For other runners, refer to their documentation.
+公安监管智能体's built-in knowledge base can be used only when the runner is set to `Local Agent`. For other runners, refer to their documentation.
 Now you can use the knowledge base in `Chat Debug`, or through the bot linked to this Chat:
 
 ## Developing Custom Knowledge Engines

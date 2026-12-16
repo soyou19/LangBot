@@ -1,8 +1,8 @@
 # MCBotPlugin
 
-Complemento de LangBot para grupos de chat de servidores de Minecraft: vincula un servidor de Minecraft a tu grupo, consulta el estado del servidor en tiempo real y los jugadores conectados, y registra el tiempo de juego de cada jugador.
+Complemento de 公安监管智能体 para grupos de chat de servidores de Minecraft: vincula un servidor de Minecraft a tu grupo, consulta el estado del servidor en tiempo real y los jugadores conectados, y registra el tiempo de juego de cada jugador.
 
-> Esta es la migración del antiguo [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin) (creado para QChatGPT) al nuevo SDK de complementos de LangBot. El almacenamiento en MongoDB se reemplaza por el almacenamiento KV integrado del complemento (sin necesidad de una base de datos externa), la consulta de estado de Minecraft pasa del `mctools` síncrono al `mcstatus` asíncrono, y el muestreo de tiempo de juego en segundo plano pasa de hilos a una tarea asyncio.
+> Esta es la migración del antiguo [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin) (creado para QChatGPT) al nuevo SDK de complementos de 公安监管智能体. El almacenamiento en MongoDB se reemplaza por el almacenamiento KV integrado del complemento (sin necesidad de una base de datos externa), la consulta de estado de Minecraft pasa del `mctools` síncrono al `mcstatus` asíncrono, y el muestreo de tiempo de juego en segundo plano pasa de hilos a una tarea asyncio.
 
 ## Funciones
 
@@ -20,7 +20,7 @@ Complemento de LangBot para grupos de chat de servidores de Minecraft: vincula u
 | `!mcbot status` | Mostrar el estado del servidor y los jugadores conectados | Todos |
 | `!mcbot time [minutos]` | Mostrar estadísticas de tiempo de juego (predeterminado 1440 min = 24 h) | Todos |
 
-> Los administradores se determinan mediante la configuración `admins` de LangBot (`{launcher_type}_{launcher_id}`).
+> Los administradores se determinan mediante la configuración `admins` de 公安监管智能体 (`{launcher_type}_{launcher_id}`).
 
 ## Configuración
 
@@ -35,4 +35,4 @@ Complemento de LangBot para grupos de chat de servidores de Minecraft: vincula u
 
 ## Almacenamiento
 
-Las vinculaciones y los registros de conexión se guardan en el almacenamiento KV integrado del complemento de LangBot; no se necesita MongoDB. Los registros de conexión se conservan durante 14 días de forma predeterminada.
+Las vinculaciones y los registros de conexión se guardan en el almacenamiento KV integrado del complemento de 公安监管智能体; no se necesita MongoDB. Los registros de conexión se conservan durante 14 días de forma predeterminada.

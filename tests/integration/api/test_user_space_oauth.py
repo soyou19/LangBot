@@ -1,4 +1,4 @@
-"""Security tests for the LangBot-to-Space OAuth redirect boundary."""
+"""Security tests for the 公安监管智能体-to-Space OAuth redirect boundary."""
 
 from __future__ import annotations
 

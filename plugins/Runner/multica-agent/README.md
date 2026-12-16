@@ -1,17 +1,17 @@
 # Multica Agent
 
-Chat with a selected [Multica](https://github.com/multica-ai/multica) agent directly from LangBot.
+Chat with a selected [Multica](https://github.com/multica-ai/multica) agent directly from 公安监管智能体.
 
 [简体中文](readme/README_zh_Hans.md)
 
-Each LangBot conversation is bound to one Multica chat session. A user message is
+Each 公安监管智能体 conversation is bound to one Multica chat session. A user message is
 posted to that session, which runs the selected Multica agent; the runner waits for
 the agent's reply and sends it back to the chat. The same conversation is visible
 in the Multica web app under **Chat**.
 
 ## Files in a conversation
 
-Current message attachments are uploaded to the target Multica chat session and bound when the chat task is submitted. The agent can use `multica attachment upload <filename>` during that task. LangBot returns the attachments Multica binds to that task’s assistant reply. Set `attachment-download-origin` to the exact HTTPS origin of your storage CDN if your Multica server redirects attachment downloads there. The Runner sends its Multica credentials only to the configured Multica server.
+Current message attachments are uploaded to the target Multica chat session and bound when the chat task is submitted. The agent can use `multica attachment upload <filename>` during that task. 公安监管智能体 returns the attachments Multica binds to that task’s assistant reply. Set `attachment-download-origin` to the exact HTTPS origin of your storage CDN if your Multica server redirects attachment downloads there. The Runner sends its Multica credentials only to the configured Multica server.
 
 File return is enabled by default when the Host grants it for the run. Set `output-files-enabled` to false to turn off file return independently of input attachments. File transfer requires an SDK and service version supporting the APIs above.
 
@@ -25,7 +25,7 @@ File return is enabled by default when the Host grants it for the run. Set `outp
    Chats are created as the token's owner, so that user must be able to use the agent.
 2. Copy the workspace UUID (`multica workspace list --output json`). For the agent,
    its name is enough; a UUID also works.
-3. In a LangBot pipeline, choose the **Multica Agent** runner and fill in the fields
+3. In a 公安监管智能体 pipeline, choose the **Multica Agent** runner and fill in the fields
    below. The agent's runtime (Multica daemon) must be online to reply.
 
 ## Plugin settings
@@ -38,7 +38,7 @@ Set once per installation on the plugin's settings page.
 
 - It only affects text this plugin writes: progress lines, command replies and error
   messages. The agent's answer and Multica's own error text are passed through as-is.
-- It does not change LangBot's interface language, which is a Workspace setting.
+- It does not change 公安监管智能体's interface language, which is a Workspace setting.
 - The 8 locales above are supported; any other value falls back to English. There is
   no "follow the Workspace language" option: that would need an extra Workspace
   permission that every installation must approve.
@@ -108,7 +108,7 @@ receive (QQ Official: 5), so keep `progress-max-messages` below that cap; the de
 always leaves room for the answer.
 
 In a Pipeline on a platform without streamed replies (QQ, OneBot, ...), each progress
-message is delivered as its own reply only once LangBot Core includes
+message is delivered as its own reply only once 公安监管智能体 Core includes
 langbot-app/LangBot#2954; earlier Core versions deliver just the answer.
 
 `progress-mode: stream` writes the same lines into one message and appends the answer
@@ -149,7 +149,7 @@ https://multica.ai/langbot-app/issues/LANG-123
   resent only when the request provably never reached Multica (connection refused or
   503), so an agent task is never submitted twice.
 - A reply that was not delivered is not lost. The runner records each submitted task
-  in the conversation state, so if a run ends early (LangBot or the Plugin Runtime
+  in the conversation state, so if a run ends early (公安监管智能体 or the Plugin Runtime
   restarts, a network outage outlasts `timeout`), the next message in that
   conversation first delivers the late reply, marked `↩️`, then handles the new
   message. If the earlier task is still running, its reply follows once the new
@@ -158,6 +158,6 @@ https://multica.ai/langbot-app/issues/LANG-123
   `progress-max-messages` slots, keeping the per-message reply cap.
 - If the stored Multica session was deleted or archived, a new one is created and
   the message is resent once.
-- An agent run that fails in Multica is reported as a failed LangBot run with the
+- An agent run that fails in Multica is reported as a failed 公安监管智能体 run with the
   Multica failure text; a cancelled task reports `multica.no_reply`.
 - Only text input is forwarded; attachments are not uploaded to Multica.

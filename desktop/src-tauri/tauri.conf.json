@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "LangBot",
+  "productName": "公安监管智能体",
   "version": "0.1.0-beta.3",
   "identifier": "app.langbot.desktop",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "LangBot Desktop",
+        "title": "公安监管智能体 Desktop",
         "width": 460,
         "height": 640,
         "minWidth": 420,
@@ -34,7 +34,7 @@
       "nsis"
     ],
     "category": "DeveloperTool",
-    "shortDescription": "Run LangBot on your own computer",
+    "shortDescription": "Run 公安监管智能体 on your own computer",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

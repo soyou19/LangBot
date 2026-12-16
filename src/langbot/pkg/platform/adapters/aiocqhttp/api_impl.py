@@ -223,7 +223,7 @@ class AiocqhttpAPIMixin:
                     'type': 'node',
                     'data': {
                         'user_id': str(node.sender_id or self.bot_account_id or '10000'),
-                        'nickname': node.sender_name or 'LangBot',
+                        'nickname': node.sender_name or '公安监管智能体',
                         'content': list(content),
                     },
                 }

@@ -1,4 +1,4 @@
-# LangBot Agent Testing 技术选型
+# 公安监管智能体 Agent Testing 技术选型
 
 ## 状态
 
@@ -10,7 +10,7 @@ docs/qa-agent/04-black-box-e2e-roadmap.md
 
 ## 目标
 
-`langbot-skills` 的目标不是替代测试框架，而是沉淀 agent 可复用的测试资产，让开发者 clone 仓库后，可以让 Codex、Claude Code、Computer Use 或 Playwright MCP 复用已有路径完成 LangBot 功能验证。
+`langbot-skills` 的目标不是替代测试框架，而是沉淀 agent 可复用的测试资产，让开发者 clone 仓库后，可以让 Codex、Claude Code、Computer Use 或 Playwright MCP 复用已有路径完成 公安监管智能体 功能验证。
 
 核心原则：
 

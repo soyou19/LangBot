@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-A complete, deterministic **Runner** example for LangBot 4.11. It runs
+A complete, deterministic **Runner** example for 公安监管智能体 4.11. It runs
 plugin Python handlers directly, with no model, API subscription, or extra runtime
 dependency. This is a developer example for the `dev/4.11.x` Host and SDK;
 it does not work with older SDKs that lack `Runner`.
@@ -23,10 +23,10 @@ from explicitly bound bots. Old Pipeline `EventListener` hooks are unchanged.
 
 ## Install and try
 
-1. Use a running LangBot 4.11 Host and matching Plugin Runtime.
+1. Use a running 公安监管智能体 4.11 Host and matching Plugin Runtime.
 2. In this directory, run `lbp build` with that SDK. The package is written to
    `dist/langbot-team-RunnerDemo-0.2.1.lbpkg`.
-3. Upload it with **Add extension → local plugin installation** in LangBot.
+3. Upload it with **Add extension → local plugin installation** in 公安监管智能体.
 4. Create two **Plugin processor** configurations. On each detail page, select
    **Community concierge** or **Event observer** from the component selector.
 5. Open the **Configuration** tab on the right, customize settings, and save.
@@ -125,7 +125,7 @@ saved. Re-running adds another set of run records.
 - `scripts/smoke.py`: actual package installation and Host/runtime integration check.
 
 The component API exposes `ctx.event`, `ctx.config`, `ctx.run_id`, `ctx.log()`,
-`ctx.reply()` and `ctx.get_available_tools()`. Platform and LangBot APIs use `self.plugin` and automatically retain invocation grants. There is no legacy Pipeline Query or
+`ctx.reply()` and `ctx.get_available_tools()`. Platform and 公安监管智能体 APIs use `self.plugin` and automatically retain invocation grants. There is no legacy Pipeline Query or
 Agent loop to construct; returning from the handler ends that invocation.
 
 ## Full event matrix

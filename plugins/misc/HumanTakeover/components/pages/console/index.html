@@ -6,7 +6,7 @@
   <title>Human Takeover</title>
   <style>
     * { box-sizing: border-box; }
-    /* ===== 与宿主 LangBot(shadcn/ui)一致的基础 token =====
+    /* ===== 与宿主 公安监管智能体(shadcn/ui)一致的基础 token =====
        宿主 WebUI 用 --radius / --muted / --border / --primary 这套；iframe 里只拿到
        --langbot-*,所以按 shadcn 的形态在本页重建:10px 圆角、低对比描边、
        次要按钮走 muted、主按钮走实心 primary。 */
@@ -21,7 +21,7 @@
     }
     html, body { height: 100%; margin: 0; }
 
-    /* ===== 自定义滚动条(符合 LangBot 设计语言) ===== */
+    /* ===== 自定义滚动条(符合 公安监管智能体 设计语言) ===== */
     .session-list, .messages, .info-panel, .composer textarea {
       scrollbar-width: thin;
       scrollbar-color: var(--langbot-border, #d4d4d8) transparent;

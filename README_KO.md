@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://langbot.app">
-<img width="130" src="res/logo-blue.png" alt="LangBot"/>
+<img width="130" src="res/logo-blue.png" alt="公安监管智能体"/>
 </a>
 
 <div align="center">
@@ -31,14 +31,14 @@
 ---
 
 <p align="center">
-<img src="res/langbot-overview.png" alt="워크플로 캔버스, 디버그 채팅, 모니터링, 모델 설정이 있는 LangBot 웹 대시보드" width="720"/>
+<img src="res/langbot-overview.png" alt="워크플로 캔버스, 디버그 채팅, 모니터링, 모델 설정이 있는 公安监管智能体 웹 대시보드" width="720"/>
 </p>
 
-## LangBot으로 할 수 있는 일
+## 公安监管智能体으로 할 수 있는 일
 
 - **커뮤니티 돌보기**: Discord, Telegram, QQ 그룹에서 질문에 답하고 대화에 참여하며 규칙을 안내합니다. 새로 들어온 사람이 어디서부터 시작해야 하는지 물으면 커뮤니티 자료를 바탕으로 답합니다. [5분 만에 멀티 플랫폼 AI 봇 배포하기](https://langbot.app/en/blog/deploy-ai-bot-in-5-minutes/)와 [DeepSeek를 WeChat, Discord, Telegram에 연결하기](https://langbot.app/en/blog/connect-deepseek-to-wechat/)를 참고하세요.
 - **팀 어시스턴트**: Slack, Lark, DingTalk, WeCom에 연결하면 동료들이 채팅 안에서 사내 문서를 찾고, 논의를 요약하고, 일상적인 요청을 처리할 수 있습니다. Dify로 만든 에이전트가 있다면 그대로 채널에 연결하세요. [Dify 에이전트를 Discord, Telegram, Slack에서 실행하기](https://langbot.app/en/blog/dify-agent-discord-telegram-slack/)를 참고하세요.
-- **반복 업무 자동화**: 정기 알림, 참가 신청, 알림 전달 같은 반복 작업을 워크플로로 만들어 정해진 시간이나 이벤트에 맞춰 자동으로 실행합니다. 기존 n8n 플로를 연결하거나 LangBot 캔버스에서 새로 만들 수 있습니다. [n8n으로 챗봇 만들기](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/)를 참고하세요.
+- **반복 업무 자동화**: 정기 알림, 참가 신청, 알림 전달 같은 반복 작업을 워크플로로 만들어 정해진 시간이나 이벤트에 맞춰 자동으로 실행합니다. 기존 n8n 플로를 연결하거나 公安监管智能体 캔버스에서 새로 만들 수 있습니다. [n8n으로 챗봇 만들기](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/)를 참고하세요.
 - **고객 질문에 답하기**: 제품 안내서, 자주 묻는 질문, 가격표를 지식 베이스에 넣어 두면 WeCom 고객 서비스나 WeChat 공식 계정에서 흔한 질문에 답합니다.
 
 ---
@@ -47,22 +47,22 @@
 
 시작은 세 단계면 됩니다. 채팅 앱을 고르고, AI를 고르고, 테스트 메시지를 보내 보세요.
 
-### LangBot Cloud (추천)
+### 公安监管智能体 Cloud (추천)
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on 公安监管智能体 Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
 
 [cloud.langbot.app](https://cloud.langbot.app)
 
-코드를 쓸 필요도, 서버를 빌릴 필요도 없습니다. 무료 플랜에 LangBot Models가 포함되어 있어 모델 API 키가 따로 필요 없고, QQ 같은 플랫폼은 QR 코드만 스캔하면 연결됩니다.
+코드를 쓸 필요도, 서버를 빌릴 필요도 없습니다. 무료 플랜에 公安监管智能体 Models가 포함되어 있어 모델 API 키가 따로 필요 없고, QQ 같은 플랫폼은 QR 코드만 스캔하면 연결됩니다.
 
 ### 데스크톱 앱 (macOS / Windows)
 
-macOS나 Windows를 쓴다면 [데스크톱 앱](https://langbot.app/en/desktop)을 추천합니다. 설치 파일을 내려받아 실행하면 LangBot이 바로 실행됩니다. Python이나 Docker를 설치할 필요가 없고, 시작, 중지, 업그레이드는 런처에서 합니다. 지금은 베타 버전입니다.
+macOS나 Windows를 쓴다면 [데스크톱 앱](https://langbot.app/en/desktop)을 추천합니다. 설치 파일을 내려받아 실행하면 公安监管智能体이 바로 실행됩니다. Python이나 Docker를 설치할 필요가 없고, 시작, 중지, 업그레이드는 런처에서 합니다. 지금은 베타 버전입니다.
 
-데스크톱 앱은 컴퓨터가 켜져 있는 동안에만 실행됩니다. 봇이 항상 온라인이어야 한다면 위의 LangBot Cloud를 쓰거나 아래 방법으로 서버에 배포하세요.
+데스크톱 앱은 컴퓨터가 켜져 있는 동안에만 실행됩니다. 봇이 항상 온라인이어야 한다면 위의 公安监管智能体 Cloud를 쓰거나 아래 방법으로 서버에 배포하세요.
 
 <p align="center">
-<img src="res/langbot-desktop.png" alt="LangBot 데스크톱 런처와 LangBot 빠른 시작 창" width="720"/>
+<img src="res/langbot-desktop.png" alt="公安监管智能体 데스크톱 런처와 公安监管智能体 빠른 시작 창" width="720"/>
 </p>
 
 ### 명령 한 줄로 직접 설치
@@ -79,7 +79,7 @@ Windows (PowerShell):
 irm https://langbot.app/install.ps1 | iex
 ```
 
-이 명령은 LangBot CLI인 [lbctl](https://github.com/langbot-app/langbot-cli)을 설치하고 LangBot을 네이티브 방식(Python 자동 준비) 또는 Docker로 실행합니다. 관리자 권한은 필요 없습니다. 설치가 끝나면 `http://localhost:5300`을 열고, 업데이트할 때는 `lbctl upgrade`를 실행하세요.
+이 명령은 公安监管智能体 CLI인 [lbctl](https://github.com/langbot-app/langbot-cli)을 설치하고 公安监管智能体을 네이티브 방식(Python 자동 준비) 또는 Docker로 실행합니다. 관리자 권한은 필요 없습니다. 설치가 끝나면 `http://localhost:5300`을 열고, 업데이트할 때는 `lbctl upgrade`를 실행하세요.
 
 ### Docker Compose
 
@@ -171,17 +171,17 @@ OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen / Alibaba Cloud Bailian,
 Claude Code, Codex, Cursor 같은 코딩 에이전트를 쓴다면 아래 프롬프트를 복사해 주세요. 설치, 설정, 실제 메시지 확인까지 대신 진행합니다:
 
 ```text
-먼저 https://langbot.app/llms.txt 를 읽고, 그 공식 안내에 따라 LangBot 배포와 사용을 도와주세요. LangBot CLI를 설치하고 CLI로 인스턴스를 설정하고 관리해 주세요. 내 목표와 환경에 맞춰 진행하고, 기존 인스턴스가 있으면 다시 사용하고, 마지막으로 대상 채팅 앱에서 실제 메시지와 답장을 확인해 주세요. 한국어로 답해 주세요.
+먼저 https://langbot.app/llms.txt 를 읽고, 그 공식 안내에 따라 公安监管智能体 배포와 사용을 도와주세요. 公安监管智能体 CLI를 설치하고 CLI로 인스턴스를 설정하고 관리해 주세요. 내 목표와 환경에 맞춰 진행하고, 기존 인스턴스가 있으면 다시 사용하고, 마지막으로 대상 채팅 앱에서 실제 메시지와 답장을 확인해 주세요. 한국어로 답해 주세요.
 ```
 
 저장소와 도구도 에이전트가 쓰기 좋게 준비되어 있습니다:
 
 - **내장 MCP Server**: API 키로 인증하는 `/mcp` 엔드포인트입니다(웹 대시보드의 **API & MCP**에서 설정). 봇, 프로세서, 플러그인, 모델을 관리할 수 있습니다.
-- **CLI (`lbctl`)**: 독립 실행형 [LangBot CLI](https://github.com/langbot-app/langbot-cli)로 에이전트가 터미널에서 Service API를 통해 실행 중인 인스턴스를 다룹니다.
+- **CLI (`lbctl`)**: 독립 실행형 [公安监管智能体 CLI](https://github.com/langbot-app/langbot-cli)로 에이전트가 터미널에서 Service API를 통해 실행 중인 인스턴스를 다룹니다.
 - **저장소의 `skills/`**: [`skills/`](skills/) 디렉터리에 플러그인 개발, 코어 개발, E2E 테스트, 배포, MCP 사용 가이드가 있습니다.
 - **`AGENTS.md`**: 저장소에 포함된 [`AGENTS.md`](AGENTS.md)에 구조와 개발 규칙이 정리되어 있습니다.
 - **`llms.txt`**: AI 에이전트용 안내를 `https://langbot.app/llms.txt`에 공개합니다.
-- **LangBot Space MCP Server**: [LangBot Space](https://space.langbot.app)의 MCP 서버(Personal Access Token 인증)로 확장 마켓의 플러그인, MCP 서버, Skills를 검색하고 살펴볼 수 있습니다.
+- **公安监管智能体 Space MCP Server**: [公安监管智能体 Space](https://space.langbot.app)의 MCP 서버(Personal Access Token 인증)로 확장 마켓의 플러그인, MCP 서버, Skills를 검색하고 살펴볼 수 있습니다.
 
 ---
 
@@ -195,7 +195,7 @@ Claude Code, Codex, Cursor 같은 코딩 에이전트를 쓴다면 아래 프롬
 
 ## 기여자
 
-LangBot을 함께 만들어 준 모든 [기여자](https://github.com/langbot-app/LangBot/graphs/contributors)께 감사드립니다:
+公安监管智能体을 함께 만들어 준 모든 [기여자](https://github.com/langbot-app/LangBot/graphs/contributors)께 감사드립니다:
 
 <a href="https://github.com/langbot-app/LangBot/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />

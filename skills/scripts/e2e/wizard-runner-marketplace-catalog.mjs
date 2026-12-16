@@ -397,7 +397,7 @@ try {
       cleanup.isolated_instance_stopped = false;
       if (result.status === "pass") {
         result.status = "fail";
-        result.reason = `Could not stop the isolated LangBot instance: ${error.message}`;
+        result.reason = `Could not stop the isolated 公安监管智能体 instance: ${error.message}`;
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "LangBot",
+  "name": "公安监管智能体",
   "colors": {
     "primary": "#2f6fcf",
     "light": "#7aaef2",
@@ -17,21 +17,21 @@
   "seo": {
     "indexing": "all",
     "metatags": {
-      "og:site_name": "LangBot Docs",
+      "og:site_name": "公安监管智能体 Docs",
       "twitter:card": "summary_large_image",
       "og:image": "https://langbot.app/docs/images/social/docs-v3.png",
       "og:image:width": "1200",
       "og:image:height": "630",
       "og:image:type": "image/png",
-      "og:image:alt": "LangBot Docs — Build. Connect. Extend.",
+      "og:image:alt": "公安监管智能体 Docs — Build. Connect. Extend.",
       "twitter:image": "https://langbot.app/docs/images/social/docs-v3.png",
-      "twitter:image:alt": "LangBot Docs — Build. Connect. Extend."
+      "twitter:image:alt": "公安监管智能体 Docs — Build. Connect. Extend."
     }
   },
   "navbar": {
     "links": [
       {
-        "label": "LangBot",
+        "label": "公安监管智能体",
         "href": "https://langbot.app/en",
         "icon": "langbot"
       }
@@ -1004,7 +1004,7 @@
         "navbar": {
           "links": [
             {
-              "label": "LangBot",
+              "label": "公安监管智能体",
               "href": "https://langbot.app/en",
               "icon": "langbot"
             }
@@ -1535,7 +1535,7 @@
         "navbar": {
           "links": [
             {
-              "label": "LangBot",
+              "label": "公安监管智能体",
               "href": "https://langbot.app/zh",
               "icon": "langbot"
             }
@@ -2038,7 +2038,7 @@
         "navbar": {
           "links": [
             {
-              "label": "LangBot",
+              "label": "公安监管智能体",
               "href": "https://langbot.app/ja",
               "icon": "langbot"
             }

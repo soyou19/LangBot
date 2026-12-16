@@ -1,6 +1,6 @@
 ---
 name: langbot-plugin-dev
-description: Build a LangBot plugin for the user in the sandbox and install it into this Workspace — when no marketplace plugin or workflow does what they need. Covers choosing components (EventListener, Command, Tool, Runner, KnowledgeEngine, KnowledgeRetriever, Parser, Page, Webhook), the plugin APIs (models, messages, platform, Workspace operations, storage), permissions, building the .lbpkg and installing it. Triggers on "写一个插件", "做个插件", "自定义插件", "build a plugin", "plugin that ...".
+description: Build a 公安监管智能体 plugin for the user in the sandbox and install it into this Workspace — when no marketplace plugin or workflow does what they need. Covers choosing components (EventListener, Command, Tool, Runner, KnowledgeEngine, KnowledgeRetriever, Parser, Page, Webhook), the plugin APIs (models, messages, platform, Workspace operations, storage), permissions, building the .lbpkg and installing it. Triggers on "写一个插件", "做个插件", "自定义插件", "build a plugin", "plugin that ...".
 ---
 
 # Building a plugin for the user

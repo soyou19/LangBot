@@ -293,7 +293,7 @@ class BoxRuntime:
                 _UNSAFE_SOFT_STORAGE_LIMITS_ENV,
             )
 
-        # Load configuration from environment variable (passed by LangBot)
+        # Load configuration from environment variable (passed by 公安监管智能体)
         self._warned_deprecated_keys: set[str] = set()
         self._warned_legacy_workspaces: set[str] = set()
         self._legacy_workspace_candidates: list[str] = []
@@ -509,7 +509,7 @@ class BoxRuntime:
                     await self._backend.cleanup_orphaned_containers(self.instance_id)
                 except Exception as exc:
                     self.logger.warning(
-                        f"LangBot Box orphan container cleanup failed: {exc}"
+                        f"公安监管智能体 Box orphan container cleanup failed: {exc}"
                     )
                 except BaseException:
                     self._identity.release()
@@ -544,7 +544,7 @@ class BoxRuntime:
         self.event_loop_monitor.start()
 
     def init(self, config: dict) -> None:
-        """Initialize with full box configuration from LangBot.
+        """Initialize with full box configuration from 公安监管智能体.
 
         Called via RPC (INIT action) when connecting over WebSocket.
         """
@@ -1771,7 +1771,7 @@ done
                         f"session {spec.session_id} is being deleted"
                     )
                 self.logger.info(
-                    "LangBot Box execute: "
+                    "公安监管智能体 Box execute: "
                     f"session_id={spec.session_id} "
                     f"backend_session_id={session.info.backend_session_id} "
                     f"backend={session.info.backend_name} "
@@ -2288,7 +2288,7 @@ done
                 raise
             except Exception as exc:
                 self.logger.warning(
-                    f"LangBot Box background reaper failed: {exc}", exc_info=True
+                    f"公安监管智能体 Box background reaper failed: {exc}", exc_info=True
                 )
 
     async def finalize_usage(self) -> None:
@@ -3012,7 +3012,7 @@ done
                 if existing is not None and existing.is_running:
                     # A reconnect may legitimately replace the old generation.
                     self.logger.info(
-                        "LangBot Box terminating stale managed process before restart: "
+                        "公安监管智能体 Box terminating stale managed process before restart: "
                         f"session_id={session_id} process_id={process_id}"
                     )
                     await self._terminate_managed_process(existing)
@@ -3088,7 +3088,7 @@ done
             )
             runtime_session.info.last_used_at = dt.datetime.now(_UTC)
             self.logger.info(
-                f"LangBot Box managed process stopped: session_id={session_id} process_id={process_id}"
+                f"公安监管智能体 Box managed process stopped: session_id={session_id} process_id={process_id}"
             )
 
     # ── Observability ─────────────────────────────────────────────────
@@ -4102,7 +4102,7 @@ done
                                     raise
                                 alive = False
                                 self.logger.warning(
-                                    "LangBot Box session liveness probe failed: "
+                                    "公安监管智能体 Box session liveness probe failed: "
                                     f"session_id={spec.session_id} error={exc}"
                                 )
                             existing.liveness_checked_at = (
@@ -4143,7 +4143,7 @@ done
                             if track_active_exec:
                                 self._active_exec_counts[spec.session_id] += 1
                             self.logger.info(
-                                "LangBot Box session reused: "
+                                "公安监管智能体 Box session reused: "
                                 f"session_id={spec.session_id} "
                                 f"backend_session_id={existing.info.backend_session_id} "
                                 f"backend={existing.info.backend_name}"
@@ -4151,7 +4151,7 @@ done
                             return existing
                         if current is existing:
                             self.logger.warning(
-                                "LangBot Box session backend disappeared, "
+                                "公安监管智能体 Box session backend disappeared, "
                                 f"recreating: session_id={spec.session_id}"
                             )
                             cleanup_task = self._drop_session_locked(spec.session_id)
@@ -4477,7 +4477,7 @@ done
                 if runtime_idle_ttl is not None:
                     self.start_background_reaper()
                 self.logger.info(
-                    "LangBot Box session created: "
+                    "公安监管智能体 Box session created: "
                     f"session_id={spec.session_id} "
                     f"backend_session_id={info.backend_session_id} "
                     f"backend={info.backend_name} image={info.image} "
@@ -4551,7 +4551,7 @@ done
                     self._backend = await self._select_backend()
         if self._backend is None:
             raise BoxBackendUnavailableError(
-                "LangBot Box backend unavailable. Install and start Docker or "
+                "公安监管智能体 Box backend unavailable. Install and start Docker or "
                 "nsjail, configure E2B or OpenSandbox, or explicitly select the unsafe host backend."
             )
         return self._backend
@@ -4580,7 +4580,7 @@ done
             ]
             if not candidates:
                 self.logger.error(
-                    f"LangBot Box: no local backend registered "
+                    f"公安监管智能体 Box: no local backend registered "
                     f"({source_label}={forced})"
                 )
                 return None
@@ -4591,7 +4591,7 @@ done
             if not candidates:
                 available_names = [b.name for b in self.backends if b is not None]
                 self.logger.error(
-                    f'LangBot Box backend "{forced}" not found '
+                    f'公安监管智能体 Box backend "{forced}" not found '
                     f"({source_label}={forced}, available: {available_names})"
                 )
                 return None
@@ -4615,21 +4615,21 @@ done
                         if forced
                         else backend.name
                     )
-                    self.logger.info(f"LangBot Box using backend: {label}")
+                    self.logger.info(f"公安监管智能体 Box using backend: {label}")
                     return backend
             except Exception as exc:
                 self.logger.warning(
-                    f"LangBot Box backend {backend.name} probe failed: {exc}"
+                    f"公安监管智能体 Box backend {backend.name} probe failed: {exc}"
                 )
 
         if forced:
             self.logger.error(
-                f'LangBot Box backend "{forced}" probed but not available '
+                f'公安监管智能体 Box backend "{forced}" probed but not available '
                 f"({source_label}={forced})"
             )
 
         self.logger.warning(
-            "LangBot Box backend unavailable: no supported sandbox backend "
+            "公安监管智能体 Box backend unavailable: no supported sandbox backend "
             "(Docker, nsjail, E2B, OpenSandbox) is ready; the unsafe host backend is "
             "available only through explicit box.backend=host configuration"
         )
@@ -4858,7 +4858,7 @@ done
                         )
 
                 self.logger.info(
-                    "LangBot Box session cleanup: "
+                    "公安监管智能体 Box session cleanup: "
                     f"session_id={session_id} "
                     f"backend_session_id={runtime_session.info.backend_session_id} "
                     f"backend={runtime_session.info.backend_name}"
@@ -4952,7 +4952,7 @@ done
         except Exception as exc:
             label = f" {session_id}" if session_id is not None else ""
             self.logger.warning(
-                f"LangBot Box session cleanup task failed{label}: {exc}",
+                f"公安监管智能体 Box session cleanup task failed{label}: {exc}",
                 exc_info=True,
             )
             raise BoxError(f"Failed to clean up box session{label}: {exc}") from exc
@@ -4999,7 +4999,7 @@ done
             nonlocal suppressed_chunks
             if suppressed_chunks:
                 self.logger.warning(
-                    "LangBot Box suppressed managed-process stderr chunks: "
+                    "公安监管智能体 Box suppressed managed-process stderr chunks: "
                     f"session_id={session_id} process_id={process_id} "
                     f"suppressed={suppressed_chunks}"
                 )
@@ -5033,7 +5033,7 @@ done
                 if logged_chunks < _MANAGED_PROCESS_STDERR_LOG_CHUNKS_PER_WINDOW:
                     excerpt = text[:_MANAGED_PROCESS_STDERR_LOG_EXCERPT_CHARS]
                     self.logger.info(
-                        "LangBot Box managed process stderr: "
+                        "公安监管智能体 Box managed process stderr: "
                         f"session_id={session_id} process_id={process_id} {excerpt}"
                     )
                     logged_chunks += 1
@@ -5056,7 +5056,7 @@ done
         if runtime_session is not None:
             runtime_session.info.last_used_at = managed_process.exited_at
         self.logger.info(
-            f"LangBot Box managed process exited: session_id={session_id} process_id={process_id} return_code={return_code}"
+            f"公安监管智能体 Box managed process exited: session_id={session_id} process_id={process_id} return_code={return_code}"
         )
         # Retention is reaped synchronously from the in-memory registry. This
         # avoids accumulating one five-minute sleeping task for every short-

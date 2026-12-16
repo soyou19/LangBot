@@ -102,10 +102,10 @@ The live probe is:
 uv run python tests/e2e/live_discord_eba_probe.py --help
 ```
 
-Verified on May 7, 2026 with a newly created Discord application/bot named `LangBot EBA Test 0507`, the LangBot Discord server, and the `#🐞-debugging` channel:
+Verified on May 7, 2026 with a newly created Discord application/bot named `公安监管智能体 EBA Test 0507`, the 公安监管智能体 Discord server, and the `#🐞-debugging` channel:
 
 - SDK standalone runtime started with WebSocket control/debug ports, and the `EBAEventProbe` plugin connected through `lbp run`.
-- Plugin runtime received real Discord events through LangBot: `BotInvitedToGroup`, `MessageReceived`, `MessageReactionReceived` add/remove, `MessageEdited`, and `MessageDeleted`.
+- Plugin runtime received real Discord events through 公安监管智能体: `BotInvitedToGroup`, `MessageReceived`, `MessageReactionReceived` add/remove, `MessageEdited`, and `MessageDeleted`.
 - Plugin runtime API calls succeeded through the standalone runtime: `get_langbot_version`, `get_bots`, `get_bot_info`, `send_message`, plugin storage APIs, workspace storage APIs, `list_plugins_manifest`, `list_commands`, `list_tools`, and `list_knowledge_bases`.
 - Direct live adapter probe observed `message.received`, `message.edited`, `message.deleted`, and `bot.removed_from_group`.
 - Message APIs verified: send, reply, edit, delete, forward, text/image/file mixed message chains.
@@ -114,22 +114,22 @@ Verified on May 7, 2026 with a newly created Discord application/bot named `Lang
 - Unsupported API behavior verified: `upload_file` raises `NotSupportedError`.
 - Destructive API verified at the end: `leave_group`, which emitted `bot.removed_from_group`.
 
-Not verified in the shared LangBot server live run: `mute_member`, `unmute_member`, and `kick_member`, because the run did not use a disposable target member. They are implemented through Discord timeout/kick APIs and should only be exercised against a disposable account or bot.
+Not verified in the shared 公安监管智能体 server live run: `mute_member`, `unmute_member`, and `kick_member`, because the run did not use a disposable target member. They are implemented through Discord timeout/kick APIs and should only be exercised against a disposable account or bot.
 
 The test fixed one real test-fixture issue: `EBAEventProbe` previously assumed `get_bots()` returned UUID strings. The current standalone runtime returns bot dictionaries, so the probe now selects an enabled bot dictionary and passes its `uuid` to `get_bot_info` and `send_message`. The probe also now subscribes to `MessageDeleted`.
 
 ## Standalone Runtime Plugin E2E Record
 
-Verified again on May 10, 2026 with SDK standalone runtime, LangBot `--standalone-runtime`, Discord web client, the LangBot server, and `#🐞-debugging`.
+Verified again on May 10, 2026 with SDK standalone runtime, 公安监管智能体 `--standalone-runtime`, Discord web client, the 公安监管智能体 server, and `#🐞-debugging`.
 
 Evidence:
 
 - Main plugin JSONL: `data/temp/discord-plugin-e2e-20260510-final.jsonl`
-- LangBot runtime log: `data/temp/discord-langbot-e2e-20260510-rerun.log`
+- 公安监管智能体 runtime log: `data/temp/discord-langbot-e2e-20260510-rerun.log`
 
 Observed and verified:
 
-- A newly invited Discord bot connected to the LangBot server and received a real web-client message in `#🐞-debugging`.
+- A newly invited Discord bot connected to the 公安监管智能体 server and received a real web-client message in `#🐞-debugging`.
 - `MessageReceived` reached the plugin with `bot_uuid=eba-discord-live`, `adapter_name=discord`, common `Source`/`Plain` message components, common `User`, and common `UserGroup` for the guild.
 - SDK API calls succeeded: `get_langbot_version`, `get_bots`, `get_bot_info`, `send_message`, plugin storage, workspace storage, `list_plugins_manifest`, `list_commands`, `list_tools`, and `list_knowledge_bases`.
 - Outbound component sweep succeeded: plain text plus user mention, `AtAll`/`@everyone`, base64 image, quoted reply, file attachment, and flattened forward fallback.
@@ -141,7 +141,7 @@ Documented limits in this E2E run:
 - Real Discord UI inbound attachment/image/file, reply/quote, and fresh mention-chain messages were not completed in the plugin E2E evidence. Outbound image/file attachments from the bot do not prove inbound attachment conversion.
 - A later May 10 UI retry could write text into the Discord message box, but the client kept the send button disabled and did not send the message, so it produced no new plugin evidence.
 - `get_message`, `get_friend_list`, and `get_group_list` are not supported by this Discord adapter.
-- Destructive moderation and guild-leave APIs were not repeated against the shared LangBot server.
+- Destructive moderation and guild-leave APIs were not repeated against the shared 公安监管智能体 server.
 - Native Discord voice is not represented as common `Voice`; audio-like payloads are treated as file attachments.
 - Outbound text over Discord's 2000-character limit is split (`message_split.py`) for `send_message`, `reply_message`, recovered replies, interaction follow-ups, `edit_message`, `forward_message` and streaming: line breaks first, then whitespace, code fences closed/reopened; the reply reference goes on the first message and files on the last. `MessageResult.message_id` is the first message; `raw.message_ids` lists all of them.
 - `create_invite`, pin/unpin, and reaction mutation were covered by prior direct live probes but were not repeated by the final plugin run to avoid extra shared-server side effects.

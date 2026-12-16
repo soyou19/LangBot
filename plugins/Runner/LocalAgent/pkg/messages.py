@@ -142,9 +142,9 @@ def build_platform_tools_system_message(ctx: typing.Any) -> Message | None:
     return Message(
         role="system",
         content=(
-            "The following LangBot platform action tools are authorized for this run: "
+            "The following 公安监管智能体 platform action tools are authorized for this run: "
             + ", ".join(names)
-            + ". Event-level tools have targets frozen by LangBot. Platform-level tools accept explicit targets. "
+            + ". Event-level tools have targets frozen by 公安监管智能体. Platform-level tools accept explicit targets. "
             "Use them only when needed, wait for the tool result, and never claim an action succeeded before it returns successfully. "
             "Do not invent tool arguments; a tool with an empty object schema must be called with {}. "
             "Use names and IDs already present in the event data directly. Only query identity information "
@@ -318,7 +318,7 @@ def _zone(name: str | None):
 
 
 def runtime_timezone(ctx: typing.Any) -> str:
-    """The Workspace time zone the Host sent (runtime metadata, LangBot >= 4.12); UTC otherwise."""
+    """The Workspace time zone the Host sent (runtime metadata, 公安监管智能体 >= 4.12); UTC otherwise."""
     metadata = getattr(getattr(ctx, "runtime", None), "metadata", None) or {}
     value = metadata.get("timezone") if isinstance(metadata, dict) else None
     return value if isinstance(value, str) and value else "UTC"

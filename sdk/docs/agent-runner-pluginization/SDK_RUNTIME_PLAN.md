@@ -3,7 +3,7 @@
 更新：2026-09-05，代码基线 `dev/4.11.x` / `f1da058`。源码版本为 `0.5.5`；版本字段不证明 registry 包包含本分支实现。Core 仍锁定 `langbot-plugin==0.5.3`，本机通过 editable 源码联调，发布前必须固定实际配套依赖。
 
 本文档面向 SDK / Runtime 维护者。它不定义 Runner Protocol v1 的
-schema；协议字段、结果类型、permissions 字面量和 Host API 语义以 LangBot 仓库的
+schema；协议字段、结果类型、permissions 字面量和 Host API 语义以 公安监管智能体 仓库的
 `docs/agent-runner-pluginization/PROTOCOL_V1.md` 为准。
 
 ## SDK 负责的实现面
@@ -19,7 +19,7 @@ schema；协议字段、结果类型、permissions 字面量和 Host API 语义�
 
 ## 当前分支同步状态
 
-`dev/4.11.x` 已同步 LangBot `dev/4.11.x` 的 Runner Protocol v1 与
+`dev/4.11.x` 已同步 公安监管智能体 `dev/4.11.x` 的 Runner Protocol v1 与
 EBA 基础实体。SDK 侧负责的当前闭环包括：
 
 - Runner component discovery、manifest capabilities / permissions validation。
@@ -49,7 +49,7 @@ Core 已把 `event_*` / `platform_*` 作为 `ToolResource(tool_type="platform")`
 - `src/langbot_plugin/api/entities/builtin/runner/resources.py`
 - `tests/api/test_agent_tools_mcp_bridge.py`
 
-改动使 `langbot_list_assets` 可分别返回普通 `tools` 与 `platform_tools`，并按 `include_schemas` 返回平台工具 schema，更新 gateway 引导。下面本地测试包括这组改动，不能标记为已发布功能。配套授权规则见 LangBot `docs/agent-runner-pluginization/PLATFORM_ACTION_TOOLS.md`。
+改动使 `langbot_list_assets` 可分别返回普通 `tools` 与 `platform_tools`，并按 `include_schemas` 返回平台工具 schema，更新 gateway 引导。下面本地测试包括这组改动，不能标记为已发布功能。配套授权规则见 公安监管智能体 `docs/agent-runner-pluginization/PLATFORM_ACTION_TOOLS.md`。
 
 ### 结构化交互
 
@@ -64,27 +64,27 @@ SDK 已有 typed interaction contract 和通用 Runner 脚手架支持；Host �
 | `src/langbot_plugin/api/proxies/agent_run/` | run-scoped Host API proxy，按 resource/context/state/ledger/admin 边界拆分。 |
 | `src/langbot_plugin/runtime/plugin/mgr.py` | 插件生命周期、作用域与 Runner service 集成入口。 |
 | `src/langbot_plugin/runtime/plugin/runner_service.py` | discovery / run 的实现、sequence、deadline 与失败结果转换。 |
-| `src/langbot_plugin/runtime/io/handlers/control.py` | LangBot -> Runtime action handler。 |
+| `src/langbot_plugin/runtime/io/handlers/control.py` | 公安监管智能体 -> Runtime action handler。 |
 | `src/langbot_plugin/assets/templates/components/runner/` | runner scaffold 模板。 |
 
 ## 同步流程
 
-1. 协议合同变化先更新 LangBot canonical spec。
+1. 协议合同变化先更新 公安监管智能体 canonical spec。
 2. SDK 实体、Runtime、模板和测试按 canonical spec 同步。
-3. runner 示例必须只引用 LangBot canonical spec 中的当前字段和稳定 result types。
+3. runner 示例必须只引用 公安监管智能体 canonical spec 中的当前字段和稳定 result types。
 4. SDK Runtime 把插件异常转换为 `run.failed`，不能把 generator 异常直接暴露给 Host。
 5. 一个插件可以暴露多个 Runner component，Runtime discovery 不得限制为单 runner。
 
 ## Host action 兼容
 
-`GET_TOOL_DETAIL` / `CALL_TOOL` 现在由 SDK Runtime 转发给 LangBot Host 处理，
+`GET_TOOL_DETAIL` / `CALL_TOOL` 现在由 SDK Runtime 转发给 公安监管智能体 Host 处理，
 不再只在 SDK Runtime 本地解析。Host 必须同时支持两种调用 envelope：
 
 - 普通插件调用不带 `run_id`，继续使用 `tool_parameters` / `tool_response`。
 - Runner 调用带 `run_id`，使用 `parameters` / `result`，并由 Host 按
   `caller_plugin_identity` 和 run resources 做权限校验。
 
-发布 SDK Runtime 变更时必须确认配套 LangBot Host 已实现上述两个 shape；如果
+发布 SDK Runtime 变更时必须确认配套 公安监管智能体 Host 已实现上述两个 shape；如果
 SDK 与 Host 独立发版，先验证 Host action handler，再升级会转发 tool action 的 SDK。
 
 ## 高价值测试
@@ -137,4 +137,4 @@ uv run python scripts/check_action_consistency.py
 - 官方 runner 插件迁移计划。
 - QA smoke 和实现进度。
 
-这些内容在 LangBot 仓库的 agent-runner-pluginization 文档集中维护。
+这些内容在 公安监管智能体 仓库的 agent-runner-pluginization 文档集中维护。

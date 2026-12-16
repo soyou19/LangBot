@@ -1,4 +1,4 @@
-"""Small, dependency-free catalog for LangBot-owned runtime messages.
+"""Small, dependency-free catalog for 公安监管智能体-owned runtime messages.
 
 English message templates are the stable catalog IDs. Diagnostic text from
 providers, plugins and validators is deliberately not translated.
@@ -68,7 +68,7 @@ _ALIASES = {
     'Space OAuth Workspace binding mismatch': 'Authorization failed. Please try signing in again.',
     'Space OAuth response is missing the Cloud Workspace binding': 'Authorization failed. Please try signing in again.',
     'Space launch requires Cloud mode': 'This feature is unavailable in this Workspace.',
-    'An Account is required': 'Please sign in with your LangBot Account',
+    'An Account is required': 'Please sign in with your 公安监管智能体 Account',
     'ChatGPT authorization requires an authorized workspace user': 'Permission denied',
     'ChatGPT authorization is busy. Please retry shortly.': 'Server is busy. Please try again later.',
     'ChatGPT authorization network error. Please retry.': 'Connection failed',
@@ -104,7 +104,7 @@ _ALIASES = {
         for message in (
             'Space launch failed',
             'Space OAuth failed',
-            'LangBot Account binding failed',
+            '公安监管智能体 Account binding failed',
             'Failed to get access token from Space',
             'ChatGPT returned an incomplete authorization. Please sign in again.',
             'ChatGPT authorization was cancelled or replaced. Please retry.',

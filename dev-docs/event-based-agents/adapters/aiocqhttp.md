@@ -93,7 +93,7 @@ The adapter declares these EBA events:
 
 ## Message Conversion Notes
 
-Incoming OneBot segments are converted into common `MessageChain` components before LangBot core/plugin dispatch:
+Incoming OneBot segments are converted into common `MessageChain` components before 公安监管智能体 core/plugin dispatch:
 
 - `text` -> `Plain`
 - `at` -> `At` / `AtAll`
@@ -138,7 +138,7 @@ Skipped or residual live-test items:
 
 ## Standalone Runtime Plugin E2E Record
 
-Verified on May 10, 2026 with `EBAEventProbe`, SDK standalone runtime, LangBot `--standalone-runtime`, local Matcha, and group `测试群`.
+Verified on May 10, 2026 with `EBAEventProbe`, SDK standalone runtime, 公安监管智能体 `--standalone-runtime`, local Matcha, and group `测试群`.
 
 Evidence:
 
@@ -147,7 +147,7 @@ Evidence:
 Observed and verified:
 
 - A real Matcha group message reached the plugin as `MessageReceived` with `bot_uuid=eba-aiocqhttp-matcha`, `adapter_name=aiocqhttp`, common `Source`/`Plain` message components, common sender, and common group identifiers.
-- A protocol-level OneBot reverse WebSocket event reached the plugin as `MessageReceived` with a mixed common chain: `Source`, `Plain`, `At`, `Face`, `Image`, `Voice`, `File`, `Quote`, and trailing `Plain`. This proves the real adapter + LangBot + standalone runtime + plugin path for mixed inbound OneBot payloads, but it was not sent through Matcha UI.
+- A protocol-level OneBot reverse WebSocket event reached the plugin as `MessageReceived` with a mixed common chain: `Source`, `Plain`, `At`, `Face`, `Image`, `Voice`, `File`, `Quote`, and trailing `Plain`. This proves the real adapter + 公安监管智能体 + standalone runtime + plugin path for mixed inbound OneBot payloads, but it was not sent through Matcha UI.
 - SDK API calls succeeded: `get_langbot_version`, `get_bots`, `get_bot_info`, `send_message`, plugin storage, workspace storage, `list_plugins_manifest`, `list_commands`, `list_tools`, and `list_knowledge_bases`.
 - Outbound component sweep succeeded for plain text plus `At`/`Face`, `AtAll`, base64 `Image`, and quoted reply.
 - Common APIs succeeded through the plugin path: `get_message`, `get_user_info`, `get_friend_list`, `get_group_info`, `get_group_list`, `get_group_member_list`, and `get_group_member_info`.

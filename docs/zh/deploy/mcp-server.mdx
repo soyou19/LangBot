@@ -1,21 +1,21 @@
 ---
 title: "MCP 服务"
-description: "在 Claude、Cursor 或其他 MCP 客户端里管理 LangBot 工作区：地址、鉴权和工具。"
+description: "在 Claude、Cursor 或其他 MCP 客户端里管理 公安监管智能体 工作区：地址、鉴权和工具。"
 ---
 
-LangBot 自带 MCP 服务。外部的 AI 助手或 Agent 连上之后，可以管理一个工作区：机器人、处理器、工作流、知识库、定时任务和监控。（想让机器人使用其他 MCP 服务的工具，请看 [MCP](/zh/usage/mcp/readme)。）
+公安监管智能体 自带 MCP 服务。外部的 AI 助手或 Agent 连上之后，可以管理一个工作区：机器人、处理器、工作流、知识库、定时任务和监控。（想让机器人使用其他 MCP 服务的工具，请看 [MCP](/zh/usage/mcp/readme)。）
 
 ## 连接
 
 | 项目 | 值 |
 | --- | --- |
 | 传输方式 | Streamable HTTP |
-| 地址 | `http://<你的 LangBot>:5300/mcp` |
+| 地址 | `http://<你的 公安监管智能体>:5300/mcp` |
 | 鉴权 | `X-API-Key: <key>` 或 `Authorization: Bearer <key>` |
 
 在侧边栏的 **API 集成** 里创建密钥。一个密钥只属于一个工作区，只能访问授权范围内的内容。只有一个工作区的自部署实例，也可以使用 `config.yaml` 里的全局密钥 `api.global_api_key`。请像保管密码一样保管密钥：有写权限的密钥可以修改你的机器人。
 
-Agent 也可以从实例本身开始：`http://<你的 LangBot>:5300/llms.txt`（LangBot Cloud 为 `https://cloud.langbot.app/llms.txt`）列出该实例的版本、Service API 与 MCP 地址、获取密钥的方法，并链接到本文档。它由运行中的实例实时生成，始终与实例版本一致。
+Agent 也可以从实例本身开始：`http://<你的 公安监管智能体>:5300/llms.txt`（公安监管智能体 Cloud 为 `https://cloud.langbot.app/llms.txt`）列出该实例的版本、Service API 与 MCP 地址、获取密钥的方法，并链接到本文档。它由运行中的实例实时生成，始终与实例版本一致。
 
 ## 工具
 

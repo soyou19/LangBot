@@ -122,14 +122,14 @@ The probe writes JSONL evidence to `data/temp/wecombot_eba_live_probe.jsonl`, wa
 
 ## Standalone Runtime Plugin E2E Record
 
-Verified on May 27, 2026 with `EBAEventProbe`, SDK standalone runtime, LangBot core, and the real WeCom desktop client in a WeCom AI Bot private chat.
+Verified on May 27, 2026 with `EBAEventProbe`, SDK standalone runtime, 公安监管智能体 core, and the real WeCom desktop client in a WeCom AI Bot private chat.
 
 Evidence:
 
 - JSONL: `data/temp/wecombot_eba_plugin_probe.jsonl`
 - Bot UUID: `9f5d4125-7b6d-4c98-8ca2-111111111111`
 - Adapter: `wecombot-omni`
-- Client: real WeCom desktop client, private `LangBot` BOT chat
+- Client: real WeCom desktop client, private `公安监管智能体` BOT chat
 - Mode: WebSocket long connection (`enable-webhook=false`)
 
 Observed and verified:

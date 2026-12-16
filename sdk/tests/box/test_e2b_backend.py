@@ -264,7 +264,7 @@ async def test_is_available_with_api_key(backend):
 
 @pytest.mark.anyio
 async def test_configure_from_langbot(backend, mock_e2b_module):
-    """configure() applies settings from LangBot config.yaml."""
+    """configure() applies settings from 公安监管智能体 config.yaml."""
     backend.configure(
         {
             "api_key": "config-api-key",
@@ -322,7 +322,7 @@ async def test_start_session_basic(backend, mock_e2b_module):
     assert info.backend_name == "e2b"
     assert info.session_id == "sess1"
     assert info.backend_session_id == "sandbox-test-123"
-    # Session metadata keeps LangBot's logical mount path so later specs
+    # Session metadata keeps 公安监管智能体's logical mount path so later specs
     # with /workspace can reuse the same session.
     assert info.mount_path == "/workspace"
 

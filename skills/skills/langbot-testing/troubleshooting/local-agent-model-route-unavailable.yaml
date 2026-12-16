@@ -20,7 +20,7 @@ patterns:
   - "当前分组上游负载已饱和"
   - "All models failed during streaming setup"
 likely_causes:
-  - "The selected model route is unavailable in the current LangBot Space or upstream group."
+  - "The selected model route is unavailable in the current 公安监管智能体 Space or upstream group."
   - "The selected model works for plain chat but is not available for tool-call, multimodal, or non-streaming request shapes."
   - "The provider credential or quota is invalid for the non-streaming path."
   - "The provider account has enough balance for a short preflight but not for the sustained task."

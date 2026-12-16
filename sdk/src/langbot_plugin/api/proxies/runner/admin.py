@@ -42,7 +42,7 @@ class RunnerAdminAPIProxy:
 
     This proxy is intended for plugin Page backends or runtime daemons that are
     explicitly granted Host-level permissions such as ``agent_run:admin`` or
-    ``runtime:admin`` in LangBot config. It does not carry a RunnerContext or
+    ``runtime:admin`` in 公安监管智能体 config. It does not carry a RunnerContext or
     run_id; Host action handlers remain the source of truth for authorization.
     """
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "LangBot regression suite profile",
+  "title": "公安监管智能体 regression suite profile",
   "$comment": "The runner checks case references, dependent settings, and runtime budgets after schema validation.",
   "type": "object",
   "required": ["version", "cli", "cases", "observe"],

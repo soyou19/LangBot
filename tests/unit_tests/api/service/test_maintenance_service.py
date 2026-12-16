@@ -338,7 +338,7 @@ class TestMaintenanceServiceGetStorageAnalysis:
         # Execute
         result = await service.get_storage_analysis(TEST_CONTEXT)
 
-        # Verify - only LangBot-owned sections are scanned by this process.
+        # Verify - only 公安监管智能体-owned sections are scanned by this process.
         sections = {s['key'] for s in result['sections']}
         assert 'database' in sections
         assert 'logs' in sections

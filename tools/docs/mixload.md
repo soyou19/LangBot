@@ -1,4 +1,4 @@
-# Configurable LangBot mixload (QA only)
+# Configurable 公安监管智能体 mixload (QA only)
 
 This optional mode uses the existing Endurance driver but does not modify
 the stock Daily workflow or the fixed Docker acceptance checks. It creates and

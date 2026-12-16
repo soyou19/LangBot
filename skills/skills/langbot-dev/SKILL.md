@@ -1,11 +1,11 @@
 ---
 name: langbot-dev
-description: Develop, test, and debug LangBot Core and WebUI. Use for change-based test selection, pytest fixtures, and single-case regression diagnosis. Use when working inside the LangBot repository — backend (Python/Quart, src/langbot/pkg), the Vite/React web UI, HTTP API controllers/services, Alembic migrations, or the MCP server. Covers the dev environment (uv, pnpm), repo layout, the API auth model (user token / API key / global key), adding API endpoints, and the rule that API changes must update the MCP server and skills. Triggers on "langbot backend", "langbot dev", "langbot api", "add langbot endpoint", "langbot migration".
+description: Develop, test, and debug 公安监管智能体 Core and WebUI. Use for change-based test selection, pytest fixtures, and single-case regression diagnosis. Use when working inside the 公安监管智能体 repository — backend (Python/Quart, src/langbot/pkg), the Vite/React web UI, HTTP API controllers/services, Alembic migrations, or the MCP server. Covers the dev environment (uv, pnpm), repo layout, the API auth model (user token / API key / global key), adding API endpoints, and the rule that API changes must update the MCP server and skills. Triggers on "langbot backend", "langbot dev", "langbot api", "add langbot endpoint", "langbot migration".
 ---
 
-# LangBot Core Development
+# 公安监管智能体 Core Development
 
-This skill covers developing the LangBot core (the main repo), distinct from
+This skill covers developing the 公安监管智能体 core (the main repo), distinct from
 plugin development (see `langbot-plugin-dev`) and deployment (`langbot-deploy`).
 
 ## Stack
@@ -109,7 +109,7 @@ discovered by `importutil.import_modules_in_pkg`.
    Workspace assistant/LocalAgent tools, plugin exposure/permissions, and
    [`langbot-cli`](https://github.com/langbot-app/langbot-cli) compatibility,
    and workflows: Workspace operations with exposure `all` appear in the
-   "Use LangBot" step; capabilities a step calls directly are Execution API
+   "Use 公安监管智能体" step; capabilities a step calls directly are Execution API
    operations in `pkg/api/application/workflow_operations.py` (steps never call
    services). A new step type needs `workflow/graph.py` CATALOG, `steps.py`,
    `guide.py`, the editor catalog/form in `web/src/app/home/workflows/`, and
@@ -148,5 +148,5 @@ uv run python -m langbot.pkg.persistence.alembic_runner autogenerate "descriptio
 - `langbot-plugin-dev` — plugin SDK / runtime development.
 - `langbot-testing` — WebUI/e2e QA harness (`bin/lbs`).
 - `langbot-deploy` — Docker/compose deployment + config.
-- `langbot-mcp-ops` — operating the LangBot MCP server.
+- `langbot-mcp-ops` — operating the 公安监管智能体 MCP server.
 - [`langbot-cli`](https://github.com/langbot-app/langbot-cli) — `lbctl`, a standalone Service API client for managing running Workspaces.

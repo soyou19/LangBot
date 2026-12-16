@@ -252,7 +252,7 @@ def test_daily_quota_warning_email_render():
         message_language='zh_Hans',
         plans_url='https://cloud.langbot.app/home/monitoring?workspace=w&open=plans',
     )
-    assert subject == '[LangBot] 「客服 <bot>」今日消息已用 80%（40/50）'
+    assert subject == '[公安监管智能体] 「客服 <bot>」今日消息已用 80%（40/50）'
     assert '客服 &lt;bot&gt;' in body and '<bot>' not in body
     assert '2026-11-22 00:00 UTC（北京时间 08:00）' in text and '剩余: 10 条' in text
     assert 'width:80%' in body and '查看套餐' in body

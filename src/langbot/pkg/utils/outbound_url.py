@@ -133,7 +133,7 @@ def assert_safe_local_media_path(file_path: str, *, allowed_roots: tuple[str, ..
     process can see (``/etc/passwd``, credentials, another tenant's data) and
     upload it to the chat platform.
 
-    The path must stay inside one of ``allowed_roots`` — by default the LangBot
+    The path must stay inside one of ``allowed_roots`` — by default the 公安监管智能体
     data directory and the system temporary directory, which is where plugins and
     the pipeline legitimately write generated media. Symlinks are resolved first,
     so a link pointing outside the root is rejected too.

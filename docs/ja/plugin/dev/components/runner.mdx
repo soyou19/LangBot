@@ -52,7 +52,7 @@ async def ask_agent(ctx, client):
 - `ctx.context.available_apis.interactions` が偽なら、次のターンで不足情報を入力するよう伝えます。`ctx.delivery.supports_streaming` が偽なら最終回答だけを送ります。`spec.resume: true` と `spec.resume_checkpoint: committed_events` を併用すると、復元時にメッセージの差分、進捗、ログが省略されます。それらなしで再開できる場合にだけ設定してください。
 - 再開時に質問を再送できる Runner は、対話権限に加えて `spec.resume_questions: true` を宣言します。明示的な再開で復元できるのは、元のユーザーが未回答のテキスト質問 1 件だけです。新しい対話 ID で回答を求め、以前の承認は再利用しないでください。 SDK の `steering.run_with_steering` はこの再送を処理します。独自のループでは `ctx.runtime.metadata.get("recovery", {}).get("interrupted_question")` から `title` と `label` を取得し、新しい回答を待ってから処理を続けてください。
 
-LangBot リポジトリの `sdk/` ディレクトリでテンプレートと MCP ツールを検証できます。
+公安监管智能体 リポジトリの `sdk/` ディレクトリでテンプレートと MCP ツールを検証できます。
 
 ```bash
 uv run pytest -q tests/cli/test_gencomponent.py tests/api/test_agent_tools_mcp_bridge.py
@@ -201,7 +201,7 @@ async with ctx.reply_stream() as reply:
 
 ## イベントプロセッサーのテスト
 
-[プラグイン開発チュートリアル](/ja/plugin/dev/tutor)に従ってデバッグ接続を設定し、プラグインのディレクトリで `lbp run` を実行します。LangBot で次の操作を行ってください。
+[プラグイン開発チュートリアル](/ja/plugin/dev/tutor)に従ってデバッグ接続を設定し、プラグインのディレクトリで `lbp run` を実行します。公安监管智能体 で次の操作を行ってください。
 
 1. 「プラグインプロセッサー」を作成し、詳細画面で「新しいメンバーを歓迎」を選び、設定を保存します。
 2. 左側でメンバー参加を選択し、ニックネーム、メンバー ID、グループ ID を入力してテストを実行します。
@@ -252,7 +252,7 @@ SDK の `SessionSettingKey` と `SESSION_SETTING_KEYS` は `model`、`effort`、
 ## 次のステップ
 
 - [`RunnerContext` API リファレンス](/ja/plugin/dev/apis/agent-run#runner)を確認します。
-- モデル、ツール、ナレッジベース、ストレージについては [LangBot API](/ja/plugin/dev/apis/common)を確認します。
+- モデル、ツール、ナレッジベース、ストレージについては [公安监管智能体 API](/ja/plugin/dev/apis/common)を確認します。
 - メッセージ送信などについては[プラットフォーム API](/ja/plugin/dev/apis/platform)を確認します。
 - [RunnerDemo](https://github.com/langbot-app/LangBot/tree/master/plugins/Runner/RunnerDemo)で他の実装例を確認できます。
 - チャットの前処理やモデル呼び出し完了時などに機能を追加する場合は、[イベントリスナー](/ja/plugin/dev/components/event-listener)を使用してください。

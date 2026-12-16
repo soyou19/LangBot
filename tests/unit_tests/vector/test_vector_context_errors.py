@@ -68,7 +68,7 @@ async def test_validate_execution_context_rejects_wrong_instance_binding():
     )
     manager = _manager(workspace_service=workspace_service)
 
-    with pytest.raises(WorkspaceRequiredError, match='another LangBot instance'):
+    with pytest.raises(WorkspaceRequiredError, match='another 公安监管智能体 instance'):
         await manager._validate_execution_context(CONTEXT)
 
     workspace_service.get_execution_binding.assert_awaited_once_with('workspace-a', expected_generation=3)

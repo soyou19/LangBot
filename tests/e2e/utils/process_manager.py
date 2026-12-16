@@ -1,6 +1,6 @@
 """E2E test process manager.
 
-Manages LangBot subprocess lifecycle for E2E testing.
+Manages 公安监管智能体 subprocess lifecycle for E2E testing.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 class LangBotProcess:
-    """Manages a LangBot subprocess for E2E testing."""
+    """Manages a 公安监管智能体 subprocess for E2E testing."""
 
     def __init__(
         self,
@@ -53,7 +53,7 @@ class LangBotProcess:
         self._coverage_file: Optional[Path] = None
 
     def start(self) -> bool:
-        """Start LangBot process and wait for it to be ready."""
+        """Start 公安监管智能体 process and wait for it to be ready."""
         import httpx
 
         # Prepare environment
@@ -131,7 +131,7 @@ precision = 2
         else:
             cmd = [sys.executable, '-m', 'langbot', *self.cli_args]
 
-        logger.info(f'Starting LangBot in: {self.work_dir}')
+        logger.info(f'Starting 公安监管智能体 in: {self.work_dir}')
         logger.info(f'Command: {cmd}')
 
         # Start process (run in work_dir so it finds data/config.yaml)
@@ -159,7 +159,7 @@ precision = 2
                     self._stderr_file = None
                 self._stdout_data = self._stdout_path.read_bytes() if self._stdout_path.exists() else b''
                 self._stderr_data = self._stderr_path.read_bytes() if self._stderr_path.exists() else b''
-                logger.error(f'LangBot process died: {self._stderr_data.decode()}')
+                logger.error(f'公安监管智能体 process died: {self._stderr_data.decode()}')
                 return False
 
             # Try to connect
@@ -171,7 +171,7 @@ precision = 2
                     trust_env=False,
                 )
                 if r.status_code == 200:
-                    logger.info(f'LangBot started successfully on port {self.port}')
+                    logger.info(f'公安监管智能体 started successfully on port {self.port}')
                     return True
             except (httpx.ConnectError, httpx.TimeoutException):
                 pass
@@ -179,16 +179,16 @@ precision = 2
             time.sleep(1)
 
         # Timeout
-        logger.error(f'LangBot startup timeout after {self.timeout}s')
+        logger.error(f'公安监管智能体 startup timeout after {self.timeout}s')
         self.stop()
         return False
 
     def stop(self) -> None:
-        """Stop LangBot process gracefully."""
+        """Stop 公安监管智能体 process gracefully."""
         if self.process is None:
             return
 
-        logger.info('Stopping LangBot process...')
+        logger.info('Stopping 公安监管智能体 process...')
 
         # Try graceful shutdown first
         if os.name != 'nt':
@@ -200,10 +200,10 @@ precision = 2
         # Wait for graceful shutdown
         try:
             self.process.wait(timeout=5)
-            logger.info('LangBot stopped gracefully')
+            logger.info('公安监管智能体 stopped gracefully')
         except subprocess.TimeoutExpired:
             # Force kill
-            logger.warning('Force killing LangBot process')
+            logger.warning('Force killing 公安监管智能体 process')
             if os.name != 'nt':
                 os.killpg(os.getpgid(self.process.pid), signal.SIGKILL)
             else:
@@ -241,7 +241,7 @@ precision = 2
         return self._coverage_file
 
     def health_check(self) -> bool:
-        """Check if LangBot API is responding."""
+        """Check if 公安监管智能体 API is responding."""
         import httpx
 
         if not self.is_running():
@@ -260,7 +260,7 @@ precision = 2
 
 
 def find_project_root() -> Path:
-    """Find LangBot project root directory."""
+    """Find 公安监管智能体 project root directory."""
     current = Path(__file__).resolve()
 
     # Walk up until we find src/langbot

@@ -41,7 +41,7 @@ def test_text_card_keeps_brand_when_content_updates():
     assert by_id['langbot-brand']['justify'] == 'spaceBetween'
     assert by_id['langbot-generated']['text'] == 'AI-generated'
     assert by_id['langbot-generated']['variant'] == 'caption'
-    assert by_id['langbot-brand-link']['text'] == 'LangBot'
+    assert by_id['langbot-brand-link']['text'] == '公安监管智能体'
     assert by_id['langbot-brand-link']['variant'] == 'caption'
     assert by_id['langbot-brand-link']['icon']['url'] == 'https://langbot.app/logo-blue.png'
     assert by_id['langbot-brand-link']['onLinkClick']['functionCall'] == {

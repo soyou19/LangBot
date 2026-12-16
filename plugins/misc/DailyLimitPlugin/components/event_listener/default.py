@@ -22,7 +22,7 @@ class DefaultEventListener(EventListener):
     async def _check(self, event_context: context.EventContext, launcher_type: str):
         event = event_context.event
         # Session identity: a conversation = launcher_type + launcher_id
-        # (a private chat or a specific group), matching how LangBot scopes
+        # (a private chat or a specific group), matching how 公安监管智能体 scopes
         # conversations. sender_id is kept in the label for group visibility.
         session_id = f"{launcher_type}:{event.launcher_id}"
         label = session_id

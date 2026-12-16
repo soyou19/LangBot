@@ -1,6 +1,6 @@
 # TavilySearch 插件
 
-一個 [LangBot](https://github.com/langbot-app/langbot) 插件，使用 Tavily API 提供搜尋功能。Tavily 是專為 AI 代理 (LLMs) 構建的搜尋引擎。
+一個 [公安监管智能体](https://github.com/langbot-app/langbot) 插件，使用 Tavily API 提供搜尋功能。Tavily 是專為 AI 代理 (LLMs) 構建的搜尋引擎。
 
 ## 功能
 
@@ -18,7 +18,7 @@
 
 2. 設定您的 Tavily API 金鑰：
    - 從 [Tavily](https://tavily.com/) 獲取您的 API 金鑰
-   - 將 API 金鑰添加到 LangBot 的插件設定中
+   - 將 API 金鑰添加到 公安监管智能体 的插件設定中
 
 ## 使用方法
 
@@ -36,7 +36,7 @@
 
 ### 範例
 
-與您的 LangBot 聊天時，LLM 可以自動使用此工具：
+與您的 公安监管智能体 聊天時，LLM 可以自動使用此工具：
 
 ```
 使用者: 關於人工智能的最新消息是什麼？
@@ -60,9 +60,9 @@
 
 ## 授權
 
-此插件是 LangBot 插件生態系統的一部分。
+此插件是 公安监管智能体 插件生態系統的一部分。
 
 ## 相關連結
 
 - [Tavily API 文檔](https://docs.tavily.com/)
-- [LangBot 文檔](https://langbot.app/docs/)
+- [公安监管智能体 文檔](https://langbot.app/docs/)

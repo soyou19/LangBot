@@ -1,21 +1,21 @@
 ---
 title: "Dify を KOOK に接続する"
-description: "LangBot で Dify アプリを KOOK のボットとして動かす手順：Dify の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Dify アプリを KOOK のボットとして動かす手順：Dify の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Dify アプリを KOOK のボットにつなぎます。LangBot が KOOK のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Dify アプリを KOOK のボットにつなぎます。公安监管智能体 が KOOK のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。LangBot は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。
+Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。公安监管智能体 は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Dify のアカウントまたはインスタンス。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Dify のアカウントまたはインスタンス。
 - KOOK 開発者センターで作成したボットとその **Bot Token**。
 
 ## ネットワーク
 
-KOOK アダプターに必要なのはボットトークンだけで、LangBot から KOOK に接続します。
+KOOK アダプターに必要なのはボットトークンだけで、公安监管智能体 から KOOK に接続します。
 
 ## 1. Dify を準備する
 
@@ -25,7 +25,7 @@ KOOK アダプターに必要なのはボットトークンだけで、LangBot �
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -55,7 +55,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### KOOK には公開 IP のあるサーバーが必要ですか？
 
-いいえ。KOOK アダプターに必要なのはボットトークンだけで、LangBot から KOOK に接続します。
+いいえ。KOOK アダプターに必要なのはボットトークンだけで、公安监管智能体 から KOOK に接続します。
 
 ### KOOK のボットはストリーミング返信に対応していますか？
 

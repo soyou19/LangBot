@@ -1,6 +1,6 @@
 """E2E test fixtures.
 
-Provides fixtures for starting real LangBot process with minimal configuration.
+Provides fixtures for starting real 公安监管智能体 process with minimal configuration.
 """
 
 from __future__ import annotations
@@ -59,9 +59,9 @@ def e2e_config_path(e2e_tmpdir, e2e_port):
 
 @pytest.fixture(scope='session')
 def langbot_process(e2e_config_path, e2e_port, e2e_tmpdir):
-    """Start real LangBot process for E2E testing.
+    """Start real 公安监管智能体 process for E2E testing.
 
-    This fixture starts LangBot once per session and reuses it for all tests.
+    This fixture starts 公安监管智能体 once per session and reuses it for all tests.
     Coverage data is collected from the subprocess.
     """
     project_root = find_project_root()
@@ -78,7 +78,7 @@ def langbot_process(e2e_config_path, e2e_port, e2e_tmpdir):
     success = proc.start()
     if not success:
         stdout, stderr = proc.get_logs()
-        pytest.fail(f'LangBot failed to start:\nstdout: {stdout}\nstderr: {stderr}')
+        pytest.fail(f'公安监管智能体 failed to start:\nstdout: {stdout}\nstderr: {stderr}')
 
     yield proc
 

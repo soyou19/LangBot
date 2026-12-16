@@ -1,6 +1,6 @@
 # QA Plugin Smoke
 
-Local fixture plugin for LangBot plugin E2E smoke testing.
+Local fixture plugin for 公安监管智能体 plugin E2E smoke testing.
 
 Tools:
 

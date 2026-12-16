@@ -26,7 +26,7 @@ import {
 
 let spaceWebUrl: Promise<string> | null = null;
 
-/** The LangBot Space web address this instance talks to. */
+/** The 公安监管智能体 Space web address this instance talks to. */
 export function useSpaceWebUrl(): string {
   const [url, setUrl] = useState('https://space.langbot.app');
   useEffect(() => {
@@ -139,7 +139,7 @@ export function MarketWorkflowPreview({
   );
 }
 
-/** Browse the LangBot Space template market and pick a workflow. */
+/** Browse the 公安监管智能体 Space template market and pick a workflow. */
 export default function WorkflowLibraryDialog({
   open,
   onOpenChange,

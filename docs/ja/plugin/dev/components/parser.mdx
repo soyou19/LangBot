@@ -2,7 +2,7 @@
 title: "コンポーネント: パーサー"
 ---
 
-パーサー（Parser）コンポーネントにより、プラグインはLangBotにドキュメント解析機能を提供できます。ユーザーがナレッジベースにドキュメントをアップロードする際、LangBotはRAGエンジンの`ingest`ステップの前にパーサーを呼び出し、PDF、Word、Markdownなどのバイナリファイルから構造化テキストを抽出します。
+パーサー（Parser）コンポーネントにより、プラグインは公安监管智能体にドキュメント解析機能を提供できます。ユーザーがナレッジベースにドキュメントをアップロードする際、公安监管智能体はRAGエンジンの`ingest`ステップの前にパーサーを呼び出し、PDF、Word、Markdownなどのバイナリファイルから構造化テキストを抽出します。
 
 ParserとKnowledgeEngineの関係:
 - **Parser** はファイルをテキストに変換する役割（file → text）
@@ -45,7 +45,7 @@ kind: Parser  # 変更しないでください
 metadata:
   name: pdf_parser  # パーサー名、このパーサーを識別するために使用
   label:
-    en_US: PDF Parser  # パーサー表示名、LangBotのUIに表示、多言語対応
+    en_US: PDF Parser  # パーサー表示名、公安监管智能体のUIに表示、多言語対応
     zh_Hans: PDF 解析器
   description:
     en_US: 'A PDF document parser'
@@ -127,7 +127,7 @@ async def parse(self, context: ParseContext) -> ParseResult:
 
 ```python
 class ParseContext(pydantic.BaseModel):
-    file_content: bytes          # 生のファイルバイト（LangBotがストレージから読み取り）
+    file_content: bytes          # 生のファイルバイト（公安监管智能体がストレージから読み取り）
     mime_type: str               # 検出されたファイルのMIMEタイプ
     filename: str                # 元のファイル名
     metadata: dict[str, Any]     # FileObjectからの追加メタデータ
@@ -155,9 +155,9 @@ class TextSection(pydantic.BaseModel):
 
 ## KnowledgeEngineとの連携
 
-ユーザーがドキュメントをアップロードする際、LangBotは以下のロジックで解析フローを決定します:
+ユーザーがドキュメントをアップロードする際、公安监管智能体は以下のロジックで解析フローを決定します:
 
-- ユーザーが外部Parserプラグインを選択した場合、LangBotはまずParserの`parse`メソッドを呼び出し、その結果を`IngestionContext.parsed_content`を通じてRAGエンジンの`ingest`メソッドに渡します。
+- ユーザーが外部Parserプラグインを選択した場合、公安监管智能体はまずParserの`parse`メソッドを呼び出し、その結果を`IngestionContext.parsed_content`を通じてRAGエンジンの`ingest`メソッドに渡します。
 - RAGエンジンが`DOC_PARSING`能力を宣言しており、ユーザーが外部パーサーを選択していない場合、RAGエンジンが自身でドキュメント解析を処理します。
 
 KnowledgeEngineは`IngestionContext.parsed_content`をチェックして、事前解析されたコンテンツが利用可能かどうかを判断できます:
@@ -214,7 +214,7 @@ result = await self.plugin.invoke_parser(
 
 ## パーサーのテスト
 
-作成後、プラグインディレクトリでコマンド`lbp run`を実行してデバッグを開始します。その後、LangBotで:
+作成後、プラグインディレクトリでコマンド`lbp run`を実行してデバッグを開始します。その後、公安监管智能体で:
 
 1. 「ナレッジベース」ページに移動
 2. ナレッジベースを選択してドキュメント管理に入る

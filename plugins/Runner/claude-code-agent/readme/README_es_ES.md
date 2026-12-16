@@ -2,7 +2,7 @@
 
 ## Descripción general
 
-Ejecuta Claude Code CLI como LangBot Runner.
+Ejecuta Claude Code CLI como 公安监管智能体 Runner.
 
 ## Información del paquete
 
@@ -49,14 +49,14 @@ Ejecuta Claude Code CLI como LangBot Runner.
 
 ## Instalación y uso
 
-1. Instala el plugin desde el mercado de plugins de LangBot.
+1. Instala el plugin desde el mercado de plugins de 公安监管智能体.
 2. Selecciona el Runner ID indicado en el selector Runner del Pipeline.
 3. Completa la conexión según la tabla y guarda los valores sensibles en campos secret del panel de administración.
 
 ## Seguridad y limitaciones
 
-- El runner solo puede usar recursos de LangBot autorizados para la ejecución actual.
-- Claude Code usa `--dangerously-skip-permissions` por defecto porque LangBot aún no ofrece un flujo de aprobación interactivo. Úsalo solo con espacios de trabajo de confianza y una cuenta del sistema restringida; configúralo en false para restaurar las comprobaciones normales de permisos.
+- El runner solo puede usar recursos de 公安监管智能体 autorizados para la ejecución actual.
+- Claude Code usa `--dangerously-skip-permissions` por defecto porque 公安监管智能体 aún no ofrece un flujo de aprobación interactivo. Úsalo solo con espacios de trabajo de confianza y una cuenta del sistema restringida; configúralo en false para restaurar las comprobaciones normales de permisos.
 - La disponibilidad, las capacidades del modelo y los límites de uso dependen del servicio externo.
 - Consulta el README chino de la raíz o README_en_US.md para el comportamiento avanzado y las limitaciones específicas.
 

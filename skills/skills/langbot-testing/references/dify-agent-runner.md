@@ -1,14 +1,14 @@
 # Dify Runner
 
-Use this reference when validating `langbot-team/DifyAgent` through LangBot WebUI.
+Use this reference when validating `langbot-team/DifyAgent` through 公安监管智能体 WebUI.
 
 ## Prepare Dify
 
 - Use a Dify Service API key from the target Dify app. Do not print the key in reports.
-- For Dify Agent Chat apps, configure LangBot `app-type` as `agent`.
+- For Dify Agent Chat apps, configure 公安监管智能体 `app-type` as `agent`.
 - Dify Agent Chat Service API may reject direct `blocking` mode with `Agent Chat App does not support blocking mode`; use streaming for direct diagnostics.
 
-## LangBot Configuration
+## 公安监管智能体 Configuration
 
 1. Open `LANGBOT_FRONTEND_URL`.
 2. Navigate to `Processors` and open the target Chat.
@@ -39,7 +39,7 @@ Pass only when:
 ## Diagnostics
 
 - `GET /api/v1/pipelines/{uuid}` can confirm the saved runner id is `plugin:langbot-team/DifyAgent/default` and runner config contains `app-type`, `base-url`, and `api-key`.
-- Direct Dify streaming API calls are useful only to distinguish invalid Dify credentials from LangBot runner issues.
+- Direct Dify streaming API calls are useful only to distinguish invalid Dify credentials from 公安监管智能体 runner issues.
 - If Debug Chat returns `Agent runner execution failed`, inspect backend logs before changing UI settings.
 
 ## Known Failure Signatures

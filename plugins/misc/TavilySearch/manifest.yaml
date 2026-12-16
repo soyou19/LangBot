@@ -9,13 +9,13 @@ metadata:
     en_US: A search engine tool built specifically for AI agents (LLMs), 
       delivering real-time, accurate, and factual results at speed.
     zh_Hans: 专为人工智能代理 (LLM) 构建的搜索引擎工具，可快速提供实时、准确和真实的结果。
-    zh_Hant: Tavily 搜尋插件，將 Tavily AI 搜尋引擎暴露為 LangBot Tool。
-    ja_JP: Tavily検索プラグイン。Tavily AI検索エンジンをLangBot Toolとして公開します。
+    zh_Hant: Tavily 搜尋插件，將 Tavily AI 搜尋引擎暴露為 公安监管智能体 Tool。
+    ja_JP: Tavily検索プラグイン。Tavily AI検索エンジンを公安监管智能体 Toolとして公開します。
     vi_VN: Plugin tìm kiếm Tavily, cung cấp công cụ tìm kiếm AI Tavily dưới dạng
-      LangBot Tool.
-    th_TH: ปลั๊กอินค้นหา Tavily เปิดเครื่องมือค้นหา AI Tavily เป็น LangBot Tool
+      公安监管智能体 Tool.
+    th_TH: ปลั๊กอินค้นหา Tavily เปิดเครื่องมือค้นหา AI Tavily เป็น 公安监管智能体 Tool
     es_ES: Plugin de búsqueda Tavily que expone el motor de búsqueda AI Tavily 
-      como una herramienta LangBot Tool.
+      como una herramienta 公安监管智能体 Tool.
   label:
     en_US: TavilySearch
     zh_Hans: TavilySearch

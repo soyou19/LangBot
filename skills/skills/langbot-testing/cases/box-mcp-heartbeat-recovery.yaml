@@ -34,10 +34,10 @@ automation_env:
   - LANGBOT_LOCAL_AGENT_PIPELINE_URL
   - LANGBOT_MCP_QA_STDIO_SERVER_UUID
 metrics_thresholds_json: '{"recovery_duration_ms":{"max":30000},"mcp_retry_count_increased":{"min":1},"debug_chat_status":{"equals":"pass"},"ledger_tool_call_status":{"equals":"pass"}}'
-fault_model_json: '{"target":"local Box runtime child owned by the active LangBot checkout","fault":"SIGTERM","blast_radius":"one local development instance","expected_recovery":"heartbeat replaces Box, existing MCP session reconnects, and a fresh browser Debug Chat tool call passes without MCP registration"}'
+fault_model_json: '{"target":"local Box runtime child owned by the active 公安监管智能体 checkout","fault":"SIGTERM","blast_radius":"one local development instance","expected_recovery":"heartbeat replaces Box, existing MCP session reconnects, and a fresh browser Debug Chat tool call passes without MCP registration"}'
 load_profile_json: '{"requests":1,"concurrency":1,"classification":"recovery-not-throughput-benchmark"}'
 preconditions:
-  - "Run only against a disposable local LangBot development instance; never use a shared or production-like backend."
+  - "Run only against a disposable local 公安监管智能体 development instance; never use a shared or production-like backend."
   - "The selected Local Agent Chat uses a model route that supports qa_mcp_echo tool calls."
   - "qa-local-stdio is already connected and LANGBOT_MCP_QA_STDIO_SERVER_UUID points to it."
 steps:
@@ -47,13 +47,13 @@ steps:
   - "Without running MCP setup or registration, reset Debug Chat and call qa_mcp_echo with a unique per-run value through the browser."
   - "Audit the matching Runner ledger run and require the exact qa_mcp_echo arguments plus the complete tool result text."
 checks:
-  - "The old Box PID exits and a new Box PID appears under the same LangBot parent."
+  - "The old Box PID exits and a new Box PID appears under the same 公安监管智能体 parent."
   - "Box returns available=true with at least one active session and managed process."
   - "The MCP server returns connected, tool_count>=1, and a retry_count greater than preflight."
   - "A new browser assistant message contains the unique recovery value."
   - "The run ledger proves qa_mcp_echo was invoked with the exact unique value and completed with the full qa_mcp_echo result."
 cleanup:
-  - "The probe waits for heartbeat recovery and does not spawn Box or re-register MCP. If recovery times out, restart only the disposable local LangBot instance before further tests."
+  - "The probe waits for heartbeat recovery and does not spawn Box or re-register MCP. If recovery times out, restart only the disposable local 公安监管智能体 instance before further tests."
 evidence_required:
   - ui
   - screenshot

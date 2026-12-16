@@ -4,13 +4,13 @@ title: "Discord 适配器快速入门"
 
 ## 概述
 
-本指南将引导您快速上手 LangBot Discord 适配器的完整功能，包括消息处理、图像功能和语音连接等。
+本指南将引导您快速上手 公安监管智能体 Discord 适配器的完整功能，包括消息处理、图像功能和语音连接等。
 
 ## 前置条件
 
 ### 环境要求
 - Python 3.8+
-- LangBot 框架环境
+- 公安监管智能体 框架环境
 - discord.py、aiohttp（自动安装）
 - discord.py[voice]、PyNaCl、FFmpeg（语音功能可选）
 
@@ -420,7 +420,7 @@ async def handle_voice_command(ctx: EventContext, command: str):
 # 辅助函数实现（需要根据实际情况调整）
 def get_guild_id_from_context(ctx):
     """从上下文获取 guild_id"""
-    # 这里需要根据实际的 LangBot 实现来获取 guild_id
+    # 这里需要根据实际的 公安监管智能体 实现来获取 guild_id
     # 可能需要从 ctx.event.query 或其他地方获取
     return ctx.event.query.channel_id  # 示例实现
 

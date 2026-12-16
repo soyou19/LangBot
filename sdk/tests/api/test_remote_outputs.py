@@ -161,7 +161,7 @@ async def test_gateway_submits_only_bytes_for_the_authorized_run():
             {**fields, "content_base64": "https://example.com/wrong"},
         )
     denied = remote_outputs.RemoteOutputTools(ctx.api, ctx, None)
-    with pytest.raises(ValueError, match="Unknown LangBot"):
+    with pytest.raises(ValueError, match="Unknown 公安监管智能体"):
         await denied.call_tool("deliver_output_bytes", fields)
     assert not any(
         item["name"] == "deliver_output_bytes" for item in denied.mcp_tools()

@@ -161,9 +161,9 @@ def render_index(pages: list[Page]) -> str:
         by_section.setdefault(section, []).append(page)
 
     sections = [
-        '# LangBot Documentation Resources',
+        '# 公安监管智能体 Documentation Resources',
         '',
-        'Plain-text snapshot of the LangBot product documentation (English only).',
+        'Plain-text snapshot of the 公安监管智能体 product documentation (English only).',
         'Images and image links were removed; no binary files are included.',
         '',
         'Read the section you need below, then open the page with',

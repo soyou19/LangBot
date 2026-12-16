@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""LangBot HTTP Bot adapter — reference client (Python).
+"""公安监管智能体 HTTP Bot adapter — reference client (Python).
 
 Two things in one file:
 
-1. ``push()`` / ``push_sync()`` — send a message into a LangBot ``http_bot`` bot.
+1. ``push()`` / ``push_sync()`` — send a message into a 公安监管智能体 ``http_bot`` bot.
 2. A tiny Flask callback receiver that verifies signatures and prints replies,
    so you can watch N->1 aggregation and 1->M multi-reply working live.
 
@@ -136,7 +136,7 @@ def serve(port: int, secret: str):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description='LangBot HTTP Bot reference client')
+    p = argparse.ArgumentParser(description='公安监管智能体 HTTP Bot reference client')
     sub = p.add_subparsers(dest='cmd', required=True)
 
     sp = sub.add_parser('serve', help='run the callback receiver')

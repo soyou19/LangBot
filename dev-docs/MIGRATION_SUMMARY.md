@@ -2,7 +2,7 @@
 
 ## 概述
 
-已完全移除旧的基于SSE的WebChat系统，并替换为基于WebSocket的双向实时通信系统。这是一个内置在LangBot中的完整IM系统，支持流式输出。
+已完全移除旧的基于SSE的WebChat系统，并替换为基于WebSocket的双向实时通信系统。这是一个内置在公安监管智能体中的完整IM系统，支持流式输出。
 
 ## 已删除的文件
 
@@ -334,7 +334,7 @@ python test_websocket_client.py <pipeline_uuid> --multi 5
 
 ### 2. 前端测试
 
-1. 启动LangBot服务器
+1. 启动公安监管智能体服务器
 2. 访问前端界面
 3. 打开流水线调试对话框
 4. 观察连接状态指示器（左下角圆点）

@@ -1,11 +1,11 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "LangBot API with API Key Authentication",
-    "description": "LangBot external service API documentation. These endpoints support API Key authentication \nfor external systems to programmatically access LangBot resources.\n\n**Authentication Methods:**\n- User Token (via `Authorization: Bearer <token>`)\n- API Key (via `X-API-Key: <key>` or `Authorization: Bearer <key>`)\n\nAll endpoints documented here accept BOTH authentication methods.\n",
+    "title": "公安监管智能体 API with API Key Authentication",
+    "description": "公安监管智能体 external service API documentation. These endpoints support API Key authentication \nfor external systems to programmatically access 公安监管智能体 resources.\n\n**Authentication Methods:**\n- User Token (via `Authorization: Bearer <token>`)\n- API Key (via `X-API-Key: <key>` or `Authorization: Bearer <key>`)\n\nAll endpoints documented here accept BOTH authentication methods.\n",
     "version": "4.5.0",
     "contact": {
-      "name": "LangBot",
+      "name": "公安监管智能体",
       "url": "https://langbot.app"
     },
     "license": {

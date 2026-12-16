@@ -120,7 +120,7 @@ class PluginCasesTests(unittest.TestCase):
                         'message': [
                             {
                                 'type': 'Plain',
-                                'text': 'LangBot Version: ' + ('9.4.0' if failure == 'version' else '9.5.1'),
+                                'text': '公安监管智能体 Version: ' + ('9.4.0' if failure == 'version' else '9.5.1'),
                             }
                         ],
                     }

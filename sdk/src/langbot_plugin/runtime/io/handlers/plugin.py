@@ -146,7 +146,7 @@ class PluginConnectionHandler(handler.Handler):
             self.bind_action_context(runtime_binding)
 
         # Capture the plugin subprocess's stderr (Python `logging` output) into
-        # a per-plugin ring buffer so LangBot can show logs on the detail page.
+        # a per-plugin ring buffer so 公安监管智能体 can show logs on the detail page.
         self.log_buffer = PluginLogBuffer(plugin=log_plugin)
         if self.stdio_process is not None and self.stdio_process.stderr is not None:
             self.log_buffer.start_reader(self.stdio_process.stderr)
@@ -158,7 +158,7 @@ class PluginConnectionHandler(handler.Handler):
             *,
             require_workspace: bool = False,
         ) -> dict[str, Any]:
-            """Forward to LangBot using only the trusted connection binding."""
+            """Forward to 公安监管智能体 using only the trusted connection binding."""
 
             payload = {
                 key: value
@@ -566,13 +566,13 @@ class PluginConnectionHandler(handler.Handler):
         async def get_knowledge_file_stream(
             data: dict[str, Any],
         ) -> handler.ActionResponse:
-            """Forward file stream from LangBot to plugin via chunked transfer."""
+            """Forward file stream from 公安监管智能体 to plugin via chunked transfer."""
             result = await _proxy_rag_action(
                 PluginToRuntimeAction.GET_KNOWLEDEGE_FILE_STREAM,
                 data,
                 timeout=60,
             )
-            # LangBot sent the file to the control connection's transfer
+            # 公安监管智能体 sent the file to the control connection's transfer
             # storage. Repackage it into this plugin connection's isolated
             # transfer storage before returning the new key to the plugin.
             file_key = result.get("file_key", "")
@@ -809,7 +809,7 @@ class PluginConnectionHandler(handler.Handler):
                 }
             )
             payload.setdefault("caller_plugin_identity", None)
-            # Forward the request to LangBot
+            # Forward the request to 公安监管智能体
             result = await call_host_action(
                 RuntimeToLangBotAction.GET_CONFIG_FILE,
                 payload,

@@ -4,7 +4,7 @@
         "items": [
             {
                 "type": "tips",
-                "helpText": "LangBot 依赖 Node.js v22 运行 Box 沙箱和 npx MCP。如需更换版本，请先在应用中心安装对应版本。"
+                "helpText": "公安监管智能体 依赖 Node.js v22 运行 Box 沙箱和 npx MCP。如需更换版本，请先在应用中心安装对应版本。"
             },
             {
                 "type": "select",

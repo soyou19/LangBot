@@ -296,7 +296,7 @@ def test_openrouter_budget_cache_and_explicit_attribution(chain):
             },
         },
         extra={
-            'extra_headers': {'HTTP-Referer': 'https://langbot.app', 'X-OpenRouter-Title': 'LangBot'},
+            'extra_headers': {'HTTP-Referer': 'https://langbot.app', 'X-OpenRouter-Title': '公安监管智能体'},
             'request_policy': {'conversation_header': 'x-langbot-conversation-id'},
         },
         options={'messages': [{'role': 'system', 'content': 'Stable prefix'}, {'role': 'user', 'content': 'Hello'}]},
@@ -307,7 +307,7 @@ def test_openrouter_budget_cache_and_explicit_attribution(chain):
     assert wire['body']['messages'][0]['content'][0]['cache_control']['type'] == 'ephemeral'
     headers = {k.lower(): v for k, v in wire['headers'].items()}
     assert headers['http-referer'] == 'https://langbot.app'
-    assert headers['x-openrouter-title'] == 'LangBot'
+    assert headers['x-openrouter-title'] == '公安监管智能体'
     assert headers['x-langbot-conversation-id'].startswith('lb-')
     assert 'prompt_caching' not in wire['body'] and 'reasoning_config' not in wire['body']
 

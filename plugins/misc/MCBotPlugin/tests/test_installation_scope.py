@@ -2,7 +2,7 @@
 
 Evidence model: the real SDK ``bind_invocation``/``InstallationBinding`` drive
 two distinct installation bindings through one plugin object, and a stub Host
-serves plugin storage with the flat row key LangBot uses
+serves plugin storage with the flat row key 公安监管智能体 uses
 (``[instance, workspace, owner, key]`` — no installation dimension), so any
 key the plugin leaves unscoped is visibly shared between the two bindings.
 
@@ -209,7 +209,7 @@ def test_two_installations_write_two_storage_rows():
     """Pre-fix failure, asserted through pre-fix-compatible APIs only.
 
     Both installations bound a server through ``bind_server`` and the stub Host
-    keeps the flat row namespace LangBot uses. Pre-fix the second bind
+    keeps the flat row namespace 公安监管智能体 uses. Pre-fix the second bind
     overwrote the first one's single ``mcbot_bindings`` row, so the Host held
     one row and installation A's server was gone.
     """

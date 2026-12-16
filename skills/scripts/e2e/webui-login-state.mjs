@@ -87,7 +87,7 @@ try {
     result.reason = "Backend accepted the token, but the WebUI still showed the login page.";
   } else if (!matchedSignal) {
     result.status = "fail";
-    result.reason = "Opened WebUI, but no known LangBot navigation signal was visible.";
+    result.reason = "Opened WebUI, but no known 公安监管智能体 navigation signal was visible.";
   } else {
     result.status = "pass";
     result.reason = `Authenticated navigation signal visible: ${matchedSignal}`;

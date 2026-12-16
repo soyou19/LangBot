@@ -150,7 +150,7 @@ class UserService:
         if purpose == 'login' and account_uuid is not None:
             raise ValueError('Login state cannot be bound to an Account')
         if purpose != 'login' and launch_workspace_uuid is not None:
-            raise ValueError('Launch Workspace state is only valid for LangBot Account login')
+            raise ValueError('Launch Workspace state is only valid for 公安监管智能体 Account login')
         if ttl_seconds <= 0:
             raise ValueError('OAuth state lifetime must be positive')
 
@@ -376,7 +376,7 @@ class UserService:
         normalized_email = normalize_email(user_email)
         if self._uses_control_plane_directory():
             raise ControlPlaneDirectoryRequiredError(
-                'Cloud invitation registration must use a LangBot Account to preserve control-plane identity'
+                'Cloud invitation registration must use a 公安监管智能体 Account to preserve control-plane identity'
             )
         invitation, _ = await self.ap.workspace_collaboration_service.inspect_invitation(invitation_token)
         if invitation.normalized_email != normalized_email:
@@ -449,7 +449,7 @@ class UserService:
 
         # Check if this user has a local password set
         if not user_obj.password:
-            raise ValueError(t('Please sign in with your LangBot Account'))
+            raise ValueError(t('Please sign in with your 公安监管智能体 Account'))
 
         await self._verify_password(user_obj.password, password)
 
@@ -1026,7 +1026,7 @@ class UserService:
         # Check if this Space account is already bound to another user
         existing_space_user = await self.get_user_by_space_account_uuid(space_account_uuid)
         if existing_space_user and existing_space_user.uuid != local_account.uuid:
-            raise ValueError('This LangBot Account is already bound to another user')
+            raise ValueError('This 公安监管智能体 Account is already bound to another user')
 
         # Update local account to Space account
         await self._identity_execute(
@@ -1170,7 +1170,7 @@ class UserService:
         account_uuid: str,
         rp_id: str,
         origin: str,
-        rp_name: str = 'LangBot',
+        rp_name: str = '公安监管智能体',
     ) -> tuple[dict[str, typing.Any], str]:
         account = await self.get_user_by_uuid(account_uuid)
         if account is None:

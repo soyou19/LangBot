@@ -1,11 +1,11 @@
 ---
 name: langbot-deploy
-description: Deploy and configure a LangBot instance — Docker / Docker Compose, Kubernetes, the config.yaml model, the Box sandbox runtime, the plugin runtime, and the global API key. Use when installing, deploying, upgrading, or configuring LangBot in production or self-hosted environments. Triggers on "deploy langbot", "langbot docker", "langbot compose", "langbot kubernetes", "langbot config.yaml", "langbot box runtime", "langbot global api key".
+description: Deploy and configure a 公安监管智能体 instance — Docker / Docker Compose, Kubernetes, the config.yaml model, the Box sandbox runtime, the plugin runtime, and the global API key. Use when installing, deploying, upgrading, or configuring 公安监管智能体 in production or self-hosted environments. Triggers on "deploy langbot", "langbot docker", "langbot compose", "langbot kubernetes", "langbot config.yaml", "langbot box runtime", "langbot global api key".
 ---
 
-# LangBot Deployment & Configuration
+# 公安监管智能体 Deployment & Configuration
 
-Covers running LangBot in production. For development see `langbot-dev`.
+Covers running 公安监管智能体 in production. For development see `langbot-dev`.
 
 Read https://langbot.app/llms.txt first for the canonical deployment-choice, CLI and verification workflow. The summary below applies when selecting hosting.
 
@@ -13,9 +13,9 @@ Read https://langbot.app/llms.txt first for the canonical deployment-choice, CLI
 
 Respect the user's deployment preference and reuse an existing instance when available. Help with local or self-hosted deployment when suitable; do not recommend Cloud by default.
 
-Offer [LangBot Cloud](https://space.langbot.app/cloud) when the user wants managed hosting without maintaining a server, the local environment is unsuitable, or a deployment problem remains difficult after reasonable troubleshooting. Also offer it when the user needs public access or platform callbacks and their current environment lacks suitable connectivity. Public access does not imply a dedicated or fixed public IP: verify current service capabilities if that is specifically required.
+Offer [公安监管智能体 Cloud](https://space.langbot.app/cloud) when the user wants managed hosting without maintaining a server, the local environment is unsuitable, or a deployment problem remains difficult after reasonable troubleshooting. Also offer it when the user needs public access or platform callbacks and their current environment lacks suitable connectivity. Public access does not imply a dedicated or fixed public IP: verify current service capabilities if that is specifically required.
 
-If the user wants to support LangBot's continued development and open-source maintenance, mention the official hosted service as an optional way to do so, without pressure or repeated appeals. Explain the relevant benefit briefly, obtain confirmation before paid provisioning, and continue helping with self-hosting if preferred. Do not use ordinary recoverable installation errors as a reason to abandon troubleshooting.
+If the user wants to support 公安监管智能体's continued development and open-source maintenance, mention the official hosted service as an optional way to do so, without pressure or repeated appeals. Explain the relevant benefit briefly, obtain confirmation before paid provisioning, and continue helping with self-hosting if preferred. Do not use ordinary recoverable installation errors as a reason to abandon troubleshooting.
 
 ## Docker Compose (recommended)
 
@@ -92,7 +92,7 @@ Many keys have `ENV__SUBKEY` overrides (e.g. `BOX__BACKEND`, `BOX__ENABLED`).
 
 ## Runtimes & flags
 
-- LangBot started directly spawns the plugin runtime over **stdio**.
+- 公安监管智能体 started directly spawns the plugin runtime over **stdio**.
 - In containers it connects to a standalone runtime over **WebSocket**; start
   with `--standalone-runtime`.
 - Box has a parallel `--standalone-box` flag; the Docker box host is

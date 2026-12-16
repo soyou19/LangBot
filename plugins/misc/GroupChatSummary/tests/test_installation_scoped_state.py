@@ -3,11 +3,11 @@
 The real plugin object graph is a process-wide singleton, so these tests drive
 **two distinct installation bindings through one GroupChatSummary object** with
 the installed SDK's ``bind_invocation`` + ``InstallationBinding``. The synthetic
-Host mirrors LangBot's durable plugin-storage row key
+Host mirrors 公安监管智能体's durable plugin-storage row key
 ``[instance_uuid, workspace_uuid, owner_type, owner, key]``: it has **no
 installation dimension**, so two installations in the same Workspace share a row
 unless the plugin namespaces its own key. It is a synthetic KV, not a live
-LangBot DB.
+公安监管智能体 DB.
 
 Pre-fix failure (assertions marked ``PRE-FIX`` below): one instance-level
 ``message_buffer``/``auto_summary_watermark`` pair was loaded once in

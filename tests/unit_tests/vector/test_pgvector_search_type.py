@@ -2,7 +2,7 @@
 
 pgvector only implements vector similarity. LangRAG lets users pick ``hybrid``
 or ``full_text`` retrieval, and before this fix every retrieval of such a
-knowledge base failed on pgvector deployments (LangBot Cloud) with
+knowledge base failed on pgvector deployments (公安监管智能体 Cloud) with
 "pgvector currently supports vector search only". Hybrid queries carry a
 query embedding, so they now degrade to vector search like the other
 vector-only backends (Qdrant, Milvus); full-text queries carry no embedding

@@ -52,7 +52,7 @@ async def ask_agent(ctx, client):
 - 本轮无法交互时（`ctx.context.available_apis.interactions` 为假），提示用户下一轮补充信息。若 `ctx.delivery.supports_streaming` 为假，只发送最终回复。只有能从已提交事件恢复的组件才应同时设置 `spec.resume: true` 和 `spec.resume_checkpoint: committed_events`，恢复时会省略消息增量、进度和日志。
 - 支持交互的 Runner 若能在恢复时重新提问，可再声明 `spec.resume_questions: true`。显式恢复只会带回原用户未答的单个文本问题。用新的交互 ID 请求回答，禁止复用旧审批。 SDK 的 `steering.run_with_steering` 会处理重问。自定义循环可从 `ctx.runtime.metadata.get("recovery", {}).get("interrupted_question")` 取出 `title` 和 `label`，等待新回答后再继续执行。
 
-在 LangBot 源码的 `sdk/` 目录验证模板和 MCP 工具。
+在 公安监管智能体 源码的 `sdk/` 目录验证模板和 MCP 工具。
 
 ```bash
 uv run pytest -q tests/cli/test_gencomponent.py tests/api/test_agent_tools_mcp_bridge.py
@@ -201,7 +201,7 @@ async with ctx.reply_stream() as reply:
 
 ## 测试事件处理器
 
-按[插件开发教程](/zh/plugin/dev/tutor)配置调试连接，在插件目录执行 `lbp run`。然后在 LangBot 中：
+按[插件开发教程](/zh/plugin/dev/tutor)配置调试连接，在插件目录执行 `lbp run`。然后在 公安监管智能体 中：
 
 1. 创建「插件处理器」，在详情页选择「欢迎新成员」组件，填写配置并保存。
 2. 在左侧选择「成员加入群组」，填写成员昵称、ID 和群组 ID，点击「运行测试」。
@@ -252,7 +252,7 @@ SDK 通过 `SessionSettingKey` 和 `SESSION_SETTING_KEYS` 定义 `model`、`effo
 ## 接下来做什么
 
 - 查看 [`RunnerContext` 上下文 API](/zh/plugin/dev/apis/agent-run#运行器)。
-- 查看模型、工具、知识库和存储相关的 [LangBot API](/zh/plugin/dev/apis/common)。
+- 查看模型、工具、知识库和存储相关的 [公安监管智能体 API](/zh/plugin/dev/apis/common)。
 - 查看消息发送等[平台 API](/zh/plugin/dev/apis/platform)。
 - 查看 [RunnerDemo](https://github.com/langbot-app/LangBot/tree/master/plugins/Runner/RunnerDemo) 中的更多示例。
 - 如果要扩展聊天的预处理、模型调用完成等步骤，请使用[事件监听器](/zh/plugin/dev/components/event-listener)。

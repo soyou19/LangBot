@@ -1,9 +1,9 @@
-"""Multica Agent runner: chat with a Multica agent from LangBot.
+"""Multica Agent runner: chat with a Multica agent from 公安监管智能体.
 
-Each LangBot conversation is mapped to one Multica chat session. A user
+Each 公安监管智能体 conversation is mapped to one Multica chat session. A user
 message is posted to that session, which enqueues a task for the selected
 Multica agent; the runner polls until the agent's reply for that task is
-written back and returns it as the LangBot reply.
+written back and returns it as the 公安监管智能体 reply.
 
 While waiting, the runner can report the task lifecycle (submitted, started,
 still running) as separate messages or as one streamed message. Multica has no
@@ -72,7 +72,7 @@ _now = time.time
 
 
 class DefaultRunner(Runner):
-    """Forward LangBot messages to a Multica agent chat session."""
+    """Forward 公安监管智能体 messages to a Multica agent chat session."""
 
     # ------------------------------------------------------------------ config
 
@@ -751,4 +751,4 @@ def _find_reply(messages: list[dict[str, typing.Any]], task_id: str) -> dict[str
 def _session_title(ctx: RunnerContext) -> str:
     conversation = getattr(ctx, "conversation", None)
     conversation_id = getattr(conversation, "conversation_id", None) if conversation else None
-    return f"LangBot · {conversation_id}"[:120] if conversation_id else "LangBot chat"
+    return f"公安监管智能体 · {conversation_id}"[:120] if conversation_id else "公安监管智能体 chat"

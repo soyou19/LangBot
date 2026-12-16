@@ -1,11 +1,11 @@
 [project]
 name = "langbot-agent-runner"
 version = "0.1.0"
-description = "Official Runner plugins for LangBot"
+description = "Official Runner plugins for 公安监管智能体"
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
 license = { text = "MIT" }
-authors = [{ name = "LangBot Team" }]
+authors = [{ name = "公安监管智能体 Team" }]
 keywords = ["langbot", "agent", "runner", "plugin"]
 
 dependencies = [

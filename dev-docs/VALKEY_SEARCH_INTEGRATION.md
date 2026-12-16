@@ -1,7 +1,7 @@
 # Valkey Search Vector Database Integration
 
 This document describes how to use **Valkey Search** (the search/vector module bundled in
-`valkey/valkey-bundle`) as the vector database backend for LangBot's knowledge base (RAG)
+`valkey/valkey-bundle`) as the vector database backend for 公安监管智能体's knowledge base (RAG)
 feature.
 
 ## What is Valkey Search?
@@ -11,7 +11,7 @@ feature.
 Redis OSS. It is distributed in the `valkey/valkey-bundle` image alongside other modules
 (JSON, Bloom, LDAP).
 
-LangBot talks to Valkey through the official [`valkey-glide`](https://pypi.org/project/valkey-glide/)
+公安监管智能体 talks to Valkey through the official [`valkey-glide`](https://pypi.org/project/valkey-glide/)
 client (Rust core + async Python wrapper), using its native `ft` (search) command namespace.
 
 ### Key Features
@@ -27,13 +27,13 @@ client (Rust core + async Python wrapper), using its native `ft` (search) comman
 - Valkey core and the Search module are **BSD-3-Clause**.
 - The `valkey-glide` client is **Apache-2.0**.
 
-Both are compatible with LangBot.
+Both are compatible with 公安监管智能体.
 
 ## Installation
 
 Valkey Search support is included automatically on Linux and macOS. The official `valkey-glide`
-client does not currently publish a Windows package, so LangBot skips this optional dependency on
-Windows; LangBot remains usable there, but the Valkey Search backend is unavailable. To install the
+client does not currently publish a Windows package, so 公安监管智能体 skips this optional dependency on
+Windows; 公安监管智能体 remains usable there, but the Valkey Search backend is unavailable. To install the
 client manually on a supported platform:
 
 ```bash
@@ -88,7 +88,7 @@ vdb:
 
 The backend uses a **lazy** connection (`lazy_connect=True`): the client is created on first
 use and the connection is deferred to the first command. A misconfigured or unreachable Valkey
-server therefore does **not** block LangBot from booting — knowledge-base operations will error
+server therefore does **not** block 公安监管智能体 from booting — knowledge-base operations will error
 at call time instead, and you can recover by switching `vdb.use` back to another backend.
 
 The connection sets a fixed `client_name` of `langbot_vector_client` so it is identifiable in

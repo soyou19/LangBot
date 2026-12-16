@@ -375,7 +375,7 @@ async def run_step(
                         continue
                     if isinstance(ref, str) and ref.startswith('/api/v1/files/media/'):
                         # Cached media (incoming files, synthesized speech) is embedded:
-                        # adapters cannot fetch a relative LangBot URL.
+                        # adapters cannot fetch a relative 公安监管智能体 URL.
                         from .operations import media_bytes
 
                         data, mime = await media_bytes(ap, ref)

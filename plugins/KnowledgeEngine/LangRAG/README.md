@@ -1,10 +1,10 @@
 # LangRAG
 
-RAG (Retrieval-Augmented Generation) Engine plugin for LangBot.
+RAG (Retrieval-Augmented Generation) Engine plugin for 公安监管智能体.
 
 Source: [KnowledgeEngine/LangRAG](https://github.com/langbot-app/LangBot/tree/master/plugins/KnowledgeEngine/LangRAG). Run the commands below from this plugin directory.
 
-This plugin demonstrates how to build a Knowledge Engine that handles document ingestion and vector retrieval using LangBot Host's built-in infrastructure (Embedding models and Vector Database).
+This plugin demonstrates how to build a Knowledge Engine that handles document ingestion and vector retrieval using 公安监管智能体 Host's built-in infrastructure (Embedding models and Vector Database).
 
 ## Features
 
@@ -22,7 +22,7 @@ This plugin demonstrates how to build a Knowledge Engine that handles document i
 
 ```
 ┌─────────────────────────────────┐
-│         LangBot Core            │
+│         公安监管智能体 Core            │
 │  (Embedding / VDB / Storage)    │
 └──────────┬──────────────────────┘
            │ RPC (IPC)
@@ -38,14 +38,14 @@ This plugin demonstrates how to build a Knowledge Engine that handles document i
 
 ## Ingestion Flow
 
-LangRAG now prefers parser output provided by LangBot Host:
+LangRAG now prefers parser output provided by 公安监管智能体 Host:
 
-1. LangBot reads the uploaded file
+1. 公安监管智能体 reads the uploaded file
 2. A Parser plugin such as GeneralParsers extracts `text`, `sections`, and `metadata`
 3. LangRAG ingests that structured result directly
 4. If no parser output is available, LangRAG falls back to its internal parser
 5. The selected index strategy builds chunks / Q&A pairs
-6. LangBot Host generates embeddings and stores vectors
+6. 公安监管智能体 Host generates embeddings and stores vectors
 
 This means LangRAG works best when paired with an external parser plugin.
 
@@ -90,7 +90,7 @@ make vector deletion and Host file-record deletion one atomic transaction.
 | `query_rewrite` | Rewrite strategy: `off`, `hyde`, `multi_query`, or `step_back` | `off` |
 | `rewrite_llm_model_uuid` | LLM for query rewriting (when rewrite is enabled) | - |
 | `rerank` | Reranking strategy: `off`, `rerank_model`, or `llm` | `off` |
-| `rerank_model_uuid` | LangBot rerank model for candidate reranking | - |
+| `rerank_model_uuid` | 公安监管智能体 rerank model for candidate reranking | - |
 | `rerank_llm_model_uuid` | LLM for reranking (legacy LLM mode) | - |
 | `context_window` | Number of adjacent chunks to append around each hit | 0 |
 
@@ -141,7 +141,7 @@ This version does not load the old local JSONL history or honor
 `LANGRAG_OBSERVABILITY_DIR`. Knowledge documents and vectors are unaffected.
 
 The Page backend also exposes `/snapshot`, `/export`, `/clear`, and `/metrics`
-through the LangBot Page API. `/metrics` returns Prometheus text format so the
+through the 公安监管智能体 Page API. `/metrics` returns Prometheus text format so the
 data can be bridged into an external monitoring stack.
 
 ## Development
@@ -187,7 +187,7 @@ python3 -m benchmarks.run \
 
 ## Links
 
-- [LangBot Documentation](https://langbot.app/docs/)
+- [公安监管智能体 Documentation](https://langbot.app/docs/)
 
 ## Contributing
 

@@ -1,4 +1,4 @@
-"""Exercise Codex provider wiring through a real LangBot process.
+"""Exercise Codex provider wiring through a real 公安监管智能体 process.
 
 The default run does not contact OpenAI. Set LANGBOT_TEST_CODEX_DEVICE_AUTH=1
 to also exercise live device start/pending/cancel, without account sign-in.

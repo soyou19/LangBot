@@ -231,7 +231,7 @@ class ReminderService:
             owner_type=OWNER_TYPE,
             owner_ref=scope.owner_ref,
             owner_key=None,
-            # A reminder LangBot could not send on time is still worth sending once.
+            # A reminder 公安监管智能体 could not send on time is still worth sending once.
             misfire_policy='fire_once' if not repeating else 'skip',
         )
         values.pop('retry_policy', None)

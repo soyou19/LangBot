@@ -17,22 +17,22 @@ const LOCAL_ARTICLES = {
 };
 const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
 const LANGUAGE_CONFIG = {
-  en: { mintlify: "en", tab: "Articles", introTitle: "LangBot Articles", introDescription: "Product updates, engineering deep dives, tutorials, integrations, and announcements from the LangBot Blog.", sourceLabel: "This article is synchronized from the LangBot Blog.", sourceAction: "Read the canonical version", fallbackLabel: "", overviewGroup: "Browse", groups: { updates: "Product Updates", engineering: "Engineering", tutorials: "Tutorials & Integrations", announcements: "Announcements" } },
-  zh: { mintlify: "cn", tab: "文章", introTitle: "LangBot 文章", introDescription: "同步自 LangBot Blog 的产品动态、技术解析、教程、集成实践与公告。", sourceLabel: "本文同步自 LangBot Blog。", sourceAction: "阅读 Blog 原文", fallbackLabel: "", overviewGroup: "浏览", groups: { updates: "产品动态", engineering: "技术解析", tutorials: "教程与集成", announcements: "公告" } },
-  ja: { mintlify: "jp", tab: "記事", introTitle: "LangBot 記事", introDescription: "LangBot Blog の製品アップデート、技術解説、チュートリアル、連携事例、お知らせをまとめています。", sourceLabel: "この記事は LangBot Blog から同期されています。", sourceAction: "Blog の原文を読む", fallbackLabel: "この記事の日本語版はまだ公開されていないため、英語版を掲載しています。", overviewGroup: "一覧", groups: { updates: "製品アップデート", engineering: "エンジニアリング", tutorials: "チュートリアルと連携", announcements: "お知らせ" } },
+  en: { mintlify: "en", tab: "Articles", introTitle: "公安监管智能体 Articles", introDescription: "Product updates, engineering deep dives, tutorials, integrations, and announcements from the 公安监管智能体 Blog.", sourceLabel: "This article is synchronized from the 公安监管智能体 Blog.", sourceAction: "Read the canonical version", fallbackLabel: "", overviewGroup: "Browse", groups: { updates: "Product Updates", engineering: "Engineering", tutorials: "Tutorials & Integrations", announcements: "Announcements" } },
+  zh: { mintlify: "cn", tab: "文章", introTitle: "公安监管智能体 文章", introDescription: "同步自 公安监管智能体 Blog 的产品动态、技术解析、教程、集成实践与公告。", sourceLabel: "本文同步自 公安监管智能体 Blog。", sourceAction: "阅读 Blog 原文", fallbackLabel: "", overviewGroup: "浏览", groups: { updates: "产品动态", engineering: "技术解析", tutorials: "教程与集成", announcements: "公告" } },
+  ja: { mintlify: "jp", tab: "記事", introTitle: "公安监管智能体 記事", introDescription: "公安监管智能体 Blog の製品アップデート、技術解説、チュートリアル、連携事例、お知らせをまとめています。", sourceLabel: "この記事は 公安监管智能体 Blog から同期されています。", sourceAction: "Blog の原文を読む", fallbackLabel: "この記事の日本語版はまだ公開されていないため、英語版を掲載しています。", overviewGroup: "一覧", groups: { updates: "製品アップデート", engineering: "エンジニアリング", tutorials: "チュートリアルと連携", announcements: "お知らせ" } },
 };
 const JAPANESE_TITLES = {
   "connect-deepseek-to-wechat": "DeepSeek R1 を WeChat・Discord・Telegram に5分で接続する方法",
   "deploy-ai-bot-in-5-minutes": "AI Bot を Discord・Telegram・WeChat に5分でデプロイ",
   "dify-agent-discord-telegram-slack": "Dify Agent を Discord・Telegram・Slack で動かす",
-  "dify-langbot-rag-knowledge-base": "LangBot 4.6.0 外部ナレッジベース入門：Dify と連携した RAG 会話",
-  "langbot-plugin-system-deep-dive": "LangBot プラグインシステム詳解：プロセス分離・イベント駆動・コンポーネント設計",
-  "langbot-v4100-sandbox-skills": "LangBot v4.10.0：Agent Sandbox と Skills",
-  "langbot-v490-rag-plugin-architecture": "LangBot v4.9.0：完全プラグイン化された RAG アーキテクチャ",
+  "dify-langbot-rag-knowledge-base": "公安监管智能体 4.6.0 外部ナレッジベース入門：Dify と連携した RAG 会話",
+  "langbot-plugin-system-deep-dive": "公安监管智能体 プラグインシステム詳解：プロセス分離・イベント駆動・コンポーネント設計",
+  "langbot-v4100-sandbox-skills": "公安监管智能体 v4.10.0：Agent Sandbox と Skills",
+  "langbot-v490-rag-plugin-architecture": "公安监管智能体 v4.9.0：完全プラグイン化された RAG アーキテクチャ",
   "langflow-drag-and-drop-ai-bot": "Langflow のドラッグ＆ドロップでマルチプラットフォーム AI Bot を構築",
   "langtars-remote-pc-control-dify-n8n": "LangTARS：Dify・n8n と連携するオープンソース PC 操作 Agent",
-  "n8n-multi-platform-ai-chatbot": "n8n と LangBot でマルチプラットフォーム AI Chatbot を構築",
-  welcome: "LangBot Blog のご紹介",
+  "n8n-multi-platform-ai-chatbot": "n8n と 公安监管智能体 でマルチプラットフォーム AI Chatbot を構築",
+  welcome: "公安监管智能体 Blog のご紹介",
 };
 
 function parseArgs(argv) {
@@ -180,7 +180,7 @@ async function materializeImage(sourceRoot, sourceUrl, assetRoot) {
   }
   const parsedSource = new URL(sourceUrl);
   if (parsedSource.protocol !== "https:") throw new Error(`External images must use HTTPS: ${sourceUrl}`);
-  const response = await fetch(sourceUrl, { headers: { "User-Agent": "LangBot-Wiki-Article-Sync/1.0" }, redirect: "follow" });
+  const response = await fetch(sourceUrl, { headers: { "User-Agent": "公安监管智能体-Wiki-Article-Sync/1.0" }, redirect: "follow" });
   if (!response.ok) throw new Error(`Failed to fetch image ${sourceUrl}: HTTP ${response.status}`);
   const declaredSize = Number(response.headers.get("content-length") || 0);
   if (declaredSize > MAX_IMAGE_BYTES) throw new Error(`Image exceeds ${MAX_IMAGE_BYTES} bytes: ${sourceUrl}`);
@@ -354,7 +354,7 @@ async function main() {
     return;
   }
   if (!args.source) throw new Error("Pass --source /path/to/langbot-landing-page or set LANGBOT_LANDING_REPO");
-  if (!existsSync(path.join(args.source, "src/content/blog"))) throw new Error(`Not a LangBot landing repository: ${args.source}`);
+  if (!existsSync(path.join(args.source, "src/content/blog"))) throw new Error(`Not a 公安监管智能体 landing repository: ${args.source}`);
   const { byLocale, slugs } = await loadPosts(args.source);
   for (const slug of Object.values(LOCAL_ARTICLES).flat()) {
     if (slugs.includes(slug)) throw new Error(`Blog slug collides with a local article: ${slug}`);

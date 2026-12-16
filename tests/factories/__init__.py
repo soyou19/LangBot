@@ -1,5 +1,5 @@
 """
-Shared test factories for LangBot tests.
+Shared test factories for 公安监管智能体 tests.
 
 Provides reusable factories for:
 - Fake application (app.py)

@@ -1,16 +1,16 @@
 ---
 title: "Claude で Discord の AI ボットを作る"
-description: "LangBot で Claude を使った Discord の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Claude を使った Discord の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピでは Claude のモデルを Discord のボットにつなぎます。LangBot が Discord のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピでは Claude のモデルを Discord のボットにつなぎます。公安监管智能体 が Discord のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-LangBot の内蔵エージェントで Anthropic の Claude モデルを使います。MCP サーバー、Skills、コードサンドボックスとのツール連携も可能です。
+公安监管智能体 の内蔵エージェントで Anthropic の Claude モデルを使います。MCP サーバー、Skills、コードサンドボックスとのツール連携も可能です。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot から呼び出せる Claude のアカウントまたはサーバー。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 から呼び出せる Claude のアカウントまたはサーバー。
 - [Discord Developer Portal](https://discord.com/developers/applications) で作成したアプリとボットの **Client ID** と **ボットトークン**。**Server Members Intent** と **Message Content Intent** を有効にしておきます。
 
 ## ネットワーク
@@ -20,13 +20,13 @@ Discord ボットは Discord ゲートウェイへ外向きに接続するため
 ## 1. Claude のモデルを追加する
 
 1. Anthropic のコンソールで API キーを作成します。
-2. LangBot の **モデル** で LLM モデルを追加し、プロバイダーに Anthropic を指定して、API キーとモデル ID を入力します。
+2. 公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに Anthropic を指定して、API キーとモデル ID を入力します。
 3. モデルが関数呼び出しに対応していれば **ツール使用** を有効にします。MCP ツール、Skills、サンドボックスに必要です。
 4. ゲートウェイを使わない限り、リクエスト URL はプロバイダー既定のままにします。モデル ID は Anthropic のドキュメントにある現行の Claude モデルを使います。
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
 
 | 項目 | 設定値 |
 | --- | --- |

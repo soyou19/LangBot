@@ -8,7 +8,7 @@ Computer Use can interact with a visible browser directly, so it usually does no
 
 ## Workflow
 
-1. Verify LangBot backend/frontend with `service-startup.md`.
+1. Verify 公安监管智能体 backend/frontend with `service-startup.md`.
 2. Open the WebUI in the controlled browser.
 3. If login is needed, let the user complete GitHub OAuth. Never handle credentials or 2FA.
 4. Keep the browser/profile available for later testing.

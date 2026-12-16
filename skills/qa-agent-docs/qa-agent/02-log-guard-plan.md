@@ -22,7 +22,7 @@ docs/qa-agent/04-black-box-e2e-roadmap.md
 
 当前命令方向已收敛为 `lbs test plan` / `lbs test report`。日志守卫服务于 agent-browser QA，不是独立的后端 API 测试入口。
 
-LangBot 是异步且集成度高的系统，有些问题不会直接表现为页面失败：
+公安监管智能体 是异步且集成度高的系统，有些问题不会直接表现为页面失败：
 
 - 后台任务异常
 - 未等待的协程
@@ -39,9 +39,9 @@ LangBot 是异步且集成度高的系统，有些问题不会直接表现为页
 日志守卫应从环境和运行上下文读取配置：
 
 - `skills/.env` 中的 `LANGBOT_BACKEND_URL`
-- `skills/.env` 中的 `LANGBOT_REPO`，用于自动发现 LangBot 后端日志
+- `skills/.env` 中的 `LANGBOT_REPO`，用于自动发现 公安监管智能体 后端日志
 - `lbs test plan` / report 记录的 case id
-- LangBot 后端进程输出
+- 公安监管智能体 后端进程输出
 - 前端 dev server 输出
 - 浏览器 console/network 错误
 - case 声明的 success/failure patterns 和 expected failures
@@ -146,7 +146,7 @@ bin/lbs test report pipeline-debug-chat --no-auto-log
 
 ## MVP 完成标准
 
-- 可以自动扫描最新 LangBot 后端日志，也可以扫描前端日志和 console 日志文件。
+- 可以自动扫描最新 公安监管智能体 后端日志，也可以扫描前端日志和 console 日志文件。
 - 可以用 `--since` 或 `--tail-lines` 把扫描范围限制到本次测试窗口。
 - 可以检测明显 Python/运行时错误和 secret 泄露风险。
 - 可以识别 case 声明的 success/failure patterns。
@@ -155,7 +155,7 @@ bin/lbs test report pipeline-debug-chat --no-auto-log
 - 输出机器可读摘要。
 - 至少一个 `langbot-testing` case 使用它。
 
-当前 MVP 已覆盖自动发现 LangBot 后端日志、文件扫描、`--since`/`--tail-lines` 扫描窗口、
+当前 MVP 已覆盖自动发现 公安监管智能体 后端日志、文件扫描、`--since`/`--tail-lines` 扫描窗口、
 基础错误检测、case success/failure signal、troubleshooting 匹配、secret 脱敏和 `--json`
 输出。仍待继续完善的是 live log 采集、更多规则、case 级 expected failure 的资产化和真实
 E2E report 样例。

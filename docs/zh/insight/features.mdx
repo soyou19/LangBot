@@ -1,12 +1,12 @@
 ---
 title: "特性规格"
-description: "让 AI 在对话里干活。LangBot 是开源的多平台 AI 助手平台，把大模型以及 Dify、Coze、n8n 应用接进微信、QQ、飞书、钉钉、Slack、Discord 等聊天软件，内置知识库、工作流、MCP、Skills 与代码沙箱。"
+description: "让 AI 在对话里干活。公安监管智能体 是开源的多平台 AI 助手平台，把大模型以及 Dify、Coze、n8n 应用接进微信、QQ、飞书、钉钉、Slack、Discord 等聊天软件，内置知识库、工作流、MCP、Skills 与代码沙箱。"
 ---
 
-让 AI 在对话里干活。LangBot 是一个开源的多平台 AI 助手平台，可以把 OpenAI、Anthropic Claude、Gemini、DeepSeek 等大模型，以及 Dify、Coze、n8n、Langflow 里搭好的应用，接进 QQ、微信、企业微信、飞书、钉钉、Discord、Telegram、Slack 等聊天软件。你在工作区用浏览器就能完成配置和监控，不用手写配置文件，也可以配合内置的知识库、工作流、MCP、Skills 和代码沙箱，让它照看社群、分担团队杂事或回答客户问题。
+让 AI 在对话里干活。公安监管智能体 是一个开源的多平台 AI 助手平台，可以把 OpenAI、Anthropic Claude、Gemini、DeepSeek 等大模型，以及 Dify、Coze、n8n、Langflow 里搭好的应用，接进 QQ、微信、企业微信、飞书、钉钉、Discord、Telegram、Slack 等聊天软件。你在工作区用浏览器就能完成配置和监控，不用手写配置文件，也可以配合内置的知识库、工作流、MCP、Skills 和代码沙箱，让它照看社群、分担团队杂事或回答客户问题。
 
 <Tip>
-**不想自己部署？** 试试在线版 [LangBot Cloud](https://cloud.langbot.app)，不用服务器，注册后就能用。
+**不想自己部署？** 试试在线版 [公安监管智能体 Cloud](https://cloud.langbot.app)，不用服务器，注册后就能用。
 </Tip>
 
 ## 核心能力一览
@@ -24,7 +24,7 @@ description: "让 AI 在对话里干活。LangBot 是开源的多平台 AI 助�
 
 ## 即时通信平台支持性
 
-LangBot 用统一的适配层覆盖全球主流即时通信平台，一次开发，多端触达。
+公安监管智能体 用统一的适配层覆盖全球主流即时通信平台，一次开发，多端触达。
 
 | 平台 | 状态 | 备注 |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ LangBot 用统一的适配层覆盖全球主流即时通信平台，一次开发
 
 ## 模型与 Agent 平台支持性
 
-LangBot 以 **LiteLLM 作为统一的模型请求后端**，因此除下表内置的供应商外，还可接入任意 OpenAI / Anthropic 接口格式或 LiteLLM 支持的模型。
+公安监管智能体 以 **LiteLLM 作为统一的模型请求后端**，因此除下表内置的供应商外，还可接入任意 OpenAI / Anthropic 接口格式或 LiteLLM 支持的模型。
 
 ### 大模型与聚合 / GPU 平台
 
@@ -111,7 +111,7 @@ LangBot 以 **LiteLLM 作为统一的模型请求后端**，因此除下表内�
 
 ## LLM 应用范式实现
 
-LangBot 把主流的 LLM 应用范式做成了开箱即用的能力，覆盖从"能聊天"到"能干活"的完整链路。
+公安监管智能体 把主流的 LLM 应用范式做成了开箱即用的能力，覆盖从"能聊天"到"能干活"的完整链路。
 
 | 应用范式 | 状态 | 说明 |
 | --- | --- | --- |
@@ -126,18 +126,18 @@ LangBot 把主流的 LLM 应用范式做成了开箱即用的能力，覆盖从"
 
 ## 系统扩展性
 
-LangBot 为二次开发与企业集成提供了完整的扩展面。
+公安监管智能体 为二次开发与企业集成提供了完整的扩展面。
 
-- **HTTP Service API**：通过基于 API Key 鉴权的 HTTP 接口访问 LangBot 的各类实体，便于与现有系统集成。
-- **Outgoing Webhook**：将 LangBot 内部事件实时推送到外部系统，构建事件驱动的自动化。
+- **HTTP Service API**：通过基于 API Key 鉴权的 HTTP 接口访问 公安监管智能体 的各类实体，便于与现有系统集成。
+- **Outgoing Webhook**：将 公安监管智能体 内部事件实时推送到外部系统，构建事件驱动的自动化。
 - **生产级插件系统**：基于跨进程通信与异步技术实现，支持多种组件扩展，安全、稳定、可热插拔；数百个社区插件可在[扩展市场](https://space.langbot.app)一键安装。
 - **Web 管理面板**：可视化完成机器人、模型、聊天、知识库、插件的全部配置与监控。
 
 ## 部署方式
 
-LangBot 支持从一行命令到 Kubernetes 集群的多种部署方式：
+公安监管智能体 支持从一行命令到 Kubernetes 集群的多种部署方式：
 
-- **LangBot Cloud（推荐）**：[免部署、开箱即用的托管版本](https://space.langbot.app/cloud)。
+- **公安监管智能体 Cloud（推荐）**：[免部署、开箱即用的托管版本](https://space.langbot.app/cloud)。
 - **一行命令安装**：`curl -fsSL https://langbot.app/install.sh | bash`（Windows：`irm https://langbot.app/install.ps1 | iex`），随后访问 `http://localhost:5300`。
 - **Docker Compose**、**宝塔面板**、**Kubernetes**、**Zeabur / Railway 一键云部署**等。
 
@@ -145,14 +145,14 @@ LangBot 支持从一行命令到 Kubernetes 集群的多种部署方式：
 
 ## 案例截图
 
-![LangBot 机器人配置页：在 Web 管理面板中将网页机器人的消息路由到聊天](/images/zh/insight/features/bot-page.png)
+![公安监管智能体 机器人配置页：在 Web 管理面板中将网页机器人的消息路由到聊天](/images/zh/insight/features/bot-page.png)
 
-![LangBot 模型配置：接入 OpenAI、Anthropic 等任意 OpenAI / Anthropic 接口格式的大模型](/images/zh/insight/features/create-model.png)
+![公安监管智能体 模型配置：接入 OpenAI、Anthropic 等任意 OpenAI / Anthropic 接口格式的大模型](/images/zh/insight/features/create-model.png)
 
-![LangBot 聊天 AI 配置：选择内置 Agent 运行器与主模型](/images/zh/insight/features/edit-pipeline.png)
+![公安监管智能体 聊天 AI 配置：选择内置 Agent 运行器与主模型](/images/zh/insight/features/edit-pipeline.png)
 
-![LangBot 扩展市场：一键安装数百个社区插件与 MCP 工具](/images/zh/insight/features/plugin-market.png)
+![公安监管智能体 扩展市场：一键安装数百个社区插件与 MCP 工具](/images/zh/insight/features/plugin-market.png)
 
-![LangBot 内置 Agent 调用代码沙箱：实时执行 Python 完成精确计算](/images/zh/insight/features/agent-sandbox.png)
+![公安监管智能体 内置 Agent 调用代码沙箱：实时执行 Python 完成精确计算](/images/zh/insight/features/agent-sandbox.png)
 
-![LangBot Skill 技能驱动 Agent：按预设技能输出结构化结果](/images/zh/insight/features/agent-skill.png)
+![公安监管智能体 Skill 技能驱动 Agent：按预设技能输出结构化结果](/images/zh/insight/features/agent-skill.png)

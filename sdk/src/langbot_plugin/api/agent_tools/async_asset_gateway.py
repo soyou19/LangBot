@@ -180,7 +180,7 @@ class Gateway:
                     if registration is not None:
                         return registration.tools.mcp_tools(include_run_token=True)
                     if gateway.workflow_outputs:
-                        raise PermissionError("A valid LangBot run_token is required")
+                        raise PermissionError("A valid 公安监管智能体 run_token is required")
                 # Workflows passing their run token per call need a static catalog.
                 catalog = (
                     RemoteOutputTools
@@ -193,10 +193,10 @@ class Gateway:
                 arguments = dict(arguments)
                 token = str(arguments.pop("run_token", "") or header_token)
                 if gateway.workflow_outputs and header_token and token != header_token:
-                    return mcp_tool_error("Conflicting LangBot run tokens")
+                    return mcp_tool_error("Conflicting 公安监管智能体 run tokens")
                 registration = gateway._registration_for_token(token)
                 if registration is None:
-                    return mcp_tool_error("A valid LangBot run_token is required")
+                    return mcp_tool_error("A valid 公安监管智能体 run_token is required")
                 request_task = asyncio.current_task()
                 gateway.call_tasks[request_task] = token
                 try:

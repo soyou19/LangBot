@@ -1,6 +1,6 @@
 # GeneralParsers
 
-LangBot 官方通用文档解析器插件，将文件提取为结构化文本，供 KnowledgeEngine 插件（如 LangRAG）使用。
+公安监管智能体 官方通用文档解析器插件，将文件提取为结构化文本，供 KnowledgeEngine 插件（如 LangRAG）使用。
 
 ## 支持格式
 
@@ -58,7 +58,7 @@ LangBot 官方通用文档解析器插件，将文件提取为结构化文本，
 
 ## 使用方式
 
-1. 在 LangBot 中安装本插件
+1. 在 公安监管智能体 中安装本插件
 2. 如果需要扫描版 PDF OCR、DOCX/PDF 图片识别，或直接解析图片文件，可额外配置视觉模型
 3. 上传文件到知识库时，选择 GeneralParsers 作为解析器
 4. 解析结果自动传递给 KnowledgeEngine 插件进行后续处理

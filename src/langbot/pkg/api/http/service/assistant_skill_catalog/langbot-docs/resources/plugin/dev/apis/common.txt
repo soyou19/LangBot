@@ -1,16 +1,16 @@
-# LangBot API
+# 公安监管智能体 API
 
 Use `self.plugin` for models, tools, knowledge bases, and storage. For the current event, replies, and conversation state, see Context APIs.
 See LLM request configuration for retries, timeouts, numeric reasoning budgets, prompt caching, headers and stream cancellation.
 Most methods on this page need a capability that your plugin declares in `manifest.yaml` and a Workspace member grants after installation, for example `models.invoke` for `invoke_llm` or `bot.message.send` for `send_message`. Calls without the grant fail with `permission_denied`. See Plugin permissions for which capability each method needs. To manage Agents, Chats, bots and other Workspace resources, use the Workspace API. Storage, config files, model calls, the vector store, parsers, tools and the sandbox are plugin-only APIs and stay supported long term; the few methods that mirror Workspace operations keep working too. See Plugin permissions for which is which.
 
-## LangBot API
+## 公安监管智能体 API
 These APIs can be called in any plugin component. Access methods:
 - In the plugin root directory `main.py`: Internal methods of the `self` object, these APIs are all provided by the plugin class parent class `BasePlugin`.
 - In regular plugin component classes: Internal methods of the `self.plugin` object.
 
 ### Get Plugin Configuration
-Plugin configuration format can be written in `manifest.yaml`, and users need to fill it out according to the plugin configuration format in LangBot's plugin management. Plugin code can then call this API to get plugin configuration information.
+Plugin configuration format can be written in `manifest.yaml`, and users need to fill it out according to the plugin configuration format in 公安监管智能体's plugin management. Plugin code can then call this API to get plugin configuration information.
 ```python
 def get_config(self) -> dict[str, typing.Any]:
     """Get the config of the plugin."""
@@ -34,8 +34,8 @@ if binding is not None:
 Returns the plugin installation the current call belongs to, with `installation_uuid`, `workspace_uuid`, `instance_uuid`, `runtime_revision` and `artifact_digest`. Outside any call (for example in a certified plugin's `initialize()`) it returns `None`.
 Use it to partition in-process caches in shared plugins: key them by `installation_uuid` and release the same key in `on_installation_revoked(binding)`. Do not use it for authorization, and do not keep it on `self` across calls.
 
-### Get LangBot Version
-Get the LangBot version number, returned as a string in format `v<major>.<minor>.<patch>`.
+### Get 公安监管智能体 Version
+Get the 公安监管智能体 version number, returned as a string in format `v<major>.<minor>.<patch>`.
 ```python
 async def get_langbot_version(self) -> str:
     """Get the langbot version"""
@@ -70,7 +70,7 @@ bot_info = await self.plugin.get_bot_info("de639861-be05-4018-859b-c2e2d3e0d603"
 {
     "uuid": "de639861-be05-4018-859b-c2e2d3e0d603",
     "name": "aiocqhttp",
-    "description": "Migrated from LangBot v3",
+    "description": "Migrated from 公安监管智能体 v3",
     "adapter": "aiocqhttp",
     "enable": true,
     "use_pipeline_name": "ChatPipeline",
@@ -115,7 +115,7 @@ await self.plugin.send_message(
     timeout=180,
 )
 ```
-`timeout` is how many seconds the plugin waits for LangBot to finish sending. It defaults to 60 seconds, must be passed as a keyword argument, and must be a positive number; otherwise `ValueError` is raised. Images, files and voice messages are uploaded to the platform before they are sent and can take longer, so raise it when needed. A timeout only means the plugin stops waiting: it does not cancel a send already in progress in LangBot, so do not resend right away after a timeout, or the message may be delivered twice.
+`timeout` is how many seconds the plugin waits for 公安监管智能体 to finish sending. It defaults to 60 seconds, must be passed as a keyword argument, and must be a positive number; otherwise `ValueError` is raised. Images, files and voice messages are uploaded to the platform before they are sent and can take longer, so raise it when needed. A timeout only means the plugin stops waiting: it does not cancel a send already in progress in 公安监管智能体, so do not resend right away after a timeout, or the message may be delivered twice.
 Requires a `langbot-plugin` release after 0.7.22: plugins need that SDK version to pass `timeout`, and the Plugin Runtime needs it to apply the 60-second default and the plugin's timeout. Version 0.7.22 and earlier wait a fixed 15 seconds.
 
 ### Background Tasks and Scheduled Pushes
@@ -149,16 +149,16 @@ class FeedPlugin(BasePlugin):
             await asyncio.sleep(int(config.get("interval_seconds", 300)))
 ```
 Notes:
-- Regular (dedicated) plugins only. Certified plugins run shared and cannot call LangBot APIs once a handler returns, so do not start background tasks there.
+- Regular (dedicated) plugins only. Certified plugins run shared and cannot call 公安监管智能体 APIs once a handler returns, so do not start background tasks there.
 - The task ends with the plugin process when the plugin is disabled, uninstalled, upgraded or reconfigured, and starts again on the next `initialize()`. No cleanup is needed.
 - Wrap every round in `try/except`; otherwise one network error ends the loop for good.
 - `target_id` is the platform's own session ID (a QQ group number, a QQ Official bot group openid, ...). A command that replies with `context.session.launcher_id` in the target group lets users copy it.
 - Proactive messages follow the messaging platform's rules, and some platforms (for example QQ Official bots) restrict them. Send one test message to the target session before going live.
-- Requires a Plugin Runtime on `langbot-plugin` 0.7.30 or later; on earlier versions LangBot API calls from a dedicated plugin's background task fail with `Plugin invocation has ended`.
-For jobs that run at fixed times, prefer plugin scheduled tasks below: LangBot keeps the timer, schedules survive plugin restarts, and certified plugins can use them too.
+- Requires a Plugin Runtime on `langbot-plugin` 0.7.30 or later; on earlier versions 公安监管智能体 API calls from a dedicated plugin's background task fail with `Plugin invocation has ended`.
+For jobs that run at fixed times, prefer plugin scheduled tasks below: 公安监管智能体 keeps the timer, schedules survive plugin restarts, and certified plugins can use them too.
 
 ### Plugin scheduled tasks
-A plugin can register an async method as a scheduled-task handler and create its own schedules through `self.plugin.schedules`. When a schedule is due, LangBot calls the handler, which can use the `self.plugin` APIs like any other handler.
+A plugin can register an async method as a scheduled-task handler and create its own schedules through `self.plugin.schedules`. When a schedule is due, 公安监管智能体 calls the handler, which can use the `self.plugin` APIs like any other handler.
 ```python
 from langbot_plugin.api.definition.plugin import BasePlugin
 from langbot_plugin.api.entities.schedule import ScheduledTaskContext
@@ -217,7 +217,7 @@ The handler's return value is converted to a string and shown as the run summary
 | `enabled` | Whether the schedule is enabled |
 | `timeout_seconds` | Timeout per run, 10–3600 seconds, default 300 |
 | `retry_policy` | For example `{"max_attempts": 2}`; `max_attempts` is 0–3, default 0 (no retry) |
-| `misfire_policy` | What to do with a fire time missed while LangBot was down: `skip` (default) or `fire_once` (run once to catch up) |
+| `misfire_policy` | What to do with a fire time missed while 公安监管智能体 was down: `skip` (default) or `fire_once` (run once to catch up) |
 | `jitter_seconds` | Upper bound in seconds for a stable delay per cron task. The delay shifts each run without changing the cadence. |
 | `remaining_runs` | Runs left before the schedule ends; omit for no limit |
 Notes:
@@ -225,7 +225,7 @@ Notes:
 - Call these methods only from the plugin's own calls: command, event, tool and other handlers, scheduled-task handlers, and a dedicated plugin's `initialize()`. A certified plugin's `initialize()` has no current installation, so call them from a handler instead. They cannot be called inside a Runner's `run(ctx)`.
 - Runs due while the plugin is disabled are skipped; after uninstalling, runs fail. If an upgraded plugin no longer has the handler, the schedule moves to `needs_rebind` and the Workspace is notified; restore the handler or delete the schedule.
 - Scheduled-task handlers are plugin-level methods. `self.plugin.workspace.call("schedule.self.upsert", key=..., schedule_data={...})` is equivalent to `self.plugin.schedules.upsert(...)`; these operations are not among the generated typed methods `self.plugin.workspace.schedule.*`.
-- Requires LangBot 4.12.0 or later and `langbot-plugin` 0.7.29 or later.
+- Requires 公安监管智能体 4.12.0 or later and `langbot-plugin` 0.7.29 or later.
 
 ### Get Configured LLM Model List
 Returns a list of UUIDs for all configured LLM models.
@@ -270,11 +270,11 @@ response = await self.plugin.invoke_llm(
     reasoning_level="medium",
 )
 ```
-Values are `provider_default`, `disabled`, `enabled`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Available levels depend on the model. LangBot validates support and translates the level into provider parameters; unsupported levels raise an error.
+Values are `provider_default`, `disabled`, `enabled`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Available levels depend on the model. 公安监管智能体 validates support and translates the level into provider parameters; unsupported levels raise an error.
 - Omitted or `None`: preserves existing model configuration and `extra_args` behavior.
 - `provider_default`: adds no explicit reasoning level.
 - Other levels: apply to this call only. Do not also supply provider-specific reasoning parameters through `extra_args`.
-Runners read their own configuration and explicitly pass the appropriate level for each call, including fallback models and tool follow-ups. LangBot does not extract reasoning levels from Runner configuration. Existing plugins require no changes; when an explicit option is used with an unsupported Host, the SDK requests an upgrade before invoking the model.
+Runners read their own configuration and explicitly pass the appropriate level for each call, including fallback models and tool follow-ups. 公安监管智能体 does not extract reasoning levels from Runner configuration. Existing plugins require no changes; when an explicit option is used with an unsupported Host, the SDK requests an upgrade before invoking the model.
 
 ### Model streaming and usage
 | Method | Returns |
@@ -319,7 +319,7 @@ parsers = await self.plugin.list_parsers(mime_type="application/pdf")
 ```
 
 ### List All Available Tools
-List all available tools in the current LangBot instance (including plugin tools and MCP tools).
+List all available tools in the current 公安监管智能体 instance (including plugin tools and MCP tools).
 ```python
 async def list_tools(self) -> list[dict[str, Any]]:
     """List all available tools
@@ -386,8 +386,8 @@ print(result)
 Tool names use `metadata.name` (e.g. `echo_tool`, `get_weather_alerts`), without author or plugin name prefix.
 
 ### Persistence Rules
-Plugins must not write data they need to keep to the filesystem (the plugin directory, `data/`, the current working directory, a self-managed SQLite / JSON file, and so on). Anything that has to persist goes through the APIs into LangBot Core's persistent database.
-A plugin runs inside the Plugin Runtime, whose disk is not persistent storage: upgrading or reinstalling a plugin replaces its directory, and the Runtime may run in a separate container or on another machine, so local files can disappear after a restart, migration or scale-out. Local files are also not isolated per plugin and Workspace, and are not backed up with LangBot's data.
+Plugins must not write data they need to keep to the filesystem (the plugin directory, `data/`, the current working directory, a self-managed SQLite / JSON file, and so on). Anything that has to persist goes through the APIs into 公安监管智能体 Core's persistent database.
+A plugin runs inside the Plugin Runtime, whose disk is not persistent storage: upgrading or reinstalling a plugin replaces its directory, and the Runtime may run in a separate container or on another machine, so local files can disappear after a restart, migration or scale-out. Local files are also not isolated per plugin and Workspace, and are not backed up with 公安监管智能体's data.
 Choose the API by the kind of data:
 | Data | API |
 | --- | --- |
@@ -484,10 +484,10 @@ file_bytes = await self.plugin.get_config_file("key")
 Use this in conjunction with configuration fields of type ``file or array[file``.
 
 ## Knowledge Base API
-These APIs are accessible via `self.plugin` in regular components, allowing you to list and retrieve from all knowledge bases in the LangBot instance without Chat restrictions.
+These APIs are accessible via `self.plugin` in regular components, allowing you to list and retrieve from all knowledge bases in the 公安监管智能体 instance without Chat restrictions.
 
 ### List All Knowledge Bases
-List all available knowledge bases in the LangBot instance.
+List all available knowledge bases in the 公安监管智能体 instance.
 ```python
 async def list_knowledge_bases(self) -> list[dict[str, Any]]:
     """List all knowledge bases
@@ -536,7 +536,7 @@ for entry in results:
 These APIs do not require a `query_id` and can be used in regular components (including Tool components). They can access all knowledge bases without being restricted to the current Chat's configuration.
 
 ## RAG API
-These APIs are available for `KnowledgeEngine` components to access the LangBot host's embedding models, vector database, and file storage. Access method:
+These APIs are available for `KnowledgeEngine` components to access the 公安监管智能体 host's embedding models, vector database, and file storage. Access method:
 - In `KnowledgeEngine` component classes: Internal methods of the `self.plugin` object.
 
 ### Invoke Embedding Model

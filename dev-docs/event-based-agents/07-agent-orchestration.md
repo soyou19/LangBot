@@ -139,10 +139,10 @@ class Agent(BaseComponent):
 class AgentContext:
     event: EBAEvent              # 触发事件（统一事件体系）
     bot: BotHandle               # 来源 Bot 信息
-    session: SessionHandle       # 会话句柄：历史消息、会话变量（LangBot 侧管理，Agent 保持无状态）
+    session: SessionHandle       # 会话句柄：历史消息、会话变量（公安监管智能体 侧管理，Agent 保持无状态）
     config: dict                 # 该 Agent 实例的配置
 
-    # 能力面（经 runtime RPC 回 LangBot 执行）：
+    # 能力面（经 runtime RPC 回 公安监管智能体 执行）：
     async def reply(self, chain: MessageChain, quote: bool = False): ...
     async def send_message(self, target_type: str, target_id: str, chain: MessageChain): ...
     async def call_platform_api(self, action: str, params: dict) -> dict: ...
@@ -156,7 +156,7 @@ class AgentChunk:
 ```
 
 **流式**：复用 SDK 通信协议既有的 `chunk_status: continue/end` 机制，`handle()` 的每次 yield 对应一个 chunk。
-**Pipeline 与 Agent 分流**：Pipeline target 继续走 LangBot 进程内的 Pipeline 执行链；独立 Agent 经 Runner 插件 runtime 分发。路由层通过 binding 的 `target_type` 明确区分二者。
+**Pipeline 与 Agent 分流**：Pipeline target 继续走 公安监管智能体 进程内的 Pipeline 执行链；独立 Agent 经 Runner 插件 runtime 分发。路由层通过 binding 的 `target_type` 明确区分二者。
 
 ### 4.3 执行语义与可靠性
 
@@ -164,7 +164,7 @@ class AgentChunk:
 |--------|------|
 | 仲裁 | 单响应者：priority 最高的匹配绑定生效，其余忽略 |
 | 性能 | Pipeline 继续走进程内链路；插件 Agent 每事件过一次 RPC 边界，消息场景需设延迟预算（评审项：目标 P95 附加延迟） |
-| 会话状态 | 归 LangBot 侧（SessionHandle），插件 Agent 原则上无状态，崩溃重启不丢会话 |
+| 会话状态 | 归 公安监管智能体 侧（SessionHandle），插件 Agent 原则上无状态，崩溃重启不丢会话 |
 | 降级 | Agent 调用失败/超时：可配置 fallback（回错误提示，或指定备用处理器）；不会隐式回退到旧 Pipeline 配置 |
 | 多租户预留 | AgentContext / SessionHandle / 存储接口显式携带归属主体标识，禁止新增全局单例状态——为后续轻量 SaaS 多租户铺路 |
 
@@ -184,4 +184,4 @@ class AgentChunk:
 3. **工作流引擎的宿主**：核心内置，还是自身也作为一个插件交付（解释工作流定义的 Agent 插件）？
 4. **插件 Agent 的延迟预算**：消息主链路过 RPC 的 P95 目标值与压测方案。
 5. **Workflow 的处理器边界**：未来 Workflow 应作为与 Pipeline、Agent 平级的处理器，还是作为其中一种处理器的内部编排实现。
-6. **SDK 1.0 时机**：Agent 契约稳定后是否随 LangBot 5.x 给插件生态一个 API 稳定承诺。
+6. **SDK 1.0 时机**：Agent 契约稳定后是否随 公安监管智能体 5.x 给插件生态一个 API 稳定承诺。

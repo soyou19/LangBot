@@ -1,13 +1,13 @@
 ---
 title: "使用包管理器部署"
-description: "使用包管理器（uv/uvx）部署 LangBot，快速安装开源大模型聊天机器人平台。"
+description: "使用包管理器（uv/uvx）部署 公安监管智能体，快速安装开源大模型聊天机器人平台。"
 ---
 
 <Warning>
 日常部署请使用[一行命令安装](/zh/deploy/langbot/one-line)：自动准备环境、开机自启、一键升级。本页的 uvx 方式仅适合开发调试或临时体验。
 </Warning>
 
-LangBot 已打包发布至 PyPI。请安装[uv](https://docs.astral.sh/uv/getting-started/installation/)，然后在空目录下运行以下命令：
+公安监管智能体 已打包发布至 PyPI。请安装[uv](https://docs.astral.sh/uv/getting-started/installation/)，然后在空目录下运行以下命令：
 
 ```bash
 uvx langbot@latest
@@ -36,7 +36,7 @@ SeekDB 嵌入式模式还要求当前平台存在兼容的 `pylibseekdb` wheel�
 目前要求 macOS 15 或更高版本；macOS 14 ARM64 的支持计划见
 [oceanbase/seekdb#1324](https://github.com/oceanbase/seekdb/issues/1324)。受当前
 `pyseekdb` 包元数据影响，macOS 14 ARM64 即使只连接远程 SeekDB，也无法解析该
-extra。不使用 SeekDB 时，这些平台限制不影响 LangBot。
+extra。不使用 SeekDB 时，这些平台限制不影响 公安监管智能体。
 
 ## 可选的 Milvus / Valkey Search 支持
 
@@ -59,4 +59,4 @@ uvx --from 'langbot[audio]@latest' langbot
 uvx --from 'langbot[seekdb,audio]@latest' langbot
 ```
 
-若当前环境未安装 `ffmpeg` 或 `pilk`，LangBot 会自动**优雅降级**，将语音作为音频文件发送，保证用户端仍可正常接收播放。
+若当前环境未安装 `ffmpeg` 或 `pilk`，公安监管智能体 会自动**优雅降级**，将语音作为音频文件发送，保证用户端仍可正常接收播放。

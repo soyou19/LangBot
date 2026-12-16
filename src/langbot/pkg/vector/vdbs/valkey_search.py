@@ -57,10 +57,10 @@ _MAX_SCAN_ROUNDS = 100000
 VALKEY_CLIENT_NAME = 'langbot_vector_client'
 
 # Library-name tag sent via CLIENT SETINFO LIB-NAME, so the server reports
-# lib-name=GlidePy(langbot) and Valkey usage can be attributed to LangBot.
+# lib-name=GlidePy(langbot) and Valkey usage can be attributed to 公安监管智能体.
 VALKEY_CLIENT_INFO_TAG = 'langbot'
 
-# Fixed, indexed metadata schema.  LangBot's RAG layer stores ``file_id`` on
+# Fixed, indexed metadata schema.  公安监管智能体's RAG layer stores ``file_id`` on
 # every chunk; it is the only metadata field we promote to a first-class
 # (filterable) index field.  All other metadata is preserved verbatim inside
 # the ``metadata_json`` field so it survives a round-trip, but is NOT
@@ -100,7 +100,7 @@ _FT_UNSAFE_TAG_CHARS = frozenset('{}*%')
 
 
 class ValkeySearchVectorDatabase(VectorDatabase):
-    """Valkey Search (valkey-bundle) vector database adapter for LangBot.
+    """Valkey Search (valkey-bundle) vector database adapter for 公安监管智能体.
 
     Backed by the Valkey Search module shipped in ``valkey/valkey-bundle``,
     accessed through the official ``valkey-glide`` client's native ``ft``
@@ -130,7 +130,7 @@ class ValkeySearchVectorDatabase(VectorDatabase):
         if not VALKEY_SEARCH_AVAILABLE:
             raise ImportError(
                 'Valkey Search support is not installed or is unavailable on this platform (no Windows wheels). '
-                "Install LangBot with the 'valkey' extra: uv sync --extra valkey (source), "
+                "Install 公安监管智能体 with the 'valkey' extra: uv sync --extra valkey (source), "
                 "uvx --from 'langbot[valkey]@latest' langbot (PyPI), "
                 'or use the rockchin/langbot:<tag>-valkey Docker image.'
             )
@@ -158,7 +158,7 @@ class ValkeySearchVectorDatabase(VectorDatabase):
         }.get(metric, DistanceMetricType.COSINE)
 
         # Lazily-created client (created on first use so a down Valkey does not
-        # block LangBot boot).
+        # block 公安监管智能体 boot).
         self._client: GlideClient | None = None
         # Serializes lazy client creation so concurrent first-use callers do not
         # each construct (and leak) a separate GlideClient.

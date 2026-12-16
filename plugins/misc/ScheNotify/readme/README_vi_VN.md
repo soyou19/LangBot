@@ -4,7 +4,7 @@ Lên lịch thông báo bằng ngôn ngữ tự nhiên
 
 ## Đặc trưng
 
-ScheNotify là một plugin LangBot cho phép người dùng đặt lời nhắc theo thời gian thông qua tương tác ngôn ngữ tự nhiên với LLM.
+ScheNotify là một plugin 公安监管智能体 cho phép người dùng đặt lời nhắc theo thời gian thông qua tương tác ngôn ngữ tự nhiên với LLM.
 
 ### Tính năng chính
 
@@ -127,8 +127,8 @@ Ví dụ:
 
 - Tác giả: RockChinQ
 - Phiên bản: 0.2.0
-- Loại plugin: Plugin LangBot v1
+- Loại plugin: Plugin 公安监管智能体 v1
 
 ## Giấy phép
 
-Một phần của hệ sinh thái plugin LangBot.
+Một phần của hệ sinh thái plugin 公安监管智能体.

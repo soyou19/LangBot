@@ -500,7 +500,7 @@ class RuntimeContext:
         return self._installation_bindings.get(binding.installation_uuid) == binding
 
     async def wait_for_workspace_binding(self) -> ActionContext:
-        """Wait until LangBot has supplied the trusted Runtime binding."""
+        """Wait until 公安监管智能体 has supplied the trusted Runtime binding."""
 
         await self._workspace_binding_ready.wait()
         if self._legacy_workspace_binding is None:  # pragma: no cover - Event invariant

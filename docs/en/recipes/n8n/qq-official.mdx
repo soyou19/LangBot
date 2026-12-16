@@ -1,31 +1,31 @@
 ---
 title: "Connect n8n to QQ Official Bot"
-description: "Step-by-step guide to running your n8n app as a QQ Official Bot bot with LangBot: n8n setup, bot credentials, networking, testing and troubleshooting."
+description: "Step-by-step guide to running your n8n app as a QQ Official Bot bot with 公安监管智能体: n8n setup, bot credentials, networking, testing and troubleshooting."
 ---
 
-This recipe puts your n8n app behind a QQ Official Bot bot. LangBot receives messages from QQ Official Bot, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+This recipe puts your n8n app behind a QQ Official Bot bot. 公安监管智能体 receives messages from QQ Official Bot, runs them through a Chat, and sends the answer back, so you do not write any platform code.
 
-n8n runs the workflow; LangBot handles the chat platform, sessions and delivery and calls your workflow through a webhook for every message.
+n8n runs the workflow; 公安监管智能体 handles the chat platform, sessions and delivery and calls your workflow through a webhook for every message.
 
 ## What you need
 
-- A running LangBot instance: [LangBot Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
-- A n8n account or instance that LangBot can reach over the network.
-- A bot registered on the QQ Open Platform: **AppID**, **Token** and **AppSecret**, with LangBot's server IP in the IP whitelist.
+- A running 公安监管智能体 instance: [公安监管智能体 Cloud](https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the [one-line installer](/en/deploy/langbot/one-line) (`curl -fsSL https://langbot.app/install.sh | bash`) or [Docker](/en/deploy/langbot/docker).
+- A n8n account or instance that 公安监管智能体 can reach over the network.
+- A bot registered on the QQ Open Platform: **AppID**, **Token** and **AppSecret**, with 公安监管智能体's server IP in the IP whitelist.
 
 ## Networking
 
-The QQ Official Bot API (webhook) requires a public IP and working HTTPS. LangBot Cloud includes a public domain.
+The QQ Official Bot API (webhook) requires a public IP and working HTTPS. 公安监管智能体 Cloud includes a public domain.
 
 ## 1. Prepare n8n
 
 1. Start the workflow with a **Webhook** or **On chat message** trigger. Set **Response Mode** to **Streaming** if you want streamed replies.
-2. Answer with an **AI Agent** node (streaming) or a **Respond to Webhook** node whose response key matches LangBot's output key.
+2. Answer with an **AI Agent** node (streaming) or a **Respond to Webhook** node whose response key matches 公安监管智能体's output key.
 3. Click **Active** to enable the workflow and copy its production webhook URL.
 
 ## 2. Create a Chat
 
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the [LangBot Space marketplace](https://space.langbot.app/market).
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the [公安监管智能体 Space marketplace](https://space.langbot.app/market).
 
 | Field | Value |
 | --- | --- |
@@ -46,7 +46,7 @@ As a sandbox member, message the bot in a private chat or @mention it in a sandb
 
 ## Troubleshooting
 
-- Empty replies: the key in **Respond to Webhook** must match the output key configured in LangBot.
+- Empty replies: the key in **Respond to Webhook** must match the output key configured in 公安监管智能体.
 - The test URL only works while the n8n editor is listening; use the production URL of an active workflow.
 - Saving the request address fails: the domain is not reachable over HTTPS or the path does not end with `/bots/<bot id>`.
 - Check **Monitoring** in the WebUI: every message, Chat run and error is recorded there.
@@ -55,7 +55,7 @@ As a sandbox member, message the bot in a private chat or @mention it in a sandb
 
 ### Do I need a server with a public IP for QQ Official Bot?
 
-Yes, or use LangBot Cloud. The QQ Official Bot API (webhook) requires a public IP and working HTTPS. LangBot Cloud includes a public domain.
+Yes, or use 公安监管智能体 Cloud. The QQ Official Bot API (webhook) requires a public IP and working HTTPS. 公安监管智能体 Cloud includes a public domain.
 
 ### Does the QQ Official Bot bot support streaming replies?
 

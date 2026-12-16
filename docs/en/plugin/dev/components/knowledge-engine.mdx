@@ -2,7 +2,7 @@
 title: "Component: Knowledge Engine"
 ---
 
-The Knowledge Engine component allows plugins to provide full knowledge base indexing and retrieval capabilities for LangBot. When users create a knowledge base in LangBot, they can choose a Knowledge Engine provided by a plugin to manage document ingestion, retrieval, and deletion. Plugins can also bridge advanced knowledge base services such as Dify, RAGFlow, FastGPT, and more.
+The Knowledge Engine component allows plugins to provide full knowledge base indexing and retrieval capabilities for 公安监管智能体. When users create a knowledge base in 公安监管智能体, they can choose a Knowledge Engine provided by a plugin to manage document ingestion, retrieval, and deletion. Plugins can also bridge advanced knowledge base services such as Dify, RAGFlow, FastGPT, and more.
 
 ## Adding a Knowledge Engine Component
 
@@ -38,7 +38,7 @@ kind: KnowledgeEngine  # Do not modify
 metadata:
   name: simple_rag  # Knowledge Engine name, used to identify this engine
   label:
-    en_US: Simple Knowledge Engine  # Engine display name, shown in LangBot's UI, supports multiple languages
+    en_US: Simple Knowledge Engine  # Engine display name, shown in 公安监管智能体's UI, supports multiple languages
     zh_Hans: 简易 RAG 引擎
     ja_JP: シンプル RAG エンジン
   description:
@@ -86,7 +86,7 @@ Unlike the old `KnowledgeRetriever` component which used a single `spec.config`,
 
 ## Capability Declaration
 
-KnowledgeEngine can declare its supported capabilities. LangBot uses these capability declarations to determine UI behavior and available operations:
+KnowledgeEngine can declare its supported capabilities. 公安监管智能体 uses these capability declarations to determine UI behavior and available operations:
 
 ```python
 from langbot_plugin.api.definition.components.knowledge_engine.engine import KnowledgeEngine, KnowledgeEngineCapability
@@ -104,7 +104,7 @@ Available capability constants:
 
 | Capability | Description |
 |-----------|-------------|
-| `DOC_INGESTION` | Supports document upload and processing. When declared, LangBot shows a "Documents" tab in the knowledge base details. If the plugin is used to bridge other knowledge base services or does not require users to upload documents, this capability declaration can be omitted. |
+| `DOC_INGESTION` | Supports document upload and processing. When declared, 公安监管智能体 shows a "Documents" tab in the knowledge base details. If the plugin is used to bridge other knowledge base services or does not require users to upload documents, this capability declaration can be omitted. |
 | `DOC_PARSING` | Supports native document parsing (file-to-text extraction). When declared, users can choose to use the Knowledge Engine's built-in parsing when uploading documents, without needing an external [Parser plugin](./parser). If not declared, an external Parser plugin must be installed to upload documents. |
 
 <Info>
@@ -288,7 +288,7 @@ class RetrievalContext(pydantic.BaseModel):
 ```
 
 <Info>
-The LangBot host automatically injects a default `top_k` value (default 5) into `retrieval_settings` before passing it to the plugin. Plugins can access it via `context.retrieval_settings.get('top_k', 5)`.
+The 公安监管智能体 host automatically injects a default `top_k` value (default 5) into `retrieval_settings` before passing it to the plugin. Plugins can access it via `context.retrieval_settings.get('top_k', 5)`.
 
 The `filters` field contains Chroma-style `where` filter conditions extracted from `retrieval_settings`. When the caller provides `filters` in the retrieval settings (e.g., filtering by time range, file type, or custom metadata fields), the host populates this field so plugins can apply them during retrieval. If no filters are provided, this field is an empty dict.
 </Info>
@@ -332,7 +332,7 @@ async def delete_document(self, kb_id: str, document_id: str) -> bool:
 
 ## Host RAG APIs
 
-KnowledgeEngine components can call LangBot host-provided RAG APIs via `self.plugin`, including embedding model invocation, vector database operations, and file retrieval.
+KnowledgeEngine components can call 公安监管智能体 host-provided RAG APIs via `self.plugin`, including embedding model invocation, vector database operations, and file retrieval.
 
 ### Invoke Embedding Model
 
@@ -481,7 +481,7 @@ See [Certified plugins and shared runtime](/en/plugin/certified-plugins) for the
 
 ## Testing the Knowledge Engine
 
-After creation, execute the command `lbp run` in the plugin directory to start debugging. Then in LangBot:
+After creation, execute the command `lbp run` in the plugin directory to start debugging. Then in 公安监管智能体:
 
 1. Go to the "Knowledge Base" page
 2. Click "Create Knowledge Base"

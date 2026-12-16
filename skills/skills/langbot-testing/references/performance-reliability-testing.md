@@ -1,6 +1,6 @@
 # Performance And Reliability Testing
 
-Use this reference when a QA request asks whether LangBot is fast enough,
+Use this reference when a QA request asks whether 公安监管智能体 is fast enough,
 stable under load, or resilient to controlled faults.
 
 These probes are manual/non-required QA gates unless a case or suite explicitly
@@ -23,12 +23,12 @@ tool from a `mode: probe` case when the test needs one, for example k6,
 Locust, pytest-benchmark, Playwright trace collection, Toxiproxy, Docker, or a
 Kubernetes disruption tool.
 
-## LangBot Performance Model
+## 公安监管智能体 Performance Model
 
-For LangBot, performance is the cost LangBot adds around external systems:
+For 公安监管智能体, performance is the cost 公安监管智能体 adds around external systems:
 
 ```text
-LangBot overhead = end-to-end latency - provider latency - external tool latency - network/fault injection latency
+公安监管智能体 overhead = end-to-end latency - provider latency - external tool latency - network/fault injection latency
 ```
 
 Measure user experience and internal composition separately:
@@ -41,7 +41,7 @@ Measure user experience and internal composition separately:
 - Startup, plugin install, knowledge-base ingestion, migration, and recovery
   time.
 
-Do not report a single message round-trip time as "LangBot performance" unless
+Do not report a single message round-trip time as "公安监管智能体 performance" unless
 the report also explains external provider/tool/network time.
 
 ## Evidence Contract
@@ -91,7 +91,7 @@ Chaos tests must be narrow and reversible:
   conditions.
 - Capture recovery checks and cleanup steps in the case.
 - Classify unavailable dependencies as `env_issue` unless the target behavior
-  is LangBot's handling of that dependency failure.
+  is 公安监管智能体's handling of that dependency failure.
 - Do not run destructive fault injection against a shared or production-like
   instance without explicit operator approval.
 
@@ -113,7 +113,7 @@ Debug Chat gates below for user-facing latency.
 
 Use `langbot-fake-provider-debug-chat-load` before real-provider load checks.
 The setup automation starts a local OpenAI-compatible fake provider, registers
-it as a normal LangBot provider/model, configures a local-agent Chat, resets
+it as a normal 公安监管智能体 provider/model, configures a local-agent Chat, resets
 Debug Chat, and then drives concurrent WebSocket messages through the live
 backend.
 
@@ -126,7 +126,7 @@ This is not a mocked backend test. It still exercises:
 - backend concurrency, timeout, and error-rate accounting.
 
 The fake provider is deterministic and can inject controlled latency or faults
-with `LANGBOT_FAKE_PROVIDER_*` variables, so it is the baseline for LangBot
+with `LANGBOT_FAKE_PROVIDER_*` variables, so it is the baseline for 公安监管智能体
 message-path overhead. A fake-provider process keeps process-global config,
 request counters, and recent request history; run fake-provider probes serially
 or give each run its own provider instance. Concurrent probes against the same
@@ -148,7 +148,7 @@ When the fake provider is used, reports also include provider-side timing in
 - `provider_timing.provider_finish_to_ws_final_ms` estimates the path from
   provider completion back to the final Debug Chat WebSocket response.
 - `provider_timing.langbot_overhead_estimate_ms` is the sum of those two
-  LangBot-side segments when wall-clock timestamps can be matched by the
+  公安监管智能体-side segments when wall-clock timestamps can be matched by the
   unique expected response token.
 
 After the baseline passes, run `langbot-fake-provider-debug-chat-slow-load` to
@@ -160,7 +160,7 @@ Debug Chat responses do not carry a unique success token that can be attributed
 to one concurrent connection.
 
 Run `langbot-fake-provider-debug-chat-cross-pipeline-isolation` separately via
-`langbot-debug-chat-isolation-gate`. Current LangBot releases may fail it because
+`langbot-debug-chat-isolation-gate`. Current 公安监管智能体 releases may fail it because
 of product bug [#2286](https://github.com/langbot-app/LangBot/issues/2286), where
 Debug Chat replies can read singleton WebSocket proxy Chat state after a
 later message overwrites it. Treat that failure as regression evidence for the
@@ -168,7 +168,7 @@ product fix rather than as a fake-provider latency finding.
 
 Use `langbot-space-debug-chat-concurrency-smoke` after the fake-provider
 baseline. It runs a deliberately small real Space-provider batch and reports
-user-visible latency, not pure LangBot overhead. Space/model/network failures
+user-visible latency, not pure 公安监管智能体 overhead. Space/model/network failures
 are dependency findings until the fake baseline shows the same symptom.
 If a Space smoke passes but log guard finds telemetry posting Tracebacks,
 classify that separately as `telemetry-proxy-noise` instead of clearing the
@@ -220,10 +220,10 @@ Current metric:
 response_duration_ms = prompt send -> expected assistant response visible and stable
 ```
 
-This is a user-path metric, not pure LangBot overhead. If it regresses, inspect
+This is a user-path metric, not pure 公安监管智能体 overhead. If it regresses, inspect
 provider latency, model route health, plugin/runtime logs, WebSocket behavior,
 and browser console/network evidence before attributing the whole duration to
-LangBot.
+公安监管智能体.
 
 ### User-Path Gate Runbook
 
@@ -237,12 +237,12 @@ LangBot.
    `skills/.env.local`.
 3. If setup returns `env_issue`, read `model_tests` and provider errors first.
    A missing Space key, failed Space scan, or unavailable model route is not a
-   LangBot performance regression.
+   公安监管智能体 performance regression.
 4. Run
    `bin/lbs suite run langbot-user-path-performance-gate --include-manual-check`.
 5. Interpret `response_p95_ms` as browser-visible send-to-completion time. It
    includes provider latency; use backend logs and model test evidence to
-   separate LangBot overhead from the external model route.
+   separate 公安监管智能体 overhead from the external model route.
 
 The setup keeps a `max-round` value in the generated pipeline config only
 because the current backend truncator still reads that field directly. Do not

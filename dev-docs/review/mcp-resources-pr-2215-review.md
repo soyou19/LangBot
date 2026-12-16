@@ -3,11 +3,11 @@
 > 更新日期: 2026-06-29
 > 分支: `mcp_resources`
 > PR: langbot-app/LangBot#2215
-> 主题: MCP Resources 在 LangBot 中的产品价值、Runner 集成方式与后续架构方向
+> 主题: MCP Resources 在 公安监管智能体 中的产品价值、Runner 集成方式与后续架构方向
 
 ## 结论
 
-PR #2215 对 LangBot 有明确价值：它补齐了 MCP 协议中 Resources 这一重要能力，让 MCP server 不再只暴露 tools，也可以暴露文档、代码片段、配置、日志、图片等上下文资源。管理端可以发现和预览资源，Agent 也可以通过当前实现按需列出和读取资源。
+PR #2215 对 公安监管智能体 有明确价值：它补齐了 MCP 协议中 Resources 这一重要能力，让 MCP server 不再只暴露 tools，也可以暴露文档、代码片段、配置、日志、图片等上下文资源。管理端可以发现和预览资源，Agent 也可以通过当前实现按需列出和读取资源。
 
 但当前 Runner 层的接入方式更接近一个可用的第一阶段方案，而不是最终架构。现在 MCP Resources 被包装成两个 synthetic tools：
 
@@ -57,7 +57,7 @@ Pipeline 绑定 MCP server
 
 MCP Resources 是 server 暴露上下文数据的协议能力。规范没有要求 resources 必须以 tool call 形式给模型使用，而是把如何选择、过滤、读取和纳入上下文交给 Host application。
 
-这意味着比较正统的集成方式是：LangBot 作为 Host，在 pipeline、会话或消息层决定哪些 resources 进入模型上下文。
+这意味着比较正统的集成方式是：公安监管智能体 作为 Host，在 pipeline、会话或消息层决定哪些 resources 进入模型上下文。
 
 参考: https://modelcontextprotocol.io/specification/2025-06-18/server/resources
 
@@ -65,7 +65,7 @@ MCP Resources 是 server 暴露上下文数据的协议能力。规范没有要�
 
 VS Code 把 MCP Resources 做成 chat context 的一部分。用户可以通过 `Add Context > MCP Resources` 或命令浏览 MCP resources，并把选中的资源附加到一次 chat request。
 
-这是目前最值得 LangBot 参考的产品形态：资源不是模型工具，而是用户和 Host 可控的上下文附件。
+这是目前最值得 公安监管智能体 参考的产品形态：资源不是模型工具，而是用户和 Host 可控的上下文附件。
 
 参考: https://code.visualstudio.com/docs/agent-customization/mcp-servers
 
@@ -93,7 +93,7 @@ OpenAI Agents SDK 主路径仍偏向 MCP tools，但底层 MCP server API 已经
 
 ### Cline
 
-Cline 会拉取 MCP tools、resources、resourceTemplates、prompts，并通过类似 `access_mcp_resource` 的内置访问方式让模型读取资源。这个方向和 LangBot 当前 synthetic tools 比较接近。
+Cline 会拉取 MCP tools、resources、resourceTemplates、prompts，并通过类似 `access_mcp_resource` 的内置访问方式让模型读取资源。这个方向和 公安监管智能体 当前 synthetic tools 比较接近。
 
 这种模式适合让 Agent 自主探索，但更像 Host 自定义的模型访问协议，不应成为唯一集成路径。
 
@@ -142,7 +142,7 @@ repo://{owner}/{repo}/file/{path}
 log://{service}/{date}
 ```
 
-LangBot 后续应支持模板发现、参数填写、实例化和绑定。否则只能使用静态 resources，覆盖面会受限。
+公安监管智能体 后续应支持模板发现、参数填写、实例化和绑定。否则只能使用静态 resources，覆盖面会受限。
 
 ### 5. 增加资源处理策略
 
@@ -182,9 +182,9 @@ LangBot 后续应支持模板发现、参数填写、实例化和绑定。否则
 
 ## 最终建议
 
-PR #2215 可以作为 MCP Resources 的第一阶段实现继续推进。它让 LangBot 快速拥有“资源发现、预览、按需读取”的闭环，也给 Agent 探索资源提供了可运行路径。
+PR #2215 可以作为 MCP Resources 的第一阶段实现继续推进。它让 公安监管智能体 快速拥有“资源发现、预览、按需读取”的闭环，也给 Agent 探索资源提供了可运行路径。
 
-但在正式设计上，不建议把 “Resources == Tools” 固化为长期抽象。LangBot 更应该把 MCP Resources 定位为上下文来源，与 tools、prompts、knowledge base 并列：
+但在正式设计上，不建议把 “Resources == Tools” 固化为长期抽象。公安监管智能体 更应该把 MCP Resources 定位为上下文来源，与 tools、prompts、knowledge base 并列：
 
 ```text
 Tools      -> Agent 可以执行的动作
@@ -193,4 +193,4 @@ Prompts    -> 可复用的任务模板
 Knowledge  -> 可检索、可索引的长期知识
 ```
 
-这样既尊重 MCP 协议语义，也能让 LangBot 在 Agent 工作流、企业知识接入和多 MCP server 管理上走得更稳。
+这样既尊重 MCP 协议语义，也能让 公安监管智能体 在 Agent 工作流、企业知识接入和多 MCP server 管理上走得更稳。

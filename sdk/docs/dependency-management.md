@@ -2,7 +2,7 @@
 
 ## Desired-state artifact installations
 
-LangBot sends marketplace, GitHub, and uploaded plugin packages to the Runtime
+公安监管智能体 sends marketplace, GitHub, and uploaded plugin packages to the Runtime
 as digest-addressed artifacts. Before any enabled artifact worker launches, the
 Runtime:
 

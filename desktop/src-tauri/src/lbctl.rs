@@ -1,6 +1,6 @@
 //! Drives the bundled lbctl sidecar. Every call uses `--output json`; stdout
 //! carries one result envelope and stderr carries step lines such as
-//! `  ✓ Install LangBot packages   35.7s`, which are forwarded to the panel.
+//! `  ✓ Install 公安监管智能体 packages   35.7s`, which are forwarded to the panel.
 
 use std::io::Read;
 use std::process::{Command as StdCommand, Stdio};
@@ -258,7 +258,7 @@ pub async fn sysconfig_set(app: &AppHandle, key: &str, value: &str) -> Result<Ve
 }
 
 async fn install(app: &AppHandle) -> Result<(), String> {
-    // 5400/5401/5410 are Plugin Runtime and Box ports of any native LangBot;
+    // 5400/5401/5410 are Plugin Runtime and Box ports of any native 公安监管智能体;
     // never hand them out as another role, or a later instance collides.
     const RESERVED: [u16; 3] = [5400, 5401, 5410];
     // A port that is free right now may still belong to a *stopped* lbctl
@@ -287,9 +287,9 @@ async fn install(app: &AppHandle) -> Result<(), String> {
         "--verbose".into(),
     ]);
     call(app, "install", &args).await?;
-    // The desktop app owns the lifecycle: LangBot runs while the app runs, so
+    // The desktop app owns the lifecycle: 公安监管智能体 runs while the app runs, so
     // drop the login item / LaunchAgent / user service lbctl registered.
-    // Failure here is harmless (LangBot just also starts at login).
+    // Failure here is harmless (公安监管智能体 just also starts at login).
     let _ = call(app, "install", &dir_args_with("autostart", "disable")).await;
     // Disabling launchd autostart can unload the running service; start is a
     // no-op when it is still healthy.

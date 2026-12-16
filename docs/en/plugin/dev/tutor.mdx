@@ -12,7 +12,7 @@ In version 4.0, we introduced a high-security, high-flexibility production-grade
 
 <img width="600" src="/images/zh/plugin/dev/plugin_system_arch.png" />
 
-Plugin Runtime is used to manage plugin lifecycles and coordinate interactions between LangBot and plugins. It has two operating modes: `stdio` and `websocket`. When LangBot is started directly by users (not running in a container), it uses `stdio` mode, which is common for personal users or lightweight environments. When LangBot runs in a container, it uses `websocket` mode, designed specifically for production environments.
+Plugin Runtime is used to manage plugin lifecycles and coordinate interactions between 公安监管智能体 and plugins. It has two operating modes: `stdio` and `websocket`. When 公安监管智能体 is started directly by users (not running in a container), it uses `stdio` mode, which is common for personal users or lightweight environments. When 公安监管智能体 runs in a container, it uses `websocket` mode, designed specifically for production environments.
 
 Plugin Runtime automatically starts each installed plugin and interacts through stdio. In plugin development scenarios, developers can use the `lbp` command-line tool to start plugins and connect to the running Runtime via WebSocket for debugging.
 
@@ -50,7 +50,7 @@ A plugin's directory structure is similar to the following:
         └── release.yml  # GitHub Actions workflow, automatically builds and publishes a Release when the version is bumped
 ```
 
-The plugin class in main.py is common code for each plugin, initialized when the plugin starts and passed context information (configuration, etc.). You can implement initialization and shutdown logic for the plugin here. The plugin class inherits from `langbot_plugin.api.definition.plugin.BasePlugin` and provides [LangBot Global APIs](/en/plugin/dev/apis/common).
+The plugin class in main.py is common code for each plugin, initialized when the plugin starts and passed context information (configuration, etc.). You can implement initialization and shutdown logic for the plugin here. The plugin class inherits from `langbot_plugin.api.definition.plugin.BasePlugin` and provides [公安监管智能体 Global APIs](/en/plugin/dev/apis/common).
 
 Each component is a core functional module of your plugin, which can be [added and removed](/en/plugin/dev/components/add) as needed. Different components are called in different situations, making it easy to extend plugin functionality later. Each component directly inherits from the various component base classes under the `langbot_plugin.api.definition.components` package and contains a `plugin: BasePlugin` object, allowing you to directly call the plugin's APIs.
 
@@ -70,7 +70,7 @@ Please continue reading this tutorial to understand the plugin development proce
 
 Please ensure you have Python 3.10 or higher installed, and have installed the [uv package manager](https://docs.astral.sh/uv/).
 
-Execute the command in any empty directory to install LangBot CLI and SDK:
+Execute the command in any empty directory to install 公安监管智能体 CLI and SDK:
 
 ```bash
 pip install -U langbot_plugin
@@ -107,22 +107,22 @@ cd HelloPlugin
 
 ## Starting Debug Mode
 
-You need to first deploy and start LangBot, ensuring that Plugin Runtime is running and listening on port `5401`.
+You need to first deploy and start 公安监管智能体, ensuring that Plugin Runtime is running and listening on port `5401`.
 
 <Info title="Runtime has two startup modes:">
 
-- `Stdio` mode: When you start LangBot using source code without the startup parameter `--standalone-runtime`, LangBot will automatically start Plugin Runtime as a subprocess and communicate with Plugin Runtime through `stdio` (standard input/output streams). In this case, Runtime will load plugins from the `data/plugins` directory in the LangBot root directory and listen on the LangBot host debug port (default `5401`, overridable via the port in `plugin.display_plugin_debug_url`).
+- `Stdio` mode: When you start 公安监管智能体 using source code without the startup parameter `--standalone-runtime`, 公安监管智能体 will automatically start Plugin Runtime as a subprocess and communicate with Plugin Runtime through `stdio` (standard input/output streams). In this case, Runtime will load plugins from the `data/plugins` directory in the 公安监管智能体 root directory and listen on the 公安监管智能体 host debug port (default `5401`, overridable via the port in `plugin.display_plugin_debug_url`).
 
 - `WebSocket` mode:
-    - Production environment: When you start LangBot using the official `docker-compose.yaml`, Plugin Runtime will run in a separate container, and LangBot will communicate with Plugin Runtime in WebSocket mode due to the startup parameter `--standalone-runtime`. The 5401 port of the Runtime container will be mapped to the 5401 port of the host as default.
-    - Development environment: If you start LangBot through source code with the startup parameter `--standalone-runtime`, LangBot will connect to the already started Plugin Runtime according to the `plugin.runtime_ws_url` address (port usually 5400) configured in `data/config.yaml`. You need to start the standalone Plugin Runtime yourself, see [Developing Plugin Runtime](/en/develop/plugin-runtime).
+    - Production environment: When you start 公安监管智能体 using the official `docker-compose.yaml`, Plugin Runtime will run in a separate container, and 公安监管智能体 will communicate with Plugin Runtime in WebSocket mode due to the startup parameter `--standalone-runtime`. The 5401 port of the Runtime container will be mapped to the 5401 port of the host as default.
+    - Development environment: If you start 公安监管智能体 through source code with the startup parameter `--standalone-runtime`, 公安监管智能体 will connect to the already started Plugin Runtime according to the `plugin.runtime_ws_url` address (port usually 5400) configured in `data/config.yaml`. You need to start the standalone Plugin Runtime yourself, see [Developing Plugin Runtime](/en/develop/plugin-runtime).
 
 Whether in `stdio` or `websocket` mode, Plugin Runtime will listen on port `5401` of its host as a debug port for plugin debugging connections.
 
-When developing plugins, we recommend starting LangBot according to the [Development Configuration](/en/develop/dev-config) method, which will start Plugin Runtime in Stdio mode, making plugin development easier.
+When developing plugins, we recommend starting 公安监管智能体 according to the [Development Configuration](/en/develop/dev-config) method, which will start Plugin Runtime in Stdio mode, making plugin development easier.
 </Info>
 
-Copy `.env.example` to `.env`. In LangBot WebUI, open **Extensions → Debug Info** and copy the current Workspace's Debug URL and Debug Key into `DEBUG_RUNTIME_WS_URL` and `PLUGIN_DEBUG_KEY`. Every Workspace has a different key, and it rotates every two hours; copy it again after expiry.
+Copy `.env.example` to `.env`. In 公安监管智能体 WebUI, open **Extensions → Debug Info** and copy the current Workspace's Debug URL and Debug Key into `DEBUG_RUNTIME_WS_URL` and `PLUGIN_DEBUG_KEY`. Every Workspace has a different key, and it rotates every two hours; copy it again after expiry.
 
 ```bash
 cp .env.example .env
@@ -136,7 +136,7 @@ lbp run
 
 <img width="600" src="/images/zh/plugin/dev/launch_debug_plugin.png" />
 
-And you can see this plugin has been loaded in LangBot's WebUI.
+And you can see this plugin has been loaded in 公安监管智能体's WebUI.
 
 <img width="600" src="/images/zh/plugin/dev/debug_plugin_loaded.png" />
 

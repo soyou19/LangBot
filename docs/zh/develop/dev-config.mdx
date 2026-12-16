@@ -2,7 +2,7 @@
 title: "开发配置"
 ---
 
-LangBot 分为前端和后端，前端使用 Vite + React Router + shadcn 开发，后端通过 Quart（Flask 的异步版本）开发。
+公安监管智能体 分为前端和后端，前端使用 Vite + React Router + shadcn 开发，后端通过 Quart（Flask 的异步版本）开发。
 
 ## 后端
 
@@ -73,7 +73,7 @@ uv run pre-commit install
 
 ## 数据库迁移
 
-LangBot 使用 [Alembic](https://alembic.sqlalchemy.org/) 管理数据库迁移，同时支持 SQLite 和 PostgreSQL，无需针对不同数据库编写不同的迁移代码。
+公安监管智能体 使用 [Alembic](https://alembic.sqlalchemy.org/) 管理数据库迁移，同时支持 SQLite 和 PostgreSQL，无需针对不同数据库编写不同的迁移代码。
 
 ### 迁移文件位置
 
@@ -165,7 +165,7 @@ def upgrade() -> None:
 
 ### 运行机制
 
-迁移在 LangBot 启动时自动执行，无需手动运行命令：
+迁移在 公安监管智能体 启动时自动执行，无需手动运行命令：
 
 1. 首次启动时，自动 stamp 基线版本（标记现有数据库）
 2. 之后每次启动，自动执行所有未应用的迁移（`alembic upgrade head`）

@@ -1,6 +1,6 @@
 #Q天気
 
-QWeather API を使用して天気情報を表示するための [LangBot](https://github.com/langbot-app/langbot) プラグイン。
+QWeather API を使用して天気情報を表示するための [公安监管智能体](https://github.com/langbot-app/langbot) プラグイン。
 
 [nonebot-plugin-heweather](https://github.com/kexue-z/nonebot-plugin-heweather) から適応されたコード
 
@@ -16,7 +16,7 @@ QWeather API を使用して天気情報を表示するための [LangBot](https
 このプラグインを使用する前に、次のことを行う必要があります。
 
 1. [QWeather](https://dev.qweather.com/) から登録して API キーを取得します
-2. LangBot WebUI でプラグインを構成します。
+2. 公安监管智能体 WebUI でプラグインを構成します。
    -**QWeather API キー**: QWeather からの API キー
    -**API タイプ**: サブスクリプション タイプを選択します (無料/標準/商用)
 

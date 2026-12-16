@@ -6,7 +6,7 @@ Webhooks allow you to send bot message events to external services for processin
 
 ## Configure Webhooks
 
-1. In LangBot WebUI, click "API Integration" in the sidebar
+1. In 公安监管智能体 WebUI, click "API Integration" in the sidebar
 2. Switch to the "Webhooks" tab
 3. Click "+" to create a new webhook
 4. Fill in:
@@ -83,19 +83,19 @@ Webhook services should return JSON:
 ### Parameters
 
 - **status**: Processing status (recommend "ok")
-- **skip_pipeline**: Whether to skip LangBot Chat processing
+- **skip_pipeline**: Whether to skip 公安监管智能体 Chat processing
   - `true`: Message won't continue to the Chat
   - `false`: Message proceeds normally
 
 <Tip>
-`skip_pipeline` lets you completely take over message processing. When `true`, the message is only handled by your webhook service and won't trigger LangBot's AI features.
+`skip_pipeline` lets you completely take over message processing. When `true`, the message is only handled by your webhook service and won't trigger 公安监管智能体's AI features.
 </Tip>
 
 ## Integration Example
 
 ### Dify Workflow
 
-Use the [dify-plugin-langbot-trigger](https://github.com/langbot-app/dify-plugin-langbot-trigger) plugin to receive LangBot webhook events and create workflows in Dify.
+Use the [dify-plugin-langbot-trigger](https://github.com/langbot-app/dify-plugin-langbot-trigger) plugin to receive 公安监管智能体 webhook events and create workflows in Dify.
 
 ## Notes
 

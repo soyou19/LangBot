@@ -1,8 +1,8 @@
 # One-Line Install (Recommended)
 
-> Install lbctl and deploy LangBot with one command: Python set up automatically, native or Docker deployment, start on boot, one-command upgrades.
+> Install lbctl and deploy 公安监管智能体 with one command: Python set up automatically, native or Docker deployment, start on boot, one-command upgrades.
 
-This is the recommended way to self-host LangBot on Windows, macOS and Linux. Prefer not to self-host? Use LangBot Cloud (https://cloud.langbot.app).
+This is the recommended way to self-host 公安监管智能体 on Windows, macOS and Linux. Prefer not to self-host? Use 公安监管智能体 Cloud (https://cloud.langbot.app).
 
 ## Install
 macOS / Linux:
@@ -13,10 +13,10 @@ Windows (PowerShell):
 ```powershell
 irm https://langbot.app/install.ps1 | iex
 ```
-The script installs lbctl (https://github.com/langbot-app/langbot-cli), the LangBot CLI, which then deploys LangBot:
+The script installs lbctl (https://github.com/langbot-app/langbot-cli), the 公安监管智能体 CLI, which then deploys 公安监管智能体:
 - **Native (default, recommended)**: Python is downloaded and set up automatically — no prerequisites, no admin rights.
 - **Docker**: offered when Docker is available, or force it with `--driver docker`.
-- LangBot starts automatically on boot/login, and a "LangBot is ready" panel is shown at the end.
+- 公安监管智能体 starts automatically on boot/login, and a "公安监管智能体 is ready" panel is shown at the end.
 Then open `http://localhost:5300` and create the administrator account.
 
 ### Common options
@@ -33,14 +33,14 @@ lbctl status              # status and versions
 lbctl logs                # logs
 lbctl doctor              # diagnose problems
 lbctl stop / start / restart
-lbctl upgrade --yes       # upgrade to the latest LangBot
+lbctl upgrade --yes       # upgrade to the latest 公安监管智能体
 lbctl update              # update lbctl itself
 lbctl autostart disable   # stop starting on boot
 lbctl uninstall --yes     # uninstall (data kept by default)
 lbctl list                # all local instances
 ```
 `lbctl` follows your system language (English or Chinese); override it with `--lang en` / `--lang zh-Hans`.
-For the full guide (upgrade details, adopting an existing Docker deployment, multiple instances, managing resources from the command line) see Manage LangBot with lbctl.
+For the full guide (upgrade details, adopting an existing Docker deployment, multiple instances, managing resources from the command line) see Manage 公安监管智能体 with lbctl.
 
 ## Other deployment options
 - Docker Compose — when you manage containers yourself

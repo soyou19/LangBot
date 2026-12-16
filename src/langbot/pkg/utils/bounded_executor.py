@@ -325,7 +325,7 @@ def configure_bounded_default_executor(
             raise RuntimeError('The blocking executor is already configured with different limits')
         return existing
     if existing is not None:
-        raise RuntimeError('The event loop default executor was initialized before LangBot resource limits')
+        raise RuntimeError('The event loop default executor was initialized before 公安监管智能体 resource limits')
 
     executor = BoundedThreadPoolExecutor(
         max_workers=max_workers,

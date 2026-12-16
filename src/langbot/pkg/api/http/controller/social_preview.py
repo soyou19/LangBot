@@ -8,13 +8,13 @@ def cloud_preview_html(html: str, hostname: str) -> str:
         return html
     tags = (
         '<meta property="og:type" content="website">'
-        '<meta property="og:title" content="LangBot Cloud">'
-        '<meta property="og:description" content="Run LangBot in the cloud.">'
+        '<meta property="og:title" content="公安监管智能体 Cloud">'
+        '<meta property="og:description" content="Run 公安监管智能体 in the cloud.">'
         f'<meta property="og:image" content="{CLOUD_IMAGE}">'
         '<meta property="og:image:width" content="1200">'
         '<meta property="og:image:height" content="630">'
         '<meta name="twitter:card" content="summary_large_image">'
-        '<meta name="twitter:title" content="LangBot Cloud">'
+        '<meta name="twitter:title" content="公安监管智能体 Cloud">'
         f'<meta name="twitter:image" content="{CLOUD_IMAGE}">'
     )
     return html.replace('</head>', tags + '</head>', 1)

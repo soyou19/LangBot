@@ -297,7 +297,7 @@ def test_main_logs_single_leveled_traceback_before_and_after_logger_setup(tmp_pa
     assert len(error_records) == 1, parsed
     record = error_records[0]
     assert record.service == 'core'
-    assert 'LangBot core failed' in record.msg
+    assert '公安监管智能体 core failed' in record.msg
     assert 'RuntimeError: boot boom' in record.msg
     assert any('Traceback (most recent call last):' in line for line in record.continuation)
     assert any('RuntimeError: boot boom' in line for line in record.continuation)

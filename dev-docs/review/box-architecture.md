@@ -2,7 +2,7 @@
 
 > 更新日期: 2026-07-12
 > 状态更新: 自部署社区版已具备发布条件（box 可选、降级完善、无迁移欠债）；工具调用循环上限、配额遍历异步化、`host_path` 挂载白名单等已落地。剩余多租户 / 安全硬化项见 [SaaS 阻塞项清单](./box-issues.md)。
-> 分支: `feat/sandbox` (LangBot + langbot-plugin-sdk)
+> 分支: `feat/sandbox` (公安监管智能体 + langbot-plugin-sdk)
 > 相关文档: [SaaS 阻塞项](./box-issues.md) | [Session 作用域](./box-session-scope.md) | [Runtime 对比](./box-vs-plugin-runtime.md) | [测试覆盖](./box-test-coverage.md) | [toB 分析](./box-tob-analysis.md)
 
 ---
@@ -11,7 +11,7 @@
 
 Core 在 `BoxService._managed_policy_payload` 中用 `box.admission.max_timeout_sec`（默认 120 秒）补齐或限制单次命令的超时。工作区沿用 `limits.timeout_sec`，只有准入后端声明支持且预设未锁定时才能修改。保存时校验策略、预设上限和 `box.workspace_limit_caps.timeout_sec` 的最小值。执行时重新取单次请求、工作区和上述上限的最小值。Box Runtime 的 `_normalize_admitted_spec` 再次执行准入限制，E2B 收到最终的 `spec.timeout_sec`。工作区助手入口另有 60 秒默认值和 120 秒上限。RPC 等待时间和会话空闲回收时间独立计算。
 
-用 `query_id` 查 Core 的 `LangBot Box request`，对照请求值、工作区值、准入上限和最终 spec。用 `session_ref` 和时间窗口关联 Box 的 `box_e2b_command`。该引用是会话代次的 SHA-256 前 16 个十六进制字符，未绑定时为空。命令日志记录执行阶段耗时（毫秒）、结果和退出码。非零退出保留受限长度的输出供调用方处理，共享执行链只记录失败类别和退出码。命令超时会触发会话重置。连接不可达、沙箱停止和 HTTP 传输异常走错误路径。单凭 SDK 超时无法判断是否有网络拥塞。
+用 `query_id` 查 Core 的 `公安监管智能体 Box request`，对照请求值、工作区值、准入上限和最终 spec。用 `session_ref` 和时间窗口关联 Box 的 `box_e2b_command`。该引用是会话代次的 SHA-256 前 16 个十六进制字符，未绑定时为空。命令日志记录执行阶段耗时（毫秒）、结果和退出码。非零退出保留受限长度的输出供调用方处理，共享执行链只记录失败类别和退出码。命令超时会触发会话重置。连接不可达、沙箱停止和 HTTP 传输异常走错误路径。单凭 SDK 超时无法判断是否有网络拥塞。
 
 在 Cubelet 节点运行 `python3 scripts/probes/cubelet_resources.py` 可读取一次[资源指标](https://github.com/TencentCloud/CubeSandbox/blob/v0.8.0/docs/zh/guide/resource-metrics.md)。加 `--interval 5` 每五秒输出一批带 UTC 时间的 JSON 行，需由部署方另行接入日志收集。脚本只读本机回环地址，不自动安装服务。按 `sandbox_ref`（服务商沙箱 ID 的 SHA-256 前 16 个十六进制字符）和时间窗口关联命令，分别比较宿主机沙箱和客户机工作负载，不能将两者相加。
 
@@ -53,7 +53,7 @@ Box 读取标准入站事件的 `MessageReceivedEvent.thread_id`。若 Runner �
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│                       LangBot 主进程                              │
+│                       公安监管智能体 主进程                              │
 │                                                                   │
 │  Runner ──> SDK call_tool / scoped MCP bridge                │
 │       │                    │                                      │
@@ -126,7 +126,7 @@ Box 读取标准入站事件的 `MessageReceivedEvent.thread_id`。若 Runner �
 ```
 
 **核心设计原则**:
-- Box Runtime 作为独立进程运行，通过 Action RPC 与 LangBot 主进程通信，两者复用 SDK 的 IO 层（Handler → Connection → Controller）
+- Box Runtime 作为独立进程运行，通过 Action RPC 与 公安监管智能体 主进程通信，两者复用 SDK 的 IO 层（Handler → Connection → Controller）
 - 一个 session_id 对应一个容器/沙箱实例。同一 session 内可并存多条 mount 与多个 managed process
 - Runner 无权指定 session scope。SDK/Python `call_tool` 与 scoped MCP bridge 都发出同一个 `PluginToRuntimeAction.CALL_TOOL`，最终由 Host 的 ToolManager 执行，并使用当前 run 保存的同一个 execution Query
 - Box 内托管的 stdio MCP server 使用独立的长期 `mcp-shared` session；它不是 Runner 本次事件的 sandbox session（详见 [box-session-scope.md](./box-session-scope.md)）
@@ -134,7 +134,7 @@ Box 读取标准入站事件的 `MessageReceivedEvent.thread_id`。若 Runner �
 
 ---
 
-## 2. LangBot 侧模块
+## 2. 公安监管智能体 侧模块
 
 ### 2.1 BoxService (`pkg/box/service.py`, 722 行)
 
@@ -494,7 +494,7 @@ initialize()
 
 每条 MCP server 是同一 session 中的一个 managed process，独立的 `process_id`、独立 attach URL，互不阻塞。
 
-这里的 `mcp-shared` 只承载 LangBot 管理的 stdio MCP server 进程。Runner 的 scoped MCP bridge 是回调 Host 工具的协议入口，不会把事件运行的 exec/read/write 改到 `mcp-shared`。
+这里的 `mcp-shared` 只承载 公安监管智能体 管理的 stdio MCP server 进程。Runner 的 scoped MCP bridge 是回调 Host 工具的协议入口，不会把事件运行的 exec/read/write 改到 `mcp-shared`。
 
 ---
 
@@ -607,7 +607,7 @@ docker compose --profile all up        # 同上
 docker compose up                       # 只起 langbot + plugin runtime (box 关闭)
 ```
 
-若不起 `langbot_box`,需要同步在 `data/config.yaml` 中设 `box.enabled: false`(或 langbot 容器 env 加 `BOX__ENABLED=false`),否则 LangBot 会一直尝试连接不存在的 Box runtime 并报错。
+若不起 `langbot_box`,需要同步在 `data/config.yaml` 中设 `box.enabled: false`(或 langbot 容器 env 加 `BOX__ENABLED=false`),否则 公安监管智能体 会一直尝试连接不存在的 Box runtime 并报错。
 
 ```yaml
 # langbot_box 的关键 volume

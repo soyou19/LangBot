@@ -1,6 +1,6 @@
 # QWeather
 
-ปลั๊กอิน [LangBot](https://github.com/langbot-app/langbot) สำหรับแสดงข้อมูลสภาพอากาศโดยใช้ QWeather API
+ปลั๊กอิน [公安监管智能体](https://github.com/langbot-app/langbot) สำหรับแสดงข้อมูลสภาพอากาศโดยใช้ QWeather API
 
 โค้ดดัดแปลงมาจาก [nonebot-plugin-heweather](https://github.com/kexue-z/nonebot-plugin-heweather)
 
@@ -16,7 +16,7 @@
 ก่อนใช้ปลั๊กอินนี้ คุณต้อง:
 
 1. ลงทะเบียนและรับ API key จาก [QWeather](https://dev.qweather.com/)
-2. กำหนดค่าปลั๊กอินใน LangBot WebUI:
+2. กำหนดค่าปลั๊กอินใน 公安监管智能体 WebUI:
    - **QWeather API Key**: API key ของคุณจาก QWeather
    - **API Type**: เลือกประเภทการสมัครสมาชิกของคุณ (Free/Standard/Commercial)
 

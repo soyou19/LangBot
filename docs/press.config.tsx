@@ -274,7 +274,7 @@ function docsBrand() {
       aria-hidden="true"
       className="size-6 shrink-0 rounded-md object-contain"
     />
-    <span>LangBot Docs</span>
+    <span>公安监管智能体 Docs</span>
   </span>;
 }
 const enOpenAPI = createOpenAPI({ input: ["openapi/service-api-en.json"] });
@@ -345,7 +345,7 @@ export default defineConfig({
   mode: "static",
   site: {
     baseUrl: SITE_URL,
-    name: "LangBot Docs",
+    name: "公安监管智能体 Docs",
   },
   content: {
     docs: docs.toFumadocsSource(),

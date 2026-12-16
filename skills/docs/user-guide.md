@@ -1,4 +1,4 @@
-# LangBot QA Skills User Guide
+# 公安监管智能体 QA Skills User Guide
 
 Use this guide as the first operational path after reading `README.md` and
 `AGENTS.md`.
@@ -12,7 +12,7 @@ state, or provider credentials.
 Minimum local fields for live browser QA:
 
 ```bash
-LANGBOT_REPO=/path/to/LangBot
+LANGBOT_REPO=/path/to/公安监管智能体
 LANGBOT_WEB_REPO=/path/to/LangBot/web
 LANGBOT_BACKEND_URL=http://127.0.0.1:5300
 LANGBOT_FRONTEND_URL=http://127.0.0.1:3000
@@ -23,7 +23,7 @@ LANGBOT_E2E_LOGIN_USER=qa-local@example.com
 ```
 
 `LANGBOT_E2E_LOGIN_USER` is a local QA account. The setup automation uses the
-LangBot recovery key from the active checkout to initialize or refresh that
+公安监管智能体 recovery key from the active checkout to initialize or refresh that
 local account and write a browser `localStorage` token. It does not need the
 user's GitHub or Space credentials.
 
@@ -39,7 +39,7 @@ bin/lbs index --check
 ```
 
 `env doctor` should report reachable backend and frontend URLs before live
-browser cases are run. Missing Space provider credentials are not a LangBot
+browser cases are run. Missing Space provider credentials are not a 公安监管智能体
 product pass; classify them as `env_issue` and configure the local Space
 provider before measuring Debug Chat performance.
 
@@ -162,7 +162,7 @@ current releases may fail that gate because of #2286, so keep it out of the
 normal load gate until the product fix lands.
 Use `langbot-space-debug-chat-concurrency-smoke` only as a low-volume live
 provider smoke; it includes Space/model/network latency and should be compared
-against the fake-provider baseline before attributing failures to LangBot.
+against the fake-provider baseline before attributing failures to 公安监管智能体.
 
 `manual_check` means the agent must confirm the declared preconditions for that
 run window. When setup automation is declared, run output may stop early with
@@ -181,5 +181,5 @@ For performance cases, inspect:
 - `console.log` and `network.log` for frontend/API failures;
 - backend logs for provider, runner, WebSocket, or persistence failures.
 
-Do not call a user-path performance result a LangBot overhead regression until
+Do not call a user-path performance result a 公安监管智能体 overhead regression until
 provider/tool/network time has been separated or ruled out.

@@ -21,7 +21,7 @@ export interface Plugin {
   install_source: string;
   install_info: Record<string, any>;
   components: PluginComponent[];
-  /** Declared LangBot range vs. this Core; informational only. */
+  /** Declared 公安监管智能体 range vs. this Core; informational only. */
   compatibility?: PluginCompatibility;
 }
 
@@ -83,7 +83,7 @@ export interface PluginWebhookDelivery {
   webhook_name: string | null;
   method: string | null;
   path: string | null;
-  /** HTTP status LangBot returned to the caller. */
+  /** HTTP status 公安监管智能体 returned to the caller. */
   response_status: number | null;
   error_code: string | null;
   reason: string | null;
@@ -119,7 +119,7 @@ export interface PluginLogEntry {
   text: string;
 }
 
-/** Editable plugin metadata for the "upload to LangBot Space" page. */
+/** Editable plugin metadata for the "upload to 公安监管智能体 Space" page. */
 export interface PluginManifestOverrides {
   /** A single string applies to all locales; an object targets specific ones. */
   label?: string | I18nObject;

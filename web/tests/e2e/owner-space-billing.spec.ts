@@ -6,7 +6,7 @@ import {
 
 for (const role of ['owner', 'viewer'] as const) {
   for (const bound of [false, true]) {
-    test(`LangBot Models uses Workspace billing for ${role}, owner bound=${bound}`, async ({
+    test(`公安监管智能体 Models uses Workspace billing for ${role}, owner bound=${bound}`, async ({
       page,
     }) => {
       const workspace = makeWorkspaceEntry(
@@ -41,7 +41,7 @@ for (const role of ['owner', 'viewer'] as const) {
               providers: [
                 {
                   uuid: 'langbot-models-provider',
-                  name: 'LangBot Models',
+                  name: '公安监管智能体 Models',
                   requester: 'space-chat-completions',
                   base_url: '',
                   api_keys: [],
@@ -66,13 +66,13 @@ for (const role of ['owner', 'viewer'] as const) {
       const dialog = page.getByRole('dialog');
       await expect(
         dialog.getByText(
-          'The Workspace owner must connect a LangBot Account for LangBot Models.',
+          'The Workspace owner must connect a 公安监管智能体 Account for 公安监管智能体 Models.',
           { exact: true },
         ),
       ).toHaveCount(bound ? 0 : 1);
       await expect(
         dialog.getByRole('button', {
-          name: 'Login with LangBot Account',
+          name: 'Login with 公安监管智能体 Account',
           exact: true,
         }),
       ).toHaveCount(role === 'owner' && !bound ? 1 : 0);
@@ -89,7 +89,7 @@ for (const role of ['owner', 'viewer'] as const) {
       }
       await expect(
         dialog.getByText(
-          "Uses the Workspace owner's LangBot Account billing and credits.",
+          "Uses the Workspace owner's 公安监管智能体 Account billing and credits.",
           { exact: true },
         ),
       ).toHaveCount(role === 'viewer' && bound ? 1 : 0);

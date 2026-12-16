@@ -1,4 +1,4 @@
-# LangBot to Plugin Runtime API Definition
+# 公安监管智能体 to Plugin Runtime API Definition
 
 ## Connection and authorization contract
 
@@ -6,7 +6,7 @@ The control transport is authenticated before action RPC begins. The newest
 authenticated handler takes ownership immediately; any older handler is fenced
 and closed.
 
-LangBot must then call the instance-scoped `set_runtime_config` action without a
+公安监管智能体 must then call the instance-scoped `set_runtime_config` action without a
 `context` envelope:
 
 ```json
@@ -33,7 +33,7 @@ Runtime process. Reconnects may replay the exact values; a changed value is
 rejected.
 
 `get_debug_info` and `reconcile_plugin_installations` are also instance-scoped
-and do not accept tenant context. Every tenant-scoped LangBot-to-Runtime action
+and do not accept tenant context. Every tenant-scoped 公安监管智能体-to-Runtime action
 must carry this full context envelope alongside (not inside) its request data:
 
 ```json
@@ -237,7 +237,7 @@ When the Host sets `origin_attribution: true` on the event context, plugin-level
 `invoke_llm`, `invoke_llm_stream` and `send_message` calls made while the event
 handler runs add `origin_query_uuid` (the event's `query_uuid`) to their action
 payload. Hosts that do not set the flag never receive the field, so their strict
-input schemas keep working. LangBot uses it only to attribute monitoring records to the
+input schemas keep working. 公安监管智能体 uses it only to attribute monitoring records to the
 triggering message, never for authorization. Calls made after the handler
 returns (for example from a detached task) do not carry it.
 

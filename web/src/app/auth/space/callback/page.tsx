@@ -30,7 +30,7 @@ import { consumeSpaceBindReturnPath } from '@/app/infra/space-bind-return';
 
 type SpaceOAuthLoginResult = {
   token: string;
-  /** Set instead of credentials when LangBot Desktop requested the sign-in. */
+  /** Set instead of credentials when 公安监管智能体 Desktop requested the sign-in. */
   handoff?: 'completed';
   user?: string;
   workspace_uuid?: string;
@@ -116,7 +116,7 @@ function SpaceOAuthCallbackContent() {
           return;
         }
 
-        // LangBot Desktop started this sign-in and collects the session
+        // 公安监管智能体 Desktop started this sign-in and collects the session
         // itself; this browser stays signed out.
         if (response.handoff === 'completed') {
           setStatus('handoff');
@@ -375,7 +375,7 @@ function SpaceOAuthCallbackContent() {
         <CardHeader className="text-center">
           <img
             src={langbotIcon}
-            alt="LangBot"
+            alt="公安监管智能体"
             className="w-16 h-16 mb-4 mx-auto"
           />
           <CardTitle className="text-xl">

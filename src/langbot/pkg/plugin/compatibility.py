@@ -24,7 +24,7 @@ def incompatible_package(details):
     return incompatible(
         details,
         t(
-            'The declared LangBot version range is incompatible with the current version ({current})',
+            'The declared 公安监管智能体 version range is incompatible with the current version ({current})',
             current=details['current'],
         ),
     )
@@ -34,6 +34,6 @@ def compatible_release(detail):
     if not detail.get('compatible_version'):
         raise incompatible(
             dict(current=__version__, min=None, max=None, status='incompatible'),
-            t('No plugin version is compatible with this LangBot version'),
+            t('No plugin version is compatible with this 公安监管智能体 version'),
         )
     return detail['compatible_version']

@@ -1,5 +1,5 @@
 id: langbot-fake-provider-debug-chat-load
-title: "LangBot Debug Chat controlled fake-provider load probe"
+title: "公安监管智能体 Debug Chat controlled fake-provider load probe"
 mode: probe
 area: performance
 type: performance
@@ -52,7 +52,7 @@ setup_provides_env:
   - LANGBOT_FAKE_PROVIDER_PIPELINE_NAME
 steps:
   - "Start or reuse the local fake OpenAI-compatible provider."
-  - "Create or update the LangBot provider, model, and local-agent Chat that points at the fake provider."
+  - "Create or update the 公安监管智能体 provider, model, and local-agent Chat that points at the fake provider."
   - "Reset the target Debug Chat session."
   - "Open concurrent WebSocket Debug Chat connections and send unique deterministic prompts through the real backend pipeline."
 checks:
@@ -65,7 +65,7 @@ evidence_required:
   - api_diagnostic
   - filesystem
 diagnostics:
-  - "This probe removes external model latency from the measurement; it still exercises the live LangBot backend, provider requester, local-agent runner, Chat, and Debug Chat WebSocket adapter."
+  - "This probe removes external model latency from the measurement; it still exercises the live 公安监管智能体 backend, provider requester, local-agent runner, Chat, and Debug Chat WebSocket adapter."
   - "Use this as the repeatable message-path baseline before comparing against Space or another real provider."
 success_patterns:
   - "Debug Chat WebSocket concurrency probe passed"

@@ -1,10 +1,10 @@
-//! Signs the LangBot window in with the user's LangBot Account.
+//! Signs the 公安监管智能体 window in with the user's 公安监管智能体 Account.
 //!
 //! Space OAuth runs in the system browser (where the user is signed in and
 //! third-party providers work). Core keeps the result as a one-time handoff
 //! that only this launcher can collect, using a private key it writes to the
 //! instance's data dir. The window then redeems a 60 s code for the same
-//! Account session. Contract: LangBot `dev-docs/API_KEY_AUTH.md`
+//! Account session. Contract: 公安监管智能体 `dev-docs/API_KEY_AUTH.md`
 //! ("Desktop account sessions").
 //!
 //! Every failure falls back to opening the plain WebUI, so older Cores and
@@ -201,7 +201,7 @@ fn urlencode(value: &str) -> String {
         .collect()
 }
 
-/// The URL the LangBot window should open: a signed-in `/auth/launcher` URL
+/// The URL the 公安监管智能体 window should open: a signed-in `/auth/launcher` URL
 /// when possible, else the plain WebUI. `fresh` skips the stored session
 /// (the user asked to sign in from inside the window). Blocking: run it off
 /// the event loop.
@@ -240,8 +240,8 @@ pub fn window_url(app: &AppHandle, endpoint: &str, fresh: bool) -> String {
     }
 }
 
-/// True for a LangBot Account (Space) sign-in started inside the window: an
-/// OAuth URL whose `redirect_uri` is this LangBot's login callback. Binding
+/// True for a 公安监管智能体 Account (Space) sign-in started inside the window: an
+/// OAuth URL whose `redirect_uri` is this 公安监管智能体's login callback. Binding
 /// (`?mode=bind`) is not intercepted.
 pub fn is_window_sign_in(target: &tauri::Url, local: &tauri::Url) -> bool {
     target.query_pairs().any(|(name, value)| {

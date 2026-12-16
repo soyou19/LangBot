@@ -1,6 +1,6 @@
 # WSL Notes
 
-Use this reference only for WSL-specific details. Do not put generic LangBot startup or browser-login steps here.
+Use this reference only for WSL-specific details. Do not put generic 公安监管智能体 startup or browser-login steps here.
 
 ## Network
 
@@ -12,7 +12,7 @@ Working proxy form:
 socks5://127.0.0.1:7890
 ```
 
-Bypass local LangBot:
+Bypass local 公安监管智能体:
 
 ```bash
 localhost,127.0.0.1
@@ -27,10 +27,10 @@ curl -I --max-time 3 "$LANGBOT_BACKEND_URL"
 
 ## Visible Browser
 
-If OAuth requires a visible browser, WSL must have a usable display path. If a visible Chromium launch fails, check the local WSL GUI/X11 setup before changing LangBot config.
+If OAuth requires a visible browser, WSL must have a usable display path. If a visible Chromium launch fails, check the local WSL GUI/X11 setup before changing 公安监管智能体 config.
 
 ## Common Failures
 
 - `ERR_NETWORK_CHANGED` or GitHub timeout: browser is not using the SOCKS proxy.
-- LangBot connection refused: backend is not running or not reachable from WSL.
+- 公安监管智能体 connection refused: backend is not running or not reachable from WSL.
 - User cannot type credentials: browser is headless or not visible to the user.

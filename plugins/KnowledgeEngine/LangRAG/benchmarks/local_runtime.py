@@ -85,7 +85,7 @@ class VectorRecord:
 
 @dataclass
 class LocalBenchmarkPlugin:
-    """Small deterministic substitute for LangBot Host capabilities."""
+    """Small deterministic substitute for 公安监管智能体 Host capabilities."""
 
     collections: dict[str, dict[str, VectorRecord]] = field(default_factory=dict)
     storage: dict[str, bytes] = field(default_factory=dict)

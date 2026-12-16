@@ -15,14 +15,14 @@ metadata:
     es_ES: Agente WeKnora
     ru_RU: Агент WeKnora
   description:
-    en_US: Run a WeKnora agent or knowledge-base chat app as a LangBot Runner.
-    zh_Hans: 将 WeKnora 智能体或知识库问答应用作为 LangBot 运行器运行。
-    zh_Hant: 將 WeKnora 代理或知識庫聊天應用程式作為 LangBot 運行器執行。
-    ja_JP: WeKnora エージェントまたはナレッジベースチャットを LangBot Runner として実行します。
-    th_TH: เรียกใช้เอเจนต์ WeKnora หรือแอปแชตฐานความรู้เป็น LangBot Runner
-    vi_VN: Chạy tác nhân WeKnora hoặc ứng dụng trò chuyện kho tri thức dưới dạng LangBot Runner.
-    es_ES: Ejecuta un agente WeKnora o una aplicación de chat con base de conocimiento como LangBot Runner.
-    ru_RU: Запускает агент WeKnora или чат с базой знаний как LangBot Runner.
+    en_US: Run a WeKnora agent or knowledge-base chat app as a 公安监管智能体 Runner.
+    zh_Hans: 将 WeKnora 智能体或知识库问答应用作为 公安监管智能体 运行器运行。
+    zh_Hant: 將 WeKnora 代理或知識庫聊天應用程式作為 公安监管智能体 運行器執行。
+    ja_JP: WeKnora エージェントまたはナレッジベースチャットを 公安监管智能体 Runner として実行します。
+    th_TH: เรียกใช้เอเจนต์ WeKnora หรือแอปแชตฐานความรู้เป็น 公安监管智能体 Runner
+    vi_VN: Chạy tác nhân WeKnora hoặc ứng dụng trò chuyện kho tri thức dưới dạng 公安监管智能体 Runner.
+    es_ES: Ejecuta un agente WeKnora o una aplicación de chat con base de conocimiento como 公安监管智能体 Runner.
+    ru_RU: Запускает агент WeKnora или чат с базой знаний как 公安监管智能体 Runner.
   icon: assets/icon.svg
 spec:
   config: []

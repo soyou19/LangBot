@@ -13,7 +13,7 @@ import ShareToSpaceDialog, {
 } from '../../components/space-share/ShareToSpaceDialog';
 import ReadonlyFlow from './ReadonlyFlow';
 
-/** Share a saved workflow to the LangBot Space template market (LANG-816). */
+/** Share a saved workflow to the 公安监管智能体 Space template market (LANG-816). */
 export default function ShareWorkflowDialog({
   open,
   onOpenChange,

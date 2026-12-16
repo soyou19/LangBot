@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Plugin
 metadata:
-  author: LangBot
+  author: 公安监管智能体
   name: WorkspaceRunnerExample
   repository: https://github.com/langbot-app/LangBot/tree/master/sdk/examples/workspace_runner_plugin
   version: 0.1.0

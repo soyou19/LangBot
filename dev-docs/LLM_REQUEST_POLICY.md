@@ -107,7 +107,7 @@ Direct OpenRouter requests automatically receive:
 
 ```text
 HTTP-Referer: https://langbot.app
-X-OpenRouter-Title: LangBot
+X-OpenRouter-Title: 公安监管智能体
 x-session-id: lb-<opaque scoped hash>
 ```
 
@@ -132,7 +132,7 @@ vendor session headers. Configure `conversation_header` explicitly for gateways:
   "request_policy": {"conversation_header": "x-litellm-session-id"},
   "extra_headers": {
     "HTTP-Referer": "https://langbot.app",
-    "X-OpenRouter-Title": "LangBot"
+    "X-OpenRouter-Title": "公安监管智能体"
   }
 }
 ```

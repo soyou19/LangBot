@@ -53,8 +53,8 @@ export default {
   },
   capability: {
     langbot_info: {
-      label: 'Phiên bản LangBot',
-      description: 'Đọc phiên bản LangBot',
+      label: 'Phiên bản 公安监管智能体',
+      description: 'Đọc phiên bản 公安监管智能体',
     },
     bot_read: { label: 'Đọc bot', description: 'Liệt kê bot và đọc chi tiết' },
     agent_context: {

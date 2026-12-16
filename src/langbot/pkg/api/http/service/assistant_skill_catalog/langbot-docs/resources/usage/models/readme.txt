@@ -1,10 +1,10 @@
 # Models
 
-> Configure LLM providers in LangBot: OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Ollama and OpenAI-compatible models.
+> Configure LLM providers in 公安监管智能体: OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Ollama and OpenAI-compatible models.
 
-## LangBot Models
-LangBot Models is an official model service provided by LangBot. When you initialize a local instance with your LangBot Space account, available models will be automatically added to your instance without any configuration. You will receive a certain amount of free quota to get started quickly.
-For specific available models, please check LangBot Space (https://space.langbot.app/models).
+## 公安监管智能体 Models
+公安监管智能体 Models is an official model service provided by 公安监管智能体. When you initialize a local instance with your 公安监管智能体 Space account, available models will be automatically added to your instance without any configuration. You will receive a certain amount of free quota to get started quickly.
+For specific available models, please check 公安监管智能体 Space (https://space.langbot.app/models).
 
 ## Custom Models
 You can also add models from other sources.

@@ -4,11 +4,11 @@
 
 `show-citations` (boolean, default `false`) appends the knowledge documents Dify cited ("Citations and Attributions" / knowledge retrieval results) after the final reply, deduplicated by document and capped at 5; `citations-title` sets the heading (default `引用：`). Dify returns document names only, no download links.
 
-Run a Dify application as a LangBot Runner.
+Run a Dify application as a 公安监管智能体 Runner.
 
 ## Files
 
-For chat or agent apps, an assistant-owned Dify file event can return a document or image to the original LangBot conversation. Workflow end outputs can also contain typed Dify file objects. The runner uses the supported Core/SDK run-output capability and registers files after the service finishes successfully. A chat link or an input file is not a request to send a file. The configured Dify endpoint must serve the signed `/files/tools/<id>.<ext>` or `/files/<id>/file-preview` / `image-preview` URL on the same origin. File downloads do not carry the Dify API key or follow redirects. Set `output-files-enabled=false` to disable file delivery. The default `response-mode=streaming` keeps the existing SSE behavior; choose `blocking` for a Dify app that returns final JSON, including its output file records. If blocking chat returns a message ID without file records, the runner checks the most recent 20 messages of the same user and conversation for that exact ID.
+For chat or agent apps, an assistant-owned Dify file event can return a document or image to the original 公安监管智能体 conversation. Workflow end outputs can also contain typed Dify file objects. The runner uses the supported Core/SDK run-output capability and registers files after the service finishes successfully. A chat link or an input file is not a request to send a file. The configured Dify endpoint must serve the signed `/files/tools/<id>.<ext>` or `/files/<id>/file-preview` / `image-preview` URL on the same origin. File downloads do not carry the Dify API key or follow redirects. Set `output-files-enabled=false` to disable file delivery. The default `response-mode=streaming` keeps the existing SSE behavior; choose `blocking` for a Dify app that returns final JSON, including its output file records. If blocking chat returns a message ID without file records, the runner checks the most recent 20 messages of the same user and conversation for that exact ID.
 
 ## Runner ID
 
@@ -24,11 +24,11 @@ Configuration is **static** and should not contain runtime state. Only the follo
 | advanced-settings | boolean | no | false | Show prompt and timeout tuning controls |
 | api-key | secret | yes | '' | Dify Service API key |
 | app-type | select | yes | chat | Application type (chat/chatflow/agent/workflow) |
-| base-prompt | text | yes | File-handling instruction | Fallback instruction when LangBot input is empty |
+| base-prompt | text | yes | File-handling instruction | Fallback instruction when 公安监管智能体 input is empty |
 | timeout | integer | no | 30 | Request timeout (seconds) |
-| langbot-assets-enabled | boolean | no | false | Register a short-lived LangBot asset token for each run and pass it to Dify inputs |
-| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local LangBot Asset Gateway |
-| langbot-assets-gateway-port | integer | no | 8765 | Port for the local LangBot Asset Gateway |
+| langbot-assets-enabled | boolean | no | false | Register a short-lived 公安监管智能体 asset token for each run and pass it to Dify inputs |
+| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local 公安监管智能体 Asset Gateway |
+| langbot-assets-gateway-port | integer | no | 8765 | Port for the local 公安监管智能体 Asset Gateway |
 | langbot-assets-gateway-request-timeout | integer | no | 60 | Timeout for individual gateway tool calls |
 | langbot-assets-token-ttl | integer | no | 3600 | Lifetime of each run token in seconds |
 | langbot-assets-input-name | string | no | langbot_asset_run_token | Dify input variable that receives the run token |
@@ -44,12 +44,12 @@ Configuration is **static** and should not contain runtime state. Only the follo
 ## Workflow Human Input
 
 When Dify emits `workflow_paused` with a `human_input_required` reason, the
-runner asks LangBot to deliver a structured interaction and waits for the
+runner asks 公安监管智能体 to deliver a structured interaction and waits for the
 validated submission in the same run. It resumes Dify through
 `/form/human_input/{form_token}` and `/workflow/{workflow_run_id}/events`.
 Workflows that pause again produce a new interaction and can be resumed again.
 Forms are emitted as atomic steps: the runner collects one field at a time and
-then emits the action buttons. This matches LangBot delivery adapters that
+then emits the action buttons. This matches 公安监管智能体 delivery adapters that
 support a single select or an action-only confirmation.
 
 Provider continuation data is not included in the interaction payload. The
@@ -72,7 +72,7 @@ Conversation state is managed through `RunnerContext.state` and `RunnerResult.st
 
 Dify binds every conversation to the end user (`user`) that created it. Groups
 that share context use the group as provider user (see `user-id-source`), but a
-LangBot conversation can still carry several provider users (for example runs
+公安监管智能体 conversation can still carry several provider users (for example runs
 without a Host session id, or state written by older plugin versions). The runner therefore keeps one Dify conversation ID per
 provider user under `external.conversation_ids` (keyed by a hash of the user,
 bounded to the 256 most recent users):
@@ -89,7 +89,7 @@ Priority:
 If Dify answers `404 Conversation Not Exists` for a stored ID (deleted, or owned
 by another user), the runner retries once with a new conversation.
 
-Host-provided LangBot conversation IDs are intentionally not sent to Dify,
+Host-provided 公安监管智能体 conversation IDs are intentionally not sent to Dify,
 because Dify rejects non-UUID `conversation_id` values.
 
 ### Updating State
@@ -97,23 +97,23 @@ because Dify rejects non-UUID `conversation_id` values.
 The runner outputs `state.updated` for `external.conversation_ids` and the
 legacy `external.conversation_id`, both with `scope="conversation"`.
 
-LangBot host persists this state and loads it on the next run.
+公安监管智能体 host persists this state and loads it on the next run.
 
-## LangBot Asset Callback Through Dify MCP
+## 公安监管智能体 Asset Callback Through Dify MCP
 
-Dify can call back into LangBot assets through the SDK Asset Gateway when the
+Dify can call back into 公安监管智能体 assets through the SDK Asset Gateway when the
 Dify app has an MCP provider registered against the gateway URL.
 
 ### Prerequisites
 
 - The Dify app must be an Agent app with MCP tools enabled.
-- The LangBot runner must be installed from this plugin and selected by the
+- The 公安监管智能体 runner must be installed from this plugin and selected by the
   pipeline as `plugin:langbot-team/DifyAgent/default`.
 - The SDK Asset Gateway must be reachable by Dify. For Dify Cloud, this means a
   public HTTPS URL that forwards to the gateway `/mcp` endpoint. A temporary
   tunnel is fine for testing, but use a stable domain or reverse proxy for
   production.
-- The Dify app needs a Service API key for LangBot to call `https://api.dify.ai/v1`.
+- The Dify app needs a Service API key for 公安监管智能体 to call `https://api.dify.ai/v1`.
 
 For Dify Cloud, the MCP provider URL should look like:
 
@@ -124,14 +124,14 @@ https://example.com/mcp
 ### Configure Dify Cloud
 
 1. Open Dify Cloud and go to **Tools -> MCP**.
-2. Create an MCP provider for the LangBot Asset Gateway.
+2. Create an MCP provider for the 公安监管智能体 Asset Gateway.
 3. Set the provider URL to the public gateway URL, for example
    `https://example.com/mcp`.
-4. Confirm Dify can discover the LangBot tools. The expected tool set is:
+4. Confirm Dify can discover the 公安监管智能体 tools. The expected tool set is:
    `langbot_list_assets`, `langbot_get_current_event`,
    `langbot_history_page`, `langbot_retrieve_knowledge`,
    `langbot_get_tool_detail`, and `langbot_call_tool`.
-5. Open the target Dify Agent app configuration and attach the LangBot MCP tools.
+5. Open the target Dify Agent app configuration and attach the 公安监管智能体 MCP tools.
 6. Add a hidden text input variable matching `langbot-assets-input-name`,
    defaulting to:
 
@@ -140,13 +140,13 @@ langbot_asset_run_token
 ```
 
 7. Add prompt guidance telling the app to pass that input value as the
-   `run_token` argument on every LangBot MCP tool call. A minimal prompt pattern
+   `run_token` argument on every 公安监管智能体 MCP tool call. A minimal prompt pattern
    is:
 
 ```text
-For every LangBot MCP tool call, set run_token exactly to:
+For every 公安监管智能体 MCP tool call, set run_token exactly to:
 {{langbot_asset_run_token}}
-Call langbot_list_assets first when you need to discover available LangBot
+Call langbot_list_assets first when you need to discover available 公安监管智能体
 assets for the current run.
 ```
 
@@ -158,9 +158,9 @@ assets for the current run.
 Unsupported value: 'messages[3].role' does not support 'function' with this model.
 ```
 
-### Configure LangBot
+### Configure 公安监管智能体
 
-Select the Dify runner on the LangBot pipeline and set:
+Select the Dify runner on the 公安监管智能体 pipeline and set:
 
 ```text
 base-url = https://api.dify.ai/v1
@@ -184,19 +184,19 @@ or update the Dify MCP provider.
 
 ### Verify the Flow
 
-Use LangBot Debug Chat or another real LangBot run. Do not rely on Dify Cloud
+Use 公安监管智能体 Debug Chat or another real 公安监管智能体 run. Do not rely on Dify Cloud
 preview alone, because preview does not automatically receive a live
 `langbot_asset_run_token`.
 
 Send a prompt like:
 
 ```text
-Call LangBot MCP tool langbot_list_assets first, using the injected run_token.
+Call 公安监管智能体 MCP tool langbot_list_assets first, using the injected run_token.
 If the tool call succeeds, reply only LANGBOT_DIFY_MCP_OK.
 If the token is missing or invalid, reply RUN_TOKEN_FAILED.
 ```
 
-A passing run should show the sentinel response in LangBot and backend logs
+A passing run should show the sentinel response in 公安监管智能体 and backend logs
 similar to:
 
 ```text
@@ -210,17 +210,17 @@ assistant: requested tools: langbot_list_assets
 - Temporary tunnel URLs such as `trycloudflare.com` are only suitable for
   testing. When the tunnel stops or changes, the Dify MCP provider URL becomes
   invalid.
-- The run token is short-lived and run-scoped. It is injected only when LangBot
+- The run token is short-lived and run-scoped. It is injected only when 公安监管智能体
   calls Dify through this runner, then stopped when the run finishes.
-- Dify Cloud preview calls usually fail for LangBot MCP tools unless a valid
-  token from a live LangBot run is supplied manually.
-- The Dify app prompt must consistently pass `run_token` to every LangBot MCP
+- Dify Cloud preview calls usually fail for 公安监管智能体 MCP tools unless a valid
+  token from a live 公安监管智能体 run is supplied manually.
+- The Dify app prompt must consistently pass `run_token` to every 公安监管智能体 MCP
   tool call. Missing or invalid tokens are rejected by the gateway.
 - Model compatibility matters. The Dify Agent model must support the function
   or tool message roles produced by Dify's tool executor.
-- The gateway exposes only the assets permitted by the current LangBot run:
+- The gateway exposes only the assets permitted by the current 公安监管智能体 run:
   current event, history page, knowledge retrieval, tool detail, and tool call.
-- The gateway lifetime is tied to the LangBot process and configured port. Port
+- The gateway lifetime is tied to the 公安监管智能体 process and configured port. Port
   conflicts or process restarts will break the public MCP endpoint until the
   proxy points at the new live gateway.
 - Keep the gateway behind HTTPS and avoid logging or exposing run tokens. Tune
@@ -249,7 +249,7 @@ Legacy input variables are derived from context:
 
 ### Chat/Agent Mode with Stateful Session
 
-LangBot host provides state snapshot:
+公安监管智能体 host provides state snapshot:
 
 ```python
 ctx = RunnerContext(
@@ -292,7 +292,7 @@ Runner passes `params` to Dify workflow inputs.
 
 ## Replaced Runner
 
-Migrated from `dify-service-api` in LangBot.
+Migrated from `dify-service-api` in 公安监管智能体.
 
 ### Key Changes
 

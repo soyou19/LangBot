@@ -97,9 +97,9 @@ class DefaultRunner(Runner):
     - timeout: Request timeout in seconds (default: 120)
     - output-key: Key to extract from non-streaming JSON response (default: response)
     - response-handling: Forward the response (reply, default) or ignore its body
-    - langbot-assets-enabled: Register a run-scoped LangBot asset token and inject
+    - langbot-assets-enabled: Register a run-scoped 公安监管智能体 asset token and inject
       it into the webhook payload (default: false)
-    - langbot-assets-gateway-host/port: Bind address of the local LangBot Asset Gateway
+    - langbot-assets-gateway-host/port: Bind address of the local 公安监管智能体 Asset Gateway
     - langbot-assets-gateway-request-timeout: Per gateway tool-call timeout (seconds)
     - langbot-assets-token-ttl: Lifetime of each run token (seconds)
     - langbot-assets-input-name: Payload field that receives the run token
@@ -180,10 +180,10 @@ class DefaultRunner(Runner):
         ctx: RunnerContext,
         config: dict[str, typing.Any],
     ):
-        """Register a run-scoped LangBot asset token in the shared MCP gateway.
+        """Register a run-scoped 公安监管智能体 asset token in the shared MCP gateway.
 
         The token is later injected into the webhook payload so the n8n workflow
-        can pass it as the ``run_token`` argument on LangBot Asset Gateway MCP
+        can pass it as the ``run_token`` argument on 公安监管智能体 Asset Gateway MCP
         tool calls. The registration must be stopped when the run ends.
         """
         return await register_assets(self, self.get_run_api(ctx), ctx, config)
@@ -254,7 +254,7 @@ class DefaultRunner(Runner):
         }
 
         # Attachment metadata; each ref matches an [attachment ref: ...] marker in
-        # chatInput. Workflows read bytes through the LangBot asset gateway tool
+        # chatInput. Workflows read bytes through the 公安监管智能体 asset gateway tool
         # langbot_read_input_attachment when assets are enabled.
         attachments = [
             {
@@ -318,7 +318,7 @@ class DefaultRunner(Runner):
         # Get text input
         user_message = ctx.input.to_text()
 
-        # Get or create runner-owned external IDs. Do not expose LangBot-local
+        # Get or create runner-owned external IDs. Do not expose 公安监管智能体-local
         # conversation/session ids as workflow identifiers.
         conversation_id, conversation_created = self._get_or_create_state_id(
             ctx,
@@ -341,10 +341,10 @@ class DefaultRunner(Runner):
         full_content = ""
         has_response = False
 
-        # Optionally register a run-scoped LangBot asset token and inject it into
+        # Optionally register a run-scoped 公安监管智能体 asset token and inject it into
         # the webhook payload. The n8n workflow reads this field and passes it as
-        # the run_token argument on LangBot Asset Gateway MCP tool calls, so the
-        # workflow can call back into LangBot history/knowledge/tools during the
+        # the run_token argument on 公安监管智能体 Asset Gateway MCP tool calls, so the
+        # workflow can call back into 公安监管智能体 history/knowledge/tools during the
         # webhook request. The token is stopped in finally when the run ends.
         asset_registration = None
         if config["langbot_assets_enabled"]:

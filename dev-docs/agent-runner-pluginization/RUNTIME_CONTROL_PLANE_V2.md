@@ -1,6 +1,6 @@
 # Agent Platform / Runtime Control Plane Decision Note
 
-本文档记录 Runner 插件化之后，LangBot 如何继续演进成 Agent Platform 基础设施层。这里讨论的是 Host capability layer，不是 `Runner Protocol v2`，也不是把某个具体 Agent Platform 产品写进 LangBot core。
+本文档记录 Runner 插件化之后，公安监管智能体 如何继续演进成 Agent Platform 基础设施层。这里讨论的是 Host capability layer，不是 `Runner Protocol v2`，也不是把某个具体 Agent Platform 产品写进 公安监管智能体 core。
 
 > 本文是当前决策版。协议数据结构仍以 [PROTOCOL_V1.md](./PROTOCOL_V1.md) 为准；测试执行入口见 [AGENT_RUNNER_QA_GUIDE.md](./AGENT_RUNNER_QA_GUIDE.md)；扩展边界见 [EXTENSION_SCOPE_MATRIX.md](./EXTENSION_SCOPE_MATRIX.md)。
 >
@@ -8,7 +8,7 @@
 
 ## 1. 当前决策
 
-LangBot 后续定位应更像 **Agent Host / infrastructure provider / transfer layer**，而不是把某个完整 Agent Platform 产品固化进 core。
+公安监管智能体 后续定位应更像 **Agent Host / infrastructure provider / transfer layer**，而不是把某个完整 Agent Platform 产品固化进 core。
 
 结论：
 
@@ -20,7 +20,7 @@ LangBot 后续定位应更像 **Agent Host / infrastructure provider / transfer 
 推荐分层：
 
 ```text
-LangBot Host
+公安监管智能体 Host
   Current base: EventLog / runtime AgentBinding / State / Transcript / sandbox files / active run authorization
   Current v2 foundation: Run / RunEvent / audit / result persistence / control primitives / minimal runtime heartbeat and claim lease
   Current product: persisted Agent / Bot event_bindings / processor UI / event routing
@@ -37,7 +37,7 @@ Runner plugin / external harness runtime
 
 ## 2. Platform 与非 Platform 的区别
 
-当前 LangBot 已经具备 Agent Host 的核心特征：
+当前 公安监管智能体 已经具备 Agent Host 的核心特征：
 
 - 抹平不同 Runner。
 - 从 IM / Pipeline 入口触发 runner。
@@ -152,7 +152,7 @@ Runtime / daemon 表示执行位置或执行能力，例如某台机器上的 Cl
 
 - Host 不在第一阶段维护完整 runtime registry。
 - Runner 插件可以通过 SDK remote layer 与 daemon 保持连接、心跳和执行通道。
-- 外部 harness / agent 不应直接访问 LangBot Host 或数据库。访问 LangBot 资源必须通过 daemon / Runner plugin / SDK runtime / `RunnerAPIProxy` / scoped MCP bridge，并接受 run-scoped authorization 校验。
+- 外部 harness / agent 不应直接访问 公安监管智能体 Host 或数据库。访问 公安监管智能体 资源必须通过 daemon / Runner plugin / SDK runtime / `RunnerAPIProxy` / scoped MCP bridge，并接受 run-scoped authorization 校验。
 - 如果后续多个插件都需要共享 runtime 状态，再把薄的 `RuntimeLease` / registry 下沉为 Host 通用能力。
 
 ## 4. Host 应新增的最小能力
@@ -337,7 +337,7 @@ finalize_run(run_id, status, error=None)
 远程 daemon 的初始心跳可以是 SDK / Runner plugin 私有能力：
 
 ```text
-daemon <-> Runner plugin / SDK remote layer <-> LangBot plugin runtime <-> Host
+daemon <-> Runner plugin / SDK remote layer <-> 公安监管智能体 plugin runtime <-> Host
 ```
 
 Host 第一阶段只需要知道：
@@ -364,7 +364,7 @@ Platform 插件不应负责：
 
 - 在 Host Run Ledger 落地后，私有保存通用 run/result 事实源。
 - 绕过 Host 直接写 transcript/state 或越权访问 sandbox/workspace 文件。
-- 让外部 harness 直接访问 LangBot DB 或 Host 内部资源。
+- 让外部 harness 直接访问 公安监管智能体 DB 或 Host 内部资源。
 - 把某个业务队列语义强塞进 Runner Protocol v1。
 
 ## 7. 与 EBA 的关系
@@ -408,7 +408,7 @@ RunnerContext -> Runner.run(ctx) -> RunnerResult stream
 - `RunnerContext` 不塞入 daemon/worker/pod 细节。
 - `RunnerResult` 仍是 runner 输出的统一事件流。
 - 普通 runner 不需要知道 task queue / runtime registry。
-- 远程 harness 可以自管 session、tool loop、MCP、上下文压缩，但访问 LangBot 资源必须通过 SDK proxy / bridge。
+- 远程 harness 可以自管 session、tool loop、MCP、上下文压缩，但访问 公安监管智能体 资源必须通过 SDK proxy / bridge。
 - Runtime-managed execution 是 placement / transport 选择，不是普通 runner 协议的强制概念。
 
 ## 9. 分阶段实施建议
@@ -518,8 +518,8 @@ Tests: 40+ 个文件
 - EBA event 不是 queue；queue 是执行生命周期问题。
 - 业务 queue 可以先在 Platform 插件里；执行 queue 只有在复用需求明确后再下沉 Host。
 - Daemon registry 不应污染 Runner Protocol v1。
-- 外部 harness 不直接访问 LangBot Host 或 DB。
-- 所有 LangBot 资源访问必须走 SDK runtime / `RunnerAPIProxy` / scoped MCP bridge。
+- 外部 harness 不直接访问 公安监管智能体 Host 或 DB。
+- 所有 公安监管智能体 资源访问必须走 SDK runtime / `RunnerAPIProxy` / scoped MCP bridge。
 - Docker / remote / local subprocess 只是 runtime placement，不是 runner 协议差异。
 
 ## 11. 非目标

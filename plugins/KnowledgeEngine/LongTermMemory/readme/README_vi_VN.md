@@ -1,6 +1,6 @@
 # LongTermMemory
 
-Plugin bộ nhớ dài hạn cho LangBot với thiết kế hai lớp:
+Plugin bộ nhớ dài hạn cho 公安监管智能体 với thiết kế hai lớp:
 
 - L1 cấu hình cốt lõi (Core profile) được chèn vào prompt hệ thống
 - L2 bộ nhớ tình tiết (Episodic memory) được truy xuất qua tìm kiếm vector và chèn vào ngữ cảnh
@@ -45,14 +45,14 @@ Cách tiếp cận đó có những điểm mạnh rõ rệt:
 - nó rất phù hợp với quy trình làm việc cá nhân của một người dùng đơn lẻ, trợ lý đơn lẻ và tính liên tục cao
 - khi khối lượng bộ nhớ nhỏ, việc hiểu toàn bộ văn bản thực sự có thể "đủ tốt"
 
-Nhưng LongTermMemory trong LangBot đang giải quyết một vấn đề khác. Một đợt triển khai LangBot điển hình thường giống như:
+Nhưng LongTermMemory trong 公安监管智能体 đang giải quyết một vấn đề khác. Một đợt triển khai 公安监管智能体 điển hình thường giống như:
 
 - một bot phục vụ nhiều cuộc trò chuyện nhóm và trò chuyện riêng tư
 - một thực thể plugin xử lý nhiều phiên và nhiều người nói
 - bộ nhớ bao gồm ngữ cảnh nhóm dùng chung, cấu hình người nói hiện tại và các tình tiết cấp phiên
 - các ranh giới cô lập rõ ràng giữa các phiên, bot và người nói
 
-Vì lý do đó, chúng tôi không áp dụng thiết kế "một tệp văn bản duy nhất là nguồn sự thật". Chúng tôi đã chọn một kiến trúc phân lớp phù hợp hơn với mô hình runtime đa phiên của LangBot.
+Vì lý do đó, chúng tôi không áp dụng thiết kế "một tệp văn bản duy nhất là nguồn sự thật". Chúng tôi đã chọn một kiến trúc phân lớp phù hợp hơn với mô hình runtime đa phiên của 公安监管智能体.
 
 ### Bộ nhớ kiểu OpenClaw được tối ưu hóa cho điều gì
 
@@ -65,7 +65,7 @@ Về mặt trừu tượng, thiết kế đó được tối ưu hóa cho:
 
 Đó là một sự phù hợp rất hợp lý cho các người bạn đồng hành AI cá nhân, trợ lý nghiên cứu và quy trình làm việc trợ lý riêng.
 
-### Tại sao LangBot không chỉ đơn giản là sao chép mô hình đó
+### Tại sao 公安监管智能体 không chỉ đơn giản là sao chép mô hình đó
 
 LongTermMemory được thiết kế xung quanh các ràng buộc vận hành khác nhau: đa phiên, đa người nói, cô lập rõ ràng, chèn có kiểm soát và truy xuất tình tiết có thể phục hồi.
 
@@ -77,9 +77,9 @@ Nếu chúng ta biến bộ nhớ dài hạn thành một tệp kể chuyện du
 - **Độ chi tiết của việc chèn sẽ trở nên không ổn định**
   - prompt hệ thống cần trạng thái cấu hình ổn định, không phải toàn bộ nhật ký theo trình tự thời gian
   - truy xuất tự động cần các lát cắt bộ nhớ liên quan nhất cho truy vấn hiện tại, không phải toàn bộ câu chuyện
-- **Ranh giới đa người dùng là ưu tiên hàng đầu trong LangBot**
+- **Ranh giới đa người dùng là ưu tiên hàng đầu trong 公安监管智能体**
   - trong trợ lý cá nhân, "người dùng" thường là một người
-  - trong LangBot, người nói hiện tại, phiên hiện tại và bot hiện tại đều quan trọng
+  - trong 公安监管智能体, người nói hiện tại, phiên hiện tại và bot hiện tại đều quan trọng
 - **Chèn tự động và truy xuất chủ động là các nhu cầu khác nhau**
   - dữ liệu cấu hình ổn định nên được chèn một cách nhất quán
   - bộ nhớ tình tiết nên được truy xuất có chọn lọc
@@ -98,7 +98,7 @@ Vì vậy, thiết kế của LongTermMemory về cơ bản là sự đánh đ�
   - chúng tôi không sử dụng nhật ký văn bản kể chuyện làm nguồn sự thật bộ nhớ duy nhất
   - chúng tôi chia cấu hình ổn định và bộ nhớ tình tiết một cách rõ ràng
   - chúng tôi ưu tiên cô lập giữa các phiên, người nói và bot
-  - chúng tôi để bộ nhớ L2 cắm tự nhiên vào hệ thống KB / truy xuất của LangBot thay vì chỉ dựa vào việc đọc toàn văn
+  - chúng tôi để bộ nhớ L2 cắm tự nhiên vào hệ thống KB / truy xuất của 公安监管智能体 thay vì chỉ dựa vào việc đọc toàn văn
 
 Nói tóm lại:
 
@@ -109,18 +109,18 @@ Không có hướng đi nào là "tốt hơn" một cách tuyệt đối. Chúng
 
 ## Thiết kế
 
-Plugin này cố tình bám sát các điểm mở rộng hiện có của LangBot thay vì yêu cầu các bản vá lõi tùy chỉnh.
+Plugin này cố tình bám sát các điểm mở rộng hiện có của 公安监管智能体 thay vì yêu cầu các bản vá lõi tùy chỉnh.
 
 - Cấu hình L1 được lưu trữ trong bộ nhớ plugin dưới dạng JSON
 - Bộ nhớ tình tiết L2 được lưu trữ trong cơ sở dữ liệu vector
 - Truy xuất bộ nhớ được bật cho mỗi pipeline bằng cách đính kèm KnowledgeEngine của plugin này
 - Plugin hiện giả định một KB bộ nhớ duy nhất cho mỗi thực thể plugin và cô lập bộ nhớ bằng siêu dữ liệu (metadata)
 
-Bản thực hiện hiện tại được xây dựng xung quanh các API hiện có của LangBot và SDK. Nếu sau này LangBot thêm nhiều API hướng tới bộ nhớ rõ ràng hơn, API danh tính phiên hoặc API đăng ký KB, plugin có thể được đơn giản hóa, nhưng kiến trúc hiện tại vẫn sẽ có giá trị.
+Bản thực hiện hiện tại được xây dựng xung quanh các API hiện có của 公安监管智能体 và SDK. Nếu sau này 公安监管智能体 thêm nhiều API hướng tới bộ nhớ rõ ràng hơn, API danh tính phiên hoặc API đăng ký KB, plugin có thể được đơn giản hóa, nhưng kiến trúc hiện tại vẫn sẽ có giá trị.
 
 ### Khả năng tương thích của Backend cơ sở dữ liệu Vector
 
-Bộ nhớ tình tiết L2 dựa trên các trường siêu dữ liệu tùy ý (`user_key`, `episode_id`, `tags`, `importance`, v.v.) để cô lập và lọc. Không phải tất cả các backend cơ sở dữ liệu vector của LangBot đều hỗ trợ siêu dữ liệu tùy ý:
+Bộ nhớ tình tiết L2 dựa trên các trường siêu dữ liệu tùy ý (`user_key`, `episode_id`, `tags`, `importance`, v.v.) để cô lập và lọc. Không phải tất cả các backend cơ sở dữ liệu vector của 公安监管智能体 đều hỗ trợ siêu dữ liệu tùy ý:
 
 | Backend | Siêu dữ liệu tùy ý | Hỗ trợ LongTermMemory |
 |---------|-------------------|----------------------|
@@ -192,7 +192,7 @@ Lý do:
 - Tên trường bộ lọc, định dạng giá trị và các toán tử được hỗ trợ có thể khác nhau
 - Agent hiện không có nguồn schema ổn định để xây dựng các bộ lọc đáng tin cậy
 
-Nếu sau này LangBot cung cấp một cách thống nhất để mô tả các trường siêu dữ liệu có thể lọc trên mỗi cơ sở kiến thức, tính năng lọc siêu dữ liệu phía agent có thể được thêm vào.
+Nếu sau này 公安监管智能体 cung cấp một cách thống nhất để mô tả các trường siêu dữ liệu có thể lọc trên mỗi cơ sở kiến thức, tính năng lọc siêu dữ liệu phía agent có thể được thêm vào.
 
 Plugin này cung cấp một giao diện công cụ truy xuất có kiểm soát cho schema bộ nhớ ổn định của riêng nó. Công cụ đó hỗ trợ các bộ lọc được chọn như người nói và phạm vi thời gian, mà không để lộ cú pháp bộ lọc đặc thù của backend cho mô hình.
 
@@ -203,7 +203,7 @@ Hai chế độ cô lập được hỗ trợ:
 - `session`: mỗi cuộc trò chuyện nhóm hoặc trò chuyện riêng tư có bộ nhớ độc lập
 - `bot`: tất cả các phiên dưới cùng một bot dùng chung bộ nhớ
 
-Trong mô hình triển khai hiện tại, điều này nói chung là đủ vì các thực thể plugin thường được gắn với một môi trường runtime/bot LangBot cụ thể.
+Trong mô hình triển khai hiện tại, điều này nói chung là đủ vì các thực thể plugin thường được gắn với một môi trường runtime/bot 公安监管智能体 cụ thể.
 
 ## Chi tiết các quy tắc cô lập
 
@@ -343,7 +343,7 @@ class PersonalityCustomizer(EventListener):
 ## Nhập / Xuất
 
 - **Xuất (cấu hình L1):** Sử dụng `!memory export` để xuất cấu hình phiên và người nói của phạm vi hiện tại dưới dạng JSON. Nó không xuất dữ liệu từ các phiên hoặc phạm vi khác.
-- **Nhập (bộ nhớ tình tiết L2):** Tải lên tệp JSON thông qua giao diện người dùng cơ sở kiến thức LangBot để nhập hàng loạt các bộ nhớ tình tiết.
+- **Nhập (bộ nhớ tình tiết L2):** Tải lên tệp JSON thông qua giao diện người dùng cơ sở kiến thức 公安监管智能体 để nhập hàng loạt các bộ nhớ tình tiết.
 - Dùng `!memory list [page]` để xem các tình tiết L2 theo từng trang và `!memory forget <id>` để xóa một tình tiết. Bạn có thể xuất theo trạng thái trong bảng điều khiển bộ nhớ.
 
 ## Các câu hỏi kỹ thuật chính
@@ -442,7 +442,7 @@ Nếu không tìm thấy không gian, hãy mở phần chi tiết phạm vi. Nh�
 - **Xuất** tạo dữ liệu JSON cho hồ sơ L1 hoặc tình tiết L2 trong phạm vi hiện tại.
 - **Chẩn đoán** kiểm tra cấu hình KB, mô hình embedding và khả năng cô lập theo `user_key`. Chạy `!memory health` trong pipeline để xác nhận KB đã được liên kết. Bạn cũng có thể đối chiếu bản tóm tắt với các bản ghi nguồn trước khi áp dụng hoặc gỡ khóa ghi sau khi xác minh kết quả ghi.
 
-Bảng điều khiển hỗ trợ tiếng Anh và tiếng Trung giản thể, đồng thời tự động theo giao diện sáng hoặc tối của LangBot.
+Bảng điều khiển hỗ trợ tiếng Anh và tiếng Trung giản thể, đồng thời tự động theo giao diện sáng hoặc tối của 公安监管智能体.
 
 ## Các thành phần
 

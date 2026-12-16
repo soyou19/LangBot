@@ -40,7 +40,7 @@ const responseTimeoutMs = positiveInt(env.LANGBOT_E2E_RESPONSE_TIMEOUT_MS, 24000
 const followupDelayMs = 1000;
 const followupEnabledTimeoutMs = 1500;
 const firstPrompt = env.LANGBOT_E2E_PROMPT || [
-  "You are running the LangBot steering E2E test.",
+  "You are running the 公安监管智能体 steering E2E test.",
   "First call the qa_plugin_sleep tool with seconds=8 and text=steering-e2e-anchor.",
   "Do not answer before the tool result is available.",
   "After the tool returns, answer the latest user follow-up.",

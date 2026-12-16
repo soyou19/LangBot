@@ -296,14 +296,14 @@ for conn in connections:
 
 ### DiscordMessageConverter 类
 
-负责在 LangBot 和 Discord 消息格式之间进行转换。
+负责在 公安监管智能体 和 Discord 消息格式之间进行转换。
 
 #### `yiri2target(message_chain)`
 
-将 LangBot MessageChain 转换为 Discord 格式。
+将 公安监管智能体 MessageChain 转换为 Discord 格式。
 
 **参数:**
-- `message_chain` (MessageChain): LangBot 消息链
+- `message_chain` (MessageChain): 公安监管智能体 消息链
 
 **返回值:**
 - `Tuple[str, List[discord.File]]`: (文本内容, 文件列表)
@@ -339,13 +339,13 @@ text, files = await DiscordMessageConverter.yiri2target(message_chain)
 
 #### `target2yiri(message)`
 
-将 Discord 消息转换为 LangBot MessageChain。
+将 Discord 消息转换为 公安监管智能体 MessageChain。
 
 **参数:**
 - `message` (discord.Message): Discord 消息对象
 
 **返回值:**
-- `MessageChain`: LangBot 消息链
+- `MessageChain`: 公安监管智能体 消息链
 
 **转换规则:**
 - 文本内容 → `Plain` 元素
@@ -356,17 +356,17 @@ text, files = await DiscordMessageConverter.yiri2target(message_chain)
 
 ### DiscordEventConverter 类
 
-负责将 Discord 事件转换为 LangBot 平台事件。
+负责将 Discord 事件转换为 公安监管智能体 平台事件。
 
 #### `target2yiri(message)`
 
-将 Discord 消息转换为 LangBot MessageEvent。
+将 Discord 消息转换为 公安监管智能体 MessageEvent。
 
 **参数:**
 - `message` (discord.Message): Discord 消息对象
 
 **返回值:**
-- `MessageEvent`: LangBot 消息事件
+- `MessageEvent`: 公安监管智能体 消息事件
 
 **事件字段:**
 - `message_chain`: 转换后的消息链

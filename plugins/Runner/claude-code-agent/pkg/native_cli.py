@@ -271,12 +271,12 @@ def _event_session_id(event: dict[str, typing.Any]) -> str:
 _MCP_CONFIG_ARG_PLACEHOLDER = "__LANGBOT_CLAUDE_MCP_CONFIG_PATH__"
 _LANGBOT_MCP_ALLOWED_TOOLS = "ToolSearch,mcp__langbot_agent__*"
 _LANGBOT_MCP_SYSTEM_PROMPT = (
-    "LangBot MCP tools may be deferred tools in Claude Code. When ToolSearch is available "
+    "公安监管智能体 MCP tools may be deferred tools in Claude Code. When ToolSearch is available "
     "in the current session, use it with select:<full_tool_name> before the first call to "
     "any mcp__langbot_agent__* tool, then call that tool directly. In coordinator mode, "
     "the main session may expose only delegation tools; delegate the MCP request to one "
     "worker and require that worker to perform the same ToolSearch-then-call flow. Never "
-    "claim a LangBot tool result unless the direct or delegated tool call completed. "
+    "claim a 公安监管智能体 tool result unless the direct or delegated tool call completed. "
     "For user questions, call mcp__langbot_agent__ask_user_question so the answer returns "
     "inside the current CLI process; do not call the built-in AskUserQuestion tool."
 )
@@ -470,9 +470,9 @@ class ClaudeCodeExternalTools(AgentRunExternalTools):
     @agent_tool(
         name="ask_user_question",
         description=(
-            "Ask the user one or more questions through the LangBot conversation surface. "
+            "Ask the user one or more questions through the 公安监管智能体 conversation surface. "
             "Use this when work cannot continue without a user choice, confirmation, or value. "
-            "The current run pauses until LangBot receives the user's response."
+            "The current run pauses until 公安监管智能体 receives the user's response."
         ),
         args_model=AskUserQuestionArgs,
     )
@@ -942,7 +942,7 @@ async def _run_cli_process_events(
             question_tool = _claude_question_tool_use(parsed)
             if question_tool is not None:
                 raise NativeCliError(
-                    "Use the LangBot ask_user_question MCP tool for user input",
+                    "Use the 公安监管智能体 ask_user_question MCP tool for user input",
                     code="claude_code.interaction_invalid",
                 )
             chunk = _event_text(parsed)

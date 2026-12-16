@@ -88,7 +88,7 @@ test('reply text changes do not make a published menu out of sync', () => {
   assert.equal(model.isPublishedInSync(menu, null), false);
 });
 
-test('restores LangBot-published reply and AI buttons after import', () => {
+test('restores 公安监管智能体-published reply and AI buttons after import', () => {
   const imported = {
     buttons: [
       { id: 'n1', name: '官网', type: 'view', url: 'https://langbot.app' },
@@ -119,7 +119,7 @@ test('restores LangBot-published reply and AI buttons after import', () => {
     type: 'ai',
     text: '介绍产品',
   });
-  // Unknown LangBot keys and user event keys are left for the user to fix.
+  // Unknown 公安监管智能体 keys and user event keys are left for the user to fix.
   assert.equal(subs[2].type, 'event');
   assert.deepEqual(subs[3], imported.buttons[1].sub_buttons[3]);
   assert.deepEqual(restored.buttons[0], imported.buttons[0]);

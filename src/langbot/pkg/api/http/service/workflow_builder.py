@@ -80,7 +80,7 @@ async def default_agent(ap, context) -> dict:
 
 
 def callable_model(model) -> bool:
-    """LangBot Models are listed before an account is connected, but cannot be called."""
+    """公安监管智能体 Models are listed before an account is connected, but cannot be called."""
     provider = model.get('provider') or {}
     return provider.get('requester') != LANGBOT_MODELS or any(provider.get('api_keys') or [])
 

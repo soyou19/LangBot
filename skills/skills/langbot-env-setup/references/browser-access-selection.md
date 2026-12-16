@@ -12,4 +12,4 @@ Choose the lightest browser-control path that can complete the task.
 
 ## Principle
 
-Computer Use and Playwright MCP are alternative browser-control paths. Both still need LangBot services to be reachable, so service checks stay in `service-startup.md`.
+Computer Use and Playwright MCP are alternative browser-control paths. Both still need 公安监管智能体 services to be reachable, so service checks stay in `service-startup.md`.

@@ -1,32 +1,32 @@
 ---
 title: "用 Gemini 搭建微信客服 AI 机器人"
-description: "使用 LangBot 搭建由 Gemini 驱动的微信客服 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 Gemini 驱动的微信客服 AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 Gemini 模型接到微信客服机器人上。LangBot 接收微信客服消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 Gemini 模型接到微信客服机器人上。公安监管智能体 接收微信客服消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-用 LangBot 内置 Agent 调用 Google Gemini 模型；模型支持视觉时还可以识别图片。
+用 公安监管智能体 内置 Agent 调用 Google Gemini 模型；模型支持视觉时还可以识别图片。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 Gemini 账号或服务。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 Gemini 账号或服务。
 - 开通 API 的微信客服：**企业 ID**、**Secret**，以及回调用的 **Token** 和 **EncodingAESKey**。
 
 ## 网络要求
 
-微信客服通过回调地址推送事件，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带。
+微信客服通过回调地址推送事件，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带。
 
 ## 1. 添加 Gemini 模型
 
 1. 在 Google Gemini 控制台创建 API Key。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 Google Gemini，再填入 API Key 和模型名称。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 Google Gemini，再填入 API Key 和模型名称。
 3. 如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。
 4. 在 Google AI Studio 创建密钥。需要识别图片时在模型上勾选 **视觉**。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -56,7 +56,7 @@ description: "使用 LangBot 搭建由 Gemini 驱动的微信客服 AI 机器人
 
 ### 接入微信客服需要有公网 IP 的服务器吗？
 
-需要，或者直接使用 LangBot Cloud。微信客服通过回调地址推送事件，LangBot 需要公网 HTTPS 地址；LangBot Cloud 自带。
+需要，或者直接使用 公安监管智能体 Cloud。微信客服通过回调地址推送事件，公安监管智能体 需要公网 HTTPS 地址；公安监管智能体 Cloud 自带。
 
 ### 微信客服机器人支持流式回复吗？
 

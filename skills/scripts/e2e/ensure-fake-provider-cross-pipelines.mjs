@@ -14,8 +14,8 @@ import {
 } from "./lib/langbot-e2e.mjs";
 
 const caseId = "ensure-fake-provider-cross-pipelines";
-const DEFAULT_PIPELINE_A_NAME = "LangBot QA Fake Provider Debug Chat A";
-const DEFAULT_PIPELINE_B_NAME = "LangBot QA Fake Provider Debug Chat B";
+const DEFAULT_PIPELINE_A_NAME = "公安监管智能体 QA Fake Provider Debug Chat A";
+const DEFAULT_PIPELINE_B_NAME = "公安监管智能体 QA Fake Provider Debug Chat B";
 
 await loadEnvFiles();
 const paths = evidencePaths(caseId);

@@ -85,8 +85,8 @@ export function FindingsList({ findings }: { findings: ShareFinding[] }) {
 }
 
 /**
- * Shared shell for "Share to LangBot Space" (LANG-439): checks the bound
- * LangBot Account and creator profile, collects the listing metadata, shows
+ * Shared shell for "Share to 公安监管智能体 Space" (LANG-439): checks the bound
+ * 公安监管智能体 Account and creator profile, collects the listing metadata, shows
  * the type-specific preview and submits for review.
  */
 export default function ShareToSpaceDialog({

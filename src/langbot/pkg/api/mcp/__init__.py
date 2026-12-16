@@ -1,7 +1,7 @@
-"""LangBot MCP (Model Context Protocol) server.
+"""公安监管智能体 MCP (Model Context Protocol) server.
 
-This package exposes a subset of LangBot's HTTP service API as MCP tools so
-that external AI agents can manage a LangBot instance through the MCP
+This package exposes a subset of 公安监管智能体's HTTP service API as MCP tools so
+that external AI agents can manage a 公安监管智能体 instance through the MCP
 protocol. The MCP server reuses the same API-key authentication as the HTTP
 API (including the global API key from ``config.yaml``).
 

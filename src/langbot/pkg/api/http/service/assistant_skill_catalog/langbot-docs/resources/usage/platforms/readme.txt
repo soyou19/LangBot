@@ -1,6 +1,6 @@
 # Bots
 
-> Connect LangBot to messaging platforms: Discord, Telegram, Slack, WeChat, QQ, Lark, DingTalk, LINE and more.
+> Connect 公安监管智能体 to messaging platforms: Discord, Telegram, Slack, WeChat, QQ, Lark, DingTalk, LINE and more.
 
 Bots receive message events from messaging platforms and hand them to a Chat, an Agent, a workflow or a plugin processor according to the bot's event routing.
 
@@ -46,4 +46,4 @@ Use `lbctl bot get <bot>` to find a route ID. With `lbctl bot routes bind <bot> 
 | WeChat Official Account | ✅ | WeChat public platform bot | Tutorial |
 | OneBot v11 | ✅ | Uses a personal QQ account as a bot, requires an independent protocol client, supports OneBot v11 | NapCat <br /> Lagrange <br /> LiteLoaderQQNT |
 | QQ Official Bot | ✅ | Connects to the QQ Open Platform bot API | Tutorial |
-**Don't want to deal with public IPs and domain setup?** Platforms like Slack, LINE, WeCom, and Lark require webhook callback URLs, meaning you need a public server, domain, and HTTPS certificate. LangBot Cloud (https://space.langbot.app/cloud) comes with built-in domain resolution and HTTPS — sign up and start using it right away, no network configuration needed.
+**Don't want to deal with public IPs and domain setup?** Platforms like Slack, LINE, WeCom, and Lark require webhook callback URLs, meaning you need a public server, domain, and HTTPS certificate. 公安监管智能体 Cloud (https://space.langbot.app/cloud) comes with built-in domain resolution and HTTPS — sign up and start using it right away, no network configuration needed.

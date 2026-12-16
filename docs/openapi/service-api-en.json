@@ -1,11 +1,11 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "LangBot Service API",
-    "description": "LangBot external service API documentation. These endpoints support API Key authentication for programmatic access to LangBot resources.\n\n**Authentication:**\n- User Token (via `Authorization: Bearer <token>`)\n- API Key (via `X-API-Key: <key>` or `Authorization: Bearer <key>`)\n\nAll endpoints in this document support both authentication methods unless otherwise noted.\n",
+    "title": "公安监管智能体 Service API",
+    "description": "公安监管智能体 external service API documentation. These endpoints support API Key authentication for programmatic access to 公安监管智能体 resources.\n\n**Authentication:**\n- User Token (via `Authorization: Bearer <token>`)\n- API Key (via `X-API-Key: <key>` or `Authorization: Bearer <key>`)\n\nAll endpoints in this document support both authentication methods unless otherwise noted.\n",
     "version": "4.9.5",
     "contact": {
-      "name": "LangBot",
+      "name": "公安监管智能体",
       "url": "https://langbot.app"
     },
     "license": {
@@ -80,7 +80,7 @@
           "System"
         ],
         "summary": "Get system information",
-        "description": "Get basic information about the LangBot instance, including its version and release type. This endpoint does not require authentication.",
+        "description": "Get basic information about the 公安监管智能体 instance, including its version and release type. This endpoint does not require authentication.",
         "security": [],
         "responses": {
           "200": {
@@ -2647,7 +2647,7 @@
           "Plugins"
         ],
         "summary": "Install a plugin from Marketplace",
-        "description": "Install a plugin from LangBot Marketplace asynchronously; the POST request immediately returns `task_id`. If the plugin has no version compatible with the current LangBot, the async task fails immediately (`allow_incompatible` has no effect on this). `allow_incompatible` only skips the compatibility check on the downloaded package's manifest. On compatibility failure, querying the task returns error code `plugin_incompatible_langbot_version` with `details` (`current`, `min`, `max`, and `status`: `\"incompatible\" | \"invalid\"`).",
+        "description": "Install a plugin from 公安监管智能体 Marketplace asynchronously; the POST request immediately returns `task_id`. If the plugin has no version compatible with the current 公安监管智能体, the async task fails immediately (`allow_incompatible` has no effect on this). `allow_incompatible` only skips the compatibility check on the downloaded package's manifest. On compatibility failure, querying the task returns error code `plugin_incompatible_langbot_version` with `details` (`current`, `min`, `max`, and `status`: `\"incompatible\" | \"invalid\"`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -2707,7 +2707,7 @@
           "Plugins"
         ],
         "summary": "Install a plugin from GitHub",
-        "description": "Install a plugin from a GitHub repository asynchronously; the POST request immediately returns `task_id`. If the plugin's declared LangBot version range is incompatible with the current version (or invalid) and `allow_incompatible` is not `true`, the async task fails; querying the task returns error code `plugin_incompatible_langbot_version` with `details` (`current`, `min`, `max`, and `status`: `\"incompatible\" | \"invalid\"`).",
+        "description": "Install a plugin from a GitHub repository asynchronously; the POST request immediately returns `task_id`. If the plugin's declared 公安监管智能体 version range is incompatible with the current version (or invalid) and `allow_incompatible` is not `true`, the async task fails; querying the task returns error code `plugin_incompatible_langbot_version` with `details` (`current`, `min`, `max`, and `status`: `\"incompatible\" | \"invalid\"`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -2726,7 +2726,7 @@
                   "allow_incompatible": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Allow installing a plugin incompatible with the current LangBot version (default false). Use only after explicit user confirmation."
+                    "description": "Allow installing a plugin incompatible with the current 公安监管智能体 version (default false). Use only after explicit user confirmation."
                   }
                 }
               }
@@ -2767,7 +2767,7 @@
           "Tools"
         ],
         "summary": "List all available tools",
-        "description": "List all available tools in the current LangBot instance, including plugin tools and MCP tools.",
+        "description": "List all available tools in the current 公安监管智能体 instance, including plugin tools and MCP tools.",
         "operationId": "listTools",
         "security": [
           {

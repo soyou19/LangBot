@@ -245,7 +245,7 @@ class TestRunnerContextV1:
             )
 
     def test_context_model_validate_from_dict(self):
-        """Test model_validate from dict (as LangBot will send)."""
+        """Test model_validate from dict (as 公安监管智能体 will send)."""
         data = {
             "run_id": "run_dict",
             "trigger": {"type": "message.received", "source": "host_adapter"},

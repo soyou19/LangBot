@@ -1,31 +1,31 @@
 ---
 title: "Ollama で Mattermost の AI ボットを作る"
-description: "LangBot で Ollama を使った Mattermost の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Ollama を使った Mattermost の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピでは Ollama のモデルを Mattermost のボットにつなぎます。LangBot が Mattermost のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピでは Ollama のモデルを Mattermost のボットにつなぎます。公安监管智能体 が Mattermost のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Ollama でオープンモデルをローカル実行し、LangBot の内蔵エージェントから提供します。会話データは手元のマシンから出ません。
+Ollama でオープンモデルをローカル実行し、公安监管智能体 の内蔵エージェントから提供します。会話データは手元のマシンから出ません。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot から呼び出せる Ollama のアカウントまたはサーバー。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 から呼び出せる Ollama のアカウントまたはサーバー。
 - Mattermost の **ボットアカウント**（ロール `Member`）とアクセストークン、Mattermost サーバーの URL。
 
 ## ネットワーク
 
-LangBot から Mattermost サーバーに到達できれば十分で、Mattermost から LangBot への接続は不要です。
+公安监管智能体 から Mattermost サーバーに到達できれば十分で、Mattermost から 公安监管智能体 への接続は不要です。
 
 ## 1. Ollama のモデルを追加する
 
 1. Ollama をインストールしてモデルを取得します（`ollama pull` にモデル名）。
-2. LangBot の **モデル** で LLM モデルを追加し、プロバイダーに Ollama、リクエスト URL に Ollama サーバー（既定ポート `11434`）を指定します。
-3. LangBot が Docker で動いている場合、`localhost` はコンテナ自身を指すため、ホストのアドレス（例：`host.docker.internal`）を使います。
+2. 公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに Ollama、リクエスト URL に Ollama サーバー（既定ポート `11434`）を指定します。
+3. 公安监管智能体 が Docker で動いている場合、`localhost` はコンテナ自身を指すため、ホストのアドレス（例：`host.docker.internal`）を使います。
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -56,7 +56,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### Mattermost には公開 IP のあるサーバーが必要ですか？
 
-いいえ。LangBot から Mattermost サーバーに到達できれば十分で、Mattermost から LangBot への接続は不要です。
+いいえ。公安监管智能体 から Mattermost サーバーに到達できれば十分で、Mattermost から 公安监管智能体 への接続は不要です。
 
 ### Mattermost のボットはストリーミング返信に対応していますか？
 

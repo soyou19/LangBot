@@ -26,7 +26,7 @@ async def smoke(base_url, api_key, screenshot=None):
                 pass
             await asyncio.sleep(1)
         else:
-            raise RuntimeError('Isolated LangBot did not become ready')
+            raise RuntimeError('Isolated 公安监管智能体 did not become ready')
 
         async def request(method, path, payload=None):
             response = await client.request(method, path, json=payload)

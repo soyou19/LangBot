@@ -12,7 +12,7 @@ class RunnerState(Base):
     """RunnerState stores host-owned state for Runner protocol.
 
     State is:
-    - Host-owned: Managed by LangBot, not by plugin instances
+    - Host-owned: Managed by 公安监管智能体, not by plugin instances
     - Scope-isolated: Separated by runner_id + binding_identity + scope
     - Policy-enforced: Controlled by StatePolicy (enable_state, state_scopes)
 

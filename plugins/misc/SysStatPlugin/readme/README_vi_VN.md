@@ -1,6 +1,6 @@
 # SysStatPlugin
 
-Một plugin [LangBot](https://github.com/langbot-app/langbot) để xem trạng thái hệ thống bao gồm mức sử dụng CPU, bộ nhớ và đĩa.
+Một plugin [公安监管智能体](https://github.com/langbot-app/langbot) để xem trạng thái hệ thống bao gồm mức sử dụng CPU, bộ nhớ và đĩa.
 
 Lấy cảm hứng từ [sysstatqcbot](https://github.com/Soulter/sysstatqcbot)
 

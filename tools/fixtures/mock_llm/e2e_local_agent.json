@@ -13,7 +13,7 @@
         ]
       },
       "summary": {
-        "template": "## Goal\nPreserve deterministic LangBot E2E context across compaction.\n\n## Constraints & Preferences\n- Keep exact sentinel values verbatim.\n\n## Progress\n### Done\n- [x] Earlier conversation was compacted by the fake provider.\n\n### In Progress\n- [ ] Continue the current Debug Chat run.\n\n### Blocked\n- (none)\n\n## Key Decisions\n- **Deterministic QA**: Return only known sentinel values from compacted input.\n\n## Next Steps\n1. Answer the current user request using preserved context.\n\n## Critical Context\n{references}",
+        "template": "## Goal\nPreserve deterministic 公安监管智能体 E2E context across compaction.\n\n## Constraints & Preferences\n- Keep exact sentinel values verbatim.\n\n## Progress\n### Done\n- [x] Earlier conversation was compacted by the fake provider.\n\n### In Progress\n- [ ] Continue the current Debug Chat run.\n\n### Blocked\n- (none)\n\n## Key Decisions\n- **Deterministic QA**: Return only known sentinel values from compacted input.\n\n## Next Steps\n1. Answer the current user request using preserved context.\n\n## Critical Context\n{references}",
         "references": {
           "qa_compaction_sentinel_7391": "qa_compaction_sentinel_7391",
           "qa_combo_compaction_sentinel_2406": "qa_combo_compaction_sentinel_2406",

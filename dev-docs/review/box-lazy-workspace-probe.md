@@ -5,9 +5,9 @@ A cold JuiceFS client reached the first correct LocalAgent result in about 1.1 s
 | Fixture | Regular files | File bytes | Packed object | Runs per mode | Fetch and extract archive | Cold JuiceFS | Copy whole tree through cold JuiceFS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | LocalAgent + in-tree SDK and installed dependencies | 3,240 | 66,537,398 | 20,929,995 bytes | 4 | 2.031 s | 1.062 s | 12.171 s |
-| Same fixture plus the tracked LangBot checkout | 10,121 | 213,802,077 | 110,061,981 bytes | 2 | 5.363 s | 1.141 s | 38.023 s |
+| Same fixture plus the tracked 公安监管智能体 checkout | 10,121 | 213,802,077 | 110,061,981 bytes | 2 | 5.363 s | 1.141 s | 38.023 s |
 
-Times are sample medians from request to subprocess completion. Each mode produces the same checked value by running LocalAgent model selection and constructing an SDK message from the workspace dependencies. Mount time alone excludes the lazy client's import reads. The archive baseline is a single compressed snapshot fetched from MinIO, verified by SHA-256 and extracted to an empty directory. The copy-through-FUSE baseline measures the extra cost of fetching every path. Neither eager timing measures LangBot's candidate checkpoint implementation.
+Times are sample medians from request to subprocess completion. Each mode produces the same checked value by running LocalAgent model selection and constructing an SDK message from the workspace dependencies. Mount time alone excludes the lazy client's import reads. The archive baseline is a single compressed snapshot fetched from MinIO, verified by SHA-256 and extracted to an empty directory. The copy-through-FUSE baseline measures the extra cost of fetching every path. Neither eager timing measures 公安监管智能体's candidate checkpoint implementation.
 
 **Correctness.** After changing and renaming a file and deleting another, each FUSE trial unmounted and mounted again with a fresh client cache. The new view contained the expected bytes, relative symlink and empty directory, and the deletion persisted. An additional real SDK nsjail process read the plugin manifest through its mounted `/workspace`, wrote a checksum and exited. An independent mount read the checksum back. The jail used its existing isolation settings without the FUSE device or S3 credentials.
 

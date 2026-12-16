@@ -38,7 +38,7 @@ async def test_served_as_plain_text_instead_of_spa(client, monkeypatch):
     assert response.status_code == 200
     assert response.mimetype == 'text/plain'
     body = await response.get_data(as_text=True)
-    assert body.startswith('# LangBot instance')
+    assert body.startswith('# 公安监管智能体 instance')
     assert constants.semantic_version in body
     assert 'Base URL: https://bot.example.com' in body
     assert '`GET https://bot.example.com/api/v1/system/info`' in body
@@ -48,7 +48,7 @@ async def test_served_as_plain_text_instead_of_spa(client, monkeypatch):
 
 def test_cloud_variant_omits_self_hosted_bootstrap():
     body = llms_txt.render_for_app(_app('cloud', {'webui_url': 'https://cloud.langbot.app'}))
-    assert 'LangBot Cloud' in body
+    assert '公安监管智能体 Cloud' in body
     assert 'Base URL: https://cloud.langbot.app' in body
     assert 'global_api_key' not in body
 

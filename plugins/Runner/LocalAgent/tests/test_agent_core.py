@@ -1,4 +1,4 @@
-"""Tests for the LangBot-native agent core loop."""
+"""Tests for the 公安监管智能体-native agent core loop."""
 
 from __future__ import annotations
 

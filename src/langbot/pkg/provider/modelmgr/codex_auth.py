@@ -45,7 +45,7 @@ def validate_config(data: dict) -> None:
 
 
 def _claims(token: str) -> dict:
-    """Read routing metadata, NOT trusted LangBot identity, from issuer tokens."""
+    """Read routing metadata, NOT trusted 公安监管智能体 identity, from issuer tokens."""
     try:
         part = token.split('.')[1]
         value = json.loads(base64.urlsafe_b64decode(part + '=' * (-len(part) % 4)))
@@ -182,7 +182,7 @@ class CodexAuth:
                         ISSUER + path,
                         data=data,
                         json=json_body,
-                        headers={'Accept': 'application/json', 'User-Agent': 'LangBot'},
+                        headers={'Accept': 'application/json', 'User-Agent': '公安监管智能体'},
                     ),
                     25,
                 )

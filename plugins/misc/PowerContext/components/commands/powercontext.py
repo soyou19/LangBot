@@ -81,7 +81,7 @@ class PowerContext(Command):
 
         @self.subcommand(
             name="bind",
-            help="Bind the current LangBot identity to an existing PowerContext Scope",
+            help="Bind the current 公安监管智能体 identity to an existing PowerContext Scope",
             usage="!powercontext bind <scope_id>",
             aliases=[],
         )
@@ -121,7 +121,7 @@ class PowerContext(Command):
 
         @self.subcommand(
             name="clear",
-            help="Clear the current LangBot identity's PowerContext Scope binding",
+            help="Clear the current 公安监管智能体 identity's PowerContext Scope binding",
             usage="!powercontext clear",
             aliases=[],
         )

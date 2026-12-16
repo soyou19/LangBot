@@ -23,7 +23,7 @@ async def exercise(url, count, concurrency, boundary=False):
 
         async def worker():
             for index in remaining:
-                payload = {'html': f'<h1>LangBot #{index}</h1><p>你好 🌈</p>'}
+                payload = {'html': f'<h1>公安监管智能体 #{index}</h1><p>你好 🌈</p>'}
                 if boundary:
                     payload.update(width=1000, device_scale_factor=2)
                     payload['html'] = (

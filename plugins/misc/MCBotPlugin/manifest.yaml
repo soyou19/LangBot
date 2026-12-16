@@ -7,9 +7,9 @@ metadata:
   version: 0.1.3
   description:
     en_US: Bind a Minecraft server to your chat group, query live server status
-      and online players, and track per-player playtime. Migrated to the new LangBot
+      and online players, and track per-player playtime. Migrated to the new 公安监管智能体
       plugin SDK.
-    zh_Hans: 为 Minecraft 服务器群提供服务：将服务器绑定到群、查询服务器实时状态与在线玩家、统计玩家在线时长。已迁移至新版 LangBot 插件 SDK。
+    zh_Hans: 为 Minecraft 服务器群提供服务：将服务器绑定到群、查询服务器实时状态与在线玩家、统计玩家在线时长。已迁移至新版 公安监管智能体 插件 SDK。
     zh_Hant: 為 Minecraft 伺服器群提供服務：將伺服器綁定到群、查詢伺服器即時狀態與線上玩家、統計玩家線上時長。
     ja_JP: Minecraft サーバーをチャットグループにバインドし、サーバーの稼働状況やオンラインプレイヤーの確認、プレイヤーごとのプレイ時間の集計を提供します。
     vi_VN: Liên kết máy chủ Minecraft với nhóm chat, truy vấn trạng thái máy chủ và

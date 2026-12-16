@@ -1,21 +1,21 @@
 ---
 title: "Dify を WeCom（社内アプリ） に接続する"
-description: "LangBot で Dify アプリを WeCom（社内アプリ） のボットとして動かす手順：Dify の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Dify アプリを WeCom（社内アプリ） のボットとして動かす手順：Dify の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Dify アプリを WeCom（社内アプリ） のボットにつなぎます。LangBot が WeCom（社内アプリ） のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Dify アプリを WeCom（社内アプリ） のボットにつなぎます。公安监管智能体 が WeCom（社内アプリ） のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。LangBot は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。
+Dify ではチャットアシスタント、Chatflow、エージェント、ワークフローを作れます。公安监管智能体 は公開したアプリを Service API 経由で呼び出すため、プロンプト、ツール、ナレッジは Dify 側で管理できます。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Dify のアカウントまたはインスタンス。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Dify のアカウントまたはインスタンス。
 - WeCom の自社開発アプリ：**企業 ID**、アプリの **Secret**、**連絡先同期 Secret**、コールバック用の **Token** と **EncodingAESKey**。
 
 ## ネットワーク
 
-WeCom はコールバック URL にメッセージを送るため、LangBot には公開ドメインと HTTPS が必要です（[リバースプロキシと SSL](/ja/workshop/production/proxy-and-ssl) を参照）。LangBot Cloud にはすぐ使える公開 URL があります。
+WeCom はコールバック URL にメッセージを送るため、公安监管智能体 には公開ドメインと HTTPS が必要です（[リバースプロキシと SSL](/ja/workshop/production/proxy-and-ssl) を参照）。公安监管智能体 Cloud にはすぐ使える公開 URL があります。
 
 ## 1. Dify を準備する
 
@@ -25,7 +25,7 @@ WeCom はコールバック URL にメッセージを送るため、LangBot に�
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -36,7 +36,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 ## 3. WeCom（社内アプリ） のボットを作成する
 
 1. **WeCom** アダプターでボットを作成し、企業 ID、アプリ Secret、連絡先同期 Secret を入力して有効化し、Webhook コールバック URL をコピーします。
-2. WeCom 管理画面の **メッセージ受信 → API 受信の設定** に URL を貼り、Token と EncodingAESKey を生成して、先に LangBot、次に WeCom で保存します。LangBot の送信元 IP を **企業の信頼 IP** に追加します。
+2. WeCom 管理画面の **メッセージ受信 → API 受信の設定** に URL を貼り、Token と EncodingAESKey を生成して、先に 公安监管智能体、次に WeCom で保存します。公安监管智能体 の送信元 IP を **企業の信頼 IP** に追加します。
 
 ## 4. 紐付けてテストする
 
@@ -48,15 +48,15 @@ WeCom クライアントでアプリを開き、メッセージを送ります�
 
 - 同じホストの Docker でセルフホスト版 Dify を動かす場合は、両方を共通の Docker ネットワークに参加させ、`localhost` ではなくコンテナのアドレス（例：`http://dify-nginx/v1`）を使います。
 - Chatflow アプリが返すのは回答（Answer）ノードの出力だけです。
-- コールバック保存時に **request URL failed** となる場合は、URL が公開 HTTPS で到達できないか、LangBot の Token/EncodingAESKey が一致していません。
-- 返信が送れない場合は、LangBot の送信元 IP を企業の信頼 IP に追加します。
+- コールバック保存時に **request URL failed** となる場合は、URL が公開 HTTPS で到達できないか、公安监管智能体 の Token/EncodingAESKey が一致していません。
+- 返信が送れない場合は、公安监管智能体 の送信元 IP を企業の信頼 IP に追加します。
 - WebUI の **モニタリング** に、すべてのメッセージ、チャットの実行、エラーが記録されます。
 
 ## よくある質問
 
 ### WeCom（社内アプリ） には公開 IP のあるサーバーが必要ですか？
 
-必要です。または LangBot Cloud を使えます。WeCom はコールバック URL にメッセージを送るため、LangBot には公開ドメインと HTTPS が必要です（[リバースプロキシと SSL](/ja/workshop/production/proxy-and-ssl) を参照）。LangBot Cloud にはすぐ使える公開 URL があります。
+必要です。または 公安监管智能体 Cloud を使えます。WeCom はコールバック URL にメッセージを送るため、公安监管智能体 には公開ドメインと HTTPS が必要です（[リバースプロキシと SSL](/ja/workshop/production/proxy-and-ssl) を参照）。公安监管智能体 Cloud にはすぐ使える公開 URL があります。
 
 ### WeCom（社内アプリ） のボットはストリーミング返信に対応していますか？
 

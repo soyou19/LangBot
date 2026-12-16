@@ -1,13 +1,13 @@
 # Connect Dify to Discord
 
-> Step-by-step guide to running your Dify app as a Discord bot with LangBot: Dify setup, bot credentials, networking, testing and troubleshooting.
+> Step-by-step guide to running your Dify app as a Discord bot with 公安监管智能体: Dify setup, bot credentials, networking, testing and troubleshooting.
 
-This recipe puts your Dify app behind a Discord bot. LangBot receives messages from Discord, runs them through a Chat, and sends the answer back, so you do not write any platform code.
-Dify builds chat assistants, Chatflows, Agents and Workflows. LangBot calls the published app through its Service API, so prompts, tools and knowledge stay in Dify.
+This recipe puts your Dify app behind a Discord bot. 公安监管智能体 receives messages from Discord, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+Dify builds chat assistants, Chatflows, Agents and Workflows. 公安监管智能体 calls the published app through its Service API, so prompts, tools and knowledge stay in Dify.
 
 ## What you need
-- A running LangBot instance: LangBot Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
-- A Dify account or instance that LangBot can reach over the network.
+- A running 公安监管智能体 instance: 公安监管智能体 Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
+- A Dify account or instance that 公安监管智能体 can reach over the network.
 - A Discord application with a bot: its **Client ID** and **bot token** from the Developer Portal (https://discord.com/developers/applications), with **Server Members Intent** and **Message Content Intent** enabled.
 
 ## Networking
@@ -19,7 +19,7 @@ Discord bots connect out to the Discord gateway, so no public webhook URL is req
 3. For a Workflow app, output the answer under the key `summary`.
 
 ## 2. Create a Chat
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the LangBot Space marketplace (https://space.langbot.app/market).
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows. If the runner is not listed, install the official runner plugin from **Plugins** or the 公安监管智能体 Space marketplace (https://space.langbot.app/market).
 | Field | Value |
 | --- | --- |
 | Runner | **Dify** (official Dify Agent runner plugin) |

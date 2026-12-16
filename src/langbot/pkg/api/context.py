@@ -12,7 +12,7 @@ import enum
 
 
 class PrincipalType(enum.StrEnum):
-    """Kinds of authenticated principals accepted by LangBot."""
+    """Kinds of authenticated principals accepted by 公安监管智能体."""
 
     ACCOUNT = 'account'
     API_KEY = 'api_key'

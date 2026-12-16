@@ -1,16 +1,16 @@
 ---
 title: "Langflow を Discord に接続する"
-description: "LangBot で Langflow アプリを Discord のボットとして動かす手順：Langflow の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Langflow アプリを Discord のボットとして動かす手順：Langflow の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Langflow アプリを Discord のボットにつなぎます。LangBot が Discord のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Langflow アプリを Discord のボットにつなぎます。公安监管智能体 が Discord のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Langflow はドラッグ＆ドロップでエージェントやフローを作れます。LangBot はメッセージごとに Langflow API でフローを実行します。
+Langflow はドラッグ＆ドロップでエージェントやフローを作れます。公安监管智能体 はメッセージごとに Langflow API でフローを実行します。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Langflow のアカウントまたはインスタンス。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Langflow のアカウントまたはインスタンス。
 - [Discord Developer Portal](https://discord.com/developers/applications) で作成したアプリとボットの **Client ID** と **ボットトークン**。**Server Members Intent** と **Message Content Intent** を有効にしておきます。
 
 ## ネットワーク
@@ -25,12 +25,12 @@ Discord ボットは Discord ゲートウェイへ外向きに接続するため
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
 | ランナー | **Langflow**（公式 Langflow Agent ランナープラグイン） |
-| Base URL | LangBot から到達できる Langflow のアドレス |
+| Base URL | 公安监管智能体 から到達できる Langflow のアドレス |
 | API Key | Langflow の API キー |
 | Flow ID | 実行するフローの ID |
 
@@ -47,7 +47,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ## トラブルシューティング
 
-- 接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と LangBot が同じホスト・同じネットワーク名前空間にあるときだけです。
+- 接続が拒否される場合、`http://localhost:7860` が使えるのは Langflow と 公安监管智能体 が同じホスト・同じネットワーク名前空間にあるときだけです。
 - ゲートウェイへのログインに失敗する場合は、最新のトークンか、2 つの特権インテントが有効で保存済みかを確認します。
 - Discord は 1 メッセージの長さに上限があるため、長いストリーミング返信は複数メッセージに分かれます。
 - WebUI の **モニタリング** に、すべてのメッセージ、チャットの実行、エラーが記録されます。

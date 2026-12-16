@@ -1,4 +1,4 @@
-name: Sync landing docs from LangBot
+name: Sync landing docs from 公安监管智能体
 
 on:
   push:

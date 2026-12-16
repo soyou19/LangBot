@@ -10,7 +10,7 @@ SERVER_URL = get_cloud_service_url()
 
 def logout_process() -> None:
     """
-    Implement LangBot CLI logout process
+    Implement 公安监管智能体 CLI logout process
 
     Process:
     1. Remove credentials for current CLOUD_SERVICE_URL from config

@@ -47,7 +47,7 @@ function stageFor(operation: PluginTaskOperation, action: string) {
 export type ResubmitIncompatibleInstall = () => Promise<AsyncTaskCreatedResp>;
 
 /**
- * The structured rejection Core reports when a package's declared LangBot
+ * The structured rejection Core reports when a package's declared 公安监管智能体
  * range excludes this version (`plugin_incompatible_langbot_version`).
  */
 export function incompatibilityFromTask(
@@ -82,7 +82,7 @@ export interface PluginInstallTask {
   downloadTotal?: number; // total bytes to download
   downloadSpeed?: number; // bytes per second
   error?: string;
-  /** Set when the install was rejected for the declared LangBot range. */
+  /** Set when the install was rejected for the declared 公安监管智能体 range. */
   incompatibility?: PluginCompatibility;
   /** Present for sources that may retry with explicit confirmation. */
   resubmitIncompatible?: ResubmitIncompatibleInstall;

@@ -2,24 +2,24 @@
 
 > How I Built a Multi-Platform AI Bot with Langflow's Drag-and-Drop Workflows
 
-This article is synchronized from the LangBot Blog. Read the canonical version (https://langbot.app/en/blog/langflow-drag-and-drop-ai-bot).
-Published 2025-12-05 · Author: LangBot Team
+This article is synchronized from the 公安监管智能体 Blog. Read the canonical version (https://langbot.app/en/blog/langflow-drag-and-drop-ai-bot).
+Published 2025-12-05 · Author: 公安监管智能体 Team
 Drive chatbots across QQ, WeChat, Telegram, Discord, and more using visual workflows - no coding required.
 ---
-LangBot (https://github.com/langbot-app/LangBot) is an open-source instant messaging bot platform that connects AI workflow engines like Langflow, n8n, Dify, FastGPT, and Coze to platforms including WeChat, QQ, Feishu, DingTalk, Telegram, Discord, Slack, and LINE. This tutorial demonstrates how to use Langflow's visual workflows as LangBot's conversation engine.
+公安监管智能体 (https://github.com/langbot-app/LangBot) is an open-source instant messaging bot platform that connects AI workflow engines like Langflow, n8n, Dify, FastGPT, and Coze to platforms including WeChat, QQ, Feishu, DingTalk, Telegram, Discord, Slack, and LINE. This tutorial demonstrates how to use Langflow's visual workflows as 公安监管智能体's conversation engine.
 
 ## Why This Approach Works
 - **True Multi-Platform**: One workflow powering 8+ messaging platforms simultaneously
 - **Visual Orchestration**: Drag-and-drop conversation design with conditional branches, multi-turn dialogs, and external API calls
 - **Flexible AI Models**: Support for OpenAI, Claude, Gemini, DeepSeek, and local models
-- **Fully Open Source**: Both LangBot and Langflow are open-source projects for free deployment and customization
+- **Fully Open Source**: Both 公安监管智能体 and Langflow are open-source projects for free deployment and customization
 
 ## Prerequisites
 - Python 3.10+
 - Docker (recommended for quick deployment)
 - OpenAI API Key or API keys for other LLM services
 
-## Step 1: Deploy LangBot
+## Step 1: Deploy 公安监管智能体
 Install and launch with one command:
 ```bash
 curl -fsSL https://langbot.app/install.sh | bash
@@ -65,8 +65,8 @@ http://localhost:7860/flow/{flow-id}
 ```
 Record this `flow-id`.
 
-## Step 5: Configure Langflow in LangBot
-Return to LangBot dashboard and go to **Pipelines** page.
+## Step 5: Configure Langflow in 公安监管智能体
+Return to 公安监管智能体 dashboard and go to **Pipelines** page.
 Click ChatPipeline to edit, in the AI tab:
 Configure **Runner**, select **Langflow API**:
 Fill in the Langflow configuration:
@@ -83,10 +83,10 @@ Enter a test message like "Hello" and view the AI response:
 
 ## How It Works
 1. User sends a message on a messaging platform
-2. LangBot receives and passes it to the Pipeline
+2. 公安监管智能体 receives and passes it to the Pipeline
 3. Pipeline calls Langflow API
 4. Langflow executes the workflow: receives input → adds prompt → calls LLM → returns result
-5. LangBot sends the response back to the user
+5. 公安监管智能体 sends the response back to the user
 
 ## Common Issues
 **Cannot connect to Langflow?**
@@ -111,14 +111,14 @@ Langflow's power lies in visually orchestrating complex AI workflows:
 All achievable through drag-and-drop without writing code.
 
 ## Summary
-With LangBot + Langflow, you can rapidly build powerful multi-platform AI chatbots. Langflow provides visual workflow orchestration, LangBot handles messaging platform integration - together they create a complete loop from workflow design to multi-platform deployment.
+With 公安监管智能体 + Langflow, you can rapidly build powerful multi-platform AI chatbots. Langflow provides visual workflow orchestration, 公安监管智能体 handles messaging platform integration - together they create a complete loop from workflow design to multi-platform deployment.
 This approach is ideal for:
 - Scenarios requiring the same AI capabilities across multiple platforms
 - Teams wanting rapid iteration and testing of different conversation flows
 - Developers wanting to build complex AI applications without deep coding
 
 ## Related Resources
-- LangBot Official Site (https://langbot.app) | Documentation (https://langbot.app/docs) | GitHub (https://github.com/langbot-app/LangBot)
+- 公安监管智能体 Official Site (https://langbot.app) | Documentation (https://langbot.app/docs) | GitHub (https://github.com/langbot-app/LangBot)
 - Langflow Official Site (https://www.langflow.org) | Documentation (https://docs.langflow.org) | GitHub (https://github.com/langflow-ai/langflow)
 ---
-*This article is based on the latest version of LangBot. LangBot supports integration with Dify, n8n, FastGPT, Coze, and other AI platforms - choose the workflow engine that best fits your needs.*
+*This article is based on the latest version of 公安监管智能体. 公安监管智能体 supports integration with Dify, n8n, FastGPT, Coze, and other AI platforms - choose the workflow engine that best fits your needs.*

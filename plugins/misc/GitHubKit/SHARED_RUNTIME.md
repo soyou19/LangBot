@@ -49,5 +49,5 @@ plugin treats its own object as a process-wide singleton.
   row are not adopted by a shared worker. Dedicated (binding-less) placement
   keeps using the legacy key unchanged.
 - Tests use the installed SDK, a synthetic Host KV that mirrors the real row
-  key, and a stubbed GitHub transport. They are not a live GitHub or LangBot
+  key, and a stubbed GitHub transport. They are not a live GitHub or 公安监管智能体
   database test, and no network-egress acceptance ran here.

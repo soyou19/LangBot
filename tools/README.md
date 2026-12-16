@@ -1,4 +1,4 @@
-# LangBot quality tools
+# 公安监管智能体 quality tools
 
 Use these tools to run a backend regression, inspect evidence from an existing run, or evaluate a model-backed Pipeline. Run the commands from the repository root with the project's Python environment active.
 
@@ -20,7 +20,7 @@ The harness has three reusable layers. Dependencies point from cases to capabili
 
 See [Agent regression checks](docs/agent-regressions.md) for deterministic LocalAgent replay, delivery faults, concurrent cancellation, and the Daily Endurance comparison.
 
-Start a deterministic OpenAI-compatible test backend. In LangBot, point the Provider at `http://127.0.0.1:18080/v1` if Core runs on the same host, or use a host address reachable from Core's container. Use a test-only API key and select `mock-chat` for a basic generation check. [Mock models and fault injection](docs/mock-backends.md)
+Start a deterministic OpenAI-compatible test backend. In 公安监管智能体, point the Provider at `http://127.0.0.1:18080/v1` if Core runs on the same host, or use a host address reachable from Core's container. Use a test-only API key and select `mock-chat` for a basic generation check. [Mock models and fault injection](docs/mock-backends.md)
 
 ```sh
 python -m tools.runners.mock_llm --port 18080 --record /tmp/langbot-mock-requests.jsonl

@@ -1,4 +1,4 @@
-"""Install and exercise both components against an authorized LangBot instance.
+"""Install and exercise both components against an authorized 公安监管智能体 instance.
 
 Requires httpx. Authentication stays in memory and is never written to receipts.
 Run: LANGBOT_TOKEN=... python scripts/smoke.py --base-url http://localhost:5399

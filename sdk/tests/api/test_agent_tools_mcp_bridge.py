@@ -173,7 +173,7 @@ def test_agent_run_external_tools_are_run_authorization_filtered() -> None:
         "langbot_list_assets",
     }
 
-    with pytest.raises(ValueError, match="Unknown LangBot external tool"):
+    with pytest.raises(ValueError, match="Unknown 公安监管智能体 external tool"):
         asyncio.run(tools.call_tool("langbot_history_page", {"limit": 1}))
 
 
@@ -209,7 +209,7 @@ async def test_external_box_tools_use_authorized_run_api(
     setattr(api, method, operation)
     tools = AgentRunExternalTools(api, ctx)
     name = f"langbot_{method}"
-    with pytest.raises(ValueError, match="Unknown LangBot external tool"):
+    with pytest.raises(ValueError, match="Unknown 公安监管智能体 external tool"):
         await tools.call_tool(name, args)
     operation.assert_not_called()
     ctx.context.available_apis.box = True
@@ -263,7 +263,7 @@ async def test_external_run_file_reader_requires_box_and_preserves_mcp_media():
     ]
     api.read_run_file = AsyncMock(return_value=contents)
     tools = AgentRunExternalTools(api, ctx)
-    with pytest.raises(ValueError, match="Unknown LangBot external tool"):
+    with pytest.raises(ValueError, match="Unknown 公安监管智能体 external tool"):
         await tools.call_tool("langbot_read_run_file", {"file_id": "file-1"})
     api.read_run_file.assert_not_called()
     ctx.context.available_apis.box = True

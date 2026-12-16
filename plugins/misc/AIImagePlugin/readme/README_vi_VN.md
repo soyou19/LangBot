@@ -44,7 +44,7 @@ Sử dụng lệnh`!draw`để tạo hình ảnh:
 
 ## Các bước cài đặt
 
-1. Cài đặt plugin này từ trang quản lý plugin LangBot
+1. Cài đặt plugin này từ trang quản lý plugin 公安监管智能体
 2. Lấy Khóa API của bạn: [https://api.qhaigc.net/console/token](https://api.qhaigc.net/console/token)
 3. Điền API Key vào cấu hình plugin
 4. (Tùy chọn) Định cấu hình điểm cuối API, tên kiểu máy và kích thước hình ảnh mặc định

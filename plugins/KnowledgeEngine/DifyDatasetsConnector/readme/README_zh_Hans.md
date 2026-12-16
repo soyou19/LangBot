@@ -1,14 +1,14 @@
 # DifyDatasetsConnector
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 使用 Dify API 从 Dify 知识库中检索知识或向其中存入文件。
 
 ## 配置
 
-请在 LangBot 中添加外部知识库，并选择"DifyDatasetsConnector"作为知识检索器类型。
+请在 公安监管智能体 中添加外部知识库，并选择"DifyDatasetsConnector"作为知识检索器类型。
 
 ### 创建设置（创建知识库时配置）
 
@@ -50,7 +50,7 @@
 1. 在 Dify 控制台中，进入数据集设置
 2. 启用重排序并选择重排序模型（如 `cohere/rerank-v3.5`）
 3. 保存设置
-4. 在 LangBot 中开启"启用重排序"开关，插件将自动使用 Dify 中配置的模型
+4. 在 公安监管智能体 中开启"启用重排序"开关，插件将自动使用 Dify 中配置的模型
 
 ## API 参考
 

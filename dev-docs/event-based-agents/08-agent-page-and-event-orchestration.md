@@ -8,7 +8,7 @@
 
 ## 1. 产品边界
 
-LangBot 的处理逻辑分成两种同级形态：
+公安监管智能体 的处理逻辑分成两种同级形态：
 
 | 形态 | 定位 | 可处理事件 | 典型用户 |
 | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Bot 使用 `event_bindings` JSON 字段持久化路由。当前未引入独立�
 
 1. Pipeline 与 Agent 长期并存，各自保存配置并执行自己的运行链路。
 2. 数据库升级中的旧路由转换由 Alembic 负责；当前运行时只读取 `event_bindings`，不再读取 `use_pipeline_uuid`。
-3. 旧 `pipeline_routing_rules` 不再作为第二个运行时路由来源；LangBot 4.x 不支持 3.x 数据库或配置升级。
+3. 旧 `pipeline_routing_rules` 不再作为第二个运行时路由来源；公安监管智能体 4.x 不支持 3.x 数据库或配置升级。
 4. `event_bindings` 允许 `target_type=pipeline|agent|discard`；Pipeline 目标只限 `message.*`。
 5. Pipeline 与 Agent 保留各自的持久化和编辑语义；处理器聚合入口只负责统一展示和选择。
 

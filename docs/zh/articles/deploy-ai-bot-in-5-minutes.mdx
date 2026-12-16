@@ -1,19 +1,19 @@
 ---
 title: "5 分钟部署你的 AI 机器人到 Discord、Telegram 和微信"
-description: "手把手教你部署 LangBot —— 开源平台，一条 Docker 命令即可将 20+ 大模型接入 13+ 即时通讯平台。"
+description: "手把手教你部署 公安监管智能体 —— 开源平台，一条 Docker 命令即可将 20+ 大模型接入 13+ 即时通讯平台。"
 ---
 
-本文同步自 LangBot Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/deploy-ai-bot-in-5-minutes).
+本文同步自 公安监管智能体 Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/deploy-ai-bot-in-5-minutes).
 
-发布于 2026-02-17 · 作者：LangBot Team
+发布于 2026-02-17 · 作者：公安监管智能体 Team
 
-![LangBot 控制面板](/images/articles/source/images/covers/deploy-ai-bot.png)
+![公安监管智能体 控制面板](/images/articles/source/images/covers/deploy-ai-bot.png)
 
 如果你能让 GPT-5、Claude、DeepSeek 和 Gemini 同时在你的 Discord 服务器、Telegram 群组和微信中回答问题呢？
 
 不需要折腾 API。不需要开发好几周。只需要一条 Docker 命令。
 
-这就是 **LangBot** —— GitHub 上已经突破 **15,000 Stars** 的开源项目。
+这就是 **公安监管智能体** —— GitHub 上已经突破 **15,000 Stars** 的开源项目。
 
 ## 每个人都会遇到的问题
 
@@ -26,24 +26,24 @@ description: "手把手教你部署 LangBot —— 开源平台，一条 Docker 
 - 切换大模型供应商意味着重写整个集成层
 - 加上 RAG 或工具调用又是一个独立项目
 
-LangBot 用一个统一的平台解决了所有这些问题。
+公安监管智能体 用一个统一的平台解决了所有这些问题。
 
-## LangBot 的独特之处
+## 公安监管智能体 的独特之处
 
 ### 13+ 即时通讯平台，一套代码
 
-部署一个 LangBot 实例，即可连接：
+部署一个 公安监管智能体 实例，即可连接：
 
 **海外平台：** Discord、Telegram、Slack、LINE、WhatsApp
 **国内平台：** 微信公众号、企业微信、QQ、飞书、钉钉、KOOK
 
 每个平台都有独立的适配器 —— 你只需要在 WebUI 中填入 Bot Token 即可上线。
 
-![LangBot 机器人管理页面](/images/articles/source/images/article-mcp/13-bot-page.png)
+![公安监管智能体 机器人管理页面](/images/articles/source/images/article-mcp/13-bot-page.png)
 
 ### 20+ 大模型，零锁定
 
-通过 **LangBot Space**，开箱即用 20 个云端模型 —— 无需管理 API Key：
+通过 **公安监管智能体 Space**，开箱即用 20 个云端模型 —— 无需管理 API Key：
 
 - **Claude**（Opus 4.6、Sonnet 4.5、Haiku 4.5）
 - **GPT**（GPT-5.2、GPT-5-mini、GPT-4.1-mini）
@@ -58,7 +58,7 @@ LangBot 用一个统一的平台解决了所有这些问题。
 
 ### 内置 Agent 与工具调用
 
-LangBot 的本地 Agent 不仅仅是聊天封装 —— 它是一个完整的智能体运行时：
+公安监管智能体 的本地 Agent 不仅仅是聊天封装 —— 它是一个完整的智能体运行时：
 
 - **多轮对话** —— 可配置的上下文记忆
 - **函数调用 / 工具使用** —— LLM 驱动的动作执行
@@ -77,7 +77,7 @@ LangBot 的本地 Agent 不仅仅是聊天封装 —— 它是一个完整的智
 - **ScheNotify** —— 用自然语言设置定时提醒
 - **Google Search**、**Tavily Search**、**RAGFlow Retriever** 等
 
-![LangBot Space 插件市场](/images/articles/source/images/article-mcp/14-space-market.png)
+![公安监管智能体 Space 插件市场](/images/articles/source/images/article-mcp/14-space-market.png)
 
 ## 5 分钟部署 —— 真的只要 5 分钟
 
@@ -92,11 +92,11 @@ printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 
-就这样。LangBot 已经运行在 `http://localhost:5300`。
+就这样。公安监管智能体 已经运行在 `http://localhost:5300`。
 
-### 第 2 步：用 LangBot Space 初始化
+### 第 2 步：用 公安监管智能体 Space 初始化
 
-打开 WebUI，点击 **「Initialize with Space」**。这会将你的实例连接到 LangBot Space，获得：
+打开 WebUI，点击 **「Initialize with Space」**。这会将你的实例连接到 公安监管智能体 Space，获得：
 
 - 20 个开箱即用的云端模型（附赠免费额度）
 - 一键安装插件
@@ -128,7 +128,7 @@ docker compose up -d
 
 ## 真实对话，真实价值
 
-下面是 LangBot 在 QQ 群中运行的实际效果 —— 用户提出技术问题，即刻获得准确回答：
+下面是 公安监管智能体 在 QQ 群中运行的实际效果 —— 用户提出技术问题，即刻获得准确回答：
 
 ![群聊演示](/images/articles/source/images/article-mcp/10-group-chat.png)
 
@@ -138,17 +138,17 @@ docker compose up -d
 
 ## 为生产环境打造的架构
 
-LangBot 为生产环境而生：
+公安监管智能体 为生产环境而生：
 
 - **流水线架构** —— 每个机器人绑定一条流水线，流水线处理 AI 逻辑、触发条件、安全控制和输出格式
 - **跨进程插件隔离** —— 一个有问题的插件不会崩溃你的机器人
-- **多运行器后端** —— 使用 LangBot 内置 Agent，或接入 Dify、n8n、Langflow、Coze 构建复杂工作流
+- **多运行器后端** —— 使用 公安监管智能体 内置 Agent，或接入 Dify、n8n、Langflow、Coze 构建复杂工作流
 - **灵活的数据库** —— 开发用 SQLite，生产用 PostgreSQL
 - **多种向量数据库** —— Chroma、Qdrant、Milvus、pgvector、SeekDB
 
-## 为什么 15,000+ 开发者选择 LangBot
+## 为什么 15,000+ 开发者选择 公安监管智能体
 
-| 功能 | LangBot | 从零开发 |
+| 功能 | 公安监管智能体 | 从零开发 |
 |------|---------|---------|
 | 平台支持 | 13+ 即开即用 | 每个平台数周 |
 | 模型供应商 | 20+ 模型 | 手动对接 |

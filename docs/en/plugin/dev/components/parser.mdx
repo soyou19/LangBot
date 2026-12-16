@@ -2,7 +2,7 @@
 title: "Component: Parser"
 ---
 
-The Parser component allows plugins to provide document parsing capabilities for LangBot. When a user uploads a document to a knowledge base, LangBot invokes the parser before the Knowledge Engine's `ingest` step, extracting structured text from binary files such as PDF, Word, Markdown, etc.
+The Parser component allows plugins to provide document parsing capabilities for 公安监管智能体. When a user uploads a document to a knowledge base, 公安监管智能体 invokes the parser before the Knowledge Engine's `ingest` step, extracting structured text from binary files such as PDF, Word, Markdown, etc.
 
 Relationship between Parser and KnowledgeEngine:
 - **Parser** is responsible for converting files to text (file → text)
@@ -44,7 +44,7 @@ kind: Parser  # Do not modify
 metadata:
   name: pdf_parser  # Parser name, used to identify this parser
   label:
-    en_US: PDF Parser  # Parser display name, shown in LangBot's UI, supports multiple languages
+    en_US: PDF Parser  # Parser display name, shown in 公安监管智能体's UI, supports multiple languages
     zh_Hans: PDF 解析器
   description:
     en_US: 'A PDF document parser'
@@ -126,7 +126,7 @@ async def parse(self, context: ParseContext) -> ParseResult:
 
 ```python
 class ParseContext(pydantic.BaseModel):
-    file_content: bytes          # Raw file bytes (read by LangBot from storage)
+    file_content: bytes          # Raw file bytes (read by 公安监管智能体 from storage)
     mime_type: str               # Detected MIME type of the file
     filename: str                # Original filename
     metadata: dict[str, Any]     # Extra metadata from FileObject
@@ -154,9 +154,9 @@ class TextSection(pydantic.BaseModel):
 
 ## Integration with KnowledgeEngine
 
-When a user uploads a document, LangBot determines the parsing flow as follows:
+When a user uploads a document, 公安监管智能体 determines the parsing flow as follows:
 
-- If the user selects an external Parser plugin, LangBot first calls the Parser's `parse` method, then passes the result to the Knowledge Engine's `ingest` method via `IngestionContext.parsed_content`.
+- If the user selects an external Parser plugin, 公安监管智能体 first calls the Parser's `parse` method, then passes the result to the Knowledge Engine's `ingest` method via `IngestionContext.parsed_content`.
 - If the Knowledge Engine declares `DOC_PARSING` capability and the user does not select an external parser, the Knowledge Engine handles document parsing on its own.
 
 KnowledgeEngine can check `IngestionContext.parsed_content` to determine whether pre-parsed content is available:
@@ -213,7 +213,7 @@ See [Certified plugins and shared runtime](/en/plugin/certified-plugins) for the
 
 ## Testing the Parser
 
-After creation, execute the command `lbp run` in the plugin directory to start debugging. Then in LangBot:
+After creation, execute the command `lbp run` in the plugin directory to start debugging. Then in 公安监管智能体:
 
 1. Go to the "Knowledge Base" page
 2. Select a knowledge base and enter document management

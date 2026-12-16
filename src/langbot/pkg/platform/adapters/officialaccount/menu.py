@@ -1,4 +1,4 @@
-"""Translate LangBot's custom menu model to and from WeChat menu payloads.
+"""Translate 公安监管智能体's custom menu model to and from WeChat menu payloads.
 
 The menu is stored in the bot's adapter config under ``custom_menu``::
 
@@ -159,7 +159,7 @@ def iter_action_buttons(menu: typing.Any) -> typing.Iterator[dict]:
 
 
 def resolve_click(menu: typing.Any, event_key: str | None) -> tuple[str, str] | None:
-    """Map a click ``EventKey`` to ``('reply' | 'ai', text)`` for LangBot-managed buttons."""
+    """Map a click ``EventKey`` to ``('reply' | 'ai', text)`` for 公安监管智能体-managed buttons."""
     if not event_key:
         return None
     if event_key.startswith(REPLY_KEY_PREFIX):
@@ -178,7 +178,7 @@ def resolve_click(menu: typing.Any, event_key: str | None) -> tuple[str, str] | 
 def from_selfmenu(info: dict[str, typing.Any], new_id: typing.Callable[[], str]) -> tuple[dict, list[str]]:
     """Convert ``get_current_selfmenu_info`` into the stored model.
 
-    Web-console button types without a LangBot equivalent (news, images, voice,
+    Web-console button types without a 公安监管智能体 equivalent (news, images, voice,
     video) are kept as ``unsupported`` placeholders and reported as warnings so
     the user can replace them before publishing.
     """
@@ -197,8 +197,8 @@ def from_selfmenu(info: dict[str, typing.Any], new_id: typing.Callable[[], str])
             key = str(button.get('key') or '')
             converted.update(type='event', key=key)
             if key.startswith(RESERVED_KEY_PREFIX):
-                # Published by LangBot earlier; the button text lives in the saved config, not in WeChat.
-                warnings.append(f'{path}: LangBot button key {key} needs its text re-entered')
+                # Published by 公安监管智能体 earlier; the button text lives in the saved config, not in WeChat.
+                warnings.append(f'{path}: 公安监管智能体 button key {key} needs its text re-entered')
         elif button_type == 'miniprogram':
             converted.update(
                 type='miniprogram',

@@ -1,32 +1,32 @@
 ---
 title: "OpenAI (ChatGPT models) で KOOK の AI ボットを作る"
-description: "LangBot で OpenAI (ChatGPT models) を使った KOOK の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で OpenAI (ChatGPT models) を使った KOOK の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピでは OpenAI (ChatGPT models) のモデルを KOOK のボットにつなぎます。LangBot が KOOK のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピでは OpenAI (ChatGPT models) のモデルを KOOK のボットにつなぎます。公安监管智能体 が KOOK のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-LangBot の内蔵エージェントで OpenAI の GPT モデルを使います。ナレッジベース、MCP ツール、Skills、コードサンドボックスも追加できます。
+公安监管智能体 の内蔵エージェントで OpenAI の GPT モデルを使います。ナレッジベース、MCP ツール、Skills、コードサンドボックスも追加できます。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot から呼び出せる OpenAI (ChatGPT models) のアカウントまたはサーバー。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 から呼び出せる OpenAI (ChatGPT models) のアカウントまたはサーバー。
 - KOOK 開発者センターで作成したボットとその **Bot Token**。
 
 ## ネットワーク
 
-KOOK アダプターに必要なのはボットトークンだけで、LangBot から KOOK に接続します。
+KOOK アダプターに必要なのはボットトークンだけで、公安监管智能体 から KOOK に接続します。
 
 ## 1. OpenAI (ChatGPT models) のモデルを追加する
 
 1. OpenAI のコンソールで API キーを作成します。
-2. LangBot の **モデル** で LLM モデルを追加し、プロバイダーに OpenAI、リクエスト URL に `https://api.openai.com/v1` を指定して、API キーとモデル ID を入力します。
+2. 公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに OpenAI、リクエスト URL に `https://api.openai.com/v1` を指定して、API キーとモデル ID を入力します。
 3. モデルが関数呼び出しに対応していれば **ツール使用** を有効にします。MCP ツール、Skills、サンドボックスに必要です。
 4. モデル ID は OpenAI のモデル一覧にある現行のものを使います。OpenAI 互換のエンドポイントも同じ手順で、それぞれのリクエスト URL を指定します。
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -48,7 +48,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ## トラブルシューティング
 
-- ネットワークや地域のエラーは、LangBot からリクエスト URL に到達できないことが原因です。制限のある環境では到達可能な互換ゲートウェイを使います。
+- ネットワークや地域のエラーは、公安监管智能体 からリクエスト URL に到達できないことが原因です。制限のある環境では到達可能な互換ゲートウェイを使います。
 - チャンネルで返信がない場合は、ボットのチャンネル権限と、ボットのメッセージポリシーにあるグループトリガー条件を確認します。
 - WebUI の **モニタリング** に、すべてのメッセージ、チャットの実行、エラーが記録されます。
 
@@ -56,7 +56,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### KOOK には公開 IP のあるサーバーが必要ですか？
 
-いいえ。KOOK アダプターに必要なのはボットトークンだけで、LangBot から KOOK に接続します。
+いいえ。KOOK アダプターに必要なのはボットトークンだけで、公安监管智能体 から KOOK に接続します。
 
 ### KOOK のボットはストリーミング返信に対応していますか？
 

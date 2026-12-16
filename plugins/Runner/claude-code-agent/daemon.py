@@ -11,7 +11,7 @@ from pkg.native_cli import NativeClaudeCodeDaemon
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Connect Claude Code CLI to LangBot.")
+    parser = argparse.ArgumentParser(description="Connect Claude Code CLI to 公安监管智能体.")
     parser.add_argument("--url", required=True)
     parser.add_argument("--daemon-id", required=True)
     parser.add_argument("--token", default="")

@@ -171,7 +171,7 @@ def return_workbook(prompt, server, log):
 
     entries = json.loads(next(line for line in prompt.splitlines() if line.startswith('[{') and '"path"' in line))
     source = Path(next(item['path'] for item in entries if item.get('path')))
-    prefix = 'LangBot output directory: '
+    prefix = '公安监管智能体 output directory: '
     directory = Path(json.loads(next(line[len(prefix) :] for line in prompt.splitlines() if line.startswith(prefix))))
     result = directory / 'summary.xlsx'
     summarize(source, result)

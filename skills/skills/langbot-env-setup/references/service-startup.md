@@ -1,6 +1,6 @@
 # Service Startup
 
-Use this reference for LangBot backend/frontend readiness checks regardless of OS or browser-control method. Read `skills/.env` first and override those defaults with user-provided values or detected running services.
+Use this reference for 公安监管智能体 backend/frontend readiness checks regardless of OS or browser-control method. Read `skills/.env` first and override those defaults with user-provided values or detected running services.
 
 ## Variables
 
@@ -12,7 +12,7 @@ Use this reference for LangBot backend/frontend readiness checks regardless of O
 
 ## Backend
 
-Start LangBot from the backend repo:
+Start 公安监管智能体 from the backend repo:
 
 ```bash
 cd "$LANGBOT_REPO"

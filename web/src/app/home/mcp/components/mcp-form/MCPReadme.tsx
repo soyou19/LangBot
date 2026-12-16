@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import '@/styles/github-markdown.css';
 
 /**
- * Renders the README markdown captured from LangBot Space at install time.
+ * Renders the README markdown captured from 公安监管智能体 Space at install time.
  * The README is stored on the MCP server record (``server.readme``) so this
  * works offline and regardless of the server's runtime/connection state.
  *

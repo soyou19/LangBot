@@ -1,4 +1,4 @@
-"""Long-lived MCP gateway for run-scoped LangBot assets."""
+"""Long-lived MCP gateway for run-scoped 公安监管智能体 assets."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ class _GatewayMCPResolver:
         if self._header_token:
             registration = self._gateway._registration_for_token(self._header_token)
             if registration is None:
-                raise PermissionError("A valid LangBot run_token is required")
+                raise PermissionError("A valid 公安监管智能体 run_token is required")
             return registration.tools.mcp_tools(include_run_token=True)
         return AgentRunExternalTools.all_mcp_tools(include_run_token=True)
 
@@ -160,7 +160,7 @@ class AgentAssetGateway:
     @property
     def endpoint(self) -> str:
         if self._server is None:
-            raise RuntimeError("LangBot Agent Asset Gateway is not started")
+            raise RuntimeError("公安监管智能体 Agent Asset Gateway is not started")
         host, port = self._server.server_address[:2]
         return f"http://{str(host)}:{port}"
 
@@ -365,7 +365,7 @@ class AgentAssetGateway:
         token = argument_token or header_token
         registration = self._registration_for_token(token)
         if registration is None:
-            return mcp_tool_error("A valid LangBot run_token is required")
+            return mcp_tool_error("A valid 公安监管智能体 run_token is required")
 
         try:
             return run_coroutine_in_context_threadsafe(

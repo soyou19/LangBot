@@ -1,6 +1,6 @@
 ---
 title: "Sandbox"
-description: "LangBot Box Runtime gives the built-in Agent command and file tools with a choice of sandboxed or trusted-host backends."
+description: "公安监管智能体 Box Runtime gives the built-in Agent command and file tools with a choice of sandboxed or trusted-host backends."
 ---
 
 Box Runtime gives the built-in Agent one execution interface for running commands, reading and writing files, and hosting long-lived processes. Everyday Agent use cases (data processing, file operations, running user code, hosting stdio MCP) all rely on it. Docker, nsjail, and E2B provide sandbox isolation; the explicitly selected Host backend is for trusted local development and provides no isolation.
@@ -60,13 +60,13 @@ Trusted local development on Linux / macOS can select Host without installing Do
      enabled: true
      backend: 'host'
    ```
-2. **Start LangBot**: Box Runtime is enabled automatically
+2. **Start 公安监管智能体**: Box Runtime is enabled automatically
 3. **In the Chat**, select the built-in Agent plus a model that supports function calling
 
 The Agent will then automatically receive the six tools. See [Sandbox Configuration](./config) for details.
 
 <Warning>
-Host executes commands directly with the LangBot / Box Runtime user's permissions and must only process trusted input. To execute untrusted code, set `backend` to `local` (auto-pick Docker / Nsjail), `docker`, `nsjail`, or `e2b`.
+Host executes commands directly with the 公安监管智能体 / Box Runtime user's permissions and must only process trusted input. To execute untrusted code, set `backend` to `local` (auto-pick Docker / Nsjail), `docker`, `nsjail`, or `e2b`.
 </Warning>
 
 ## Disabling Box
@@ -181,4 +181,4 @@ Select Docker, E2B, OpenSandbox or nsjail in **Settings → Workspace → Execut
 
 Connection checks and saving create no sandbox. Test run creates, executes in and deletes a temporary E2B sandbox, consuming capacity and potentially incurring charges. Disk usage is checked around commands rather than continuously enforced. Settings are available to members and API keys and are excluded from plugin and Runner Workspace tools. Administrative MCP clients can call them explicitly; HTTP and MCP share the Application API.
 
-In network mode, E2B supports a workspace disk limit. LangBot checks it before and after commands. If the Box exceeds the limit after a command, LangBot removes the Box and its working files may be lost.
+In network mode, E2B supports a workspace disk limit. 公安监管智能体 checks it before and after commands. If the Box exceeds the limit after a command, 公安监管智能体 removes the Box and its working files may be lost.

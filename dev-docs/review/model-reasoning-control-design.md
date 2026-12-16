@@ -2,11 +2,11 @@
 
 > 日期：2026-07-31
 > 状态：Phase 1 已审核并实现
-> 范围：LangBot 主仓库的模型配置、LiteLLM 请求层、Local Agent、Web 管理面板、监控与测试
+> 范围：公安监管智能体 主仓库的模型配置、LiteLLM 请求层、Local Agent、Web 管理面板、监控与测试
 
 ## 1. 结论
 
-建议为 LangBot 增加一套与厂商参数解耦的“思考策略”模型，并明确区分三个概念：
+建议为 公安监管智能体 增加一套与厂商参数解耦的“思考策略”模型，并明确区分三个概念：
 
 1. **思考能力**：模型是否支持思考，以及支持开关、档位还是 token 预算。
 2. **思考策略**：一次请求选择厂商默认、关闭、开启或指定思考档位。
@@ -18,7 +18,7 @@
 
 - 默认值为 `provider_default`，不向上游增加任何新参数，现有模型行为完全不变。
 - 用户显式选择的策略必须被准确执行；无法准确执行时返回明确错误，不静默降级。
-- LangBot 内部只保存统一策略，Provider 请求层负责翻译成各厂商参数。
+- 公安监管智能体 内部只保存统一策略，Provider 请求层负责翻译成各厂商参数。
 - `extra_args` 保留为高级逃生口，但不能成为主 UI 的思考配置方式。
 - 模型页只管理并展示能力；可写策略归属于 Local Agent 流水线，同一模型可在不同业务中使用不同思考量。
 - 原始 reasoning 数据与展示文本分开保存，保证多轮对话、工具调用和签名字段不丢失。
@@ -31,8 +31,8 @@
 
 - OpenAI 官方 Reasoning Guide：`reasoning.effort` 的可选值由模型决定，可包括 `none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`；低档位偏向低延迟和低 token，高档位偏向质量。
   - https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort
-- LangBot 锁定的 LiteLLM `1.88.1` 实现。`uv.lock` 已锁定该版本，本地缓存中的适配代码可以确认 LangBot 实际依赖所支持的翻译行为。
-- LangBot 当前实现：模型级 `extra_args` 会在 `LiteLLMRequester._build_completion_args()` 中直接合并到 `acompletion()` 参数。
+- 公安监管智能体 锁定的 LiteLLM `1.88.1` 实现。`uv.lock` 已锁定该版本，本地缓存中的适配代码可以确认 公安监管智能体 实际依赖所支持的翻译行为。
+- 公安监管智能体 当前实现：模型级 `extra_args` 会在 `LiteLLMRequester._build_completion_args()` 中直接合并到 `acompletion()` 参数。
 
 Anthropic、Google 和 LiteLLM 的官方文档域名在本次环境中被浏览器策略禁止访问，因此下表中这些厂商的结论以 LiteLLM `1.88.1` 实际适配代码为准。实施前应再用对应厂商官方文档做一次参数范围核验，尤其是模型代际和允许值。
 
@@ -47,11 +47,11 @@ Anthropic、Google 和 LiteLLM 的官方文档域名在本次环境中被浏览�
 | xAI | 思考档位 | `reasoning_effort` | 仅 reasoning-capable 模型接受 | 首批完整支持 |
 | Ollama | `think` 布尔值；部分模型接受 low/medium/high | `reasoning_effort` | 非 gpt-oss 模型的档位可能退化为布尔开关 | 首批支持，按模型能力裁剪 UI |
 | OpenRouter | 聚合多厂商的 reasoning 参数 | `reasoning_effort`、`thinking` | 实际能力由路由后的模型决定 | 首批支持，能力未知时要求测试 |
-| Volcengine / Doubao | `thinking.type` 支持 enabled/disabled/auto | LiteLLM `volcengine` 适配器支持 `thinking` | LangBot 当前 manifest 使用 `openai`，不会进入该适配器 | 第二批，先修正路由并回归 |
-| Bailian / Qwen | 厂商兼容接口有独立思考开关/预算 | LiteLLM `dashscope` 适配器目前未提供统一 reasoning 映射 | LangBot 当前 manifest 使用 `openai`，只能通过高级参数透传 | 第二批，实施前核对官方字段 |
+| Volcengine / Doubao | `thinking.type` 支持 enabled/disabled/auto | LiteLLM `volcengine` 适配器支持 `thinking` | 公安监管智能体 当前 manifest 使用 `openai`，不会进入该适配器 | 第二批，先修正路由并回归 |
+| Bailian / Qwen | 厂商兼容接口有独立思考开关/预算 | LiteLLM `dashscope` 适配器目前未提供统一 reasoning 映射 | 公安监管智能体 当前 manifest 使用 `openai`，只能通过高级参数透传 | 第二批，实施前核对官方字段 |
 | 其他 OpenAI-compatible 网关 | 取决于网关 | 尝试标准 `reasoning_effort` | 不能仅凭模型名推断完整能力 | 保守支持，默认不自动开启 |
 
-### 2.3 对 LangBot 的直接含义
+### 2.3 对 公安监管智能体 的直接含义
 
 不能把这个功能实现成单一 `enable_thinking: bool`，原因如下：
 
@@ -285,7 +285,7 @@ UI 使用正向开关，保存时转换回 `remove-think = !showReasoning`。文
 3. 前端只渲染后端为该模型返回的可用档位；仅开关模型显示 `Provider 默认 / 关闭 / 开启`。
 4. 模型不能真正关闭时不提供 `关闭`；能力未知时只显示不可调的 `Provider 默认`。
 5. 主模型和 fallback 分别保存策略，切换候选模型时不会把一个模型的挡位错误应用到另一个模型。
-6. Dify、Coze、Langflow、n8n 等外部 Runner 不显示该控件，因为 LangBot 不直接发起其内部模型请求。
+6. Dify、Coze、Langflow、n8n 等外部 Runner 不显示该控件，因为 公安监管智能体 不直接发起其内部模型请求。
 
 流水线配置保持旧格式兼容，并在模型选择对象中增加按 UUID 保存的映射：
 

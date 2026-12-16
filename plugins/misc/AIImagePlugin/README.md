@@ -44,7 +44,7 @@ Use the `!draw` command to generate images:
 
 ## Installation Steps
 
-1. Install this plugin from the LangBot plugin management page
+1. Install this plugin from the 公安监管智能体 plugin management page
 2. Obtain your API Key: [https://api.qhaigc.net/console/token](https://api.qhaigc.net/console/token)
 3. Fill in the API Key in the plugin configuration
 4. (Optional) Configure API endpoint, model name, and default image size

@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 class RunnerCategory:
     LOCAL = 'local'
     CLOUD = 'cloud'
-    # The Runner reasons inside LangBot or its Plugin (e.g. LocalAgent) rather
+    # The Runner reasons inside 公安监管智能体 or its Plugin (e.g. LocalAgent) rather
     # than delegating to an external agent service.
     EMBEDDED = 'embedded'
     UNKNOWN = 'unknown'
@@ -172,7 +172,7 @@ def get_telemetry_runner_category(runner_id: str | None, runner_config: typing.A
 
     Runners that call an external agent service (Dify, n8n, Coze, ...) are
     classified by the service URL in their configuration; Runners without one
-    reason inside LangBot or their Plugin.
+    reason inside 公安监管智能体 or their Plugin.
     """
     try:
         url = _runner_service_url(runner_config)

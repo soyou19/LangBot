@@ -71,7 +71,7 @@ export default function TemplateChooser({
     backendClient
       .listLibraryWorkflows({ sort: 'popular', page_size: 3 })
       .then((res) => alive && setMarket(res.workflows ?? []))
-      // Offline or no LangBot Space: the built-in templates are enough.
+      // Offline or no 公安监管智能体 Space: the built-in templates are enough.
       .catch(() => {});
     return () => {
       alive = false;

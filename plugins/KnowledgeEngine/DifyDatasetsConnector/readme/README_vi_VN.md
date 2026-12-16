@@ -1,14 +1,14 @@
 #DifyDatasetsConnector
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 Truy xuất kiến ​​thức từ hoặc lưu trữ tệp vào cơ sở kiến ​​thức Dify bằng API Dify.
 
 ## Cấu hình
 
-Vui lòng thêm cơ sở kiến ​​thức bên ngoài vào LangBot và chọn "DifyDatasetsConnector" làm loại trình truy xuất kiến ​​thức.
+Vui lòng thêm cơ sở kiến ​​thức bên ngoài vào 公安监管智能体 và chọn "DifyDatasetsConnector" làm loại trình truy xuất kiến ​​thức.
 
 ### Cài đặt tạo (được đặt khi tạo cơ sở kiến ​​thức)
 
@@ -50,7 +50,7 @@ Vui lòng thêm cơ sở kiến ​​thức bên ngoài vào LangBot và chọn
 1. Trong bảng điều khiển Dify, hãy chuyển đến cài đặt tập dữ liệu của bạn
 2. Kích hoạt tính năng sắp xếp lại và chọn mô hình sắp xếp lại (ví dụ:`cohere/rerank-v3.5`)
 3. Lưu cài đặt
-4. Trong LangBot, bật nút chuyển đổi "Bật xếp hạng lại" - plugin sẽ tự động sử dụng mô hình được định cấu hình trong Dify
+4. Trong 公安监管智能体, bật nút chuyển đổi "Bật xếp hạng lại" - plugin sẽ tự động sử dụng mô hình được định cấu hình trong Dify
 
 ## Tham chiếu API
 

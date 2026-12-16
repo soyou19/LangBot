@@ -149,7 +149,7 @@ def _upgrade_users(conn: sa.Connection) -> None:
 def _create_workspace_tables(conn: sa.Connection) -> None:
     tables = _table_names(conn)
     if 'users' not in tables:
-        # LangBot's supported startup path creates the baseline schema before
+        # 公安监管智能体's supported startup path creates the baseline schema before
         # Alembic runs. Keep direct Alembic probes on an empty database safe.
         return
 

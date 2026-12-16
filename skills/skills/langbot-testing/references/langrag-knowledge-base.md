@@ -24,7 +24,7 @@ fixtures/rag/parser-golden.html
 
 Golden intent:
 
-- Start LangBot from `LANGBOT_REPO`, which should point at the master worktree for this run.
+- Start 公安监管智能体 from `LANGBOT_REPO`, which should point at the master worktree for this run.
 - Build and install/update local `LANGBOT_RAG_PLUGIN_REPO` and `LANGBOT_PARSER_PLUGIN_REPO`.
 - Upload the HTML fixture and select GeneralParsers when the parser chooser is shown.
 - Confirm retrieval returns `aurora-parser-rag-9137`, `GeneralParsers`, `LangRAG`, and the Markdown table header `| Parser field | Golden value |`.
@@ -33,7 +33,7 @@ Golden intent:
 Local install pitfall:
 
 - If GeneralParsers fails while installing `PyMuPDF>=1.24.0`, read `troubleshooting/plugin-dependency-install-offline.yaml`.
-- The golden case can continue after the active LangBot master venv can `import fitz` and `python -m pip install --dry-run 'PyMuPDF>=1.24.0'` reports the requirement is satisfied.
+- The golden case can continue after the active 公安监管智能体 master venv can `import fitz` and `python -m pip install --dry-run 'PyMuPDF>=1.24.0'` reports the requirement is satisfied.
 
 ## Browser Flow
 

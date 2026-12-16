@@ -77,7 +77,7 @@ async def test_optional_parameter_preserves_old_wire_and_explicit_options(
 async def test_explicit_option_fails_before_model_call_on_old_host(method):
     transport = handler(False)
     proxy = LangBotAPIProxy(transport)
-    with pytest.raises(RuntimeError, match="upgrade LangBot"):
+    with pytest.raises(RuntimeError, match="upgrade 公安监管智能体"):
         await invoke(proxy, method, reasoning_level="high")
     assert [action for action, _, _ in transport.calls] == [Action.GET_LANGBOT_VERSION]
     # Omitting the new option still works on that same Host.

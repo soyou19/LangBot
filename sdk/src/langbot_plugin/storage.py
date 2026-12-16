@@ -1,4 +1,4 @@
-"""Filesystem usage helpers shared by LangBot-managed runtimes.
+"""Filesystem usage helpers shared by 公安监管智能体-managed runtimes.
 
 The scanner deliberately does not follow symbolic links. Runtime storage roots
 can contain user-controlled files, so following a link here could both escape

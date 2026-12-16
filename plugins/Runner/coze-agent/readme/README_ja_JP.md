@@ -1,14 +1,14 @@
 # Coze Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 `remove-think` は真偽値です（既定値 `false`）。`true` にすると推論フィールドと `<think>` ブロックを非表示にし、回答とツール内容を保持します。分割されたストリーミングにも対応します。
 
 ## 概要
 
-Coze ボットを LangBot Runner として実行します。
+Coze ボットを 公安监管智能体 Runner として実行します。
 
 ## パッケージ情報
 
@@ -47,13 +47,13 @@ Coze ボットを LangBot Runner として実行します。
 
 ## インストールと使用方法
 
-1. LangBot プラグインマーケットからこのプラグインをインストールします。
+1. 公安监管智能体 プラグインマーケットからこのプラグインをインストールします。
 2. Pipeline の Runner セレクターで下記 Runner ID を選択します。
 3. 設定表に従って接続情報を入力し、機密値は管理画面の secret フィールドに保存します。
 
 ## セキュリティと制約
 
-- Runner が利用できるのは、現在の実行で許可された LangBot リソースだけです。
+- Runner が利用できるのは、現在の実行で許可された 公安监管智能体 リソースだけです。
 - 外部サービスの可用性、モデル機能、レート制限は各プラットフォームに依存します。
 - 高度な動作と製品固有の制約は、ルートの中国語 README または英語版 README_en_US.md を参照してください。
 

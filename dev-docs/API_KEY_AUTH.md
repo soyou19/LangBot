@@ -1,17 +1,17 @@
 # API Key Authentication
 
-LangBot now supports API key authentication for external systems to access its HTTP service API.
+公安监管智能体 now supports API key authentication for external systems to access its HTTP service API.
 
 ## Managing API Keys
 
 API keys can be managed through the web interface:
 
-1. Log in to the LangBot web interface
+1. Log in to the 公安监管智能体 web interface
 2. Click the "API Keys" button at the bottom of the sidebar
 3. Create an API key and copy its secret immediately
 4. Revoke keys that are no longer needed
 
-Database-backed API-key secrets are returned exactly once. LangBot stores only
+Database-backed API-key secrets are returned exactly once. 公安监管智能体 stores only
 a SHA-256 lookup hash, so an existing secret cannot be displayed or recovered
 later. Each key belongs to one Workspace, has explicit permission scopes, and
 may have an expiry. The Workspace is derived from the authenticated key; an
@@ -20,7 +20,7 @@ may have an expiry. The Workspace is derived from the authenticated key; an
 ## Global API Key (config.yaml)
 
 In addition to web-UI-created keys (stored in the database, prefixed `lbk_`),
-LangBot supports a **global API key** defined directly in `data/config.yaml`.
+公安监管智能体 supports a **global API key** defined directly in `data/config.yaml`.
 This is a Community-edition bootstrap option for automated deployments,
 infrastructure-as-code, and AI agents
 that need API/MCP access **without a login session and without creating a
@@ -83,7 +83,7 @@ Handoffs and window codes are process-local and expire on restart.
 ## Using API Keys
 
 The standalone [`lbctl` CLI](https://github.com/langbot-app/langbot-cli) uses
-these API keys to manage a running LangBot Workspace through the Service API.
+these API keys to manage a running 公安监管智能体 Workspace through the Service API.
 It can check the key's Workspace identity and server capabilities before
 managing resources. See the CLI repository for installation and commands.
 

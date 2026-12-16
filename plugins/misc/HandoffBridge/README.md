@@ -2,7 +2,7 @@
 
 Let your AI customer service hand users to real people when needed. When a user sends a keyword such as "转人工" (talk to a human), the conversation is posted to where your staff work, for example a Slack channel, a Lark group or a QQ group. Staff reply there and the replies reach the user. The AI stays quiet during the takeover and resumes when staff close it.
 
-The **customer side** can be any platform LangBot supports (WeChat Official Account, WeCom customer service, Telegram, QQ, …). The **staff side** currently supports **Slack, Lark and QQ (OneBot v11)**.
+The **customer side** can be any platform 公安监管智能体 supports (WeChat Official Account, WeCom customer service, Telegram, QQ, …). The **staff side** currently supports **Slack, Lark and QQ (OneBot v11)**.
 
 ## What it looks like
 
@@ -21,8 +21,8 @@ The **customer side** can be any platform LangBot supports (WeChat Official Acco
 | You need | Notes |
 | --- | --- |
 | **A customer-side bot that can send proactively** | Staff replies are pushed to the user by the bot. For a WeChat Official Account use **auto mode** (normally a verified service account); other platforms usually support it by default. |
-| **A staff-side bot** | A Slack, Lark or QQ (OneBot v11) bot connected to LangBot and added to the staff group/channel. |
-| **LangBot admin access** | To install the plugin, confirm permissions and configure bots. |
+| **A staff-side bot** | A Slack, Lark or QQ (OneBot v11) bot connected to 公安监管智能体 and added to the staff group/channel. |
+| **公安监管智能体 admin access** | To install the plugin, confirm permissions and configure bots. |
 
 ## Setup
 
@@ -33,15 +33,15 @@ The **customer side** can be any platform LangBot supports (WeChat Official Acco
 
 ### Step 2: Prepare the staff-side bot and group
 
-- **Slack**: create a Slack app and connect it to LangBot (Quick Slack setup works). It needs at least `chat:write`, `app_mentions:read` and `channels:history` (plus `groups:history` for private channels), and the `app_mention` and `message.channels` events (plus `message.groups`). Reinstall the app after changing scopes. Run `/invite @YourApp` in the channel.
-- **Lark**: create a custom app on the Lark developer platform, connect it to LangBot, enable the bot capability, subscribe to the message-received event, and add the bot to the staff group.
-- **QQ (OneBot v11)**: connect a OneBot implementation as described in the LangBot docs and add the bot account to the staff group.
+- **Slack**: create a Slack app and connect it to 公安监管智能体 (Quick Slack setup works). It needs at least `chat:write`, `app_mentions:read` and `channels:history` (plus `groups:history` for private channels), and the `app_mention` and `message.channels` events (plus `message.groups`). Reinstall the app after changing scopes. Run `/invite @YourApp` in the channel.
+- **Lark**: create a custom app on the Lark developer platform, connect it to 公安监管智能体, enable the bot capability, subscribe to the message-received event, and add the bot to the staff group.
+- **QQ (OneBot v11)**: connect a OneBot implementation as described in the 公安监管智能体 docs and add the bot account to the staff group.
 
 ### Step 3: Find the staff group/channel ID
 
 The plugin needs the **ID**, not the group name.
 
-- **Works everywhere**: @mention the bot in the staff group with any message, then open the staff-side bot in LangBot and check its recent **event log**. The conversation ID of the message-received event (`chat_id`, or the part after `group_` in `group_xxx`) is the group ID.
+- **Works everywhere**: @mention the bot in the staff group with any message, then open the staff-side bot in 公安监管智能体 and check its recent **event log**. The conversation ID of the message-received event (`chat_id`, or the part after `group_` in `group_xxx`) is the group ID.
 - **Slack shortcut**: click the channel name; the **Channel ID** (like `C0123ABCD45`) is at the bottom of the dialog. Or right-click the channel → Copy link and take the part after `…/archives/`.
 - **Lark**: group IDs look like `oc_xxxxxxxx`; the general method above is easiest.
 - **QQ**: the QQ group number.
@@ -82,7 +82,7 @@ The plugin does nothing without the first two; without the last two it still wor
 
 Staff replies are sent back by the plugin's **Staff reply processor**, which **must be attached to the staff-side bot separately**:
 
-1. In LangBot, create a plugin processor configuration with **Staff reply processor** (no settings) and save it.
+1. In 公安监管智能体, create a plugin processor configuration with **Staff reply processor** (no settings) and save it.
 2. Open the staff-side bot, go to **Plugin processors**, click **Add plugin processor** and pick that configuration.
 
 > If you skip this, handoff requests arrive but staff replies and `!close` do nothing.
@@ -119,7 +119,7 @@ Staff replies are sent back by the plugin's **Staff reply processor**, which **m
 - Staff side: Slack, Lark and QQ (OneBot v11). Other platforms first need message IDs from `send_message` and quoted replies.
 - Only the customers' **private** messages are handled.
 - No queueing or automatic retries; a ❌ receipt is the source of truth.
-- The conversation in user details comes from LangBot's message records and is posted to the staff platform; make sure that fits your data policy, or turn it off / set the count to 0.
+- The conversation in user details comes from 公安监管智能体's message records and is posted to the staff platform; make sure that fits your data policy, or turn it off / set the count to 0.
 - The plugin stores only user ↔ staff message mappings, not chat history.
 
 ## Migrating from OASlackBridge

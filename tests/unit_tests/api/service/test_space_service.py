@@ -1,7 +1,7 @@
 """
 Unit tests for SpaceService.
 
-Tests LangBot Space API interactions including:
+Tests 公安监管智能体 Space API interactions including:
 - OAuth URL generation
 - Token exchange and refresh
 - User info retrieval

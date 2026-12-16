@@ -63,7 +63,7 @@ def _platform_snapshot(
         credits_per_gib_second=5,
         min_charge_seconds=10,
         min_balance_credits=min_balance_credits,
-        display_name='LangBot Official Sandbox',
+        display_name='公安监管智能体 Official Sandbox',
         display_description='Ready-to-run cloud microVM billed per second.',
         display_notice='First 10s billed minimum.',
         billing_rules_url='https://docs.langbot.app/sandbox-billing',
@@ -354,7 +354,7 @@ async def test_box_service_cloud_platform_config_balance_gate_and_usage_flush(mo
         }
         assert settings['platform_sandbox']['ready'] is True
         assert settings['platform_sandbox']['memory_mb_per_vcpu'] == 2048
-        assert settings['platform_sandbox']['display_name'] == 'LangBot Official Sandbox'
+        assert settings['platform_sandbox']['display_name'] == '公安监管智能体 Official Sandbox'
         assert settings['platform_sandbox']['billing_rules_url'] == 'https://docs.langbot.app/sandbox-billing'
         assert 'api_key' not in settings['platform_sandbox']
         assert 'api_url' not in settings['platform_sandbox']
@@ -398,7 +398,7 @@ async def test_box_service_cloud_platform_config_balance_gate_and_usage_flush(mo
         assert execute.await_args.args[-1].timeout_sec == 45
         generation = execute.await_args.args[0].session_generation
         ref = hashlib.sha256(generation.encode()).hexdigest()[:16]
-        requests = [call.args[0] for call in logger.info.call_args_list if 'LangBot Box request:' in call.args[0]]
+        requests = [call.args[0] for call in logger.info.call_args_list if '公安监管智能体 Box request:' in call.args[0]]
         assert f'session_ref={ref}' in requests[-1]
         assert 'requested_timeout_sec=180 workspace_timeout_sec=45 policy_max_timeout_sec=120' in requests[-1]
         assert 'echo hi' not in str(requests)

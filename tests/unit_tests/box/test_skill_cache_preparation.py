@@ -53,7 +53,7 @@ async def test_stale_placement_cannot_prepare_or_read_a_package(tmp_path):
     box.ap.workspace_service.get_execution_binding = AsyncMock(
         return_value=SimpleNamespace(instance_uuid='foreign-instance')
     )
-    with pytest.raises(BoxValidationError, match='another LangBot instance'):
+    with pytest.raises(BoxValidationError, match='another 公安监管智能体 instance'):
         await box.prepare_skill_artifact(_CONTEXT, 'private', 'sha256:' + 'a' * 64)
     box.ap.skill_repository.get_skill_package.assert_not_called()
     client.prepare_artifact.assert_not_called()

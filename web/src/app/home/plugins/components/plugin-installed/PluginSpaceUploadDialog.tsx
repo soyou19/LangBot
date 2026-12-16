@@ -114,7 +114,7 @@ function localizeUploadError(
     return t('plugins.spaceUpload.errors.sessionExpired');
   }
 
-  if (/connect a LangBot Space account/i.test(raw)) {
+  if (/connect a 公安监管智能体 Space account/i.test(raw)) {
     return t('plugins.spaceUpload.errors.notConnected');
   }
 
@@ -170,7 +170,7 @@ function parseUploadError(error: unknown): UploadErrorState {
       slug: mismatchMatch[2],
     };
   }
-  if (/connect a LangBot Space account/i.test(raw)) {
+  if (/connect a 公安监管智能体 Space account/i.test(raw)) {
     return { type: 'notConnected' };
   }
   if (/failed certification precheck|failed to inspect/i.test(raw)) {

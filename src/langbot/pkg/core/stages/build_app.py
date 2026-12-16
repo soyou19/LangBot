@@ -65,10 +65,10 @@ from ...api.http.authz import WorkspaceRequiredError
 
 @stage.stage_class('BuildAppStage')
 class BuildAppStage(stage.BootingStage):
-    """Build LangBot application"""
+    """Build 公安监管智能体 application"""
 
     async def run(self, ap: app.Application):
-        """Build LangBot application"""
+        """Build 公安监管智能体 application"""
         timer = getattr(ap, 'startup_timer', None)
 
         def lap(name: str) -> None:

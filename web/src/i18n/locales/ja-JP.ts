@@ -61,9 +61,9 @@ const jaJP = {
     dedicated: {
       title: '専用環境',
       description:
-        '専用の実行環境が必要ですか？LangBot Space で専用環境を申し込めます。',
+        '専用の実行環境が必要ですか？公安监管智能体 Space で専用環境を申し込めます。',
       isolated:
-        '専用の LangBot インスタンス。データベースとストレージは他のワークスペースから分離',
+        '専用の 公安监管智能体 インスタンス。データベースとストレージは他のワークスペースから分離',
       publicUrl: '専用の公開 URL で 24 時間 365 日メッセージを処理',
       business: '本番運用と長期の安定稼働向け',
       cta: '専用環境プランを見る',
@@ -126,7 +126,7 @@ const jaJP = {
     ownerOnly: '所有者または管理者のみ',
     choose: '支払いに進む',
     handoff:
-      'LangBot アカウントでログインしてお支払いください。選択内容は保持されます。',
+      '公安监管智能体 アカウントでログインしてお支払いください。選択内容は保持されます。',
     quotas: 'ワークスペースの上限',
     unlimited: '無制限',
     retention: 'メッセージ履歴 · {{count}} 日間',
@@ -135,7 +135,7 @@ const jaJP = {
     credits: '毎月 {{count}} クレジット',
     creditsLabel: 'クレジット',
     creditsHelp:
-      'サブスクリプションの月ごとに付与され、年払いでも毎月付与されます。クレジットは LangBot Models、Web 検索、プラットフォームのクラウドサンドボックスに使えます。不足したら LangBot Space でチャージするか、モデルを独自のプロバイダーに切り替えられます。',
+      'サブスクリプションの月ごとに付与され、年払いでも毎月付与されます。クレジットは 公安监管智能体 Models、Web 検索、プラットフォームのクラウドサンドボックスに使えます。不足したら 公安监管智能体 Space でチャージするか、モデルを独自のプロバイダーに切り替えられます。',
     platforms: '主要プラットフォームに対応',
     excludedPlatforms: '対象外：{{platforms}}',
     allPlatforms: '現在利用可能なすべてのプラットフォーム',
@@ -151,10 +151,10 @@ const jaJP = {
   workspaceSandbox: {
     boxDisabled: 'Box は無効です',
     enableHint:
-      'Box を使用するには、インスタンス管理者に data/config.yaml の box.enabled を true に設定して LangBot を再起動するよう依頼してください。',
+      'Box を使用するには、インスタンス管理者に data/config.yaml の box.enabled を true に設定して 公安监管智能体 を再起動するよう依頼してください。',
     noneDetected: '実行環境が検出されませんでした',
     runtimeHint:
-      'Box は有効です。Box Runtime が起動し、LangBot に接続されていることを確認してから、もう一度お試しください。',
+      'Box は有効です。Box Runtime が起動し、公安监管智能体 に接続されていることを確認してから、もう一度お試しください。',
     cloudHint:
       'しばらくしてから再確認するか、プラットフォーム管理者にお問い合わせください。',
     available: '利用可能',
@@ -225,7 +225,7 @@ const jaJP = {
       platformCheckHint:
         '接続だけを確認します。サンドボックスは作成されず、クレジットも消費しません。',
       title: 'E2B 接続ソース',
-      platformTitle: 'LangBot 公式サンドボックス',
+      platformTitle: '公安监管智能体 公式サンドボックス',
       platformDesc: 'プラットフォーム管理の CubeSandbox（クレジット秒課金）。',
       customTitle: '独自 E2B (BYO)',
       customDesc:
@@ -413,7 +413,7 @@ const jaJP = {
     localOnly:
       '記録はこのインスタンスのデータベースにのみ保存され、アップロードされることはありません。製品テレメトリは利用回数のみを集計し、内容は含みません。',
     cloudUse:
-      'LangBot Cloud はアシスタントの改善にこれらの記録を使用する場合があります。',
+      '公安监管智能体 Cloud はアシスタントの改善にこれらの記録を使用する場合があります。',
     keep: '保存期間',
     forever: '削除するまで',
     days: '{{count}} 日',
@@ -450,11 +450,11 @@ const jaJP = {
       title: 'Web 検索',
       description: 'アシスタント、Agent、ワークフローが Web 検索に使うサービス',
       provider: '検索サービス',
-      space: 'LangBot Space',
+      space: '公安监管智能体 Space',
       deepseek: 'DeepSeek',
-      spaceHelp: 'LangBot アカウントが必要で、検索ごとにクレジットを消費します',
+      spaceHelp: '公安监管智能体 アカウントが必要で、検索ごとにクレジットを消費します',
       deepseekHelp:
-        'ワークスペース独自の DeepSeek API キーを使い、LangBot クレジットは消費しません',
+        'ワークスペース独自の DeepSeek API キーを使い、公安监管智能体 クレジットは消費しません',
       apiKey: 'API キー',
       apiKeyHelp: 'DeepSeek プラットフォームの API キー',
       apiKeySaved: 'キーは保存済みです。新しいキーを入力すると置き換わります',
@@ -472,13 +472,13 @@ const jaJP = {
         'ボットのメッセージ変換、ワークフロー、プラグインがテキストや HTML を画像にするときに使うサービス',
       provider: 'レンダリングサービス',
       auto: '自動',
-      space: 'LangBot Space',
+      space: '公安监管智能体 Space',
       custom: 'セルフホスト',
       off: 'オフ',
       autoHelp:
-        'インスタンスにレンダラーが設定されていればそれを使い、なければ LangBot アカウントにログインしている場合に Space を使います',
+        'インスタンスにレンダラーが設定されていればそれを使い、なければ 公安监管智能体 アカウントにログインしている場合に Space を使います',
       spaceHelp:
-        'LangBot Models ゲートウェイでレンダリングし、画像 1 枚ごとに 0.01 クレジットを消費します。LangBot アカウントが必要です',
+        '公安监管智能体 Models ゲートウェイでレンダリングし、画像 1 枚ごとに 0.01 クレジットを消費します。公安监管智能体 アカウントが必要です',
       customHelp:
         '自分でデプロイした langbot-renderer（docker compose --profile all で起動したものなど）を使います',
       offHelp:
@@ -499,8 +499,8 @@ const jaJP = {
       testFailed: 'テストに失敗しました',
       errors: {
         needsAccount:
-          'Space でレンダリングするには「アカウント」で LangBot アカウントにログインしてください',
-        noCredits: 'LangBot アカウントのクレジットが不足しています',
+          'Space でレンダリングするには「アカウント」で 公安监管智能体 アカウントにログインしてください',
+        noCredits: '公安监管智能体 アカウントのクレジットが不足しています',
         unavailable:
           'レンダリングサービスを利用できません。URL を確認するか、しばらくしてから再試行してください',
         unauthorized: 'レンダリングサービスがアクセストークンを拒否しました',
@@ -542,9 +542,9 @@ const jaJP = {
     ignored: '無視',
   },
   githubStarPrompt: {
-    title: 'LangBot はこれまでに {{total}} 件のイベントを処理しました',
+    title: '公安监管智能体 はこれまでに {{total}} 件のイベントを処理しました',
     description:
-      'LangBot がお役に立っているなら、GitHub で Star を付けていただくと、より多くの人に届きます。',
+      '公安监管智能体 がお役に立っているなら、GitHub で Star を付けていただくと、より多くの人に届きます。',
     later: '後で',
     star: 'Star',
     close: '閉じる',
@@ -663,7 +663,7 @@ const jaJP = {
       added: '追加',
       changed: '変更',
       removed: '削除',
-      operations: 'LangBot の操作を使います: {{names}}',
+      operations: '公安监管智能体 の操作を使います: {{names}}',
       revising: '修正点が見つかり、調整しています',
     },
     args: {
@@ -692,8 +692,8 @@ const jaJP = {
     stopped:
       '停止しました。実行中のツールが反映済みの場合があります。再試行前にリソースを確認してください。',
     setupRequired:
-      'LangBot アカウントにログインするか、モデルを設定すると、ワークスペースアシスタントを利用できます。',
-    loginAccount: 'LangBot Account にログイン',
+      '公安监管智能体 アカウントにログインするか、モデルを設定すると、ワークスペースアシスタントを利用できます。',
+    loginAccount: '公安监管智能体 Account にログイン',
     configureModels: 'モデルを設定',
     providerCheckFailed:
       'モデルプロバイダーを確認できません。再試行してください。',
@@ -795,9 +795,9 @@ const jaJP = {
       '選択したモデルの利用枠が不足しています。残高を追加するかモデルを切り替えて再試行してください。',
     quotaTitle: 'クレジット不足',
     quotaLangBotModels:
-      'LangBot Models のクレジットが不足し、このリクエストを完了できませんでした。チャージすると続行できます。自分で用意したモデルに切り替えることもできます。',
+      '公安监管智能体 Models のクレジットが不足し、このリクエストを完了できませんでした。チャージすると続行できます。自分で用意したモデルに切り替えることもできます。',
     quotaLangBotModelsMember:
-      'LangBot Models のクレジットが不足し、このリクエストを完了できませんでした。クレジットはワークスペース所有者の LangBot アカウントに請求されます。所有者にチャージを依頼するか、別のモデルに切り替えてください。',
+      '公安监管智能体 Models のクレジットが不足し、このリクエストを完了できませんでした。クレジットはワークスペース所有者の 公安监管智能体 アカウントに請求されます。所有者にチャージを依頼するか、別のモデルに切り替えてください。',
     quotaOwnModel:
       '選択したモデルのプロバイダーがクォータ不足を返しました。プロバイダー側で残高を確認するか、別のモデルに切り替えてください。',
     quotaTopUp: 'チャージ',
@@ -859,12 +859,12 @@ const jaJP = {
       models: {
         title: 'モデルを設定する',
         description:
-          'モデルプロバイダーと、LangBot が使用する言語・埋め込みモデルなどを設定します。',
+          'モデルプロバイダーと、公安监管智能体 が使用する言語・埋め込みモデルなどを設定します。',
       },
       'api-integration': {
         title: 'API アクセスを設定する',
         description:
-          'API キーを作成し、LangBot サービスや MCP への外部アクセスを設定します。',
+          'API キーを作成し、公安监管智能体 サービスや MCP への外部アクセスを設定します。',
       },
     },
   },
@@ -1240,7 +1240,7 @@ const jaJP = {
     },
     catchUp: '逃した実行を補う',
     catchUpHint:
-      '予定時刻に LangBot が停止していた場合、復帰後に 1 回実行します。',
+      '予定時刻に 公安监管智能体 が停止していた場合、復帰後に 1 回実行します。',
     catchUpOn: '復帰後に 1 回実行',
     catchUpOff: 'スキップ',
     when: {
@@ -1340,10 +1340,10 @@ const jaJP = {
       workspace_concurrency_limit: '同時に実行中のスケジュールが多すぎます。',
       task_concurrency_limit: '前回の実行がまだ終わっていません。',
       circuit_open: '連続失敗後のクールダウン中のためスキップしました。',
-      misfire_grace_exceeded: '予定時刻に LangBot が動作していませんでした。',
+      misfire_grace_exceeded: '予定時刻に 公安监管智能体 が動作していませんでした。',
       user_cancelled: 'メンバーが停止しました。',
-      host_lease_expired: '実行中に LangBot が再起動しました。',
-      host_shutdown: '実行中に LangBot が停止しました。',
+      host_lease_expired: '実行中に 公安监管智能体 が再起動しました。',
+      host_shutdown: '実行中に 公安监管智能体 が停止しました。',
       timeout: 'タイムアウト時間を超えました。',
       executor_error: '予期しないエラーが発生しました。',
       executor_unavailable: 'このインスタンスではこの動作を利用できません。',
@@ -1434,14 +1434,14 @@ const jaJP = {
     integration: '連携',
     email: 'メールアドレス',
     password: 'パスワード',
-    welcome: 'LangBot へおかえりなさい 👋',
+    welcome: '公安监管智能体 へおかえりなさい 👋',
     continueToLogin: 'ログインしてください',
     loginSuccess: 'ログインに成功しました',
     loginFailed:
       'ログインに失敗しました。メールアドレスまたはパスワードをご確認ください',
     loginLoadError: 'サーバーに接続できません',
     loginLoadErrorDesc:
-      'LangBot バックエンドに接続できません。サービスが起動していることを確認してから再試行してください。',
+      '公安监管智能体 バックエンドに接続できません。サービスが起動していることを確認してから再試行してください。',
     retry: '再試行',
     showSecret: 'シークレットを表示',
     hideSecret: 'シークレットを隠す',
@@ -1503,7 +1503,7 @@ const jaJP = {
     loading: '読み込み中...',
     fieldRequired: 'この項目は必須です',
     or: 'または',
-    loginWithSpace: 'LangBot アカウントでログイン',
+    loginWithSpace: '公安监管智能体 アカウントでログイン',
     spaceLoginRecommended:
       'おすすめ：公式の安定したモデル API とクラウドサービスを利用',
     loginLocal: 'ローカルアカウントでログイン',
@@ -1524,32 +1524,32 @@ const jaJP = {
     useTotpCode: '認証アプリのコードを使用',
     totpInvalidCode: 'コードが無効か使用済みです。もう一度お試しください',
     totpVerifyFailed: '二段階認証に失敗しました。もう一度お試しください',
-    spaceLoginTitle: 'LangBot アカウントでログイン',
+    spaceLoginTitle: '公安监管智能体 アカウントでログイン',
     spaceLoginDescription:
       'QRコードをスキャンするか、下のリンクにアクセスして認証してください',
     spaceLoginUserCode: '認証コード',
     spaceLoginExpires: 'コードは {{seconds}} 秒後に期限切れになります',
     spaceLoginWaiting: '認証を待っています...',
     spaceLoginSuccess: '認証に成功しました',
-    spaceLoginFailed: 'LangBot アカウントログインに失敗しました',
+    spaceLoginFailed: '公安监管智能体 アカウントログインに失敗しました',
     spaceLoginExpired:
       '認証コードの有効期限が切れました。もう一度お試しください',
     spaceLoginCancel: 'キャンセル',
     spaceLoginVisitLink: 'リンクにアクセス',
-    spaceLoginProcessing: 'LangBot アカウントでログイン中',
+    spaceLoginProcessing: '公安监管智能体 アカウントでログイン中',
     spaceLoginProcessingDescription:
       'ログインを完了しています。しばらくお待ちください...',
-    spaceLoginSuccessDescription: 'LangBot にリダイレクト中...',
-    desktopHandoffTitle: 'LangBot Desktop にサインインしました',
+    spaceLoginSuccessDescription: '公安监管智能体 にリダイレクト中...',
+    desktopHandoffTitle: '公安监管智能体 Desktop にサインインしました',
     desktopHandoffDescription:
-      'このページを閉じて LangBot Desktop に戻ってください。',
-    desktopLauncherOpening: 'LangBot を開いています...',
+      'このページを閉じて 公安监管智能体 Desktop に戻ってください。',
+    desktopLauncherOpening: '公安监管智能体 を開いています...',
     spaceLoginError: 'ログインに失敗しました',
     spaceLoginNoCode: '認証コードがありません',
     backToLogin: 'ログインに戻る',
     backToHome: 'ホームに戻る',
     spaceAccountCannotChangePassword:
-      'LangBot アカウントはここでパスワードを変更できません',
+      '公安监管智能体 アカウントはここでパスワードを変更できません',
     theme: 'テーマ',
     changePassword: 'パスワードを変更',
     currentPassword: '現在のパスワード',
@@ -1583,10 +1583,10 @@ const jaJP = {
     apiKeyCopied: 'API キーをクリップボードにコピーしました',
     noApiKeys: 'API キーが設定されていません',
     apiKeyHint:
-      'API キーを使用すると、外部システムが LangBot Service API にアクセスできます',
+      'API キーを使用すると、外部システムが 公安监管智能体 Service API にアクセスできます',
     mcpTab: 'MCP',
     mcpHint:
-      'LangBot は MCP（Model Context Protocol）サーバーを提供し、AI エージェントがこのインスタンスを管理できます。Service API と同じ API キーを使用します。',
+      '公安监管智能体 は MCP（Model Context Protocol）サーバーを提供し、AI エージェントがこのインスタンスを管理できます。Service API と同じ API キーを使用します。',
     mcpEndpoint: 'MCP エンドポイント',
     mcpAuthTitle: '認証',
     mcpAuthDesc:
@@ -1594,14 +1594,14 @@ const jaJP = {
     mcpGlobalKeyNote:
       'config.yaml にグローバル API キー（api.global_api_key）を設定すると、ログインなしで使用できます。',
     mcpClientConfigTitle: 'MCP クライアント設定の例',
-    cliTitle: 'LangBot CLI',
+    cliTitle: '公安监管智能体 CLI',
     cliHint:
       'コマンドラインツール lbctl と API キーで、ターミナルから Bot、パイプライン、Agent、モデル、ナレッジベースを管理できます。Claude Code や Codex などの AI エージェントからの利用にも向いています。',
-    cliDownload: 'LangBot CLI をダウンロード',
+    cliDownload: '公安监管智能体 CLI をダウンロード',
     cliQuickStartTitle: 'クイックスタート',
     cliQuickStartDesc:
       'lbctl をインストールしたら、上で作成した API キーを環境変数に設定して、このインスタンスに接続します：',
-    cliCreatedKeyHint: 'このキーは LangBot CLI（lbctl）でもそのまま使えます。',
+    cliCreatedKeyHint: 'このキーは 公安监管智能体 CLI（lbctl）でもそのまま使えます。',
     webhooks: 'Webhooks',
     createWebhook: 'Webhook を作成',
     webhookName: 'Webhook 名',
@@ -1615,7 +1615,7 @@ const jaJP = {
     webhookUrlRequired: 'Webhook URL は必須です',
     noWebhooks: 'Webhook が設定されていません',
     webhookHint:
-      'Webhook を使用すると、LangBot は個人メッセージとグループメッセージイベントを外部システムにプッシュできます',
+      'Webhook を使用すると、公安监管智能体 は個人メッセージとグループメッセージイベントを外部システムにプッシュできます',
     actions: 'アクション',
     apiKeyCreatedMessage:
       'この API キーをコピーしてください。もしボタンが無効な場合は手動でコピーしてください。',
@@ -1746,9 +1746,9 @@ const jaJP = {
     llmModels: 'LLM モデル',
     localProvider: 'ローカル',
     localProviderDescription: 'ローカルで設定・管理されているモデル',
-    spaceProviderDescription: 'LangBot アカウントから同期されたモデル',
+    spaceProviderDescription: '公安监管智能体 アカウントから同期されたモデル',
     spaceDisabledForLocalAccount:
-      'LangBot アカウントでログインしてクラウドモデルを使用',
+      '公安监管智能体 アカウントでログインしてクラウドモデルを使用',
     syncModels: '同期',
     syncSuccess: '同期完了：{{created}} 件作成、{{updated}} 件更新',
     syncError: '同期に失敗しました：',
@@ -1783,14 +1783,14 @@ const jaJP = {
     requester: 'プロバイダータイプ',
     selectRequester: 'プロバイダータイプを選択',
     searchProviders: 'プロバイダーを検索...',
-    langbotModelsDescription: 'LangBot Space が提供するクラウドモデル',
+    langbotModelsDescription: '公安监管智能体 Space が提供するクラウドモデル',
     credits: 'クレジット',
-    loginWithSpace: 'LangBot アカウントでログイン',
-    loginToUseModels: 'LangBot アカウントでログインしてクラウドモデルを使用',
+    loginWithSpace: '公安监管智能体 アカウントでログイン',
+    loginToUseModels: '公安监管智能体 アカウントでログインしてクラウドモデルを使用',
     ownerMustBindSpace:
-      'LangBot モデルを使うにはワークスペース所有者が LangBot アカウントを連携する必要があります。',
+      '公安监管智能体 モデルを使うにはワークスペース所有者が 公安监管智能体 アカウントを連携する必要があります。',
     usesOwnerSpaceBilling:
-      'ワークスペース所有者の LangBot アカウント課金とクレジットを使用します。',
+      'ワークスペース所有者の 公安监管智能体 アカウント課金とクレジットを使用します。',
     noModels: 'モデルがありません',
     availability: {
       available: '前回のチェックで利用可能',
@@ -1806,9 +1806,9 @@ const jaJP = {
       output: '出力：{{credits}} クレジット',
       unavailable: '価格が見つかりません。モデルが削除された可能性があります。',
     },
-    langbotModels: 'LangBot モデル',
+    langbotModels: '公安监管智能体 モデル',
     spaceTrialTooltip:
-      '無料トライアルクレジットを用意しました！LangBot アカウントでログインすると設定不要でクラウドモデルを使えます。クレジットは Web 検索にも使えます。',
+      '無料トライアルクレジットを用意しました！公安监管智能体 アカウントでログインすると設定不要でクラウドモデルを使えます。クレジットは Web 検索にも使えます。',
     unlockModels: 'ログインして使用',
     editProvider: 'プロバイダーを編集',
     addProvider: 'プロバイダーを追加',
@@ -2130,7 +2130,7 @@ const jaJP = {
       title: 'システムコマンド',
       entry: 'システムコマンド · {{enabled}}/{{total}}',
       description:
-        'LangBot に組み込まれたコマンドで、プラグインコマンドと同じくプレフィックスで判定します。コマンドごとにオン／オフと利用権限を設定します。',
+        '公安监管智能体 に組み込まれたコマンドで、プラグインコマンドと同じくプレフィックスで判定します。コマンドごとにオン／オフと利用権限を設定します。',
       readOnly:
         'システムコマンドはボット全体に適用されます。「ボットの既定」で変更してください。',
       admins: '管理者',
@@ -2235,7 +2235,7 @@ const jaJP = {
         prefixHint:
           'システムコマンドとプラグインコマンドは同じプレフィックスを使います（例：{{example}}）。',
         systemHint:
-          '/help、/new、/stop など LangBot に組み込まれたコマンドです。',
+          '/help、/new、/stop など 公安监管智能体 に組み込まれたコマンドです。',
         pluginTitle: 'プラグインコマンド',
         pluginNone: '追加したプラグインにコマンドはありません。',
         pluginHint:
@@ -2343,7 +2343,7 @@ const jaJP = {
     errorReference: 'エラー番号: {{id}}',
     title: 'ボット',
     description:
-      'ボットの作成と管理を行います。LangBotと各プラットフォームを接続するためのエントリーポイントです',
+      'ボットの作成と管理を行います。公安监管智能体と各プラットフォームを接続するためのエントリーポイントです',
     createBot: 'ボットを作成',
     selectFromSidebar: 'サイドバーからボットを選択してください',
     editBot: 'ボットを編集',
@@ -2358,10 +2358,10 @@ const jaJP = {
       'このアダプターが対応する接続方式から選択します。',
     connectionWebhook: 'Webhook',
     connectionWebhookDescription:
-      'プラットフォームから LangBot が生成した URL へイベントを送信します。',
+      'プラットフォームから 公安监管智能体 が生成した URL へイベントを送信します。',
     connectionPersistent: '常時接続',
     connectionPersistentDescription:
-      'LangBot が Socket またはストリーミング接続を維持します。',
+      '公安监管智能体 が Socket またはストリーミング接続を維持します。',
     noAdaptersForConnectionMode:
       'この接続方式に対応するアダプターがインストールされていません。',
     defaultDescription: 'ボット',
@@ -2384,7 +2384,7 @@ const jaJP = {
     legacyAdapterBadge: '旧式',
     communityMaintainedBadge: 'コミュニティ',
     communityMaintainedHint:
-      'コミュニティが保守しています。LangBot チームは保守せず、公式テストの対象外です。',
+      'コミュニティが保守しています。公安监管智能体 チームは保守せず、公式テストの対象外です。',
     legacyAdaptersHint:
       '旧版は主にメッセージ送受信用で、既存の設定との互換性のために残されています。\n新版は同じプラットフォームにイベント方式で接続し、対応する友達申請やグループの変化も処理器へ振り分けます。\n新規ボットには新版を推奨します。既存ボットは旧版を継続利用できます。切り替え時は接続設定とイベントルートを確認してください。アカウントの更新ではありません。',
     adapterConfig: 'アダプター設定',
@@ -2439,7 +2439,7 @@ const jaJP = {
       commands: 'プラグインコマンド',
       processors: 'プラグインプロセッサー',
       rulesDescription:
-        'ルートはイベントを設定済みの LangBot 処理（Agent、チャット）に渡し、AI で処理します。プラグインコマンドで処理されなかったイベントは順に照合され、最初に一致したルートが処理します。プラグインだけを使い AI で処理しない場合は、ルートを削除するか無効にしてください。',
+        'ルートはイベントを設定済みの 公安监管智能体 処理（Agent、チャット）に渡し、AI で処理します。プラグインコマンドで処理されなかったイベントは順に照合され、最初に一致したルートが処理します。プラグインだけを使い AI で処理しない場合は、ルートを削除するか無効にしてください。',
       commandsDisabled:
         'プラグインコマンドはオフです。メッセージはそのままルートに進みます。',
     },
@@ -2572,7 +2572,7 @@ const jaJP = {
     dryRunEventType: 'イベントタイプ',
     dryRunSampleReady: 'サンプルイベントを準備しました',
     dryRunSampleDescription:
-      'LangBot が「{{event}}」用のサンプルデータを準備しました。通常はそのままテストできます。',
+      '公安监管智能体 が「{{event}}」用のサンプルデータを準備しました。通常はそのままテストできます。',
     dryRunEditPayload: 'テストデータ',
     dryRunHidePayload: 'データを閉じる',
     dryRunPayload: 'テストデータ（JSON）',
@@ -2764,8 +2764,8 @@ const jaJP = {
     webhookUrlHintEither:
       '上記の2つのURLのいずれかをプラットフォーム設定に使用してください',
     webhookSaasHint:
-      'Webhook には公開アクセス可能なドメインが必要です。LangBot Cloud では、ボット用のパブリックエンドポイントをすぐにご利用いただけます。',
-    webhookSaasLink: 'LangBot Cloud の詳細はこちら',
+      'Webhook には公開アクセス可能なドメインが必要です。公安监管智能体 Cloud では、ボット用のパブリックエンドポイントをすぐにご利用いただけます。',
+    webhookSaasLink: '公安监管智能体 Cloud の詳細はこちら',
     adapterCategory: {
       popular: '人気',
       china: '中国',
@@ -3186,12 +3186,12 @@ const jaJP = {
     mcpTools: 'MCP',
     pluginTools: 'プラグイン',
     skillTools: 'スキル',
-    langbotBuiltIn: 'LangBot',
+    langbotBuiltIn: '公安监管智能体',
     apiToolDetails: '詳細',
     apiToolHideDetails: '非表示',
     apiToolsNoResults: '一致する API やツールはありません',
     apiToolsCatalogUnavailable:
-      'LangBot サーバーが API ツール一覧を返しませんでした。サーバーを更新して再起動したか確認してください。プラットフォームにツールがないという意味ではありません。',
+      '公安监管智能体 サーバーが API ツール一覧を返しませんでした。サーバーを更新して再起動したか確認してください。プラットフォームにツールがないという意味ではありません。',
     hostToolsCatalogUnavailable: 'ツール一覧は一時的に利用できません。',
     apiToolRisk: {
       read: '読み取り専用',
@@ -3334,7 +3334,7 @@ const jaJP = {
     goEnable: '有効にする',
     title: '拡張機能',
     description:
-      'LangBotの機能を拡張するプラグインをインストール・設定。チャット設定で使用します',
+      '公安监管智能体の機能を拡張するプラグインをインストール・設定。チャット設定で使用します',
     createPlugin: 'プラグインを作成',
     editPlugin: 'プラグインを編集',
     installed: 'インストール済み',
@@ -3447,7 +3447,7 @@ const jaJP = {
         'デバッグ中のプラグイン {{author}}/{{name}} をビルドしてプラグインマーケットに公開します。',
       loadFailed: 'プラグインのアップロード情報の読み込みに失敗しました',
       spaceNotConnected:
-        'このワークスペースは LangBot アカウントに連携されていません。先に連携してください。',
+        'このワークスペースは 公安监管智能体 アカウントに連携されていません。先に連携してください。',
       label: '名前',
       version: 'バージョン',
       pluginDescription: '説明',
@@ -3501,10 +3501,10 @@ const jaJP = {
       startUpload: 'アップロード開始',
       uploadingTitle: '拡張マーケットにアップロード中...',
       uploadingDesc:
-        'プラグインファイルをパッケージ化し、マニフェストを検証して LangBot Space と同期しています...',
+        'プラグインファイルをパッケージ化し、マニフェストを検証して 公安监管智能体 Space と同期しています...',
       uploadSuccessTitle: 'プラグインのアップロードに成功しました！',
       uploadSuccessDesc:
-        'プラグイン {{author}}/{{name}} (v{{version}}) を LangBot Space に送信しました。',
+        'プラグイン {{author}}/{{name}} (v{{version}}) を 公安监管智能体 Space に送信しました。',
       reviewNoticeTitle: 'レビューのお知らせ',
       reviewNoticeDesc:
         'プラグインはレビュー待ちのキューに入りました。承認されると拡張マーケットで公開されます。',
@@ -3530,9 +3530,9 @@ const jaJP = {
         '更新履歴は拡張機能マーケットのプラグインバージョン履歴に表示されます。',
       reviewSummaryTitle: 'リリース確認',
       reviewTargetMarket: '対象マーケット',
-      reviewTargetMarketValue: '拡張機能マーケット (LangBot Space)',
+      reviewTargetMarketValue: '拡張機能マーケット (公安监管智能体 Space)',
       reviewAccountStatus: 'アカウント連携',
-      reviewAccountConnected: 'LangBot アカウント連携済み',
+      reviewAccountConnected: '公安监管智能体 アカウント連携済み',
       reviewAccountNotConnected: '未連携（アップロードに失敗します）',
       spaceNotConnectedTitle: 'マーケットアカウント未連携',
       bindSpaceButton: 'アカウントを連携',
@@ -3540,17 +3540,17 @@ const jaJP = {
       prerequisitesTitle: '公開前の準備',
       prerequisitesDescription:
         'マーケットプレイスにプラグインを公開する前に、アカウントの連携とクリエイタープロフィールの設定を行ってください。',
-      req1Title: 'LangBot アカウントを連携',
+      req1Title: '公安监管智能体 アカウントを連携',
       req1Desc:
-        'ローカルの LangBot インスタンスが LangBot Space クラウドにログインまたは連携されている必要があります。',
+        'ローカルの 公安监管智能体 インスタンスが 公安监管智能体 Space クラウドにログインまたは連携されている必要があります。',
       reqBound: '連携済み',
       reqCompleted: '準備完了',
       req2Title: 'Space クリエイタープロフィールを設定',
       req2Desc:
-        '連携された LangBot アカウントにクリエイターIDが存在し、プラグインの author と一致している必要があります。',
-      req2WaitSpace: '先に LangBot アカウントの連携が必要です',
+        '連携された 公安监管智能体 アカウントにクリエイターIDが存在し、プラグインの author と一致している必要があります。',
+      req2WaitSpace: '先に 公安监管智能体 アカウントの連携が必要です',
       req2NoCreator:
-        '現在の LangBot アカウントにはクリエイターIDがまだ作成されていません',
+        '現在の 公安监管智能体 アカウントにはクリエイターIDがまだ作成されていません',
       req2Mismatch: 'クリエイター識別子の不一致',
       req2MismatchDetail:
         'Space のクリエイターIDは @{{creator}} ですが、プラグインの author は {{author}} です。manifest.yaml の author を変更するかアカウントを切り替えてください。',
@@ -3581,9 +3581,9 @@ const jaJP = {
             'Spaceアカウントとクリエイタープロフィールが確認されました。内容を確認し、下のボタンをクリックして公開してください。',
         },
         notConnected: {
-          title: 'LangBot Spaceアカウントが未連携です',
+          title: '公安监管智能体 Spaceアカウントが未連携です',
           description:
-            'このローカルインスタンスはLangBot Spaceに連携されていません。プラグインを公開するにはSpaceアカウントが必要です。',
+            'このローカルインスタンスは公安监管智能体 Spaceに連携されていません。プラグインを公開するにはSpaceアカウントが必要です。',
           guide:
             '下の「Spaceアカウントを連携」をクリックして認証を完了してください。連携後に公開が可能になります。',
         },
@@ -3639,7 +3639,7 @@ const jaJP = {
         sessionExpired:
           'Spaceのログインセッションが期限切れです。再連携してください',
         notConnected:
-          'プラグインをアップロードする前に、LangBot Spaceアカウントを連携してください',
+          'プラグインをアップロードする前に、公安监管智能体 Spaceアカウントを連携してください',
         packageFailed:
           'プラグインパッケージのビルドに失敗しました。コードと構成を確認してください',
         inspectFailed: 'マニフェスト検査に失敗しました: {{detail}}',
@@ -3877,7 +3877,7 @@ const jaJP = {
     markAsReadFailed: '既読に設定に失敗しました',
     filterByComponent: 'プラグインコンポーネント',
     filterByComponentHint:
-      'プラグインが提供する機能の種類です（ツール、コマンド、チャットイベントフック（EventListener）など）。LangBot のさまざまな機能を拡張するために使われます。コンポーネントで絞り込むと、その機能を提供するプラグインのみを表示できます。',
+      'プラグインが提供する機能の種類です（ツール、コマンド、チャットイベントフック（EventListener）など）。公安监管智能体 のさまざまな機能を拡張するために使われます。コンポーネントで絞り込むと、その機能を提供するプラグインのみを表示できます。',
     allComponents: '全部コンポーネント',
     componentName: {
       Tool: 'ツール',
@@ -4434,18 +4434,18 @@ const jaJP = {
     },
   },
   register: {
-    title: 'LangBot を初期化 👋',
-    description: 'これはLangBotの初回起動です',
+    title: '公安监管智能体 を初期化 👋',
+    description: 'これは公安监管智能体の初回起動です',
     adminAccountNote:
       'ここで初期化されたアカウントは管理者アカウントとして使用されます',
     register: '登録',
-    initWithSpace: 'LangBot アカウントで初期化',
+    initWithSpace: '公安监管智能体 アカウントで初期化',
     spaceRecommended:
       'おすすめ：公式モデル API や Web 検索などのクラウドサービスを利用',
     spaceInfoTip1:
       'Space は統一されたアカウント認証サービスを提供し、機密情報をアップロードすることはありません。',
     spaceInfoTip2:
-      'LangBot アカウントでログインすると、クレジットで LangBot Models と Web 検索を利用でき、すぐ始められる無料クレジットも付与されます。',
+      '公安监管智能体 アカウントでログインすると、クレジットで 公安监管智能体 Models と Web 検索を利用でき、すぐ始められる無料クレジットも付与されます。',
     spaceInfoTip3:
       'ログイン方法は他の機能に影響しません。いつでも他のソースからモデルを設定して使用できます。',
     registerLocal: 'ローカルアカウントを登録',
@@ -4532,20 +4532,20 @@ const jaJP = {
     passwordNotSet: '未設定',
     passwordSetDescription:
       'パスワードが設定されています。メールとパスワードでログインできます',
-    spaceStatus: 'LangBot アカウント',
+    spaceStatus: '公安监管智能体 アカウント',
     spaceBound: '連携済み',
     spaceNotBound: '未連携',
     spaceBoundDescription:
-      'LangBot アカウント連携済み。公式モデル API、Web 検索などのクラウドサービスを利用できます',
-    bindSpace: 'LangBot アカウントを連携',
+      '公安监管智能体 アカウント連携済み。公式モデル API、Web 検索などのクラウドサービスを利用できます',
+    bindSpace: '公安监管智能体 アカウントを連携',
     bindSpaceDescription: '連携して公式モデル API とクラウドサービスを利用',
     bindSpaceButton: '連携',
     bindSpaceConfirmTitle: '連携を確認',
     bindSpaceConfirmDescription:
-      'ローカルインスタンスを LangBot アカウントに連携しようとしています',
+      'ローカルインスタンスを 公安监管智能体 アカウントに連携しようとしています',
     bindSpaceWarning:
-      '連携後、ログインメールアドレスは {{localEmail}} から LangBot アカウントのメールアドレスに変更されます。',
-    bindSpaceSuccess: 'LangBot アカウントの連携に成功しました',
+      '連携後、ログインメールアドレスは {{localEmail}} から 公安监管智能体 アカウントのメールアドレスに変更されます。',
+    bindSpaceSuccess: '公安监管智能体 アカウントの連携に成功しました',
     passkeySectionTitle: 'パスキー (Passkey)',
     passkeySectionDesc:
       '生体認証やセキュリティキーを使って、パスワード不要で安全にログインします',
@@ -4619,23 +4619,23 @@ const jaJP = {
       '各コードは一度だけ使用できます。認証アプリとこれらのコードを失うと、ログインできなくなります。',
     totpSavedCodes: 'コードを保存しました',
     regenerateRecoveryCodes: 'リカバリーコードを再生成',
-    bindSpaceFailed: 'LangBot アカウントの連携に失敗しました',
+    bindSpaceFailed: '公安监管智能体 アカウントの連携に失敗しました',
     bindSpaceInvalidState:
       '無効な連携リクエストです。アカウント設定から再度お試しください。',
     setPasswordHint:
       'パスワードを設定するとメールとパスワードでログインできます',
     spaceEmailMismatch:
-      'LangBot アカウントのメールアドレスがローカルアカウントのメールアドレスと一致しません',
+      '公安监管智能体 アカウントのメールアドレスがローカルアカウントのメールアドレスと一致しません',
     space_account_not_registeredTitle: 'アカウントが登録されていません',
     space_account_not_registered:
-      'この LangBot アカウントのメールアドレスのローカルアカウントはありません。ワークスペース所有者に招待を依頼してください。',
+      'この 公安监管智能体 アカウントのメールアドレスのローカルアカウントはありません。ワークスペース所有者に招待を依頼してください。',
     space_dedicated_member_requiredTitle: 'この環境のメンバーではありません',
     space_dedicated_member_required:
-      'お使いの LangBot アカウントはこの環境に招待されていません。オーナーに LangBot Space の Cloud ページから招待してもらい、招待を承諾してから再度お試しください。',
-    space_account_binding_requiredTitle: 'LangBot アカウントの連携が必要です',
+      'お使いの 公安监管智能体 アカウントはこの環境に招待されていません。オーナーに 公安监管智能体 Space の Cloud ページから招待してもらい、招待を承諾してから再度お試しください。',
+    space_account_binding_requiredTitle: '公安监管智能体 アカウントの連携が必要です',
     space_account_binding_required:
-      'LangBot アカウントログインを使用する前に、アカウント設定でこのローカルアカウントを LangBot アカウントに連携してください。',
-    typeSpace: 'LangBot アカウント',
+      '公安监管智能体 アカウントログインを使用する前に、アカウント設定でこのローカルアカウントを 公安监管智能体 アカウントに連携してください。',
+    typeSpace: '公安监管智能体 アカウント',
     typeLocal: 'ローカルアカウント',
     signInTitle: 'ログイン方法',
     bound: '連携済み',
@@ -4671,12 +4671,12 @@ const jaJP = {
   },
   workspace: {
     dedicatedSpaceMembersHint:
-      'LangBot アカウントでログインするメンバーは LangBot Space の Cloud ページから招待します。下の招待はこのインスタンス専用のパスワードアカウントを作成します。',
+      '公安监管智能体 アカウントでログインするメンバーは 公安监管智能体 Space の Cloud ページから招待します。下の招待はこのインスタンス専用のパスワードアカウントを作成します。',
     manageOnSpace: 'Space でメンバーを管理',
     title: 'ワークスペース',
     description: 'メンバー、ロール、招待リンクを管理します',
     selectTitle: 'ワークスペースを選択',
-    selectDescription: 'LangBot で使用するワークスペースを選択してください。',
+    selectDescription: '公安监管智能体 で使用するワークスペースを選択してください。',
     selectionLoadFailed:
       'ワークスペースを読み込めませんでした。もう一度お試しください。',
     switchWorkspace: 'ワークスペースを切り替え',
@@ -4687,7 +4687,7 @@ const jaJP = {
     ossSingletonDescription:
       'このセルフホストインスタンスには1つのワークスペースがあり、複数のユーザーを追加できます。',
     cloudManagedDescription:
-      'このワークスペースは LangBot Cloud でホストされています。',
+      'このワークスペースは 公安监管智能体 Cloud でホストされています。',
     loadFailed: 'ワークスペース情報の読み込みに失敗しました',
     members: 'メンバー',
     you: 'あなた',
@@ -4831,7 +4831,7 @@ const jaJP = {
         bodyNotKept: 'テキスト以外のボディのため、サイズ（{{size}}）のみ記録',
         noBody: 'ボディなし',
         redactionHint:
-          'LangBot は認証情報を保存しません。認証・署名・Cookie ヘッダーとすべてのクエリ値は破棄されます。',
+          '公安监管智能体 は認証情報を保存しません。認証・署名・Cookie ヘッダーとすべてのクエリ値は破棄されます。',
         sends: 'プラグインが送信したメッセージ',
         noSends:
           'このリクエストの処理中にプラグインはメッセージを送信しませんでした。',
@@ -5478,7 +5478,7 @@ const jaJP = {
       not_applicable: '該当なし',
     },
     sourceLabels: {
-      local_process: 'LangBot プロセスが計測',
+      local_process: '公安监管智能体 プロセスが計測',
       runtime_rpc: 'ランタイムプロセスが認証済み RPC 経由で計測',
     },
     scopeLabels: {
@@ -5486,7 +5486,7 @@ const jaJP = {
       sandbox_sessions: 'サンドボックスセッション',
     },
     processNames: {
-      langbot: 'LangBot メインプロセス',
+      langbot: '公安监管智能体 メインプロセス',
       plugin_runtime: 'プラグインランタイム',
       box_runtime: 'Box ランタイム',
     },
@@ -5673,7 +5673,7 @@ const jaJP = {
       messageReceived:
         'ボットが IM メッセージを受信しました。次のステップに進めます。',
       messageReceivedLocalAccountWarning:
-        'ボット側の接続設定は正常で、IM メッセージを受信できています。LangBot Account でログインしていないためモデル呼び出しが失敗する場合がありますが、次のステップで独自のモデルを追加できます。',
+        'ボット側の接続設定は正常で、IM メッセージを受信できています。公安监管智能体 Account でログインしていないためモデル呼び出しが失敗する場合がありますが、次のステップで独自のモデルを追加できます。',
       pageBotPreviewFailed:
         'テストチャットを読み込めませんでした。設定を再保存してお試しください。',
       pageBotTestPrompt:
@@ -5905,8 +5905,8 @@ const jaJP = {
   },
   cloud_banner: {
     message:
-      '現在は LangBot Cloud のマネージド環境です。専用リソースと高い利用上限が必要な場合は、',
-    dedicated_link: 'LangBot Cloud（専用環境）',
+      '現在は 公安监管智能体 Cloud のマネージド環境です。専用リソースと高い利用上限が必要な場合は、',
+    dedicated_link: '公安监管智能体 Cloud（専用環境）',
     cta_dedicated: '専用環境のプランを見る',
     or: 'または',
     self_hosted_link: 'セルフホスト版',
@@ -5916,7 +5916,7 @@ const jaJP = {
   workflows: {
     market: {
       title: 'テンプレートマーケット',
-      hint: 'LangBot Space で共有されたワークフロー。選んですぐ使えます',
+      hint: '公安监管智能体 Space で共有されたワークフロー。選んですぐ使えます',
       browse: 'すべて見る',
       search: 'ワークフローテンプレートを検索',
       allTriggers: 'すべて',
@@ -5927,7 +5927,7 @@ const jaJP = {
       steps: '{{count}} ステップ',
       requirementsTitle: '必要なもの：',
       settingsTitle: '調整できる設定：',
-      openInSpace: 'LangBot Space で見る',
+      openInSpace: '公安监管智能体 Space で見る',
       applied:
         'テンプレート「{{name}}」を適用しました。確認して保存すると有効になります',
       unfilled:
@@ -6004,7 +6004,7 @@ const jaJP = {
       agent: 'Agent',
       call: 'プロセッサーを呼び出す',
       tool: 'ツールを使う',
-      operation: 'LangBot を操作',
+      operation: '公安监管智能体 を操作',
       ask: '質問する',
       loop: 'ループ',
       delay: '待機',
@@ -6490,7 +6490,7 @@ const jaJP = {
       },
       inputText: '変換するテキスト',
       inputHtml: 'レンダリングする HTML',
-      hint: '結果の image は「メッセージを返信」の画像に使えます。失敗した場合は text に元の文が入るので、そのまま返信できます。LangBot Space 経由では 1 枚ごとに 0.01 クレジットを消費します。',
+      hint: '結果の image は「メッセージを返信」の画像に使えます。失敗した場合は text に元の文が入るので、そのまま返信できます。公安监管智能体 Space 経由では 1 枚ごとに 0.01 クレジットを消費します。',
       width: '幅',
       widthHint: 'ページ幅（CSS ピクセル）。既定は 800',
     },
@@ -6582,7 +6582,7 @@ const jaJP = {
         specific: 'プラットフォーム固有',
       },
       providedByLangBot:
-        'LangBot が提供するため、すべてのボットで使えます。リマインダーの時刻になるとボットから送信するため、各プラットフォームの能動メッセージのルールが適用されます。',
+        '公安监管智能体 が提供するため、すべてのボットで使えます。リマインダーの時刻になるとボットから送信するため、各プラットフォームの能動メッセージのルールが適用されます。',
     },
     triggers: {
       intro: 'いずれかで実行されます。複数追加できます。',
@@ -6978,7 +6978,7 @@ const jaJP = {
       timeoutHint: '回答がなければ「その他」へ進みます',
       minutes: '{{count}} 分',
       hours: '{{count}} 時間',
-      note: 'ボタン非対応では文字で質問します。LangBot の再起動で待機は終了します。テスト実行では最初のボタンを選びます。',
+      note: 'ボタン非対応では文字で質問します。公安监管智能体 の再起動で待機は終了します。テスト実行では最初のボタンを選びます。',
     },
     ai: {
       title: 'AI に作ってもらう',
@@ -7017,7 +7017,7 @@ const jaJP = {
         minutes: '分',
         hours: '時間',
       },
-      hint: '最大 24 時間です。テスト実行では待機しません。LangBot が再起動すると待機中の実行は失われます。後で実行したり繰り返したりする場合は、スケジュール開始を使ってください。',
+      hint: '最大 24 時間です。テスト実行では待機しません。公安监管智能体 が再起動すると待機中の実行は失われます。後で実行したり繰り返したりする場合は、スケジュール開始を使ってください。',
       summary: '{{amount}} {{unit}} 待機',
     },
     table: {
@@ -7134,7 +7134,7 @@ const jaJP = {
     description:
       'このプロセッサーが呼び出せるワークスペース統合 API の操作を設定します。チェックすると許可されます。',
     scopeHint:
-      'このプロセッサー自身の ID で LangBot ワークスペース統合 API の操作を呼び出すことを許可します。',
+      'このプロセッサー自身の ID で 公安监管智能体 ワークスペース統合 API の操作を呼び出すことを許可します。',
     searchPlaceholder: '操作名、ID、説明で検索...',
     selectAll: 'すべて選択',
     deselectAll: 'すべて解除',
@@ -7163,10 +7163,10 @@ const jaJP = {
   alerts: {
     enableHint: 'アラートを有効化',
     cta: {
-      title: 'LangBot アカウントでサインインして、アラートメールを無料で送信',
+      title: '公安监管智能体 アカウントでサインインして、アラートメールを無料で送信',
       pointFree: '公式の無料送信、1 日 20 通まで',
       pointNoSetup: 'SMTP や Resend の設定は不要',
-      pointPrivate: 'あなたの LangBot アカウントのアドレスにのみ送信',
+      pointPrivate: 'あなたの 公安监管智能体 アカウントのアドレスにのみ送信',
       selfHosted: '自前のメールサーバーを使いたい場合',
       selfHostedLink: 'config.yaml で SMTP または Resend を設定 →',
     },
@@ -7195,23 +7195,23 @@ const jaJP = {
     extraRecipientsCloud: '追加の受信者（最大 10 件）',
     extraRecipients: '追加の受信者（自前のメールサービスのみ、最大 10 件）',
     spaceRecipientsHint:
-      'LangBot Space は LangBot アカウントでサインインした管理者本人のアドレスにのみ送信します。無料枠：アカウントごとに 1 日 20 通、月 200 通。',
+      '公安监管智能体 Space は 公安监管智能体 アカウントでサインインした管理者本人のアドレスにのみ送信します。無料枠：アカウントごとに 1 日 20 通、月 200 通。',
     channel: {
       auto: '自動',
       autoDescription:
-        'メールサービスが設定されていればそれを、なければ LangBot Space を使用',
+        'メールサービスが設定されていればそれを、なければ 公安监管智能体 Space を使用',
       autoDescriptionNoSpace: 'メールサービスが設定されている場合に使用',
-      autoDescriptionCloud: 'LangBot Cloud から公式に送信',
-      cloud: 'LangBot Cloud',
+      autoDescriptionCloud: '公安监管智能体 Cloud から公式に送信',
+      cloud: '公安监管智能体 Cloud',
       cloudConfigured: '公式メールサービス',
       cloudMissing: 'Cloud のメールサービスは一時的に利用できません',
       instance: '自前のメールサービス',
       instanceConfigured: 'config.yaml で {{provider}} を設定済み',
       instanceMissing:
         '未設定です。config.yaml の email セクションで SMTP または Resend を設定してください',
-      space: 'LangBot Space（公式）',
+      space: '公安监管智能体 Space（公式）',
       spaceAvailable: '{{accounts}} へ無料で公式送信',
-      spaceMissing: 'LangBot アカウントでサインインすると利用できます',
+      spaceMissing: '公安监管智能体 アカウントでサインインすると利用できます',
       off: 'オフ',
       offDescription: 'ここに表示し Webhook のみ送信',
       none: '送信しない（利用可能なチャネルなし）',
@@ -7261,7 +7261,7 @@ const jaJP = {
     },
     via: {
       email: 'メール',
-      space: 'LangBot Space',
+      space: '公安监管智能体 Space',
       webhook: 'Webhook',
     },
     status: {
@@ -7279,13 +7279,13 @@ const jaJP = {
     open: 'プロンプトライブラリ',
     title: 'プロンプトライブラリ',
     description:
-      'LangBot Space で共有・審査済みのプロンプトを検索します。適用後は設定を保存してください。',
+      '公安监管智能体 Space で共有・審査済みのプロンプトを検索します。適用後は設定を保存してください。',
     kindMessaging: '会話プロンプト',
     kindAgent: 'Agent プロンプト',
     searchPlaceholder: '名前・説明・タグ・本文で検索',
     tabAll: 'すべて',
     tabFavorites: 'お気に入り',
-    favoritesNeedAccount: 'LangBot アカウントを連携するとお気に入りを使えます',
+    favoritesNeedAccount: '公安监管智能体 アカウントを連携するとお気に入りを使えます',
     otherKindHint:
       '{{kind}}を表示中です。別の用途向けに書かれているため、適用前に確認してください。',
     noFavorites: 'お気に入りはまだありません',
@@ -7305,7 +7305,7 @@ const jaJP = {
   },
   usePrompt: {
     title: 'プロンプトを使う',
-    fromSpace: 'LangBot Space から',
+    fromSpace: '公安监管智能体 Space から',
     showContent: 'プロンプトを表示',
     hideContent: 'プロンプトを閉じる',
     applyTo: '適用先',
@@ -7343,7 +7343,7 @@ const jaJP = {
     loadFailed: 'プロンプトを読み込めませんでした',
     invalidLink: '無効なリンク',
     invalidLinkHint:
-      'このリンクにはプロンプト情報がありません。LangBot Space に戻って「使う」をもう一度クリックしてください。',
+      'このリンクにはプロンプト情報がありません。公安监管智能体 Space に戻って「使う」をもう一度クリックしてください。',
     noPermission: '編集権限がありません',
     noPermissionHint:
       'この Workspace では閲覧のみ可能です。管理者に依頼するか、管理できる Workspace に切り替えてください。',
@@ -7358,7 +7358,7 @@ const jaJP = {
     iconInvalid: '2 MB 以下の PNG、JPEG、WebP、GIF 画像を選択してください',
     workflowTitle: 'ワークフローをテンプレートマーケットに共有',
     workflowDescription:
-      'LangBot Space のテンプレートマーケットに公開し、他の人がワンクリックで使えるようにします。シークレット設定の値、Webhook シークレット、このワークスペースのモデル・ボット・ナレッジベースはアップロードされません。',
+      '公安监管智能体 Space のテンプレートマーケットに公開し、他の人がワンクリックで使えるようにします。シークレット設定の値、Webhook シークレット、このワークスペースのモデル・ボット・ナレッジベースはアップロードされません。',
     workflowSaveFirst:
       '未保存の変更があります。共有されるのは保存済みの版なので、先に保存してください。',
     workflowCleared:
@@ -7369,7 +7369,7 @@ const jaJP = {
     pickExisting: '更新する投稿を選択',
     unlisted: '非公開',
     identifierHint: '小文字・数字・- または _。公開後は変更できません',
-    bindAccount: 'LangBot アカウントを連携',
+    bindAccount: '公安监管智能体 アカウントを連携',
     autoTranslateNotice:
       '1 つの言語で書くだけで大丈夫です。アップロード後に他の言語へ自動翻訳します。',
     shareShort: '共有',
@@ -7380,15 +7380,15 @@ const jaJP = {
     submitFailed: '送信に失敗しました',
     submittedTitle: '審査に送信しました',
     submittedAgentReview:
-      '{{id}} を自動審査中です。承認後 LangBot Space に掲載されます。',
+      '{{id}} を自動審査中です。承認後 公安监管智能体 Space に掲載されます。',
     submittedManualReview: '{{id}} は手動審査待ちです。',
-    viewProgress: 'LangBot Space で審査状況を見る',
-    needAccountTitle: 'LangBot アカウントが必要です',
+    viewProgress: '公安监管智能体 Space で審査状況を見る',
+    needAccountTitle: '公安监管智能体 アカウントが必要です',
     needAccount:
-      'LangBot アカウントを連携すると投稿できます。投稿はそのアカウントの LangBot Space クリエイタープロフィールで公開されます。',
+      '公安监管智能体 アカウントを連携すると投稿できます。投稿はそのアカウントの 公安监管智能体 Space クリエイタープロフィールで公開されます。',
     needCreatorTitle: 'クリエイタープロフィールがありません',
     needCreator:
-      'LangBot Space でクリエイタープロフィールを設定すると投稿できます。設定は一度だけです。',
+      '公安监管智能体 Space でクリエイタープロフィールを設定すると投稿できます。設定は一度だけです。',
     openCreator: 'クリエイタープロフィールを設定',
     acknowledgeWarnings: 'この情報を公開して問題ないことを確認しました',
     displayName: '表示名',
@@ -7396,19 +7396,19 @@ const jaJP = {
     descriptionLabel: '説明',
     changelog: '変更内容',
     reviewNotice:
-      '投稿は審査後に LangBot Space で公開されます。同じ名前で再共有すると新しいバージョンになります。',
+      '投稿は審査後に 公安监管智能体 Space で公開されます。同じ名前で再共有すると新しいバージョンになります。',
     submit: '審査に送信',
-    promptTitle: 'プロンプトを LangBot Space に共有',
+    promptTitle: 'プロンプトを 公安监管智能体 Space に共有',
     promptDescriptionMessaging:
       '「会話プロンプト」として公開され、他のユーザーがチャット設定で検索できます。',
     promptDescriptionAgent:
       '「Agent プロンプト」として公開され、他のユーザーが Agent 設定で検索できます。',
     detectedVariables: '検出した変数：',
-    skillTitle: 'Skill を LangBot Space に共有',
+    skillTitle: 'Skill を 公安监管智能体 Space に共有',
     skillDescription:
       '現在の Skill パッケージをアップロードします。審査ではスクリプトと外部通信を確認します。',
     packageFiles: '送信するファイル',
-    mcpTitle: 'MCP サーバーを LangBot Space に共有',
+    mcpTitle: 'MCP サーバーを 公安监管智能体 Space に共有',
     mcpDescription:
       'リモート MCP のみ対応。認証情報はアップロードされず、プレースホルダーに置き換えられます。',
     mcpPublishedConfig: '公開される設定',
@@ -7433,7 +7433,7 @@ const jaJP = {
       google_api_key: 'Google API キー',
       private_key: '秘密鍵',
       jwt: 'JWT トークン',
-      langbot_key: 'LangBot キー',
+      langbot_key: '公安监管智能体 キー',
       email: 'メールアドレス',
       phone: '電話番号',
       private_url: '内部 URL',

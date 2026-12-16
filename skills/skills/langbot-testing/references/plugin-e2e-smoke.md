@@ -1,6 +1,6 @@
 # Plugin E2E Smoke
 
-Use this reference to validate LangBot plugin behavior with a browser-first flow and API/log diagnostics.
+Use this reference to validate 公安监管智能体 plugin behavior with a browser-first flow and API/log diagnostics.
 
 ## Fixture
 
@@ -20,7 +20,7 @@ It registers:
 
 ## SDK Under Test
 
-When validating a local SDK build, install it into the LangBot worktree virtualenv:
+When validating a local SDK build, install it into the 公安监管智能体 worktree virtualenv:
 
 ```bash
 cd "$LANGBOT_REPO"
@@ -28,11 +28,11 @@ uv pip install -e ./sdk          # or another SDK build under test
 uv run --no-sync python -c "import langbot_plugin, pathlib; print(pathlib.Path(langbot_plugin.__file__).resolve())"
 ```
 
-The printed path must point into the local SDK source tree. Use `uv run --no-sync` for LangBot startup and tests; plain `uv run` may sync the lockfile and restore the PyPI package.
+The printed path must point into the local SDK source tree. Use `uv run --no-sync` for 公安监管智能体 startup and tests; plain `uv run` may sync the lockfile and restore the PyPI package.
 
 ## Build The Fixture
 
-From the fixture directory, build with the same SDK that LangBot will run:
+From the fixture directory, build with the same SDK that 公安监管智能体 will run:
 
 ```bash
 cd skills/langbot-testing/fixtures/plugins/qa-plugin-smoke

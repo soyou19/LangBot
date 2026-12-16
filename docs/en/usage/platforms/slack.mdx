@@ -1,21 +1,21 @@
 ---
 title: "Slack"
-description: "Build a Slack AI bot with LangBot. Connect GPT, Claude, Dify and more to your Slack workspace."
+description: "Build a Slack AI bot with 公安监管智能体. Connect GPT, Claude, Dify and more to your Slack workspace."
 icon: "/images/platforms/slack.svg"
 ---
 
 ## Quick setup (recommended)
 
-Use **Quick Slack setup** to create your app. LangBot configures bot scopes, message events, the messages tab and the OAuth return URL. You provide configuration tokens, approve installation in Slack, and add an App-Level Token when using Socket Mode.
+Use **Quick Slack setup** to create your app. 公安监管智能体 configures bot scopes, message events, the messages tab and the OAuth return URL. You provide configuration tokens, approve installation in Slack, and add an App-Level Token when using Socket Mode.
 
 ### 1. Create a bot and choose a connection mode
 
-In LangBot, open **Bots → Create bot**, enter a name, select **Slack**, and submit. On the configuration page, choose a connection mode and select **Quick Slack setup → Start**:
+In 公安监管智能体, open **Bots → Create bot**, enter a name, select **Slack**, and submit. On the configuration page, choose a connection mode and select **Quick Slack setup → Start**:
 
 ![Create a bot and select the Slack adapter](/images/zh/deploy/bots/slack/setup-create-bot.jpg)
 
-- **Socket Mode (recommended)**: LangBot connects to Slack. No public event webhook is required, making this suitable for local or private-network deployments.
-- **Webhook**: Slack sends events to LangBot through a publicly reachable HTTPS endpoint.
+- **Socket Mode (recommended)**: 公安监管智能体 connects to Slack. No public event webhook is required, making this suitable for local or private-network deployments.
+- **Webhook**: Slack sends events to 公安监管智能体 through a publicly reachable HTTPS endpoint.
 
 ![Select Socket Mode and open Quick Slack setup](/images/zh/deploy/bots/slack/setup-connection-mode.jpg)
 
@@ -29,17 +29,17 @@ These tokens create and configure apps. **They are not the runtime Bot Token or 
 
 ### 3. Confirm the URL and create the app
 
-For Socket Mode, check the **OAuth return URL**. It returns your browser to LangBot after authorization, accepts HTTPS or `http://localhost`, and ends in `/api/v1/platform/adapters/slack/setup/callback`. Only your browser needs to reach it; this is not an event webhook. For remote deployments, do not use a server-internal address that your browser cannot reach.
+For Socket Mode, check the **OAuth return URL**. It returns your browser to 公安监管智能体 after authorization, accepts HTTPS or `http://localhost`, and ends in `/api/v1/platform/adapters/slack/setup/callback`. Only your browser needs to reach it; this is not an event webhook. For remote deployments, do not use a server-internal address that your browser cannot reach.
 
 ![Socket Mode quick setup form](/images/zh/deploy/bots/slack/setup-socket-mode.jpg)
 
-For Webhook, the assistant shows a **Webhook URL** instead. Verify the public domain, HTTPS and reverse proxy, and preserve the `/bots/<bot UUID>` suffix. LangBot derives the OAuth return URL from it and completes Slack's event URL verification automatically.
+For Webhook, the assistant shows a **Webhook URL** instead. Verify the public domain, HTTPS and reverse proxy, and preserve the `/bots/<bot UUID>` suffix. 公安监管智能体 derives the OAuth return URL from it and completes Slack's event URL verification automatically.
 
 Select **Create and configure**, then wait for **Authorize in Slack**.
 
 ### 4. Authorize installation in Slack
 
-Select **Authorize in Slack**, review the app name, workspace and permissions, and select **Allow**. Workspace policy may require administrator approval. Return to the original LangBot assistant afterward.
+Select **Authorize in Slack**, review the app name, workspace and permissions, and select **Allow**. Workspace policy may require administrator approval. Return to the original 公安监管智能体 assistant afterward.
 
 ![Slack installation authorization page](/images/zh/deploy/bots/slack/setup-slack-permissions.jpg)
 
@@ -83,7 +83,7 @@ Quick setup configures the subscriptions and interaction endpoint below. Install
 
 Thread delivery does not imply a bot mention. Unmentioned replies remain available to plugins but do not satisfy the mention-based group response rule in the bot's default message policy.
 
-| Slack event | LangBot event |
+| Slack event | 公安监管智能体 event |
 | --- | --- |
 | Direct messages, `app_mention`, replies in this bot's threads | `message.received` |
 | `message_changed` / `message_deleted` message subtypes | `message.edited` / `message.deleted` |
@@ -98,12 +98,12 @@ Configure handlers in the bot's event routing; distinguish platform callbacks by
 
 Interactions are acknowledged first and processed asynchronously. Synchronous field validation errors in modal submission acknowledgements and external select-option loading are not supported. Set `notify_on_close: true` when opening a modal to receive `view_closed`. Receiving callbacks does not create buttons, shortcuts or modals. Both Socket Mode and Webhook support these handlers; actual delivery depends on Slack permissions, channel membership and connection availability.
 
-**Upgrading LangBot does not automatically update an existing Slack app's permissions.** Keep the existing app and:
+**Upgrading 公安监管智能体 does not automatically update an existing Slack app's permissions.** Keep the existing app and:
 
 1. In **OAuth & Permissions → Bot Token Scopes**, retain existing scopes and add `reactions:read`. Verify `app_mentions:read`, `chat:write`, `channels:history`, `channels:read`, `groups:history`, `groups:read`, `im:history`, `im:read`, `im:write`, `mpim:history`, `mpim:read`, `users:read`, `files:read`, `files:write`, then **Reinstall to Workspace** to authorize the permissions.
 2. In **Event Subscriptions → Subscribe to bot events**, configure: `app_mention`, `message.im`, `message.channels`, `message.groups`, `message.mpim`, `reaction_added`, `reaction_removed`, `member_joined_channel`, `member_left_channel`, `channel_rename`, `group_rename`, `channel_archive`, `channel_unarchive`, `group_archive`, `group_unarchive`, `app_home_opened`, `app_uninstalled`, `tokens_revoked`. Edits/deletions and topic/purpose changes are message subtypes, not separate subscriptions.
-3. Enable **Interactivity & Shortcuts**. For Webhook, use the same LangBot `/bots/<bot UUID>` **Request URL** as event subscriptions. Socket Mode needs no public interaction URL.
-4. Save Slack settings and configure the corresponding LangBot routes. If reinstallation changes the Bot Token, update it and save the bot.
+3. Enable **Interactivity & Shortcuts**. For Webhook, use the same 公安监管智能体 `/bots/<bot UUID>` **Request URL** as event subscriptions. Socket Mode needs no public interaction URL.
+4. Save Slack settings and configure the corresponding 公安监管智能体 routes. If reinstallation changes the Bot Token, update it and save the bot.
 
 See the [Slack App Manifest reference](https://docs.slack.dev/reference/app-manifest/) for field definitions.
 
@@ -146,13 +146,13 @@ After adding the above permissions, click `Install to your workspace`, record th
 Enter the `App Home` tab on the left, scroll to the bottom where you'll find `Message Tab`, turn it on and check
 `Allow users to send Slash commands and messages from the messages tab`.
 
-### Connect to LangBot
+### Connect to 公安监管智能体
 
 Enter `Event Subscriptions` on the left, turn on the switch, click `Subscribe to bot events`,
 add the following permissions:
 ![Event Permissions](/images/zh/deploy/bots/slack/slack_04.jpg)
 
-After completing all the above operations, open the LangBot Webui configuration page, add a new bot
+After completing all the above operations, open the 公安监管智能体 Webui configuration page, add a new bot
 
 ![Event Permissions](/images/zh/deploy/bots/slack/connect_to_langbot.png)
 
@@ -162,8 +162,8 @@ After completing all the above operations, open the LangBot Webui configuration 
 Webhook mode requires public HTTPS; please configure reverse proxy first according to the documentation [Configure HTTP Reverse Proxy and SSL](/en/workshop/production/proxy-and-ssl).
 </Info>
 
-After filling in the Slack configuration items, **start LangBot**.
-Enable and open the Slack bot configuration page on the LangBot homepage, copy the WebHook URL from it, then in the `Request URL` of the Event Subscriptions you just configured, fill in the WebHook URL.
+After filling in the Slack configuration items, **start 公安监管智能体**.
+Enable and open the Slack bot configuration page on the 公安监管智能体 homepage, copy the WebHook URL from it, then in the `Request URL` of the Event Subscriptions you just configured, fill in the WebHook URL.
 
 
 After filling in all the above configuration items, click save link. If it shows a green **Verified**, it means the deployment is successful.

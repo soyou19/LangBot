@@ -87,7 +87,7 @@ attachments are lightweight contexts; they do not create another object graph.
 `tests/test_installation_scoped_daily_limit.py` drives two distinct
 `InstallationBinding`s (same instance and Workspace, different installation
 uuids) through one plugin object with the installed SDK's `bind_invocation`, over
-a synthetic Host KV whose row key mirrors LangBot's. It asserts that a write from
+a synthetic Host KV whose row key mirrors 公安监管智能体's. It asserts that a write from
 one installation never appears in the other's snapshot, that a fresh object
 ("restart of the loader") reloads each installation's own row, that revocation
 drops only the revoked binding, and that dedicated binding-less workers keep the

@@ -2213,7 +2213,7 @@ export default function HomeSidebar({
                       <span className="relative shrink-0">
                         <img
                           src={langbotIcon}
-                          alt="LangBot"
+                          alt="公安监管智能体"
                           className="size-8 rounded-lg"
                         />
                         {hasNewVersion && (
@@ -2235,7 +2235,7 @@ export default function HomeSidebar({
                           )}
                         </div>
                         <span className="truncate text-xs text-muted-foreground">
-                          LangBot{' '}
+                          公安监管智能体{' '}
                           {systemInfo?.edition === 'cloud'
                             ? t('sidebar.editionCloud')
                             : t('sidebar.editionCommunity')}
@@ -2289,16 +2289,16 @@ export default function HomeSidebar({
                 <SidebarMenuButton
                   size="lg"
                   className="cursor-default hover:bg-transparent active:bg-transparent"
-                  tooltip="LangBot"
+                  tooltip="公安监管智能体"
                 >
                   <img
                     src={langbotIcon}
-                    alt="LangBot"
+                    alt="公安监管智能体"
                     className="size-8 rounded-lg"
                   />
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate font-semibold">LangBot</span>
+                      <span className="truncate font-semibold">公安监管智能体</span>
                       <Badge
                         variant="secondary"
                         className={`shrink-0 px-1 py-0 h-3.5 text-[0.55rem] font-medium ${

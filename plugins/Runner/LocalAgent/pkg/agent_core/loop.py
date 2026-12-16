@@ -1,4 +1,4 @@
-"""Pi-style agent loop implemented with LangBot-native adapters."""
+"""Pi-style agent loop implemented with 公安监管智能体-native adapters."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ class AgentLoop:
     """Turn/message/tool lifecycle loop for local-agent.
 
     The loop is deliberately independent from RunnerResult so the runner can
-    keep LangBot protocol adaptation at the boundary.
+    keep 公安监管智能体 protocol adaptation at the boundary.
     """
 
     def __init__(

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file guides code agents working on the plugin SDK in `sdk/` of the LangBot monorepo (formerly the separate `langbot-plugin-sdk` repository, now archived). `CLAUDE.md` is a symlink to this file. The repository-wide rules in `../AGENTS.md` also apply.
+This file guides code agents working on the plugin SDK in `sdk/` of the 公安监管智能体 monorepo (formerly the separate `langbot-plugin-sdk` repository, now archived). `CLAUDE.md` is a symlink to this file. The repository-wide rules in `../AGENTS.md` also apply.
 
 Read `ARCHITECTURE.md` before non-trivial SDK, CLI, Plugin Runtime, Box Runtime, protocol, or SDK + Core changes. This file is the working checklist; `ARCHITECTURE.md` is the system map.
 
@@ -9,9 +9,9 @@ Read `ARCHITECTURE.md` before non-trivial SDK, CLI, Plugin Runtime, Box Runtime,
 - Package name: `langbot-plugin`.
 - Python: `>=3.10`.
 - CLI entrypoint: `lbp = langbot_plugin.cli:main`.
-- Main consumers: LangBot main repo and third-party plugins.
+- Main consumers: 公安监管智能体 main repo and third-party plugins.
 - Runtime license: `src/langbot_plugin/runtime/` is AGPL; the rest is Apache 2.0.
-- LangBot Core declares this package exactly (`langbot-plugin==X` in `../pyproject.toml`); root `uv sync` resolves it to editable `sdk/`. Standalone Core PyPI installs retain the published dependency.
+- 公安监管智能体 Core declares this package exactly (`langbot-plugin==X` in `../pyproject.toml`); root `uv sync` resolves it to editable `sdk/`. Standalone Core PyPI installs retain the published dependency.
 - Releases: `sdk/vX.Y.Z` tags publish to PyPI; never a GitHub Release. See `RELEASING.md`.
 
 ## Essential Commands
@@ -50,9 +50,9 @@ uv run python scripts/check_action_consistency.py
 - Action protocol: `src/langbot_plugin/entities/io/` and `src/langbot_plugin/runtime/io/handler.py`.
 - Plugin tutorial: https://langbot.app/docs/zh/plugin/dev/tutor.
 - Runtime/CLI/SDK debugging: https://langbot.app/docs/zh/develop/plugin-runtime.
-- LangBot Core: the repository root (`../`), Core code in `../src/langbot/`.
+- 公安监管智能体 Core: the repository root (`../`), Core code in `../src/langbot/`.
 
-## Testing With LangBot Core
+## Testing With 公安监管智能体 Core
 
 All commands in this file run from `sdk/` unless noted. When changing shared entities, component contracts, action payloads, Plugin Runtime, or Box Runtime, change the Core bridge in the same PR and test both:
 
@@ -74,10 +74,10 @@ uv run --no-sync lbp rt
 uv run --no-sync lbp box
 ```
 
-Then configure LangBot as needed:
+Then configure 公安监管智能体 as needed:
 
-- Plugin runtime: `plugin.runtime_ws_url: ws://localhost:5400/control/ws`, launch LangBot with `--standalone-runtime`.
-- Box runtime: `box.runtime.endpoint: ws://127.0.0.1:5410`, choose `box.backend`, launch LangBot with `--standalone-box`.
+- Plugin runtime: `plugin.runtime_ws_url: ws://localhost:5400/control/ws`, launch 公安监管智能体 with `--standalone-runtime`.
+- Box runtime: `box.runtime.endpoint: ws://127.0.0.1:5410`, choose `box.backend`, launch 公安监管智能体 with `--standalone-box`.
 
 ## Change Rules
 
@@ -90,7 +90,7 @@ Then configure LangBot as needed:
 
 ## Runtime Pitfalls
 
-- Direct local LangBot runs often spawn Plugin Runtime over stdio; stdio disconnects cannot auto-reconnect.
+- Direct local 公安监管智能体 runs often spawn Plugin Runtime over stdio; stdio disconnects cannot auto-reconnect.
 - Orphan Runtime processes holding `5400`/`5401` commonly break `lbp run` debugging.
 - Docker deployments use `langbot_plugin_runtime:5400/control/ws` and `langbot_box:5410` as service hosts.
 - A false Box “no backend” often means Docker socket permission is missing, not that Docker is unavailable.

@@ -1,6 +1,6 @@
 """n8n Webhook client for Runner.
 
-This module provides a minimal n8n webhook client that doesn't depend on LangBot internals.
+This module provides a minimal n8n webhook client that doesn't depend on 公安监管智能体 internals.
 """
 
 from __future__ import annotations

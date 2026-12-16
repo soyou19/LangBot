@@ -161,7 +161,7 @@ class SlackSetupService:
         access_token,
         refresh_token,
         webhook_url='',
-        name='LangBot',
+        name='公安监管智能体',
         socket_mode=False,
         redirect_url='',
     ):

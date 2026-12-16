@@ -24,7 +24,7 @@ automation_env:
   - LANGBOT_BROWSER_PROFILE
   - LANGBOT_CHROMIUM_EXECUTABLE
 preconditions:
-  - "The active LangBot instance is safe to create or update the qa-local-stdio MCP server."
+  - "The active 公安监管智能体 instance is safe to create or update the qa-local-stdio MCP server."
   - "box.local.allowed_mount_roots allows the bundled MCP fixture path when Box runs stdio MCP servers."
   - "The bundled dependency-free fixture skills/langbot-testing/fixtures/mcp/qa_mcp_echo_server.py exists."
 steps:
@@ -45,9 +45,9 @@ evidence_required:
   - network
   - api_diagnostic
 diagnostics:
-  - "If the server does not connect, run node scripts/e2e/mcp-stdio-fixture.mjs to validate the fixture outside LangBot first."
-  - "If /api/v1/tools keeps showing an old MCP name, rerun this case after restarting LangBot so the server registry is fresh."
-  - "If Box reports an allowed mount root error, update the local LangBot data config rather than changing shared test assets."
+  - "If the server does not connect, run node scripts/e2e/mcp-stdio-fixture.mjs to validate the fixture outside 公安监管智能体 first."
+  - "If /api/v1/tools keeps showing an old MCP name, rerun this case after restarting 公安监管智能体 so the server registry is fresh."
+  - "If Box reports an allowed mount root error, update the local 公安监管智能体 data config rather than changing shared test assets."
 success_patterns:
   - "MCP server qa-local-stdio is connected and exposes qa_mcp_echo"
 failure_patterns:

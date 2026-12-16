@@ -1,8 +1,8 @@
 # LangRAG
 
-LangRAG 是 LangBot 的 RAG（检索增强生成）知识引擎插件，用于基于 LangBot Host 内置的 Embedding 模型和向量数据库完成文档摄入、索引构建与知识库检索。
+LangRAG 是 公安监管智能体 的 RAG（检索增强生成）知识引擎插件，用于基于 公安监管智能体 Host 内置的 Embedding 模型和向量数据库完成文档摄入、索引构建与知识库检索。
 
-它适合作为 LangBot 的默认 RAG 引擎，也可以作为开发自定义 KnowledgeEngine 插件的参考实现。
+它适合作为 公安监管智能体 的默认 RAG 引擎，也可以作为开发自定义 KnowledgeEngine 插件的参考实现。
 
 ## 功能特性
 
@@ -14,7 +14,7 @@ LangRAG 是 LangBot 的 RAG（检索增强生成）知识引擎插件，用于�
 - **可配置分块**：支持自定义分块大小和重叠长度的递归字符切分
 - **结构化分块**：当 Parser 返回结构化 sections 时，会尽量保留标题层级、页码信息和表格边界
 - **上下文扩展**：可为每个命中 chunk 追加相邻 chunk，返回更完整的检索上下文
-- **重排序**：支持使用 LangBot rerank 模型或 LLM 对候选结果重排
+- **重排序**：支持使用 公安监管智能体 rerank 模型或 LLM 对候选结果重排
 - **文档管理**：支持按文档删除已索引向量
 - **可观测性页面**：提供摄入、检索、删除、Embedding 等操作的运行指标和诊断信息
 
@@ -22,7 +22,7 @@ LangRAG 是 LangBot 的 RAG（检索增强生成）知识引擎插件，用于�
 
 ```text
 ┌─────────────────────────────────┐
-│         LangBot Core            │
+│         公安监管智能体 Core            │
 │  (Embedding / VDB / Storage)    │
 └──────────┬──────────────────────┘
            │ RPC (IPC)
@@ -38,14 +38,14 @@ LangRAG 是 LangBot 的 RAG（检索增强生成）知识引擎插件，用于�
 
 ## 文档摄入流程
 
-LangRAG 会优先使用 LangBot Host 提供的 Parser 输出：
+LangRAG 会优先使用 公安监管智能体 Host 提供的 Parser 输出：
 
-1. LangBot 读取上传文件。
+1. 公安监管智能体 读取上传文件。
 2. GeneralParsers 等 Parser 插件提取 `text`、`sections` 和 `metadata`。
 3. LangRAG 直接消费结构化解析结果。
 4. 如果没有 Parser 输出，LangRAG 回退到内置解析器。
 5. 按所选索引策略构建 chunks 或 Q&A 对。
-6. LangBot Host 生成 embedding，并将向量写入向量数据库。
+6. 公安监管智能体 Host 生成 embedding，并将向量写入向量数据库。
 
 因此，推荐将 LangRAG 与外部 Parser 插件搭配使用。对 PDF、表格、多页文档、OCR 或图片描述场景，外部 Parser 通常能带来更好的分块质量和检索效果。
 
@@ -74,7 +74,7 @@ LangRAG 会优先使用 LangBot Host 提供的 Parser 输出：
 | `query_rewrite` | 查询改写策略：`off`、`hyde`、`multi_query` 或 `step_back` | `off` |
 | `rewrite_llm_model_uuid` | 查询改写所用 LLM，启用改写时使用 | 空 |
 | `rerank` | 重排序策略：`off`、`rerank_model` 或 `llm` | `off` |
-| `rerank_model_uuid` | LangBot rerank 模型，用于候选结果重排 | 空 |
+| `rerank_model_uuid` | 公安监管智能体 rerank 模型，用于候选结果重排 | 空 |
 | `rerank_llm_model_uuid` | 用于 LLM 重排序的模型 | 空 |
 | `context_window` | 为每个命中结果追加的相邻 chunk 数量 | `0` |
 
@@ -117,7 +117,7 @@ LangRAG 提供名为 **Observability** 的 WebUI 页面，用于查看最近的�
 
 近期诊断数据通过 SDK 的安装隔离存储保存，插件重启后仍可保留。历史记录最多保留 100 条事件、192 KiB，仅用于诊断，不作为计费或审计账本。本版本不读取旧的本地 JSONL 历史，`LANGRAG_OBSERVABILITY_DIR` 不再生效；知识文档和向量不受影响。
 
-页面后端还通过 LangBot Page API 暴露 `/snapshot`、`/export`、`/clear` 和 `/metrics`。其中 `/metrics` 返回 Prometheus text format，便于接入外部监控系统。
+页面后端还通过 公安监管智能体 Page API 暴露 `/snapshot`、`/export`、`/clear` 和 `/metrics`。其中 `/metrics` 返回 Prometheus text format，便于接入外部监控系统。
 
 ## 开发
 
@@ -160,7 +160,7 @@ python3 -m benchmarks.run \
 
 ## 链接
 
-- [LangBot 文档](https://langbot.app/docs/)
+- [公安监管智能体 文档](https://langbot.app/docs/)
 
 ## 参与贡献
 

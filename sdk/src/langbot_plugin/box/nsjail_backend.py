@@ -441,7 +441,7 @@ class NsjailBackend(BaseSandboxBackend):
             raise
 
         self.logger.info(
-            f"LangBot Box backend start_session: backend=nsjail "
+            f"公安监管智能体 Box backend start_session: backend=nsjail "
             f"session_id={spec.session_id} session_dir={session_dir} "
             f"network={spec.network.value} "
             f"host_path={spec.host_path} host_path_mode={spec.host_path_mode.value} mount_path={spec.mount_path} "
@@ -486,7 +486,7 @@ class NsjailBackend(BaseSandboxBackend):
         if len(cmd_preview) > 400:
             cmd_preview = f"{cmd_preview[:397]}..."
         self.logger.info(
-            f"LangBot Box backend exec: backend=nsjail "
+            f"公安监管智能体 Box backend exec: backend=nsjail "
             f"session_id={session.session_id} session_dir={session_dir} "
             f"workdir={spec.workdir} timeout_sec={spec.timeout_sec} "
             f"env_keys={sorted(spec.env.keys())} cmd={cmd_preview}"
@@ -544,7 +544,7 @@ class NsjailBackend(BaseSandboxBackend):
     async def stop_session(self, session: BoxSessionInfo):
         session_dir = pathlib.Path(session.backend_session_id)
         self.logger.info(
-            f"LangBot Box backend stop_session: backend=nsjail "
+            f"公安监管智能体 Box backend stop_session: backend=nsjail "
             f"session_id={session.session_id} session_dir={session_dir}"
         )
 
@@ -598,7 +598,7 @@ class NsjailBackend(BaseSandboxBackend):
         )
 
         self.logger.info(
-            f"LangBot Box backend start_managed_process: backend=nsjail "
+            f"公安监管智能体 Box backend start_managed_process: backend=nsjail "
             f"session_id={session.session_id} session_dir={session_dir} "
             f"cwd={spec.cwd} env_keys={sorted(spec.env.keys())} "
             f"command={spec.command} args={spec.args}"

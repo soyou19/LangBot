@@ -445,14 +445,14 @@ class WecomBotAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
             self.bot.set_card_action_callback(self._on_card_action)
 
         # Hand the client a `source` block so every interactive
-        # template_card it emits carries the LangBot logo + name at the
+        # template_card it emits carries the 公安监管智能体 logo + name at the
         # top — the WeCom analogue of DingTalk's Avatar header.
         # Always on; icon_url accepts plain HTTPS URLs (no upload needed).
         if hasattr(self.bot, 'set_card_source'):
             self.bot.set_card_source(
                 {
                     'icon_url': 'https://raw.githubusercontent.com/RockChinQ/LangBot/master/res/logo-blue.png',
-                    'desc': 'LangBot',
+                    'desc': '公安监管智能体',
                     'desc_color': 0,
                 }
             )
@@ -933,7 +933,7 @@ class WecomBotAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
                 message_id = session.msg_id
                 stream_id = session.stream_id
 
-            # Resolve stream_id to LangBot monitoring message ID if available
+            # Resolve stream_id to 公安监管智能体 monitoring message ID if available
             monitoring_msg_id = None
             if stream_id and stream_id in self._stream_to_monitoring_msg:
                 monitoring_msg_id = self._stream_to_monitoring_msg[stream_id][0]

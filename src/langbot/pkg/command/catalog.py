@@ -15,7 +15,7 @@ DESCRIPTIONS = {
     'model': 'Show or change the session model',
     'tools': 'List available tools',
     'plugins': 'List enabled plugins',
-    'version': 'Show the LangBot version',
+    'version': 'Show the 公安监管智能体 version',
 }
 
 

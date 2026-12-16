@@ -24,11 +24,11 @@ _MAX_GATEWAY_MESSAGE_BYTES = 1024 * 1024
 
 
 class SatoriMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
-    """Convert between LangBot MessageChain and Satori message format"""
+    """Convert between 公安监管智能体 MessageChain and Satori message format"""
 
     @staticmethod
     async def yiri2target(message_chain: platform_message.MessageChain, adapter: 'SatoriAdapter') -> str:
-        """Convert LangBot MessageChain to Satori message format"""
+        """Convert 公安监管智能体 MessageChain to Satori message format"""
         content_parts = []
 
         for component in message_chain:
@@ -115,9 +115,9 @@ class SatoriMessageConverter(abstract_platform_adapter.AbstractMessageConverter)
     async def target2yiri(
         message_data: dict, adapter: 'SatoriAdapter', bot_account_id: str = ''
     ) -> platform_message.MessageChain:
-        """Convert Satori message to LangBot MessageChain
+        """Convert Satori message to 公安监管智能体 MessageChain
 
-        Parses Satori's XML-like message format and converts to LangBot MessageChain.
+        Parses Satori's XML-like message format and converts to 公安监管智能体 MessageChain.
         Handles text, images, mentions, replies, quotes, emoticons, audio, and files.
         """
         content = message_data.get('content', '')
@@ -235,7 +235,7 @@ class SatoriMessageConverter(abstract_platform_adapter.AbstractMessageConverter)
 
 
 class SatoriEventConverter(abstract_platform_adapter.AbstractEventConverter):
-    """Convert between Satori events and LangBot events"""
+    """Convert between Satori events and 公安监管智能体 events"""
 
     @staticmethod
     def _ensure_string(value: typing.Any, default: str = '') -> str:
@@ -250,7 +250,7 @@ class SatoriEventConverter(abstract_platform_adapter.AbstractEventConverter):
     async def target2yiri(
         event_data: dict, adapter: 'SatoriAdapter', bot_account_id: str = ''
     ) -> typing.Optional[platform_events.MessageEvent]:
-        """Convert Satori event to LangBot event
+        """Convert Satori event to 公安监管智能体 event
 
         This method is used for standalone event conversion.
         Note: The adapter's convert_satori_message method is preferred for better handling.
@@ -395,7 +395,7 @@ class SatoriEventConverter(abstract_platform_adapter.AbstractEventConverter):
 
 
 class SatoriAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
-    """Satori protocol adapter for LangBot - Native implementation"""
+    """Satori protocol adapter for 公安监管智能体 - Native implementation"""
 
     ws: typing.Optional[typing.Any] = pydantic.Field(exclude=True, default=None)
     session: typing.Optional[aiohttp.ClientSession] = pydantic.Field(exclude=True, default=None)
@@ -666,9 +666,9 @@ class SatoriAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
         guild: typing.Optional[dict],
         login: dict,
     ) -> typing.Optional[platform_events.MessageEvent]:
-        """Convert Satori message to LangBot event
+        """Convert Satori message to 公安监管智能体 event
 
-        This is the main method for converting Satori messages to LangBot events.
+        This is the main method for converting Satori messages to 公安监管智能体 events.
         It handles both private and group messages based on channel.type and guild info.
         """
         try:

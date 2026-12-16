@@ -1,6 +1,6 @@
 # Public evaluation
 
-Run public questions through installed LangBot plugins and the normal Pipeline
+Run public questions through installed 公安监管智能体 plugins and the normal Pipeline
 scheduler. Retain exact model inputs, answers, usage, judge labels, configuration
 and the question plan so reported results can be reproduced and inspected.
 

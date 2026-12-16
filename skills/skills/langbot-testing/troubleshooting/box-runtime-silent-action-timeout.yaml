@@ -14,8 +14,8 @@ likely_causes:
   - "The local stdio Box action channel became silently unresponsive without closing its child process or pipe."
   - "Before the heartbeat recovery fix, ping failures were only logged at debug level and BoxService remained falsely available."
 fix_steps:
-  - "Use a LangBot build where Box heartbeat failures call the runtime disconnect callback."
-  - "Restart LangBot once to replace an already-stale connector created by an older process."
+  - "Use a 公安监管智能体 build where Box heartbeat failures call the runtime disconnect callback."
+  - "Restart 公安监管智能体 once to replace an already-stale connector created by an older process."
   - "Wait for Box runtime disconnected followed by Box runtime reconnected, sandbox features restored."
   - "Do not attribute the failure to the model until a direct native exec path succeeds."
 verification: "Run a complex LocalAgent task, then agent-run-ledger-audit. The run must complete with every tool.call.started paired with tool.call.completed and no timeout signal."

@@ -918,7 +918,7 @@ function DynamicFormFieldList({
             import.meta.env.VITE_API_BASE_URL || window.location.origin;
           const widgetTitle =
             ((systemContext?.adapter_config as Record<string, unknown>)
-              ?.title as string) || 'LangBot';
+              ?.title as string) || '公安监管智能体';
           const safeTitle = widgetTitle
             .replace(/&/g, '&amp;')
             .replace(/"/g, '&quot;')

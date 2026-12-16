@@ -1,4 +1,4 @@
-"""Datetime values bound to LangBot's timezone-less SQL columns."""
+"""Datetime values bound to 公安监管智能体's timezone-less SQL columns."""
 
 from __future__ import annotations
 

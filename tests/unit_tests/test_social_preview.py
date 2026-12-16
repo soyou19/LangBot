@@ -19,7 +19,7 @@ class SocialPreviewTest(unittest.TestCase):
         self.assertTrue((ROOT / 'web/public/social/cloud-v3.png').is_file())
 
     def test_self_hosted_is_unchanged(self):
-        html = '<head><title>LangBot</title></head>'
+        html = '<head><title>公安监管智能体</title></head>'
         for host in ['localhost:5300', 'example.com', 'cloud.langbot.app.evil.com']:
             self.assertEqual(module.cloud_preview_html(html, host), html)
 

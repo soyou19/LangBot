@@ -19,7 +19,7 @@ function parseRef(value: string | null) {
 }
 
 /**
- * Landing page for "use this workflow" links from the LangBot Space template
+ * Landing page for "use this workflow" links from the 公安监管智能体 Space template
  * market (LANG-816): `/home/use-workflow?workflow=<author>/<name>`. Creates a
  * disabled copy in this Workspace and opens it in the editor.
  */

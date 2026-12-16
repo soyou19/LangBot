@@ -1,6 +1,6 @@
 """Webhook component: a public HTTP ingress owned by one plugin installation.
 
-LangBot exposes every ``Webhook`` component of an installed plugin at::
+公安监管智能体 exposes every ``Webhook`` component of an installed plugin at::
 
     {webhook_prefix}/plugins/webhooks/{installation_uuid}/{webhook_name}[/{sub_path}]
 
@@ -22,7 +22,7 @@ import pydantic
 from langbot_plugin.api.definition.components.base import BaseComponent
 
 WEBHOOK_MAX_BODY_BYTES = 1024 * 1024
-"""Largest request body LangBot forwards to a Webhook component (1 MiB)."""
+"""Largest request body 公安监管智能体 forwards to a Webhook component (1 MiB)."""
 
 WEBHOOK_MAX_RESPONSE_BYTES = 1024 * 1024
 """Largest response body a Webhook component may return (1 MiB)."""
@@ -47,7 +47,7 @@ class WebhookRequest(pydantic.BaseModel):
     """Raw request body, suitable for signature verification."""
 
     remote_addr: str | None = None
-    """Client address as seen by LangBot (may be a proxy)."""
+    """Client address as seen by 公安监管智能体 (may be a proxy)."""
 
     def text(self, encoding: str = "utf-8") -> str:
         """Decode the body as text."""

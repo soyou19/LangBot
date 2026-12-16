@@ -1,15 +1,15 @@
 ---
-title: "用 n8n 和 LangBot 构建多平台 AI 聊天机器人"
-description: "用 n8n 和 LangBot 构建多平台 AI 聊天机器人"
+title: "用 n8n 和 公安监管智能体 构建多平台 AI 聊天机器人"
+description: "用 n8n 和 公安监管智能体 构建多平台 AI 聊天机器人"
 ---
 
-本文同步自 LangBot Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/n8n-multi-platform-ai-chatbot).
+本文同步自 公安监管智能体 Blog。 [阅读 Blog 原文](https://langbot.app/zh/blog/n8n-multi-platform-ai-chatbot).
 
-发布于 2025-12-03 · 作者：LangBot Team
+发布于 2025-12-03 · 作者：公安监管智能体 Team
 
-![用 n8n 和 LangBot 构建多平台 AI 聊天机器人](/images/articles/source/images/covers/n8n.png)
+![用 n8n 和 公安监管智能体 构建多平台 AI 聊天机器人](/images/articles/source/images/covers/n8n.png)
 
-将 n8n 的可视化工作流自动化与 LangBot 的多平台机器人框架相结合，可以在 QQ、微信、Discord、Telegram、Slack 等平台上以无代码方式部署 AI 聊天机器人。本教程演示如何在几分钟内完成集成。
+将 n8n 的可视化工作流自动化与 公安监管智能体 的多平台机器人框架相结合，可以在 QQ、微信、Discord、Telegram、Slack 等平台上以无代码方式部署 AI 聊天机器人。本教程演示如何在几分钟内完成集成。
 
 ## 你需要准备
 
@@ -18,9 +18,9 @@ description: "用 n8n 和 LangBot 构建多平台 AI 聊天机器人"
 - 可用的 npm 或 npx
 - 15 分钟时间
 
-## 三行命令部署 LangBot
+## 三行命令部署 公安监管智能体
 
-LangBot 是一个生产级的机器人框架，支持连接多种消息平台和 AI 服务，包括 Dify、FastGPT、Coze、OpenAI、Claude 和 Gemini。一键部署：
+公安监管智能体 是一个生产级的机器人框架，支持连接多种消息平台和 AI 服务，包括 Dify、FastGPT、Coze、OpenAI、Claude 和 Gemini。一键部署：
 
 ```bash
 cd your-workspace
@@ -28,13 +28,13 @@ mkdir -p langbot-instance && cd langbot-instance
 curl -fsSL https://langbot.app/install.sh | bash
 ```
 
-首次启动时 LangBot 会自动初始化。在浏览器打开 `http://127.0.0.1:5300`。
+首次启动时 公安监管智能体 会自动初始化。在浏览器打开 `http://127.0.0.1:5300`。
 
-![LangBot initialization screen](/images/articles/external/70ee40a6d232-01-langbot-initialization.png)
+![公安监管智能体 initialization screen](/images/articles/external/70ee40a6d232-01-langbot-initialization.png)
 
 按提示注册管理员账号。注册成功后进入控制台，可以管理机器人、模型、流水线和集成。
 
-![LangBot dashboard](/images/articles/external/4f1f5c28fbfc-03-langbot-dashboard.png)
+![公安监管智能体 dashboard](/images/articles/external/4f1f5c28fbfc-03-langbot-dashboard.png)
 
 ## 搭建 n8n 工作流自动化
 
@@ -95,11 +95,11 @@ npx n8n
 http://localhost:5678/webhook/{your-webhook-id}
 ```
 
-## 连接 LangBot 到 n8n
+## 连接 公安监管智能体 到 n8n
 
-回到 LangBot 控制台，进入 **Pipelines** 页面，点击默认的 "ChatPipeline"。
+回到 公安监管智能体 控制台，进入 **Pipelines** 页面，点击默认的 "ChatPipeline"。
 
-![LangBot pipelines page](/images/articles/external/ef2b2f83bd16-04-langbot-pipelines.png)
+![公安监管智能体 pipelines page](/images/articles/external/ef2b2f83bd16-04-langbot-pipelines.png)
 
 切换到 **AI** 标签页，在 Runner 下拉菜单中选择 "n8n Workflow API"。配置：
 
@@ -112,9 +112,9 @@ http://localhost:5678/webhook/{your-webhook-id}
 
 ## 测试一下
 
-在 Pipeline 编辑器中点击左侧边栏的 "Debug Chat"。发送测试消息如 "What is LangBot?"
+在 Pipeline 编辑器中点击左侧边栏的 "Debug Chat"。发送测试消息如 "What is 公安监管智能体?"
 
-如果一切正常，你会看到 LangBot 将消息发送到 n8n，AI Agent 处理后将响应流式返回。
+如果一切正常，你会看到 公安监管智能体 将消息发送到 n8n，AI Agent 处理后将响应流式返回。
 
 ## 故障排查
 
@@ -143,16 +143,16 @@ curl -X POST http://localhost:5678/webhook/your-webhook-id \
 
 完整流程如下：
 
-1. 用户通过 QQ、微信、Discord、Telegram、Slack、LINE 或任何 LangBot 支持的平台发送消息
-2. LangBot 的 Pipeline 接收消息并调用 n8n Workflow API
+1. 用户通过 QQ、微信、Discord、Telegram、Slack、LINE 或任何 公安监管智能体 支持的平台发送消息
+2. 公安监管智能体 的 Pipeline 接收消息并调用 n8n Workflow API
 3. n8n 的 Webhook 节点捕获请求并传递给 AI Agent
 4. AI Agent 使用 OpenAI、Claude、Gemini 或你配置的 LLM 生成回复
-5. n8n 将响应流式返回给 LangBot
-6. LangBot 将回复送达用户原来的平台
+5. n8n 将响应流式返回给 公安监管智能体
+6. 公安监管智能体 将回复送达用户原来的平台
 
 ## 为什么这套组合很强大
 
-**LangBot + n8n** 解锁了强大的能力：
+**公安监管智能体 + n8n** 解锁了强大的能力：
 
 1. **无代码 AI 逻辑**：在 n8n 中以可视化方式设计对话流程，无需触碰代码
 2. **多平台覆盖**：同时在 QQ、微信、Discord、Telegram、Slack、LINE、钉钉、飞书部署相同的 AI
@@ -181,4 +181,4 @@ curl -X POST http://localhost:5678/webhook/your-webhook-id \
 
 这套集成为你提供了基于代码的 AI 框架（如 LangChain）的灵活性，以及可视化工作流构建器的简洁性——同时覆盖所有主流消息平台。
 
-准备好部署你的多平台 AI 助手了吗？立即开始使用 LangBot 和 n8n。
+准备好部署你的多平台 AI 助手了吗？立即开始使用 公安监管智能体 和 n8n。

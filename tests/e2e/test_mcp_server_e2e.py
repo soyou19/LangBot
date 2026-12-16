@@ -1,4 +1,4 @@
-"""Black-box MCP tests against a real LangBot process."""
+"""Black-box MCP tests against a real 公安监管智能体 process."""
 
 from __future__ import annotations
 

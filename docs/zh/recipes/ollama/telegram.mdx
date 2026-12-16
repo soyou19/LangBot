@@ -1,31 +1,31 @@
 ---
 title: "用 Ollama 搭建Telegram AI 机器人"
-description: "使用 LangBot 搭建由 Ollama 驱动的Telegram AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 Ollama 驱动的Telegram AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 Ollama 模型接到Telegram机器人上。LangBot 接收Telegram消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 Ollama 模型接到Telegram机器人上。公安监管智能体 接收Telegram消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-用 Ollama 在本地运行开源模型，通过 LangBot 内置 Agent 提供服务，对话数据不出你的机器。
+用 Ollama 在本地运行开源模型，通过 公安监管智能体 内置 Agent 提供服务，对话数据不出你的机器。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 Ollama 账号或服务。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 Ollama 账号或服务。
 - 通过 [@BotFather](https://t.me/BotFather) 获取的机器人 Token（发送 `/newbot`，用户名需以 `bot` 结尾）。
 
 ## 网络要求
 
-Telegram 使用长轮询：LangBot 只需要能访问 `api.telegram.org`，不需要公网 Webhook 地址，本地电脑或家用服务器也能运行。
+Telegram 使用长轮询：公安监管智能体 只需要能访问 `api.telegram.org`，不需要公网 Webhook 地址，本地电脑或家用服务器也能运行。
 
 ## 1. 添加 Ollama 模型
 
 1. 安装 Ollama 并拉取模型（`ollama pull` 加模型名）。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选 Ollama，请求地址指向你的 Ollama 服务（默认端口 `11434`）。
-3. 如果 LangBot 运行在 Docker 中，`localhost` 指的是容器本身，请改用宿主机地址（例如 `host.docker.internal`）。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选 Ollama，请求地址指向你的 Ollama 服务（默认端口 `11434`）。
+3. 如果 公安监管智能体 运行在 Docker 中，`localhost` 指的是容器本身，请改用宿主机地址（例如 `host.docker.internal`）。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |
@@ -36,7 +36,7 @@ Telegram 使用长轮询：LangBot 只需要能访问 `api.telegram.org`，不�
 
 ## 3. 创建Telegram机器人
 
-1. 在 **机器人** 页面新建机器人，选择 **Telegram** 适配器（LangBot 4.11 的新适配器，不要选已弃用的旧版）。
+1. 在 **机器人** 页面新建机器人，选择 **Telegram** 适配器（公安监管智能体 4.11 的新适配器，不要选已弃用的旧版）。
 2. 填入 Token，按需开启 Markdown 和流式输出，启用并保存。
 
 ## 4. 绑定并测试
@@ -48,14 +48,14 @@ Telegram 使用长轮询：LangBot 只需要能访问 `api.telegram.org`，不�
 ## 常见问题排查
 
 - 小型本地模型的工具调用能力可能较弱；不支持函数调用的模型请不要勾选 **工具调用**。
-- 同一个 Token 只能被一个实例轮询。如果收不到回复，请确认没有在其他 LangBot 实例或脚本中启用同一个机器人。
+- 同一个 Token 只能被一个实例轮询。如果收不到回复，请确认没有在其他 公安监管智能体 实例或脚本中启用同一个机器人。
 - 在 WebUI 的 **监控** 页面可以看到每条消息、每次聊天运行和错误详情。
 
 ## 常见问题
 
 ### 接入Telegram需要有公网 IP 的服务器吗？
 
-不需要。Telegram 使用长轮询：LangBot 只需要能访问 `api.telegram.org`，不需要公网 Webhook 地址，本地电脑或家用服务器也能运行。
+不需要。Telegram 使用长轮询：公安监管智能体 只需要能访问 `api.telegram.org`，不需要公网 Webhook 地址，本地电脑或家用服务器也能运行。
 
 ### Telegram机器人支持流式回复吗？
 

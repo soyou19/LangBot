@@ -302,7 +302,7 @@ class TestHandlerQueryVariables:
         )
 
         assert response.code != 0
-        assert response.message == f'Query variable {key!r} is reserved for LangBot Host'
+        assert response.message == f'Query variable {key!r} is reserved for 公安监管智能体 Host'
         assert mock_query.variables == original_variables
         mock_app.logger.warning.assert_called_once()
 

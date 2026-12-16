@@ -21,8 +21,8 @@ async def test_live_powercontext_contract_round_trip() -> None:
         "POST",
         "/v1/scopes",
         payload={
-            "title": f"LangBot plugin test {unique[:8]}",
-            "summary": "Temporary Scope for LangBot PowerContext plugin contract verification.",
+            "title": f"公安监管智能体 plugin test {unique[:8]}",
+            "summary": "Temporary Scope for 公安监管智能体 PowerContext plugin contract verification.",
             "idempotency_key": f"langbot-plugin-test-{unique}",
         },
         expected_statuses=(201,),
@@ -46,7 +46,7 @@ async def test_live_powercontext_contract_round_trip() -> None:
         scope_id=scope_id,
         kind="decision",
         text="Validate refund eligibility before offering a refund action.",
-        reason="LangBot integration contract test",
+        reason="公安监管智能体 integration contract test",
     )
     assert remembered.data["entry"]["citation"]["entry_id"]
 
@@ -69,7 +69,7 @@ async def test_live_powercontext_contract_round_trip() -> None:
     captured = await client.capture_content(
         scope_id=scope_id,
         source_id=f"langbot-test-{unique}",
-        content="LangBot user message from test-user:\nPlease check refund eligibility.",
+        content="公安监管智能体 user message from test-user:\nPlease check refund eligibility.",
         metadata={"integration": "langbot", "test": True},
     )
     assert captured.data["status"] == "accepted"

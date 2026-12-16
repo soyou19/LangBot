@@ -1,32 +1,32 @@
 ---
 title: "Claude で QQ 公式ボット の AI ボットを作る"
-description: "LangBot で Claude を使った QQ 公式ボット の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Claude を使った QQ 公式ボット の AI ボットを動かす手順：モデル設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピでは Claude のモデルを QQ 公式ボット のボットにつなぎます。LangBot が QQ 公式ボット のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピでは Claude のモデルを QQ 公式ボット のボットにつなぎます。公安监管智能体 が QQ 公式ボット のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-LangBot の内蔵エージェントで Anthropic の Claude モデルを使います。MCP サーバー、Skills、コードサンドボックスとのツール連携も可能です。
+公安监管智能体 の内蔵エージェントで Anthropic の Claude モデルを使います。MCP サーバー、Skills、コードサンドボックスとのツール連携も可能です。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot から呼び出せる Claude のアカウントまたはサーバー。
-- QQ オープンプラットフォームで登録したボット：**AppID**、**Token**、**AppSecret**。LangBot サーバーの IP を IP ホワイトリストに追加します。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 から呼び出せる Claude のアカウントまたはサーバー。
+- QQ オープンプラットフォームで登録したボット：**AppID**、**Token**、**AppSecret**。公安监管智能体 サーバーの IP を IP ホワイトリストに追加します。
 
 ## ネットワーク
 
-QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。LangBot Cloud には公開ドメインがあります。
+QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。公安监管智能体 Cloud には公開ドメインがあります。
 
 ## 1. Claude のモデルを追加する
 
 1. Anthropic のコンソールで API キーを作成します。
-2. LangBot の **モデル** で LLM モデルを追加し、プロバイダーに Anthropic を指定して、API キーとモデル ID を入力します。
+2. 公安监管智能体 の **モデル** で LLM モデルを追加し、プロバイダーに Anthropic を指定して、API キーとモデル ID を入力します。
 3. モデルが関数呼び出しに対応していれば **ツール使用** を有効にします。MCP ツール、Skills、サンドボックスに必要です。
 4. ゲートウェイを使わない限り、リクエスト URL はプロバイダー既定のままにします。モデル ID は Anthropic のドキュメントにある現行の Claude モデルを使います。
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -56,7 +56,7 @@ LangBot WebUI の **チャット** でチャットを作成（または既定の
 
 ### QQ 公式ボット には公開 IP のあるサーバーが必要ですか？
 
-必要です。または LangBot Cloud を使えます。QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。LangBot Cloud には公開ドメインがあります。
+必要です。または 公安监管智能体 Cloud を使えます。QQ 公式ボット API（Webhook）には公開 IP と HTTPS が必要です。公安监管智能体 Cloud には公開ドメインがあります。
 
 ### QQ 公式ボット のボットはストリーミング返信に対応していますか？
 

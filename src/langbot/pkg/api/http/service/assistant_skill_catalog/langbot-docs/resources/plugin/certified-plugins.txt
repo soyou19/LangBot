@@ -3,12 +3,12 @@
 > What certification is, why it exists, when you need it, and the shared-runtime-v1 / stateless-v1 contract.
 
 ## What certification is
-Certification is a grant LangBot makes for **one exact, immutable plugin artifact**: that artifact is approved to run **shared across tenants** in LangBot Cloud.
+Certification is a grant 公安监管智能体 makes for **one exact, immutable plugin artifact**: that artifact is approved to run **shared across tenants** in 公安监管智能体 Cloud.
 - Certification is bound to the artifact itself (a specific published version, identified by digest), not to a plugin name or an author. Publishing a new version does not carry the previous version's certification over.
 - Certification is not a quality score and not a security audit endorsement.
 
 ## Why certification exists
-LangBot does not place plugins in shared mode by default. The reason is that sharing is keyed by artifact:
+公安监管智能体 does not place plugins in shared mode by default. The reason is that sharing is keyed by artifact:
 - **Dedicated mode**: the plugin does not participate in sharing and runs on its own.
 - **Shared mode**: every installation of the same artifact digest shares one Worker.
 Sharing keeps the number of processes and the startup cost from growing linearly with the number of installations. The trade-off is that **one process handles calls from several Workspaces at once** — so a plugin that keeps tenant data on its instances will leak it between tenants.
@@ -172,6 +172,6 @@ Verify each item before submitting:
 - [ ] Cross-call state goes through Host APIs (`ctx.state_*` in a Runner).
 
 ### How to submit
-Certification uses the same path as publishing, with no extra process: declare the two fields above in `manifest.yaml`, then submit a **new version** with `lbp publish` as usual (a published version cannot have the declaration added later). LangBot Space checks the exact submitted package, runs an advisory code review, and issues the Certified Plugin badge after human approval; certification is bound to the reviewed version and checksum.
+Certification uses the same path as publishing, with no extra process: declare the two fields above in `manifest.yaml`, then submit a **new version** with `lbp publish` as usual (a published version cannot have the declaration added later). 公安监管智能体 Space checks the exact submitted package, runs an advisory code review, and issues the Certified Plugin badge after human approval; certification is bound to the reviewed version and checksum.
 If the review finds that the release cannot meet the requirements, publish it as an unsigned normal plugin first and fix the findings in a later immutable version.
 If this check shows your plugin is not a good fit for sharing, just publish it as a normal plugin — certification is optional. See Publish to the marketplace for the publishing flow.

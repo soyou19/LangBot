@@ -25,9 +25,9 @@ automation_env:
   - LANGBOT_CHROMIUM_EXECUTABLE
 preconditions:
   - "Control Plane, LongTermMemory, LangRAG, and Skill Authoring are installed and initialized in the selected local test instance."
-  - "The browser profile is authenticated for the same LangBot backend, or LANGBOT_E2E_LOGIN_USER is configured for local recovery login."
+  - "The browser profile is authenticated for the same 公安监管智能体 backend, or LANGBOT_E2E_LOGIN_USER is configured for local recovery login."
 steps:
-  - "Open each /home/plugin-pages route through the LangBot WebUI."
+  - "Open each /home/plugin-pages route through the 公安监管智能体 WebUI."
   - "Verify the iframe visibly renders Agent Control Plane, Memory Console, LangRAG Observability, and Skill Authoring."
   - "Using the same browser login, call the read-only Page APIs /health, /summary, /snapshot, and /health respectively."
   - "Capture one screenshot per page plus browser console/network diagnostics."

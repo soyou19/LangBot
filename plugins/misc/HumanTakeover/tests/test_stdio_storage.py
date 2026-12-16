@@ -1,4 +1,4 @@
-"""Real SDK stdio round trip; synthetic in-memory Host sink, not LangBot DB."""
+"""Real SDK stdio round trip; synthetic in-memory Host sink, not 公安监管智能体 DB."""
 
 import asyncio
 import base64

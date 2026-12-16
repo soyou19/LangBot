@@ -2,7 +2,7 @@ export default {
   tab: 'Menú personalizado',
   title: 'Menú personalizado de la cuenta oficial',
   description:
-    'Edita los botones de la parte inferior del chat de la cuenta oficial. Una vez conectada la cuenta a LangBot, WeChat desactiva los menús editados en su consola web, así que publícalos desde aquí.',
+    'Edita los botones de la parte inferior del chat de la cuenta oficial. Una vez conectada la cuenta a 公安监管智能体, WeChat desactiva los menús editados en su consola web, así que publícalos desde aquí.',
   status: {
     published: 'Publicado',
     outOfSync: 'Cambios sin sincronizar',
@@ -118,7 +118,7 @@ export default {
     aiText: 'Mensaje enviado a la IA',
     aiTextPlaceholder: 'p. ej. Cuéntame sobre tus productos',
     aiTextHint:
-      'LangBot lo trata como un mensaje del usuario y deja que el pipeline de chat o el Agent actual lo responda.',
+      '公安监管智能体 lo trata como un mensaje del usuario y deja que el pipeline de chat o el Agent actual lo responda.',
     eventKey: 'Clave del evento',
     eventKeyPlaceholder: 'ORDER_QUERY',
     eventKeyHint:
@@ -145,18 +145,18 @@ export default {
     title: '¿Reemplazar el menú actual por el de WeChat?',
     confirm: 'Importar',
     description:
-      'Lee el menú actual de la cuenta oficial (incluido uno editado en la consola web y desactivado por WeChat) y lo guarda en LangBot, reemplazando el menú de aquí. Solo llega a WeChat después de que hagas clic en Guardar y sincronizar con WeChat.',
+      'Lee el menú actual de la cuenta oficial (incluido uno editado en la consola web y desactivado por WeChat) y lo guarda en 公安监管智能体, reemplazando el menú de aquí. Solo llega a WeChat después de que hagas clic en Guardar y sincronizar con WeChat.',
   },
   deleteConfirm: {
     title: '¿Eliminar el menú en WeChat?',
     description:
-      'El chat de la cuenta oficial ya no mostrará ningún menú. El menú guardado en LangBot se conserva y se puede volver a publicar.',
+      'El chat de la cuenta oficial ya no mostrará ningún menú. El menú guardado en 公安监管智能体 se conserva y se puede volver a publicar.',
     confirm: 'Eliminar',
   },
   toasts: {
     saved: 'Menú guardado',
     imported:
-      'Importado y guardado en LangBot. Revísalo y luego haz clic en Guardar y sincronizar con WeChat.',
+      'Importado y guardado en 公安监管智能体. Revísalo y luego haz clic en Guardar y sincronizar con WeChat.',
     importedEmpty: 'La cuenta no tiene ningún menú ahora mismo',
     importWarnings: '{{count}} botón(es) necesitan cambios',
     deleted: 'Se eliminó el menú en WeChat',
@@ -166,15 +166,15 @@ export default {
     savedBotDisabled:
       'Guardado. Activa el bot y guarda de nuevo para sincronizarlo con WeChat.',
     savedNotSynced:
-      'Guardado en LangBot, pero aún no se puede sincronizar con WeChat',
+      'Guardado en 公安监管智能体, pero aún no se puede sincronizar con WeChat',
     synced: 'Guardado y sincronizado con WeChat',
-    syncFailed: 'Guardado en LangBot, pero falló la sincronización con WeChat',
+    syncFailed: 'Guardado en 公安监管智能体, pero falló la sincronización con WeChat',
   },
   wechatErrors: {
     credentials:
       'El AppID o el AppSecret son incorrectos. Revisa la configuración del bot.',
     ipWhitelist:
-      'La IP de salida del servidor de LangBot no está en la lista blanca de IP de la cuenta. Copia las direcciones de "Lista blanca de IP" en la pestaña Configuración y añádelas a la lista blanca de IP de la API en la plataforma para desarrolladores de WeChat.',
+      'La IP de salida del servidor de 公安监管智能体 no está en la lista blanca de IP de la cuenta. Copia las direcciones de "Lista blanca de IP" en la pestaña Configuración y añádelas a la lista blanca de IP de la API en la plataforma para desarrolladores de WeChat.',
     unauthorized:
       'Esta cuenta no tiene permiso para la API de menú personalizado. Las cuentas de suscripción sin verificar normalmente no lo tienen; las cuentas de servicio y las de suscripción verificadas sí.',
     url: 'Una URL no es válida. Revisa las URL de tus botones.',

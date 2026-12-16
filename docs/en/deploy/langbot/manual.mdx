@@ -1,6 +1,6 @@
 ---
 title: "Manual Deployment"
-description: "Manually deploy LangBot from source. Step-by-step setup for the open-source AI bot platform on Linux, Windows and macOS."
+description: "Manually deploy 公安监管智能体 from source. Step-by-step setup for the open-source AI bot platform on Linux, Windows and macOS."
 ---
 
 ## Installing the Main Program
@@ -32,7 +32,7 @@ uv sync --extra seekdb
 ```
 
 Embedded-mode platform support depends on the available `pylibseekdb` wheels;
-Apple Silicon currently requires macOS 15 or later. All other LangBot features
+Apple Silicon currently requires macOS 15 or later. All other 公安监管智能体 features
 can use the default `uv sync` installation.
 
 ### Optional Voice Transcoding Support (SILK / WeChat Native Voice)
@@ -47,7 +47,7 @@ If you need native voice bubbles on platforms like WeChat (SILK encoding) or aud
   uv sync --extra seekdb --extra audio
   ```
 
-If transcoding dependencies are not installed, LangBot performs **graceful degradation** by delivering the audio as a playable audio file attachment rather than dropping the message.
+If transcoding dependencies are not installed, 公安监管智能体 performs **graceful degradation** by delivering the audio as a playable audio file attachment rather than dropping the message.
 
 3. Run the main program once to generate configuration files
 

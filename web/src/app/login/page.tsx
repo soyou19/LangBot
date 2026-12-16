@@ -351,7 +351,7 @@ export default function Login() {
             </div>
             <img
               src={langbotIcon}
-              alt="LangBot"
+              alt="公安监管智能体"
               className="w-16 h-16 mb-4 mx-auto"
             />
             <CardTitle className="text-2xl text-center">
@@ -402,7 +402,7 @@ export default function Login() {
           </div>
           <img
             src={langbotIcon}
-            alt="LangBot"
+            alt="公安监管智能体"
             className="w-16 h-16 mb-4 mx-auto"
           />
           <CardTitle className="text-2xl text-center">

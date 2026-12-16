@@ -6,10 +6,10 @@ Internationalization support for EssentialCommands plugin
 TRANSLATIONS = {
     "en_US": {
         # version command
-        "version.output": "LangBot Version: {version}",
+        "version.output": "公安监管智能体 Version: {version}",
 
         # help command
-        "help.title": "LangBot - Production-grade IM bot development platform",
+        "help.title": "公安监管智能体 - Production-grade IM bot development platform",
         "help.website": "https://langbot.app",
         "help.command_tip": "Type `{command_prefix}cmd` for command usage.",
 
@@ -32,10 +32,10 @@ TRANSLATIONS = {
     },
     "zh_Hans": {
         # version command
-        "version.output": "LangBot 版本: {version}",
+        "version.output": "公安监管智能体 版本: {version}",
 
         # help command
-        "help.title": "LangBot - 生产级 IM 机器人开发平台",
+        "help.title": "公安监管智能体 - 生产级 IM 机器人开发平台",
         "help.website": "https://langbot.app",
         "help.command_tip": "输入 `{command_prefix}cmd` 查看命令用法。",
 

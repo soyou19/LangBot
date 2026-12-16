@@ -1,21 +1,21 @@
 ---
 title: "Coze を WeCom カスタマーサービス に接続する"
-description: "LangBot で Coze アプリを WeCom カスタマーサービス のボットとして動かす手順：Coze の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
+description: "公安监管智能体 で Coze アプリを WeCom カスタマーサービス のボットとして動かす手順：Coze の設定、ボットの認証情報、ネットワーク、テスト、トラブルシューティング。"
 ---
 
-このレシピではお使いの Coze アプリを WeCom カスタマーサービス のボットにつなぎます。LangBot が WeCom カスタマーサービス のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
+このレシピではお使いの Coze アプリを WeCom カスタマーサービス のボットにつなぎます。公安监管智能体 が WeCom カスタマーサービス のメッセージを受け取り、チャットで処理して返信するので、プラットフォーム連携のコードは不要です。
 
-Coze ではエージェントをビジュアルに作れます。LangBot は Coze API で Coze ボットを呼び出すため、Coze が直接公開できないプラットフォームにも同じボットを展開できます。
+Coze ではエージェントをビジュアルに作れます。公安监管智能体 は Coze API で Coze ボットを呼び出すため、Coze が直接公開できないプラットフォームにも同じボットを展開できます。
 
 ## 必要なもの
 
-- 稼働中の LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
-- LangBot からネットワーク経由で到達できる Coze のアカウントまたはインスタンス。
+- 稼働中の 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（サーバー不要）、または[ワンラインインストール](/ja/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）や [Docker](/ja/deploy/langbot/docker) によるセルフホスト。
+- 公安监管智能体 からネットワーク経由で到達できる Coze のアカウントまたはインスタンス。
 - API を有効にした WeCom カスタマーサービス（WeChat Kefu）：**企業 ID**、**Secret**、コールバック用 **Token** と **EncodingAESKey**。
 
 ## ネットワーク
 
-カスタマーサービスはコールバック URL にイベントを送るため、LangBot には公開 HTTPS アドレスが必要です。LangBot Cloud には用意されています。
+カスタマーサービスはコールバック URL にイベントを送るため、公安监管智能体 には公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には用意されています。
 
 ## 1. Coze を準備する
 
@@ -24,7 +24,7 @@ Coze ではエージェントをビジュアルに作れます。LangBot は Coz
 
 ## 2. チャットを作成する
 
-LangBot WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [LangBot Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
+公安监管智能体 WebUI の **チャット** でチャットを作成（または既定のものを編集）し、**AI** を次のように設定します。ランナーが一覧にない場合は、**プラグイン** または [公安监管智能体 Space マーケット](https://space.langbot.app/market) から公式ランナープラグインをインストールします。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -54,7 +54,7 @@ WeChat でカスタマーサービスのリンクを開くか QR コードを読
 
 ### WeCom カスタマーサービス には公開 IP のあるサーバーが必要ですか？
 
-必要です。または LangBot Cloud を使えます。カスタマーサービスはコールバック URL にイベントを送るため、LangBot には公開 HTTPS アドレスが必要です。LangBot Cloud には用意されています。
+必要です。または 公安监管智能体 Cloud を使えます。カスタマーサービスはコールバック URL にイベントを送るため、公安监管智能体 には公開 HTTPS アドレスが必要です。公安监管智能体 Cloud には用意されています。
 
 ### WeCom カスタマーサービス のボットはストリーミング返信に対応していますか？
 

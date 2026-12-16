@@ -59,7 +59,7 @@ export function createButton(name: string): MenuButton {
 }
 
 /**
- * After importing from WeChat, buttons LangBot published earlier come back as
+ * After importing from WeChat, buttons 公安监管智能体 published earlier come back as
  * plain click events with an `lb:r:<id>` / `lb:a:<id>` key because WeChat does
  * not store their text. Restore them from the saved menu when it still has
  * the matching button.

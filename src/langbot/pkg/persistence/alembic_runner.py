@@ -1,4 +1,4 @@
-"""Programmatic Alembic runner for LangBot.
+"""Programmatic Alembic runner for 公安监管智能体.
 
 Usage from async code:
     from langbot.pkg.persistence.alembic_runner import run_alembic_upgrade

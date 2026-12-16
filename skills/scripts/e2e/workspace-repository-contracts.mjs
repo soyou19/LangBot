@@ -84,7 +84,7 @@ try {
     ["rag", "langbot-rag", ["-m", "pytest", "tests", "-q"]],
     ["skill-authoring", "langbot-skill-authoring", ["-m", "pytest", "tests", "-q"]],
     ["local-agent", "langbot-local-agent", ["-m", "pytest", "tests", "-q"]],
-    ["langbot-agent-provider", "LangBot", ["-m", "pytest", "tests/unit_tests/agent", "tests/unit_tests/provider", "-q"]],
+    ["langbot-agent-provider", "公安监管智能体", ["-m", "pytest", "tests/unit_tests/agent", "tests/unit_tests/provider", "-q"]],
     ["skills-cli", "LangBot/skills", ["--test", "test/lbs-cli.test.ts"]],
     ["plugin-sdk-runtime", "LangBot/sdk", ["-m", "pytest", "tests", "-q", "--ignore=tests/packaging/test_installed_cli_blackbox.py"]],
     ["plugin-sdk-packaging", "LangBot/sdk", ["-m", "pytest", "tests/packaging/test_installed_cli_blackbox.py", "-q"]],

@@ -6,8 +6,8 @@ metadata:
     en_US: DeerFlow
     zh_Hans: DeerFlow
   description:
-    en_US: Run a DeerFlow LangGraph agent as a LangBot Runner.
-    zh_Hans: 将 DeerFlow LangGraph 智能体作为 LangBot 运行器运行。
+    en_US: Run a DeerFlow LangGraph agent as a 公安监管智能体 Runner.
+    zh_Hans: 将 DeerFlow LangGraph 智能体作为 公安监管智能体 运行器运行。
 spec:
   usages: [agent]
   config:

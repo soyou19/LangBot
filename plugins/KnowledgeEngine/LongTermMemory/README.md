@@ -1,6 +1,6 @@
 # LongTermMemory
 
-Long-term memory plugin for LangBot with a dual-layer design:
+Long-term memory plugin for 公安监管智能体 with a dual-layer design:
 
 - L1 core profile injected into the system prompt
 - L2 episodic memory retrieved through vector search and injected into context
@@ -50,14 +50,14 @@ That approach has clear strengths:
 - it fits single-user, single-assistant, high-continuity personal workflows very well
 - when memory volume stays small, full-text understanding can indeed be "good enough"
 
-But LongTermMemory in LangBot is solving a different problem. Typical LangBot deployment looks more like:
+But LongTermMemory in 公安监管智能体 is solving a different problem. Typical 公安监管智能体 deployment looks more like:
 
 - one bot serving multiple group chats and private chats
 - one plugin instance handling multiple sessions and multiple speakers
 - memory including shared group context, current-speaker profile, and session-level episodic facts
 - explicit isolation boundaries between sessions, bots, and speakers
 
-Because of that, we did not adopt a "single text file as the source of truth" design. We chose a layered architecture that better matches LangBot's multi-session runtime model.
+Because of that, we did not adopt a "single text file as the source of truth" design. We chose a layered architecture that better matches 公安监管智能体's multi-session runtime model.
 
 ### What OpenClaw-like memory is optimized for
 
@@ -70,7 +70,7 @@ Abstractly, that design is optimized for:
 
 That is a very reasonable fit for personal AI companions, research copilots, and private assistant workflows.
 
-### Why LangBot does not simply copy that model
+### Why 公安监管智能体 does not simply copy that model
 
 LongTermMemory is designed around different operating constraints: multiple sessions, multiple speakers, explicit isolation, controlled injection, and retrievable episodic recall.
 
@@ -82,9 +82,9 @@ If we turned long-term memory into one narrative file like `MEMORY.md`, several 
 - **Injection granularity would become unstable**
   - system prompts need stable profile state, not an entire chronological diary
   - automatic recall needs the most relevant memory slices for the current query, not the whole story
-- **Multi-user boundaries are first-class in LangBot**
+- **Multi-user boundaries are first-class in 公安监管智能体**
   - in a personal assistant, "the user" is usually one person
-  - in LangBot, current speaker, current session, and current bot all matter
+  - in 公安监管智能体, current speaker, current session, and current bot all matter
 - **Automatic injection and active retrieval are different needs**
   - stable profile data should be injected consistently
   - episodic memory should be retrieved selectively
@@ -103,7 +103,7 @@ So the LongTermMemory design is essentially this tradeoff:
   - we do not use a narrative text diary as the only memory source of truth
   - we split stable profile and episodic memory explicitly
   - we prioritize isolation across sessions, speakers, and bots
-  - we let L2 memory plug naturally into LangBot's KB / retrieval system instead of relying only on full-text reading
+  - we let L2 memory plug naturally into 公安监管智能体's KB / retrieval system instead of relying only on full-text reading
 
 In short:
 
@@ -114,7 +114,7 @@ Neither direction is universally "better". They optimize for different products 
 
 ## Design
 
-This plugin intentionally stays close to LangBot's existing extension points instead of requiring custom core patches.
+This plugin intentionally stays close to 公安监管智能体's existing extension points instead of requiring custom core patches.
 
 - L1 profile is stored in plugin storage as JSON
 - L2 episodic memory is stored in the vector database
@@ -122,13 +122,13 @@ This plugin intentionally stays close to LangBot's existing extension points ins
 - Pipeline event-based automatic injection still requires attaching this plugin's KnowledgeEngine.
 - The plugin currently assumes a single memory KB per plugin instance and isolates memory by metadata
 
-Tool access uses the Host-provided session identity and the existing authorized Host tool API. LocalAgent calls that API directly; external runners can expose it through their LangBot asset gateway. Authorizing memory tools does not enable the Pipeline lifecycle hooks: automatic prompt injection and response-based candidate extraction still use the existing Pipeline event listeners.
+Tool access uses the Host-provided session identity and the existing authorized Host tool API. LocalAgent calls that API directly; external runners can expose it through their 公安监管智能体 asset gateway. Authorizing memory tools does not enable the Pipeline lifecycle hooks: automatic prompt injection and response-based candidate extraction still use the existing Pipeline event listeners.
 
-The current implementation is built around the existing LangBot and SDK APIs. If LangBot later adds more explicit memory-oriented APIs, session identity APIs, or KB registration APIs, the plugin could be simplified, but the current architecture would still remain valid.
+The current implementation is built around the existing 公安监管智能体 and SDK APIs. If 公安监管智能体 later adds more explicit memory-oriented APIs, session identity APIs, or KB registration APIs, the plugin could be simplified, but the current architecture would still remain valid.
 
 ### Vector Database Backend Compatibility
 
-L2 episodic memory relies on arbitrary metadata fields (`user_key`, `episode_id`, `tags`, `importance`, etc.) for isolation and filtering. Not all LangBot vector database backends support arbitrary metadata:
+L2 episodic memory relies on arbitrary metadata fields (`user_key`, `episode_id`, `tags`, `importance`, etc.) for isolation and filtering. Not all 公安监管智能体 vector database backends support arbitrary metadata:
 
 | Backend | Arbitrary metadata | LongTermMemory support |
 |---------|-------------------|----------------------|
@@ -185,7 +185,7 @@ Write L1 profile memory when the fact is stable, low-frequency, and currently va
 
 - names, identities, long-term preferences, communication style
 - durable speaker facts in private chat, such as "Alice prefers concise technical answers"
-- durable group/session conventions, such as "This group coordinates the LangBot release"
+- durable group/session conventions, such as "This group coordinates the 公安监管智能体 release"
 - explicit corrections to current stable facts
 
 Write L2 episodic memory when the fact has time, history, or situational value:
@@ -226,7 +226,7 @@ Reasons:
 - Filter field names, value formats, and supported operators may differ
 - The agent currently has no stable schema source for constructing reliable filters
 
-If LangBot later provides a unified way to describe filterable metadata fields per knowledge base, agent-side metadata filtering can be added.
+If 公安监管智能体 later provides a unified way to describe filterable metadata fields per knowledge base, agent-side metadata filtering can be added.
 
 This plugin does provide a controlled recall tool surface for its own stable memory schema. That tool supports selected filters such as speaker and time range, without exposing free-form backend-specific filter syntax to the model.
 
@@ -237,7 +237,7 @@ Two isolation modes are supported:
 - `session`: each group chat or private chat has independent memory
 - `bot`: all sessions under the same bot share memory
 
-In the current deployment model, this is generally sufficient because plugin instances are usually bound to a specific LangBot runtime/bot environment.
+In the current deployment model, this is generally sufficient because plugin instances are usually bound to a specific 公安监管智能体 runtime/bot environment.
 
 ## Isolation Rules In Detail
 
@@ -553,7 +553,7 @@ If the space is missing, expand **Scope details**. Enter `bot_uuid`, `session_na
 - **Export** produces JSON for L1 profiles or L2 episodes in the current scope.
 - **Diagnostics** checks the KB, embedding model and `user_key` isolation. Run `!memory health` in the pipeline to check that the KB is attached. You can also review a proposed summary against its sources before applying it, or [clear a write fence](#write-serialization-and-fences) after verifying the affected records.
 
-The console supports English and Simplified Chinese and follows the LangBot light or dark theme.
+The console supports English and Simplified Chinese and follows the 公安监管智能体 light or dark theme.
 After editing `components/pages/memory_console/i18n/`, run `python3 plugins/scripts/sync_page_i18n.py` from the repository root to update the translations embedded in the sandboxed Page.
 
 ## Write serialization and fences

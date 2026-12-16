@@ -75,7 +75,7 @@ class UserRouterGroup(group.RouterGroup):
             if not isinstance(payload, dict) or 'code' not in payload:
                 record.outcome = {
                     'status': 'failed',
-                    'error': {'code': 'internal_error', 'msg': 'LangBot Account sign-in failed'},
+                    'error': {'code': 'internal_error', 'msg': '公安监管智能体 Account sign-in failed'},
                 }
                 return response
             if payload['code'] == 0:
@@ -101,7 +101,7 @@ class UserRouterGroup(group.RouterGroup):
             if query != {'mode': ['bind']}:
                 raise ValueError('Invalid Space binding redirect_uri')
         elif query:
-            raise ValueError('Invalid LangBot Account login redirect_uri')
+            raise ValueError('Invalid 公安监管智能体 Account login redirect_uri')
 
         return redirect_uri
 
@@ -218,7 +218,7 @@ class UserRouterGroup(group.RouterGroup):
         @self.route('/auth', methods=['POST'], auth_type=group.AuthType.NONE)
         async def _() -> str:
             if getattr(getattr(self.ap, 'deployment', None), 'mode', 'oss') == 'cloud':
-                return self.http_status(403, 'password_login_disabled', 'Password login is disabled on LangBot Cloud')
+                return self.http_status(403, 'password_login_disabled', 'Password login is disabled on 公安监管智能体 Cloud')
             json_data = await quart.request.get_json(silent=True)
             if not isinstance(json_data, dict) or not all(
                 isinstance(json_data.get(field), str) for field in ('user', 'password')
@@ -580,7 +580,7 @@ class UserRouterGroup(group.RouterGroup):
             owner = await self.ap.user_service.get_workspace_owner(access.workspace.uuid)
             cloud_mode = getattr(getattr(self.ap, 'deployment', None), 'mode', 'oss') == 'cloud'
             owner_has_local_space_credentials = bool(owner and owner.space_account_uuid)
-            # Cloud Accounts authenticate through LangBot Account, so every projected
+            # Cloud Accounts authenticate through 公安监管智能体 Account, so every projected
             # Workspace owner is already bound even when this Core has no local OAuth
             # token row (model billing uses the owner's control-plane API key).
             owner_space_bound = cloud_mode or owner_has_local_space_credentials
@@ -618,9 +618,9 @@ class UserRouterGroup(group.RouterGroup):
             capabilities['authenticated_invitation_acceptance_enabled'] = cloud_mode
             capabilities['invitation_registration_enabled'] = not cloud_mode
             if space_dedicated_members_enabled(self.ap):
-                # Dedicated Cloud instances always offer LangBot Account login,
+                # Dedicated Cloud instances always offer 公安监管智能体 Account login,
                 # even when the owner initialized the instance with a password,
-                # so members invited on LangBot Space can sign in.
+                # so members invited on 公安监管智能体 Space can sign in.
                 capabilities['space_login_enabled'] = True
             passkey_supported = self._passkey_supported()
             capabilities['passkey_login_enabled'] = passkey_supported
@@ -706,10 +706,10 @@ class UserRouterGroup(group.RouterGroup):
                 return self.http_status(
                     409,
                     'space_account_email_mismatch',
-                    'Bind the LangBot Account with the same email as this local Account',
+                    'Bind the 公安监管智能体 Account with the same email as this local Account',
                 )
             except ValueError:
-                return self.http_status(400, -1, 'LangBot Account binding failed')
+                return self.http_status(400, -1, '公安监管智能体 Account binding failed')
             except Exception:
                 raise
 
@@ -737,7 +737,7 @@ class UserRouterGroup(group.RouterGroup):
                     account_uuid=account.uuid,
                     rp_id=rp_id,
                     origin=origin,
-                    rp_name='LangBot',
+                    rp_name='公安监管智能体',
                 )
                 return self.success(data={'options': options, 'challenge_token': challenge_token})
             except Exception as e:

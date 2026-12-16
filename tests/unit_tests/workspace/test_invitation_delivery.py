@@ -53,7 +53,7 @@ async def test_configured_provider_failure_returns_failed_without_raising():
                     'invitations': {
                         'email': {
                             'provider': 'resend',
-                            'from': 'LangBot <noreply@example.com>',
+                            'from': '公安监管智能体 <noreply@example.com>',
                             'resend': {'api_key': 'resend-secret'},
                         }
                     }
@@ -75,7 +75,7 @@ async def test_configured_provider_failure_returns_failed_without_raising():
 
 async def test_top_level_email_section_and_new_env_names_drive_delivery(monkeypatch):
     service = InvitationDeliveryService(
-        _app({'email': {'provider': 'smtp', 'from': 'LangBot <noreply@example.com>', 'smtp': {'host': ''}}})
+        _app({'email': {'provider': 'smtp', 'from': '公安监管智能体 <noreply@example.com>', 'smtp': {'host': ''}}})
     )
     assert service.capability() == {'enabled': False, 'provider': None}
     monkeypatch.setenv('EMAIL__SMTP__HOST', 'smtp.example.com')
@@ -85,7 +85,7 @@ async def test_top_level_email_section_and_new_env_names_drive_delivery(monkeypa
 async def test_environment_mapping_enables_provider_without_leaking_secret(monkeypatch):
     monkeypatch.setenv('WORKSPACE__INVITATIONS__PUBLIC_WEB_URL', 'https://env.langbot.example/')
     monkeypatch.setenv('WORKSPACE__INVITATIONS__EMAIL__PROVIDER', 'smtp')
-    monkeypatch.setenv('WORKSPACE__INVITATIONS__EMAIL__FROM', 'LangBot <noreply@example.com>')
+    monkeypatch.setenv('WORKSPACE__INVITATIONS__EMAIL__FROM', '公安监管智能体 <noreply@example.com>')
     monkeypatch.setenv('WORKSPACE__INVITATIONS__EMAIL__SMTP__HOST', 'smtp.example.com')
     monkeypatch.setenv('WORKSPACE__INVITATIONS__EMAIL__SMTP__PASSWORD', 'smtp-secret')
     service = InvitationDeliveryService(_app({'api': {'webui_url': 'https://config.example'}}))
@@ -103,8 +103,8 @@ async def test_invitation_email_has_generic_langbot_brand_plain_fallback_and_exp
     text = service._plain_text('Research & Development', link)
     html = service._html('Research & Development', link)
 
-    assert 'LangBot' in text
-    assert 'LangBot Cloud' not in text
+    assert '公安监管智能体' in text
+    assert '公安监管智能体 Cloud' not in text
     assert 'Research & Development' in text
     assert '7 days' in text
     assert link in text
@@ -112,7 +112,7 @@ async def test_invitation_email_has_generic_langbot_brand_plain_fallback_and_exp
     assert 'Research &amp; Development' in html
     assert 'expires in 7 days' in html
     assert 'lbi_secret&amp;next=&lt;unsafe&gt;' in html
-    assert 'LangBot Cloud' not in html
+    assert '公安监管智能体 Cloud' not in html
 
 
 async def test_invitation_email_uses_quiet_brand_lockup_and_compact_fallback_link():
@@ -122,7 +122,7 @@ async def test_invitation_email_uses_quiet_brand_lockup_and_compact_fallback_lin
     html = service._html("RockChinQ's Workspace", link)
 
     assert 'https://langbot.app/docs/langbot-logo.png' in html
-    assert '>LangBot<' in html
+    assert '>公安监管智能体<' in html
     assert 'Workspace invitation' in html
     assert 'Open invitation link' in html
     assert 'linear-gradient' not in html
@@ -143,7 +143,7 @@ async def test_oss_smtp_configuration_delivers_the_generic_invitation_email():
                     'invitations': {
                         'email': {
                             'provider': 'smtp',
-                            'from': 'LangBot <noreply@example.com>',
+                            'from': '公安监管智能体 <noreply@example.com>',
                             'smtp': {'host': 'smtp.example.com'},
                         }
                     }
@@ -164,11 +164,11 @@ async def test_oss_smtp_configuration_delivers_the_generic_invitation_email():
     send_message = smtp.return_value.__enter__.return_value.send_message
     send_message.assert_called_once()
     message = send_message.call_args.args[0]
-    assert message['From'] == 'LangBot <noreply@example.com>'
+    assert message['From'] == '公安监管智能体 <noreply@example.com>'
     assert message['To'] == 'member@example.com'
     assert message['Subject'] == 'You were invited to Self-hosted Workspace'
     for subtype in ('plain', 'html'):
         content = message.get_body(preferencelist=(subtype,)).get_content()
         assert 'Self-hosted Workspace' in content
         assert link in content
-        assert 'LangBot Cloud' not in content
+        assert '公安监管智能体 Cloud' not in content

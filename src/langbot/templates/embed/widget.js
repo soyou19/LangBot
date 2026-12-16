@@ -31,9 +31,9 @@
       botVerificationNetworkError: "Bot verification network error",
       botVerificationError: "Bot verification error",
       embedAuthNotConfigured:
-        "Chat is unavailable: Turnstile is not configured. An administrator must enter both Turnstile Site Key and Turnstile Secret Key in LangBot WebUI > Bots, save, and reload this page.",
+        "Chat is unavailable: Turnstile is not configured. An administrator must enter both Turnstile Site Key and Turnstile Secret Key in 公安监管智能体 WebUI > Bots, save, and reload this page.",
       poweredBy:
-        'Powered by <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Powered by <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a>',
     },
     zh_Hans: {
       welcomeMessage: "发送消息开始对话",
@@ -50,9 +50,9 @@
       botVerificationNetworkError: "机器人验证网络错误",
       botVerificationError: "机器人验证错误",
       embedAuthNotConfigured:
-        "聊天暂不可用：尚未配置 Turnstile。请管理员在 LangBot WebUI 的「机器人」中填写 Turnstile 站点密钥和 Turnstile 服务端密钥，保存后刷新本页。",
+        "聊天暂不可用：尚未配置 Turnstile。请管理员在 公安监管智能体 WebUI 的「机器人」中填写 Turnstile 站点密钥和 Turnstile 服务端密钥，保存后刷新本页。",
       poweredBy:
-        '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> 提供支持',
+        '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a> 提供支持',
     },
     zh_Hant: {
       welcomeMessage: "傳送訊息開始對話",
@@ -69,9 +69,9 @@
       botVerificationNetworkError: "機器人驗證網路錯誤",
       botVerificationError: "機器人驗證錯誤",
       embedAuthNotConfigured:
-        "聊天暫不可用：尚未設定 Turnstile。請管理員在 LangBot WebUI 的「機器人」中填寫 Turnstile 站點金鑰和 Turnstile 伺服器金鑰，儲存後重新整理本頁。",
+        "聊天暫不可用：尚未設定 Turnstile。請管理員在 公安监管智能体 WebUI 的「機器人」中填寫 Turnstile 站點金鑰和 Turnstile 伺服器金鑰，儲存後重新整理本頁。",
       poweredBy:
-        '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> 提供支持',
+        '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a> 提供支持',
     },
     ja_JP: {
       welcomeMessage: "メッセージを送信して会話を始めましょう",
@@ -88,9 +88,9 @@
       botVerificationNetworkError: "ボット認証のネットワークエラー",
       botVerificationError: "ボット認証エラー",
       embedAuthNotConfigured:
-        "チャットは利用できません: Turnstile が設定されていません。管理者は LangBot WebUI の [ボット] で Turnstile サイトキーと Turnstile シークレットキーを両方入力して保存し、このページを再読み込みしてください。",
+        "チャットは利用できません: Turnstile が設定されていません。管理者は 公安监管智能体 WebUI の [ボット] で Turnstile サイトキーと Turnstile シークレットキーを両方入力して保存し、このページを再読み込みしてください。",
       poweredBy:
-        '<a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> で動作',
+        '<a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a> で動作',
     },
     es_ES: {
       welcomeMessage: "Envía un mensaje para iniciar la conversación",
@@ -107,9 +107,9 @@
       botVerificationNetworkError: "Error de red en verificación del bot",
       botVerificationError: "Error de verificación del bot",
       embedAuthNotConfigured:
-        "El chat no está disponible: Turnstile no está configurado. Un administrador debe introducir Turnstile Site Key y Turnstile Secret Key en LangBot WebUI > Bots, guardar y recargar esta página.",
+        "El chat no está disponible: Turnstile no está configurado. Un administrador debe introducir Turnstile Site Key y Turnstile Secret Key en 公安监管智能体 WebUI > Bots, guardar y recargar esta página.",
       poweredBy:
-        'Desarrollado con <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Desarrollado con <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a>',
     },
     ru_RU: {
       welcomeMessage: "Отправьте сообщение, чтобы начать разговор",
@@ -126,9 +126,9 @@
       botVerificationNetworkError: "Ошибка сети при проверке бота",
       botVerificationError: "Ошибка проверки бота",
       embedAuthNotConfigured:
-        "Чат недоступен: Turnstile не настроен. Администратор должен указать оба ключа Turnstile Site Key и Turnstile Secret Key в LangBot WebUI > «Боты», сохранить настройки и перезагрузить эту страницу.",
+        "Чат недоступен: Turnstile не настроен. Администратор должен указать оба ключа Turnstile Site Key и Turnstile Secret Key в 公安监管智能体 WebUI > «Боты», сохранить настройки и перезагрузить эту страницу.",
       poweredBy:
-        'Работает на <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Работает на <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a>',
     },
     pt_BR: {
       welcomeMessage: "Envie uma mensagem para iniciar a conversa",
@@ -145,9 +145,9 @@
       botVerificationNetworkError: "Erro de rede na verificação do bot",
       botVerificationError: "Erro na verificação do bot",
       embedAuthNotConfigured:
-        "O chat está indisponível: o Turnstile não está configurado. Um administrador deve preencher o Turnstile Site Key e o Turnstile Secret Key em LangBot WebUI > Bots, salvar e recarregar esta página.",
+        "O chat está indisponível: o Turnstile não está configurado. Um administrador deve preencher o Turnstile Site Key e o Turnstile Secret Key em 公安监管智能体 WebUI > Bots, salvar e recarregar esta página.",
       poweredBy:
-        'Desenvolvido com <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Desenvolvido com <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a>',
     },
     th_TH: {
       welcomeMessage: "ส่งข้อความเพื่อเริ่มการสนทนา",
@@ -164,9 +164,9 @@
       botVerificationNetworkError: "เกิดข้อผิดพลาดเครือข่ายในการยืนยันบอท",
       botVerificationError: "เกิดข้อผิดพลาดในการยืนยันบอท",
       embedAuthNotConfigured:
-        "แชทใช้งานไม่ได้: ยังไม่ได้กำหนดค่า Turnstile ผู้ดูแลระบบต้องกรอกทั้ง Turnstile Site Key และ Turnstile Secret Key ใน LangBot WebUI > บอท บันทึก แล้วโหลดหน้านี้ใหม่",
+        "แชทใช้งานไม่ได้: ยังไม่ได้กำหนดค่า Turnstile ผู้ดูแลระบบต้องกรอกทั้ง Turnstile Site Key และ Turnstile Secret Key ใน 公安监管智能体 WebUI > บอท บันทึก แล้วโหลดหน้านี้ใหม่",
       poweredBy:
-        'ขับเคลื่อนโดย <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'ขับเคลื่อนโดย <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a>',
     },
     vi_VN: {
       welcomeMessage: "Gửi tin nhắn để bắt đầu cuộc trò chuyện",
@@ -183,9 +183,9 @@
       botVerificationNetworkError: "Lỗi mạng khi xác minh bot",
       botVerificationError: "Lỗi xác minh bot",
       embedAuthNotConfigured:
-        "Trò chuyện không khả dụng: Turnstile chưa được cấu hình. Quản trị viên cần nhập cả Turnstile Site Key và Turnstile Secret Key trong LangBot WebUI > Bot, lưu rồi tải lại trang này.",
+        "Trò chuyện không khả dụng: Turnstile chưa được cấu hình. Quản trị viên cần nhập cả Turnstile Site Key và Turnstile Secret Key trong 公安监管智能体 WebUI > Bot, lưu rồi tải lại trang này.",
       poweredBy:
-        'Được hỗ trợ bởi <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
+        'Được hỗ trợ bởi <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">公安监管智能体</a>',
     },
   };
 
@@ -200,7 +200,7 @@
     botUuid: "__LANGBOT_BOT_UUID__",
     baseUrl: "__LANGBOT_BASE_URL__",
     sessionType: "person",
-    title: scriptTitle || "LangBot",
+    title: scriptTitle || "公安监管智能体",
     logoUrl: "__LANGBOT_BASE_URL__" + "/api/v1/embed/logo",
     maxReconnectAttempts: 5,
     reconnectDelay: 3000,
@@ -1093,7 +1093,7 @@
     var logo = document.createElement("img");
     logo.className = "lb-welcome-logo";
     logo.src = CONFIG.logoUrl;
-    logo.alt = "LangBot";
+    logo.alt = "公安监管智能体";
 
     var text = document.createElement("div");
     text.textContent = t("welcomeMessage");
@@ -1523,7 +1523,7 @@
     inputArea.appendChild(input);
     inputArea.appendChild(sendBtn);
 
-    // Footer: Powered by LangBot (above input area)
+    // Footer: Powered by 公安监管智能体 (above input area)
     var footer = document.createElement("div");
     footer.className = "lb-footer";
     footer.innerHTML = t("poweredBy");

@@ -61,9 +61,9 @@ const esES = {
     dedicated: {
       title: 'Entorno dedicado',
       description:
-        '¿Necesitas un entorno propio? Suscríbete a un entorno dedicado en LangBot Space.',
+        '¿Necesitas un entorno propio? Suscríbete a un entorno dedicado en 公安监管智能体 Space.',
       isolated:
-        'Instancia de LangBot propia, con base de datos y almacenamiento aislados de otros espacios',
+        'Instancia de 公安监管智能体 propia, con base de datos y almacenamiento aislados de otros espacios',
       publicUrl: 'URL pública propia y procesamiento de mensajes 24/7',
       business: 'Pensado para producción y funcionamiento a largo plazo',
       cta: 'Ver planes dedicados',
@@ -135,7 +135,7 @@ const esES = {
     credits: '{{count}} créditos al mes',
     creditsLabel: 'Créditos',
     creditsHelp:
-      'Se otorgan cada mes de suscripción, también en los planes anuales. Los créditos sirven para LangBot Models, la búsqueda web y el sandbox en la nube de la plataforma. Cuando se agoten, recarga en LangBot Space o usa tu propio proveedor de modelos.',
+      'Se otorgan cada mes de suscripción, también en los planes anuales. Los créditos sirven para 公安监管智能体 Models, la búsqueda web y el sandbox en la nube de la plataforma. Cuando se agoten, recarga en 公安监管智能体 Space o usa tu propio proveedor de modelos.',
     platforms: 'Plataformas principales compatibles',
     excludedPlatforms: 'No compatibles: {{platforms}}',
     allPlatforms: 'Todas las plataformas disponibles',
@@ -151,10 +151,10 @@ const esES = {
   workspaceSandbox: {
     boxDisabled: 'Box está desactivado',
     enableHint:
-      'Para usar Box, pide al administrador de la instancia que establezca box.enabled en true en data/config.yaml y reinicie LangBot.',
+      'Para usar Box, pide al administrador de la instancia que establezca box.enabled en true en data/config.yaml y reinicie 公安监管智能体.',
     noneDetected: 'No se detectaron entornos de ejecución',
     runtimeHint:
-      'Box está activado. Comprueba que Box Runtime esté en ejecución y conectado a LangBot y vuelve a intentarlo.',
+      'Box está activado. Comprueba que Box Runtime esté en ejecución y conectado a 公安监管智能体 y vuelve a intentarlo.',
     cloudHint:
       'Inténtalo más tarde o contacta con el administrador de la plataforma.',
     available: 'Disponible',
@@ -225,7 +225,7 @@ const esES = {
       platformCheckHint:
         'Solo comprueba la conexión. No se crea ningún sandbox ni se descuentan créditos.',
       title: 'Origen de credenciales E2B',
-      platformTitle: 'Sandbox oficial de LangBot',
+      platformTitle: 'Sandbox oficial de 公安监管智能体',
       platformDesc:
         'CubeSandbox administrado con facturación por segundo con créditos.',
       customTitle: 'E2B propio (BYO)',
@@ -413,7 +413,7 @@ const esES = {
     localOnly:
       'Los registros permanecen en la base de datos de esta instancia y nunca se suben. La telemetría del producto solo cuenta el uso, sin ningún contenido.',
     cloudUse:
-      'LangBot Cloud puede usar estos registros para mejorar el asistente.',
+      '公安监管智能体 Cloud puede usar estos registros para mejorar el asistente.',
     keep: 'Conservar durante',
     forever: 'Hasta que se eliminen',
     days: '{{count}} días',
@@ -452,12 +452,12 @@ const esES = {
       description:
         'El servicio que usan el asistente, los Agents y los flujos de trabajo para buscar en la web',
       provider: 'Servicio de búsqueda',
-      space: 'LangBot Space',
+      space: '公安监管智能体 Space',
       deepseek: 'DeepSeek',
       spaceHelp:
-        'Requiere una cuenta de LangBot; cada búsqueda consume créditos',
+        'Requiere una cuenta de 公安监管智能体; cada búsqueda consume créditos',
       deepseekHelp:
-        'Usa la clave de API de DeepSeek propia del espacio de trabajo; no consume créditos de LangBot',
+        'Usa la clave de API de DeepSeek propia del espacio de trabajo; no consume créditos de 公安监管智能体',
       apiKey: 'Clave de API',
       apiKeyHelp: 'Tu clave de API de la plataforma DeepSeek',
       apiKeySaved:
@@ -476,13 +476,13 @@ const esES = {
         'El servicio que usan la conversión de mensajes del bot, los flujos de trabajo y los plugins para convertir texto o HTML en imágenes',
       provider: 'Servicio de renderizado',
       auto: 'Automático',
-      space: 'LangBot Space',
+      space: '公安监管智能体 Space',
       custom: 'Autoalojado',
       off: 'Desactivado',
       autoHelp:
-        'Usa el renderizador de la instancia si hay uno configurado; si no, Space cuando hay una cuenta de LangBot iniciada',
+        'Usa el renderizador de la instancia si hay uno configurado; si no, Space cuando hay una cuenta de 公安监管智能体 iniciada',
       spaceHelp:
-        'Renderiza a través de la pasarela de LangBot Models; cada imagen consume 0,01 créditos y requiere una cuenta de LangBot',
+        'Renderiza a través de la pasarela de 公安监管智能体 Models; cada imagen consume 0,01 créditos y requiere una cuenta de 公安监管智能体',
       customHelp:
         'Usa tu propio langbot-renderer, como el que inicia docker compose --profile all',
       offHelp:
@@ -504,8 +504,8 @@ const esES = {
       testFailed: 'La prueba falló',
       errors: {
         needsAccount:
-          'Inicia sesión con una cuenta de LangBot en Cuenta para renderizar con Space',
-        noCredits: 'La cuenta de LangBot no tiene créditos suficientes',
+          'Inicia sesión con una cuenta de 公安监管智能体 en Cuenta para renderizar con Space',
+        noCredits: 'La cuenta de 公安监管智能体 no tiene créditos suficientes',
         unavailable:
           'El servicio de renderizado no está disponible; revisa la URL o inténtalo más tarde',
         unauthorized: 'El servicio de renderizado rechazó el token de acceso',
@@ -546,9 +546,9 @@ const esES = {
     ignored: 'Ignorado',
   },
   githubStarPrompt: {
-    title: 'LangBot ya ha procesado {{total}} eventos por ti',
+    title: '公安监管智能体 ya ha procesado {{total}} eventos por ti',
     description:
-      'Si LangBot te resulta útil, una estrella en GitHub ayuda a que más personas lo descubran.',
+      'Si 公安监管智能体 te resulta útil, una estrella en GitHub ayuda a que más personas lo descubran.',
     later: 'Más tarde',
     star: 'Star',
     close: 'Cerrar',
@@ -667,7 +667,7 @@ const esES = {
       added: 'Nuevo',
       changed: 'Cambiado',
       removed: 'Eliminado',
-      operations: 'Usa operaciones de LangBot: {{names}}',
+      operations: 'Usa operaciones de 公安监管智能体: {{names}}',
       revising: 'Hay algo que corregir; ajustando',
     },
     args: {
@@ -696,8 +696,8 @@ const esES = {
     stopped:
       'Detenido. Una herramienta en curso puede haber surtido efecto. Comprueba el recurso antes de reintentar.',
     setupRequired:
-      'Inicia sesión con tu cuenta de LangBot o configura un modelo para empezar a usar el asistente del espacio de trabajo.',
-    loginAccount: 'Iniciar sesión en LangBot Account',
+      'Inicia sesión con tu cuenta de 公安监管智能体 o configura un modelo para empezar a usar el asistente del espacio de trabajo.',
+    loginAccount: 'Iniciar sesión en 公安监管智能体 Account',
     configureModels: 'Configurar modelos',
     providerCheckFailed:
       'No se pudieron comprobar los proveedores. Inténtalo de nuevo.',
@@ -800,9 +800,9 @@ const esES = {
       'El modelo seleccionado no tiene cuota suficiente. Añade saldo o cambia de modelo e inténtalo de nuevo.',
     quotaTitle: 'Créditos insuficientes',
     quotaLangBotModels:
-      'Tus créditos de LangBot Models se agotaron antes de completar esta solicitud. Recarga para continuar o cambia a un modelo propio.',
+      'Tus créditos de 公安监管智能体 Models se agotaron antes de completar esta solicitud. Recarga para continuar o cambia a un modelo propio.',
     quotaLangBotModelsMember:
-      'Los créditos de LangBot Models se agotaron antes de completar esta solicitud. Se cobran a la cuenta de LangBot del propietario del espacio de trabajo. Pide al propietario que recargue o cambia a otro modelo.',
+      'Los créditos de 公安监管智能体 Models se agotaron antes de completar esta solicitud. Se cobran a la cuenta de 公安监管智能体 del propietario del espacio de trabajo. Pide al propietario que recargue o cambia a otro modelo.',
     quotaOwnModel:
       'El proveedor del modelo seleccionado informó de cuota insuficiente. Comprueba el saldo con ese proveedor o cambia a otro modelo.',
     quotaTopUp: 'Recargar',
@@ -839,7 +839,7 @@ const esES = {
       bots: {
         title: 'Conectar plataformas de chat',
         description:
-          'Conecta LangBot a plataformas de chat y administra las conexiones de tus bots.',
+          'Conecta 公安监管智能体 a plataformas de chat y administra las conexiones de tus bots.',
       },
       pipelines: {
         title: 'Configurar procesadores',
@@ -864,12 +864,12 @@ const esES = {
       models: {
         title: 'Configurar modelos',
         description:
-          'Configura proveedores y elige los modelos de lenguaje, embeddings y otros modelos que usa LangBot.',
+          'Configura proveedores y elige los modelos de lenguaje, embeddings y otros modelos que usa 公安监管智能体.',
       },
       'api-integration': {
         title: 'Configurar acceso API',
         description:
-          'Crea claves API y configura el acceso externo a los servicios de LangBot y MCP.',
+          'Crea claves API y configura el acceso externo a los servicios de 公安监管智能体 y MCP.',
       },
     },
   },
@@ -1039,7 +1039,7 @@ const esES = {
       events: {
         title: 'Configurar eventos y herramientas',
         description:
-          'Abre Eventos y herramientas para elegir qué eventos recibe este agente y qué herramientas de plataforma o de LangBot puede usar.',
+          'Abre Eventos y herramientas para elegir qué eventos recibe este agente y qué herramientas de plataforma o de 公安监管智能体 puede usar.',
       },
     },
     knowledge: {
@@ -1253,7 +1253,7 @@ const esES = {
     },
     catchUp: 'Recuperar ejecuciones perdidas',
     catchUpHint:
-      'Si LangBot estaba sin conexión a la hora programada, se ejecuta una vez cuando vuelva.',
+      'Si 公安监管智能体 estaba sin conexión a la hora programada, se ejecuta una vez cuando vuelva.',
     catchUpOn: 'Ejecutar una vez al volver a estar en línea',
     catchUpOff: 'Omitir',
     when: {
@@ -1356,10 +1356,10 @@ const esES = {
       task_concurrency_limit: 'La ejecución anterior seguía en curso.',
       circuit_open: 'Omitida durante el enfriamiento tras fallos repetidos.',
       misfire_grace_exceeded:
-        'LangBot no estaba en ejecución a la hora programada.',
+        '公安监管智能体 no estaba en ejecución a la hora programada.',
       user_cancelled: 'Detenida por un miembro.',
-      host_lease_expired: 'LangBot se reinició mientras esto se ejecutaba.',
-      host_shutdown: 'LangBot se apagó mientras esto se ejecutaba.',
+      host_lease_expired: '公安监管智能体 se reinició mientras esto se ejecutaba.',
+      host_shutdown: '公安监管智能体 se apagó mientras esto se ejecutaba.',
       timeout: 'Tardó más que el tiempo de espera.',
       executor_error: 'Ocurrió un error inesperado.',
       executor_unavailable:
@@ -1455,14 +1455,14 @@ const esES = {
     integration: 'Integración',
     email: 'Correo electrónico',
     password: 'Contraseña',
-    welcome: 'Bienvenido de nuevo a LangBot 👋',
+    welcome: 'Bienvenido de nuevo a 公安监管智能体 👋',
     continueToLogin: 'Inicia sesión para continuar',
     loginSuccess: 'Inicio de sesión exitoso',
     loginFailed:
       'Error de inicio de sesión, por favor verifica tu correo y contraseña',
     loginLoadError: 'No se puede conectar al servidor',
     loginLoadErrorDesc:
-      'No se puede conectar al backend de LangBot. Asegúrate de que el servicio esté en ejecución e inténtalo de nuevo.',
+      'No se puede conectar al backend de 公安监管智能体. Asegúrate de que el servicio esté en ejecución e inténtalo de nuevo.',
     retry: 'Reintentar',
     showSecret: 'Mostrar secreto',
     hideSecret: 'Ocultar secreto',
@@ -1525,7 +1525,7 @@ const esES = {
     loading: 'Cargando...',
     fieldRequired: 'Este campo es obligatorio',
     or: 'o',
-    loginWithSpace: 'Iniciar sesión con una cuenta de LangBot',
+    loginWithSpace: 'Iniciar sesión con una cuenta de 公安监管智能体',
     spaceLoginRecommended:
       'Recomendado: Usa API de modelos oficiales estables y servicios en la nube',
     loginLocal: 'Iniciar sesión con cuenta local',
@@ -1548,32 +1548,32 @@ const esES = {
     useTotpCode: 'Usar un código de autenticación',
     totpInvalidCode: 'Código no válido o ya usado, inténtalo de nuevo',
     totpVerifyFailed: 'La verificación en dos pasos falló, inténtalo de nuevo',
-    spaceLoginTitle: 'Iniciar sesión con una cuenta de LangBot',
+    spaceLoginTitle: 'Iniciar sesión con una cuenta de 公安监管智能体',
     spaceLoginDescription:
       'Escanea el código QR o visita el enlace para autorizar',
     spaceLoginUserCode: 'Tu código',
     spaceLoginExpires: 'El código expira en {{seconds}} segundos',
     spaceLoginWaiting: 'Esperando autorización...',
     spaceLoginSuccess: 'Autorización exitosa',
-    spaceLoginFailed: 'Error de inicio de sesión con una cuenta de LangBot',
+    spaceLoginFailed: 'Error de inicio de sesión con una cuenta de 公安监管智能体',
     spaceLoginExpired:
       'El código de autorización ha expirado, por favor inténtalo de nuevo',
     spaceLoginCancel: 'Cancelar',
     spaceLoginVisitLink: 'Visitar enlace',
-    spaceLoginProcessing: 'Iniciando sesión con una cuenta de LangBot',
+    spaceLoginProcessing: 'Iniciando sesión con una cuenta de 公安监管智能体',
     spaceLoginProcessingDescription:
       'Por favor espera mientras completamos tu inicio de sesión...',
-    spaceLoginSuccessDescription: 'Redirigiendo a LangBot...',
-    desktopHandoffTitle: 'Sesión iniciada en LangBot Desktop',
+    spaceLoginSuccessDescription: 'Redirigiendo a 公安监管智能体...',
+    desktopHandoffTitle: 'Sesión iniciada en 公安监管智能体 Desktop',
     desktopHandoffDescription:
-      'Puedes cerrar esta página y volver a LangBot Desktop.',
-    desktopLauncherOpening: 'Abriendo LangBot...',
+      'Puedes cerrar esta página y volver a 公安监管智能体 Desktop.',
+    desktopLauncherOpening: 'Abriendo 公安监管智能体...',
     spaceLoginError: 'Error de inicio de sesión',
     spaceLoginNoCode: 'Falta el código de autorización',
     backToLogin: 'Volver al inicio de sesión',
     backToHome: 'Volver al inicio',
     spaceAccountCannotChangePassword:
-      'Las cuentas de LangBot no pueden cambiar la contraseña aquí',
+      'Las cuentas de 公安监管智能体 no pueden cambiar la contraseña aquí',
     theme: 'Tema',
     changePassword: 'Cambiar contraseña',
     currentPassword: 'Contraseña actual',
@@ -1607,10 +1607,10 @@ const esES = {
     apiKeyCopied: 'Clave API copiada al portapapeles',
     noApiKeys: 'No hay claves API configuradas',
     apiKeyHint:
-      'Las claves API permiten a sistemas externos acceder a las API del servicio LangBot',
+      'Las claves API permiten a sistemas externos acceder a las API del servicio 公安监管智能体',
     mcpTab: 'MCP',
     mcpHint:
-      'LangBot expone un servidor MCP (Model Context Protocol) para que los agentes de IA puedan gestionar esta instancia. Usa las mismas claves de API que la API de servicio.',
+      '公安监管智能体 expone un servidor MCP (Model Context Protocol) para que los agentes de IA puedan gestionar esta instancia. Usa las mismas claves de API que la API de servicio.',
     mcpEndpoint: 'Endpoint MCP',
     mcpAuthTitle: 'Autenticación',
     mcpAuthDesc:
@@ -1618,15 +1618,15 @@ const esES = {
     mcpGlobalKeyNote:
       'También puedes definir una clave de API global en config.yaml (api.global_api_key) para usarla sin iniciar sesión.',
     mcpClientConfigTitle: 'Ejemplo de configuración de cliente MCP',
-    cliTitle: 'LangBot CLI',
+    cliTitle: '公安监管智能体 CLI',
     cliHint:
       'Usa la herramienta de línea de comandos lbctl con una clave API para gestionar bots, pipelines, Agents, modelos y bases de conocimiento desde la terminal. También es ideal para agentes de IA como Claude Code y Codex.',
-    cliDownload: 'Descargar LangBot CLI',
+    cliDownload: 'Descargar 公安监管智能体 CLI',
     cliQuickStartTitle: 'Inicio rápido',
     cliQuickStartDesc:
       'Después de instalar lbctl, guarda una clave API de arriba en una variable de entorno para conectarte a esta instancia:',
     cliCreatedKeyHint:
-      'También puedes usar esta clave con LangBot CLI (lbctl).',
+      'También puedes usar esta clave con 公安监管智能体 CLI (lbctl).',
     webhooks: 'Webhooks',
     createWebhook: 'Crear Webhook',
     webhookName: 'Nombre del Webhook',
@@ -1640,7 +1640,7 @@ const esES = {
     webhookUrlRequired: 'La URL del Webhook es obligatoria',
     noWebhooks: 'No hay Webhooks configurados',
     webhookHint:
-      'Los Webhooks permiten a LangBot enviar eventos de mensajes personales y grupales a sistemas externos',
+      'Los Webhooks permiten a 公安监管智能体 enviar eventos de mensajes personales y grupales a sistemas externos',
     actions: 'Acciones',
     apiKeyCreatedMessage:
       'Por favor copia esta clave API, si el botón no funciona, cópiala manualmente.',
@@ -1773,9 +1773,9 @@ const esES = {
     localProvider: 'Local',
     localProviderDescription: 'Modelos configurados y gestionados localmente',
     spaceProviderDescription:
-      'Modelos sincronizados desde tu cuenta de LangBot',
+      'Modelos sincronizados desde tu cuenta de 公安监管智能体',
     spaceDisabledForLocalAccount:
-      'Inicia sesión con una cuenta de LangBot para usar modelos en la nube',
+      'Inicia sesión con una cuenta de 公安监管智能体 para usar modelos en la nube',
     syncModels: 'Sincronizar',
     syncSuccess:
       'Sincronización completa: {{created}} creados, {{updated}} actualizados',
@@ -1811,15 +1811,15 @@ const esES = {
     requester: 'Tipo de proveedor',
     selectRequester: 'Seleccionar tipo de proveedor',
     searchProviders: 'Buscar proveedores...',
-    langbotModelsDescription: 'Modelos en la nube impulsados por LangBot Space',
+    langbotModelsDescription: 'Modelos en la nube impulsados por 公安监管智能体 Space',
     credits: 'Créditos',
-    loginWithSpace: 'Iniciar sesión con una cuenta de LangBot',
+    loginWithSpace: 'Iniciar sesión con una cuenta de 公安监管智能体',
     loginToUseModels:
-      'Inicia sesión con una cuenta de LangBot para usar modelos en la nube',
+      'Inicia sesión con una cuenta de 公安监管智能体 para usar modelos en la nube',
     ownerMustBindSpace:
-      'El propietario del espacio de trabajo debe conectar una cuenta de LangBot para usar LangBot Models.',
+      'El propietario del espacio de trabajo debe conectar una cuenta de 公安监管智能体 para usar 公安监管智能体 Models.',
     usesOwnerSpaceBilling:
-      'Usa la facturación y los créditos de la cuenta de LangBot del propietario del espacio de trabajo.',
+      'Usa la facturación y los créditos de la cuenta de 公安监管智能体 del propietario del espacio de trabajo.',
     noModels: 'No hay modelos configurados',
     availability: {
       available: 'Disponible en la última comprobación',
@@ -1836,9 +1836,9 @@ const esES = {
       unavailable:
         'No se encontró el precio. Es posible que el modelo haya sido retirado.',
     },
-    langbotModels: 'Modelos LangBot',
+    langbotModels: 'Modelos 公安监管智能体',
     spaceTrialTooltip:
-      '¡Tus créditos de prueba gratis están listos! Inicia sesión con una cuenta de LangBot para usar modelos en la nube sin configurar nada. Los créditos también sirven para la búsqueda web.',
+      '¡Tus créditos de prueba gratis están listos! Inicia sesión con una cuenta de 公安监管智能体 para usar modelos en la nube sin configurar nada. Los créditos también sirven para la búsqueda web.',
     unlockModels: 'Inicia sesión para usar',
     editProvider: 'Editar proveedor',
     addProvider: 'Añadir proveedor',
@@ -2161,7 +2161,7 @@ const esES = {
       title: 'Comandos del sistema',
       entry: 'Comandos del sistema · {{enabled}}/{{total}}',
       description:
-        'Comandos integrados en LangBot que se reconocen por el prefijo, igual que los de plugins. Actívalos o desactívalos y elige quién puede usarlos.',
+        'Comandos integrados en 公安监管智能体 que se reconocen por el prefijo, igual que los de plugins. Actívalos o desactívalos y elige quién puede usarlos.',
       readOnly:
         'Los comandos del sistema se aplican a todo el bot; cámbialos en «Predeterminado del bot».',
       admins: 'Administradores',
@@ -2267,7 +2267,7 @@ const esES = {
           'Enviar {{example}} en un grupo funciona sin mencionar al bot. Las listas de acceso, los límites de frecuencia y los permisos de comandos se siguen aplicando.',
         prefixHint:
           'Los comandos del sistema y de plugins usan estos prefijos, p. ej. {{example}}.',
-        systemHint: 'Comandos integrados en LangBot, como /help, /new y /stop.',
+        systemHint: 'Comandos integrados en 公安监管智能体, como /help, /new y /stop.',
         pluginTitle: 'Comandos de plugins',
         pluginNone: 'Los plugins añadidos no ofrecen comandos.',
         pluginHint:
@@ -2375,7 +2375,7 @@ const esES = {
     errorReference: 'Referencia del error: {{id}}',
     title: 'Bots',
     description:
-      'Crea y gestiona Bots, que son los puntos de entrada para que LangBot se conecte con diversas plataformas',
+      'Crea y gestiona Bots, que son los puntos de entrada para que 公安监管智能体 se conecte con diversas plataformas',
     createBot: 'Crear Bot',
     selectFromSidebar: 'Selecciona un Bot de la barra lateral',
     editBot: 'Editar Bot',
@@ -2390,10 +2390,10 @@ const esES = {
       'Elige un método de conexión compatible con este adaptador.',
     connectionWebhook: 'Webhook',
     connectionWebhookDescription:
-      'La plataforma envía eventos a una URL generada por LangBot.',
+      'La plataforma envía eventos a una URL generada por 公安监管智能体.',
     connectionPersistent: 'Conexión persistente',
     connectionPersistentDescription:
-      'LangBot mantiene abierta una conexión saliente de socket o streaming.',
+      '公安监管智能体 mantiene abierta una conexión saliente de socket o streaming.',
     noAdaptersForConnectionMode:
       'Ningún adaptador instalado admite este método de conexión.',
     defaultDescription: 'Un Bot',
@@ -2416,7 +2416,7 @@ const esES = {
     legacyAdapterBadge: 'Heredado',
     communityMaintainedBadge: 'Comunidad',
     communityMaintainedHint:
-      'Mantenido por la comunidad, no por el equipo de LangBot. No está cubierto por las pruebas oficiales.',
+      'Mantenido por la comunidad, no por el equipo de 公安监管智能体. No está cubierto por las pruebas oficiales.',
     legacyAdaptersHint:
       'Los adaptadores antiguos se centran en mensajes y conservan la compatibilidad con bots existentes.\nLos nuevos conectan la misma plataforma mediante eventos, incluidos mensajes y solicitudes de amistad o cambios de grupo compatibles.\nUsa los nuevos para bots nuevos. Los existentes pueden seguir con los antiguos. Al cambiar, revisa la conexión y las rutas; no se actualiza la cuenta de la plataforma.',
     adapterConfig: 'Configuración del adaptador',
@@ -2471,7 +2471,7 @@ const esES = {
       commands: 'Comandos de plugin',
       processors: 'Procesadores de plugin',
       rulesDescription:
-        'Las rutas envían los eventos a los procesadores de LangBot que configures (Agents, chats), que los gestionan con IA. Los eventos que no gestiona un comando de plugin se evalúan en orden y los gestiona la primera ruta que coincida. Para usar solo plugins, sin IA, elimina o desactiva las rutas.',
+        'Las rutas envían los eventos a los procesadores de 公安监管智能体 que configures (Agents, chats), que los gestionan con IA. Los eventos que no gestiona un comando de plugin se evalúan en orden y los gestiona la primera ruta que coincida. Para usar solo plugins, sin IA, elimina o desactiva las rutas.',
       commandsDisabled:
         'Los comandos de plugin están desactivados; los mensajes pasan directamente a las rutas.',
     },
@@ -2605,7 +2605,7 @@ const esES = {
     dryRunEventType: 'Tipo de evento',
     dryRunSampleReady: 'Evento de ejemplo listo',
     dryRunSampleDescription:
-      'LangBot ha preparado datos de ejemplo para {{event}}. Normalmente puedes usarlos sin cambios.',
+      '公安监管智能体 ha preparado datos de ejemplo para {{event}}. Normalmente puedes usarlos sin cambios.',
     dryRunEditPayload: 'Datos de prueba',
     dryRunHidePayload: 'Ocultar datos',
     dryRunPayload: 'Datos de prueba (JSON)',
@@ -2797,8 +2797,8 @@ const esES = {
     webhookUrlHintEither:
       'Usa cualquiera de las dos URL anteriores en la configuración de tu plataforma',
     webhookSaasHint:
-      'Webhook requiere un dominio accesible públicamente. LangBot Cloud proporciona un punto de acceso público listo para usar para tu Bot.',
-    webhookSaasLink: 'Más información sobre LangBot Cloud',
+      'Webhook requiere un dominio accesible públicamente. 公安监管智能体 Cloud proporciona un punto de acceso público listo para usar para tu Bot.',
+    webhookSaasLink: 'Más información sobre 公安监管智能体 Cloud',
     adapterCategory: {
       popular: 'Populares',
       china: 'China',
@@ -3225,12 +3225,12 @@ const esES = {
     mcpTools: 'MCP',
     pluginTools: 'Plugins',
     skillTools: 'Habilidades',
-    langbotBuiltIn: 'LangBot',
+    langbotBuiltIn: '公安监管智能体',
     apiToolDetails: 'Detalles',
     apiToolHideDetails: 'Ocultar',
     apiToolsNoResults: 'Ninguna API o herramienta coincide',
     apiToolsCatalogUnavailable:
-      'El backend de LangBot no devolvió el catálogo de herramientas API. Comprueba que esté actualizado y reiniciado; esto no significa que la plataforma no tenga herramientas.',
+      'El backend de 公安监管智能体 no devolvió el catálogo de herramientas API. Comprueba que esté actualizado y reiniciado; esto no significa que la plataforma no tenga herramientas.',
     hostToolsCatalogUnavailable:
       'El catálogo de herramientas no está disponible temporalmente.',
     apiToolRisk: {
@@ -3488,7 +3488,7 @@ const esES = {
         'Compila el plugin en depuración {{author}}/{{name}} y publícalo en la tienda de extensiones.',
       loadFailed: 'No se pudo cargar la información de subida del plugin',
       spaceNotConnected:
-        'Este Workspace no está vinculado a una cuenta de LangBot. Vincúlala antes de subir.',
+        'Este Workspace no está vinculado a una cuenta de 公安监管智能体. Vincúlala antes de subir.',
       label: 'Nombre',
       version: 'Versión',
       pluginDescription: 'Descripción',
@@ -3542,10 +3542,10 @@ const esES = {
       startUpload: 'Iniciar subida',
       uploadingTitle: 'Subiendo al mercado de extensiones...',
       uploadingDesc:
-        'Empaquetando los archivos locales del plugin, validando el manifiesto y sincronizando con LangBot Space...',
+        'Empaquetando los archivos locales del plugin, validando el manifiesto y sincronizando con 公安监管智能体 Space...',
       uploadSuccessTitle: '¡Plugin subido correctamente!',
       uploadSuccessDesc:
-        'El plugin {{author}}/{{name}} (v{{version}}) se ha enviado a LangBot Space.',
+        'El plugin {{author}}/{{name}} (v{{version}}) se ha enviado a 公安监管智能体 Space.',
       reviewNoticeTitle: 'Aviso de revisión',
       reviewNoticeDesc:
         'El plugin ha entrado en la cola de revisión. Una vez aprobado, estará disponible públicamente en el mercado de extensiones.',
@@ -3571,9 +3571,9 @@ const esES = {
         'El registro de cambios se mostrará en el historial de versiones del mercado de extensiones.',
       reviewSummaryTitle: 'Revisión previa a la publicación',
       reviewTargetMarket: 'Mercado de destino',
-      reviewTargetMarketValue: 'Mercado de extensiones (LangBot Space)',
+      reviewTargetMarketValue: 'Mercado de extensiones (公安监管智能体 Space)',
       reviewAccountStatus: 'Estado de la cuenta',
-      reviewAccountConnected: 'Conectado a la cuenta LangBot',
+      reviewAccountConnected: 'Conectado a la cuenta 公安监管智能体',
       reviewAccountNotConnected: 'Cuenta no conectada (la subida fallará)',
       spaceNotConnectedTitle: 'Cuenta del mercado no vinculada',
       bindSpaceButton: 'Vincular cuenta ahora',
@@ -3581,18 +3581,18 @@ const esES = {
       prerequisitesTitle: 'Requisitos previos de publicación',
       prerequisitesDescription:
         'Antes de publicar este plugin en el mercado, asegúrate de cumplir con los siguientes requisitos.',
-      req1Title: 'Requisito 1: Vincular cuenta de LangBot',
+      req1Title: 'Requisito 1: Vincular cuenta de 公安监管智能体',
       req1Desc:
-        'La instancia local de LangBot debe estar iniciada sesión o vinculada a LangBot Space.',
+        'La instancia local de 公安监管智能体 debe estar iniciada sesión o vinculada a 公安监管智能体 Space.',
       reqBound: 'Vinculado',
       reqCompleted: 'Completado',
       req2Title: 'Requisito 2: Crear identidad de creador en Space',
       req2Desc:
-        'La cuenta de LangBot vinculada debe tener una identidad de creador y coincidir con el autor del plugin.',
+        'La cuenta de 公安监管智能体 vinculada debe tener una identidad de creador y coincidir con el autor del plugin.',
       req2WaitSpace:
-        'Completa primero el Requisito 1 (Vincular cuenta de LangBot)',
+        'Completa primero el Requisito 1 (Vincular cuenta de 公安监管智能体)',
       req2NoCreator:
-        'Esta cuenta de LangBot aún no tiene una identidad de creador',
+        'Esta cuenta de 公安监管智能体 aún no tiene una identidad de creador',
       req2Mismatch: 'Discrepancia en la identidad de creador',
       req2MismatchDetail:
         'Tu identificador de creador en Space es @{{creator}}, pero el autor del plugin es {{author}}.',
@@ -3612,7 +3612,7 @@ const esES = {
         guideTitle: 'Instrucciones:',
         disabledTooltip:
           'Sigue las instrucciones del banner superior antes de subir',
-        bindButton: 'Conectar cuenta de LangBot',
+        bindButton: 'Conectar cuenta de 公安监管智能体',
         reauthButton: 'Reautenticar cuenta',
         createCreatorButton: 'Crear perfil de creador',
         manageCreatorButton: 'Administrar perfil de creador',
@@ -3622,14 +3622,14 @@ const esES = {
         readyToUpload: {
           title: 'Listo para publicar',
           description:
-            'La cuenta de LangBot y el perfil de creador están listos. Revisa los detalles a continuación y confirma la subida.',
+            'La cuenta de 公安监管智能体 y el perfil de creador están listos. Revisa los detalles a continuación y confirma la subida.',
         },
         notConnected: {
-          title: 'Cuenta de LangBot no conectada',
+          title: 'Cuenta de 公安监管智能体 no conectada',
           description:
-            'Esta instancia local aún no está conectada a una cuenta de LangBot. Se requiere una cuenta de LangBot para verificar tu identidad.',
+            'Esta instancia local aún no está conectada a una cuenta de 公安监管智能体. Se requiere una cuenta de 公安监管智能体 para verificar tu identidad.',
           guide:
-            'Haz clic en "Conectar cuenta de LangBot" para iniciar sesión. Podrás publicar el plugin una vez conectada.',
+            'Haz clic en "Conectar cuenta de 公安监管智能体" para iniciar sesión. Podrás publicar el plugin una vez conectada.',
         },
         noCreator: {
           title: 'Perfil de creador de Space no creado',
@@ -3644,7 +3644,7 @@ const esES = {
           description:
             'El autor en manifest.yaml es "{{author}}", pero tu identificador en Space es "@{{creator}}". Deben coincidir exactamente.',
           guide:
-            'Soluciones:\n1. Actualiza manifest.yaml y establece metadata.author en "{{creator}}";\n2. O cambia a la cuenta de LangBot que coincida con "{{author}}". Luego haz clic en "Actualizar estado".',
+            'Soluciones:\n1. Actualiza manifest.yaml y establece metadata.author en "{{creator}}";\n2. O cambia a la cuenta de 公安监管智能体 que coincida con "{{author}}". Luego haz clic en "Actualizar estado".',
         },
         pendingReview: {
           title: 'Ya existe un envío pendiente de revisión',
@@ -3682,7 +3682,7 @@ const esES = {
           'Ya tienes un envío de plugin pendiente de revisión. Espera a que finalice',
         sessionExpired:
           'La sesión de Space ha expirado. Vuelve a iniciar sesión',
-        notConnected: 'Conecta una cuenta de LangBot antes de subir plugins',
+        notConnected: 'Conecta una cuenta de 公安监管智能体 antes de subir plugins',
         packageFailed:
           'Error al compilar el paquete del plugin. Revisa el código y los archivos',
         inspectFailed:
@@ -3922,7 +3922,7 @@ const esES = {
     markAsReadFailed: 'Error al marcar como leído',
     filterByComponent: 'Componente del plugin',
     filterByComponentHint:
-      'Los tipos de capacidad que ofrece un plugin: herramienta (Tool), comando (Command), hook de eventos de chat (EventListener), etc., usados para ampliar las capacidades de LangBot. Filtra por componente para ver solo los plugins que ofrecen esa capacidad.',
+      'Los tipos de capacidad que ofrece un plugin: herramienta (Tool), comando (Command), hook de eventos de chat (EventListener), etc., usados para ampliar las capacidades de 公安监管智能体. Filtra por componente para ver solo los plugins que ofrecen esa capacidad.',
     allComponents: 'Todos los componentes',
     componentName: {
       Tool: 'Herramienta',
@@ -4493,18 +4493,18 @@ const esES = {
     },
   },
   register: {
-    title: 'Inicializar LangBot 👋',
-    description: 'Es tu primera vez iniciando LangBot',
+    title: 'Inicializar 公安监管智能体 👋',
+    description: 'Es tu primera vez iniciando 公安监管智能体',
     adminAccountNote:
       'La cuenta que uses aquí se establecerá como cuenta de administrador',
     register: 'Registrarse',
-    initWithSpace: 'Inicializar con una cuenta de LangBot',
+    initWithSpace: 'Inicializar con una cuenta de 公安监管智能体',
     spaceRecommended:
       'Recomendado: usa la API de modelos oficial, la búsqueda web y otros servicios en la nube',
     spaceInfoTip1:
       'Space proporciona servicios de autenticación unificada de cuentas sin subir ninguna de tu información sensible.',
     spaceInfoTip2:
-      'Inicia sesión con una cuenta de LangBot para usar créditos en LangBot Models y la búsqueda web, con créditos gratis para empezar.',
+      'Inicia sesión con una cuenta de 公安监管智能体 para usar créditos en 公安监管智能体 Models y la búsqueda web, con créditos gratis para empezar.',
     spaceInfoTip3:
       'Tu método de inicio de sesión no afecta otras funciones. Puedes configurar y usar modelos de otras fuentes en cualquier momento.',
     registerLocal: 'Registrar cuenta local',
@@ -4593,21 +4593,21 @@ const esES = {
     passwordNotSet: 'No establecida',
     passwordSetDescription:
       'La contraseña está establecida, puedes iniciar sesión con correo y contraseña',
-    spaceStatus: 'Cuenta de LangBot',
+    spaceStatus: 'Cuenta de 公安监管智能体',
     spaceBound: 'Vinculada',
     spaceNotBound: 'No vinculada',
     spaceBoundDescription:
-      'Cuenta de LangBot vinculada. Puedes usar la API de modelos oficial, la búsqueda web y otros servicios en la nube',
-    bindSpace: 'Vincular cuenta de LangBot',
+      'Cuenta de 公安监管智能体 vinculada. Puedes usar la API de modelos oficial, la búsqueda web y otros servicios en la nube',
+    bindSpace: 'Vincular cuenta de 公安监管智能体',
     bindSpaceDescription:
       'Vincular para usar API de modelos oficiales y servicios en la nube',
     bindSpaceButton: 'Vincular',
     bindSpaceConfirmTitle: 'Confirmar vinculación',
     bindSpaceConfirmDescription:
-      'Estás a punto de vincular tu instancia local a una cuenta de LangBot',
+      'Estás a punto de vincular tu instancia local a una cuenta de 公安监管智能体',
     bindSpaceWarning:
-      'Después de vincular, tu correo de inicio de sesión se cambiará de {{localEmail}} al correo de la cuenta de LangBot.',
-    bindSpaceSuccess: 'Cuenta de LangBot vinculada correctamente',
+      'Después de vincular, tu correo de inicio de sesión se cambiará de {{localEmail}} al correo de la cuenta de 公安监管智能体.',
+    bindSpaceSuccess: 'Cuenta de 公安监管智能体 vinculada correctamente',
     passkeySectionTitle: 'Llaves de acceso (Passkeys)',
     passkeySectionDesc:
       'Inicia sesión de forma segura sin contraseñas usando biometría o llaves de seguridad',
@@ -4682,24 +4682,24 @@ const esES = {
       'Cada código funciona una sola vez. Si pierdes el autenticador y estos códigos, perderás el acceso al inicio de sesión.',
     totpSavedCodes: 'He guardado estos códigos',
     regenerateRecoveryCodes: 'Regenerar códigos de recuperación',
-    bindSpaceFailed: 'Error al vincular la cuenta de LangBot',
+    bindSpaceFailed: 'Error al vincular la cuenta de 公安监管智能体',
     bindSpaceInvalidState:
       'Solicitud de vinculación no válida. Por favor, inténtalo de nuevo desde la configuración de la cuenta.',
     setPasswordHint:
       'Establece una contraseña para iniciar sesión con correo y contraseña',
     spaceEmailMismatch:
-      'El correo de la cuenta de LangBot no coincide con el correo de la cuenta local',
+      'El correo de la cuenta de 公安监管智能体 no coincide con el correo de la cuenta local',
     space_account_not_registeredTitle: 'Cuenta no registrada',
     space_account_not_registered:
-      'No hay ninguna cuenta local registrada para el correo de esta cuenta de LangBot. Pide una invitación al propietario del espacio de trabajo.',
+      'No hay ninguna cuenta local registrada para el correo de esta cuenta de 公安监管智能体. Pide una invitación al propietario del espacio de trabajo.',
     space_dedicated_member_requiredTitle: 'No eres miembro de esta instancia',
     space_dedicated_member_required:
-      'Tu cuenta de LangBot no ha sido invitada a esta instancia. Pide al propietario que te invite desde la página Cloud de LangBot Space, acepta la invitación e inténtalo de nuevo.',
+      'Tu cuenta de 公安监管智能体 no ha sido invitada a esta instancia. Pide al propietario que te invite desde la página Cloud de 公安监管智能体 Space, acepta la invitación e inténtalo de nuevo.',
     space_account_binding_requiredTitle:
-      'Se requiere conexión con una cuenta de LangBot',
+      'Se requiere conexión con una cuenta de 公安监管智能体',
     space_account_binding_required:
-      'Esta cuenta local debe conectar una cuenta de LangBot desde los ajustes de la cuenta antes de usar el inicio de sesión con cuenta de LangBot.',
-    typeSpace: 'Cuenta de LangBot',
+      'Esta cuenta local debe conectar una cuenta de 公安监管智能体 desde los ajustes de la cuenta antes de usar el inicio de sesión con cuenta de 公安监管智能体.',
+    typeSpace: 'Cuenta de 公安监管智能体',
     typeLocal: 'Cuenta local',
     signInTitle: 'Inicio de sesión',
     bound: 'Vinculada',
@@ -4734,12 +4734,12 @@ const esES = {
   },
   workspace: {
     dedicatedSpaceMembersHint:
-      'Los miembros que inician sesión con su cuenta de LangBot se invitan desde la página Cloud de LangBot Space. La invitación de abajo crea una cuenta con contraseña independiente en esta instancia.',
-    manageOnSpace: 'Gestionar en LangBot Space',
+      'Los miembros que inician sesión con su cuenta de 公安监管智能体 se invitan desde la página Cloud de 公安监管智能体 Space. La invitación de abajo crea una cuenta con contraseña independiente en esta instancia.',
+    manageOnSpace: 'Gestionar en 公安监管智能体 Space',
     title: 'Espacio de trabajo',
     description: 'Gestiona miembros, roles y enlaces de invitación',
     selectTitle: 'Elige un espacio de trabajo',
-    selectDescription: 'Selecciona dónde quieres continuar en LangBot.',
+    selectDescription: 'Selecciona dónde quieres continuar en 公安监管智能体.',
     selectionLoadFailed:
       'No se pudieron cargar tus espacios de trabajo. Inténtalo de nuevo.',
     switchWorkspace: 'Cambiar de espacio de trabajo',
@@ -4750,7 +4750,7 @@ const esES = {
     ossSingletonDescription:
       'Esta instancia autoalojada tiene un espacio de trabajo y puede incluir varios usuarios.',
     cloudManagedDescription:
-      'Este espacio de trabajo está alojado en LangBot Cloud.',
+      'Este espacio de trabajo está alojado en 公安监管智能体 Cloud.',
     loadFailed: 'Error al cargar la información del espacio de trabajo',
     members: 'Miembros',
     you: 'You',
@@ -4898,7 +4898,7 @@ const esES = {
           'No es un cuerpo de texto; solo se guarda su tamaño ({{size}})',
         noBody: 'Sin cuerpo',
         redactionHint:
-          'LangBot nunca guarda credenciales: se descartan las cabeceras de autorización, firma y cookies y todos los valores de consulta.',
+          '公安监管智能体 nunca guarda credenciales: se descartan las cabeceras de autorización, firma y cookies y todos los valores de consulta.',
         sends: 'Mensajes enviados por el plugin',
         noSends:
           'El plugin no envió ningún mensaje al gestionar esta solicitud.',
@@ -5552,7 +5552,7 @@ const esES = {
       not_applicable: 'No aplicable',
     },
     sourceLabels: {
-      local_process: 'Medido por el proceso LangBot',
+      local_process: 'Medido por el proceso 公安监管智能体',
       runtime_rpc:
         'Medido por el entorno de ejecución mediante RPC autenticado',
     },
@@ -5561,7 +5561,7 @@ const esES = {
       sandbox_sessions: 'Sesiones de sandbox',
     },
     processNames: {
-      langbot: 'Proceso principal de LangBot',
+      langbot: 'Proceso principal de 公安监管智能体',
       plugin_runtime: 'Entorno de ejecución de plugins',
       box_runtime: 'Entorno de ejecución de Box',
     },
@@ -5755,7 +5755,7 @@ const esES = {
       messageReceived:
         'El Bot recibió un mensaje. Puedes continuar al siguiente paso.',
       messageReceivedLocalAccountWarning:
-        'La conexión del Bot está configurada correctamente y recibió un mensaje. Como no has iniciado sesión con una cuenta de LangBot, las llamadas al modelo pueden fallar; continúa al siguiente paso para añadir tu propio modelo.',
+        'La conexión del Bot está configurada correctamente y recibió un mensaje. Como no has iniciado sesión con una cuenta de 公安监管智能体, las llamadas al modelo pueden fallar; continúa al siguiente paso para añadir tu propio modelo.',
       pageBotPreviewFailed:
         'No se pudo cargar el chat de prueba. Guarda la configuración de nuevo para reintentar.',
       pageBotTestPrompt:
@@ -5995,8 +5995,8 @@ const esES = {
   },
   cloud_banner: {
     message:
-      'Estás usando LangBot Cloud, el servicio gestionado. Para obtener recursos dedicados y cuotas mayores, considera usar',
-    dedicated_link: 'LangBot Cloud (entorno dedicado)',
+      'Estás usando 公安监管智能体 Cloud, el servicio gestionado. Para obtener recursos dedicados y cuotas mayores, considera usar',
+    dedicated_link: '公安监管智能体 Cloud (entorno dedicado)',
     cta_dedicated: 'ver los planes dedicados',
     or: 'o',
     self_hosted_link: 'la versión de código abierto autoalojada',
@@ -6006,7 +6006,7 @@ const esES = {
   workflows: {
     market: {
       title: 'Mercado de plantillas',
-      hint: 'Flujos de trabajo listos compartidos en LangBot Space: elige uno y úsalo',
+      hint: 'Flujos de trabajo listos compartidos en 公安监管智能体 Space: elige uno y úsalo',
       browse: 'Ver todos',
       search: 'Buscar plantillas de flujo',
       allTriggers: 'Todos',
@@ -6017,7 +6017,7 @@ const esES = {
       steps: '{{count}} pasos',
       requirementsTitle: 'Necesita:',
       settingsTitle: 'Ajustes a revisar:',
-      openInSpace: 'Ver en LangBot Space',
+      openInSpace: 'Ver en 公安监管智能体 Space',
       applied: 'Plantilla «{{name}}» aplicada: revísala y guarda para usarla',
       unfilled:
         '{{count}} pasos necesitan que elijas algo a mano (por ejemplo un bot o una base de conocimiento)',
@@ -6094,7 +6094,7 @@ const esES = {
       agent: 'Agente',
       call: 'Llamar a un procesador',
       tool: 'Usar una herramienta',
-      operation: 'Usar LangBot',
+      operation: 'Usar 公安监管智能体',
       ask: 'Preguntar',
       loop: 'Bucle',
       delay: 'Esperar',
@@ -6581,7 +6581,7 @@ const esES = {
       },
       inputText: 'Texto a convertir',
       inputHtml: 'HTML a renderizar',
-      hint: 'Usa el image del resultado como imagen en un paso de respuesta. Si falla, text contiene el original para responder igualmente. Con LangBot Space cada imagen consume 0,01 créditos.',
+      hint: 'Usa el image del resultado como imagen en un paso de respuesta. Si falla, text contiene el original para responder igualmente. Con 公安监管智能体 Space cada imagen consume 0,01 créditos.',
       width: 'Ancho',
       widthHint: 'Ancho de página en píxeles CSS; 800 por defecto',
     },
@@ -6674,7 +6674,7 @@ const esES = {
         specific: 'Propias de la plataforma',
       },
       providedByLangBot:
-        'La proporciona LangBot, así que todos los bots pueden usarla. Cuando llega un recordatorio, el bot escribe primero y se aplican las reglas de mensajes proactivos de la plataforma.',
+        'La proporciona 公安监管智能体, así que todos los bots pueden usarla. Cuando llega un recordatorio, el bot escribe primero y se aplican las reglas de mensajes proactivos de la plataforma.',
     },
     triggers: {
       intro: 'Se ejecuta con cualquiera de estos; añade más si quieres.',
@@ -7070,7 +7070,7 @@ const esES = {
       timeoutHint: 'Sin respuesta sigue por «Otro»',
       minutes: '{{count}} min',
       hours: '{{count}} h',
-      note: 'Sin botones se pregunta con texto. Reiniciar LangBot termina la espera. Las pruebas eligen el primer botón.',
+      note: 'Sin botones se pregunta con texto. Reiniciar 公安监管智能体 termina la espera. Las pruebas eligen el primer botón.',
     },
     ai: {
       title: 'Descríbelo a la IA',
@@ -7111,7 +7111,7 @@ const esES = {
         minutes: 'Minutos',
         hours: 'Horas',
       },
-      hint: 'Hasta 24 horas. Las ejecuciones de prueba no esperan. Una ejecución en espera se pierde si LangBot se reinicia; para tareas posteriores o repetidas, usa un inicio programado.',
+      hint: 'Hasta 24 horas. Las ejecuciones de prueba no esperan. Una ejecución en espera se pierde si 公安监管智能体 se reinicia; para tareas posteriores o repetidas, usa un inicio programado.',
       summary: 'Esperar {{amount}} {{unit}}',
     },
     table: {
@@ -7229,7 +7229,7 @@ const esES = {
     description:
       'Configura las operaciones de la API unificada del espacio de trabajo que este procesador puede invocar. Marcar una operación la autoriza.',
     scopeHint:
-      'Permite que este procesador invoque operaciones de la API unificada del espacio de trabajo de LangBot con su propia identidad.',
+      'Permite que este procesador invoque operaciones de la API unificada del espacio de trabajo de 公安监管智能体 con su propia identidad.',
     searchPlaceholder: 'Buscar por nombre, ID o descripción...',
     selectAll: 'Seleccionar todo',
     deselectAll: 'Deseleccionar todo',
@@ -7260,10 +7260,10 @@ const esES = {
     enableHint: 'Activar alertas',
     cta: {
       title:
-        'Inicia sesión con una cuenta de LangBot para enviar alertas por correo gratis',
+        'Inicia sesión con una cuenta de 公安监管智能体 para enviar alertas por correo gratis',
       pointFree: 'Envío oficial gratuito, 20 correos al día',
       pointNoSetup: 'Sin configurar SMTP ni Resend',
-      pointPrivate: 'Solo a la dirección de tu propia cuenta de LangBot',
+      pointPrivate: 'Solo a la dirección de tu propia cuenta de 公安监管智能体',
       selfHosted: '¿Prefieres tu propio servidor de correo?',
       selfHostedLink: 'Configura SMTP o Resend en config.yaml →',
     },
@@ -7293,14 +7293,14 @@ const esES = {
     extraRecipients:
       'Destinatarios adicionales (solo tu servicio de correo, hasta 10)',
     spaceRecipientsHint:
-      'LangBot Space solo envía a los administradores que iniciaron sesión con LangBot Space, a su propia dirección de Space. Cuota gratuita: 20 al día y 200 al mes por cuenta.',
+      '公安监管智能体 Space solo envía a los administradores que iniciaron sesión con 公安监管智能体 Space, a su propia dirección de Space. Cuota gratuita: 20 al día y 200 al mes por cuenta.',
     channel: {
       auto: 'Automático',
       autoDescription:
-        'Tu servicio de correo si está configurado; si no, LangBot Space',
+        'Tu servicio de correo si está configurado; si no, 公安监管智能体 Space',
       autoDescriptionNoSpace: 'Tu servicio de correo cuando esté configurado',
-      autoDescriptionCloud: 'Enviado por LangBot Cloud',
-      cloud: 'LangBot Cloud',
+      autoDescriptionCloud: 'Enviado por 公安监管智能体 Cloud',
+      cloud: '公安监管智能体 Cloud',
       cloudConfigured: 'Servicio de correo oficial',
       cloudMissing:
         'El servicio de correo de Cloud no está disponible temporalmente',
@@ -7308,9 +7308,9 @@ const esES = {
       instanceConfigured: '{{provider}} configurado en config.yaml',
       instanceMissing:
         'No configurado. Define la sección email (SMTP o Resend) en config.yaml',
-      space: 'LangBot Space (oficial)',
+      space: '公安监管智能体 Space (oficial)',
       spaceAvailable: 'Envío oficial gratuito a {{accounts}}',
-      spaceMissing: 'Inicia sesión con una cuenta de LangBot Space para usarlo',
+      spaceMissing: 'Inicia sesión con una cuenta de 公安监管智能体 Space para usarlo',
       off: 'Desactivado',
       offDescription: 'Solo mostrar alertas aquí y enviar webhooks',
       none: 'no se envía (sin canal disponible)',
@@ -7362,7 +7362,7 @@ const esES = {
     },
     via: {
       email: 'Correo',
-      space: 'LangBot Space',
+      space: '公安监管智能体 Space',
       webhook: 'Webhook',
     },
     status: {
@@ -7380,13 +7380,13 @@ const esES = {
     open: 'Biblioteca de prompts',
     title: 'Biblioteca de prompts',
     description:
-      'Busca prompts revisados compartidos en LangBot Space. Guarda la configuración después de aplicar uno.',
+      'Busca prompts revisados compartidos en 公安监管智能体 Space. Guarda la configuración después de aplicar uno.',
     kindMessaging: 'Conversación',
     kindAgent: 'Agent',
     searchPlaceholder: 'Buscar nombre, descripción, etiquetas o texto',
     tabAll: 'Todos',
     tabFavorites: 'Favoritos',
-    favoritesNeedAccount: 'Vincula una LangBot Account para usar favoritos',
+    favoritesNeedAccount: 'Vincula una 公安监管智能体 Account para usar favoritos',
     otherKindHint:
       'Estás viendo prompts de tipo {{kind}}, pensados para otro uso. Revísalos antes de aplicar.',
     noFavorites: 'Aún no hay favoritos',
@@ -7406,7 +7406,7 @@ const esES = {
   },
   usePrompt: {
     title: 'Usar prompt',
-    fromSpace: 'Desde LangBot Space',
+    fromSpace: 'Desde 公安监管智能体 Space',
     showContent: 'Ver prompt',
     hideContent: 'Ocultar prompt',
     applyTo: 'Aplicar a',
@@ -7445,7 +7445,7 @@ const esES = {
     loadFailed: 'No se pudo cargar el prompt',
     invalidLink: 'Enlace no válido',
     invalidLinkHint:
-      'Este enlace no incluye ningún prompt. Vuelve a LangBot Space y pulsa "Usar" otra vez.',
+      'Este enlace no incluye ningún prompt. Vuelve a 公安监管智能体 Space y pulsa "Usar" otra vez.',
     noPermission: 'Sin permiso de edición',
     noPermissionHint:
       'Solo puedes ver recursos en este Workspace. Pide ayuda a un administrador o cambia a un Workspace que gestiones.',
@@ -7460,7 +7460,7 @@ const esES = {
     iconInvalid: 'Elige una imagen PNG, JPEG, WebP o GIF de hasta 2 MB',
     workflowTitle: 'Compartir flujo en el mercado de plantillas',
     workflowDescription:
-      'Publícalo en el mercado de plantillas de LangBot Space para que otros lo usen con un clic. No se suben los valores de ajustes secretos, los secretos de webhook ni los modelos, bots y bases de conocimiento de este espacio.',
+      'Publícalo en el mercado de plantillas de 公安监管智能体 Space para que otros lo usen con un clic. No se suben los valores de ajustes secretos, los secretos de webhook ni los modelos, bots y bases de conocimiento de este espacio.',
     workflowSaveFirst:
       'Tienes cambios sin guardar. Guarda primero: se comparte la versión guardada.',
     workflowCleared:
@@ -7472,7 +7472,7 @@ const esES = {
     unlisted: 'oculto',
     identifierHint:
       'Minúsculas, dígitos, - o _. No se puede cambiar tras publicar.',
-    bindAccount: 'Vincular cuenta de LangBot',
+    bindAccount: 'Vincular cuenta de 公安监管智能体',
     autoTranslateNotice:
       'Escríbelo en un solo idioma. Lo traduciremos automáticamente a otros idiomas después de subirlo.',
     shareShort: 'Compartir',
@@ -7483,15 +7483,15 @@ const esES = {
     submitFailed: 'Error al enviar',
     submittedTitle: 'Enviado a revisión',
     submittedAgentReview:
-      '{{id}} se está revisando automáticamente y aparecerá en LangBot Space al aprobarse.',
+      '{{id}} se está revisando automáticamente y aparecerá en 公安监管智能体 Space al aprobarse.',
     submittedManualReview: '{{id}} espera una revisión manual.',
-    viewProgress: 'Ver el progreso en LangBot Space',
-    needAccountTitle: 'Se requiere una LangBot Account',
+    viewProgress: 'Ver el progreso en 公安监管智能体 Space',
+    needAccountTitle: 'Se requiere una 公安监管智能体 Account',
     needAccount:
-      'Vincula una cuenta de LangBot para compartir. Tu aportación se publica con el perfil de creador de esa cuenta en LangBot Space.',
+      'Vincula una cuenta de 公安监管智能体 para compartir. Tu aportación se publica con el perfil de creador de esa cuenta en 公安监管智能体 Space.',
     needCreatorTitle: 'Aún no tienes perfil de creador',
     needCreator:
-      'Configura un perfil de creador en LangBot Space para compartir. Solo hace falta una vez.',
+      'Configura un perfil de creador en 公安监管智能体 Space para compartir. Solo hace falta una vez.',
     openCreator: 'Configurar perfil de creador',
     acknowledgeWarnings: 'Confirmo que esta información puede ser pública',
     displayName: 'Nombre visible',
@@ -7499,19 +7499,19 @@ const esES = {
     descriptionLabel: 'Descripción',
     changelog: 'Cambios',
     reviewNotice:
-      'Los envíos se revisan antes de publicarse en LangBot Space. Compartir el mismo nombre publica una nueva versión.',
+      'Los envíos se revisan antes de publicarse en 公安监管智能体 Space. Compartir el mismo nombre publica una nueva versión.',
     submit: 'Enviar a revisión',
-    promptTitle: 'Compartir prompt en LangBot Space',
+    promptTitle: 'Compartir prompt en 公安监管智能体 Space',
     promptDescriptionMessaging:
       'Se publica como prompt de conversación para la configuración de chats.',
     promptDescriptionAgent:
       'Se publica como prompt de Agent para la configuración de Agents.',
     detectedVariables: 'Variables detectadas:',
-    skillTitle: 'Compartir Skill en LangBot Space',
+    skillTitle: 'Compartir Skill en 公安监管智能体 Space',
     skillDescription:
       'Sube el paquete actual de la Skill. La revisión comprueba scripts y peticiones externas.',
     packageFiles: 'Archivos a enviar',
-    mcpTitle: 'Compartir servidor MCP en LangBot Space',
+    mcpTitle: 'Compartir servidor MCP en 公安监管智能体 Space',
     mcpDescription:
       'Solo MCP remoto. Las credenciales nunca se suben: se sustituyen por marcadores que cada instalador rellena.',
     mcpPublishedConfig: 'Configuración a publicar',
@@ -7535,7 +7535,7 @@ const esES = {
       google_api_key: 'Clave de API de Google',
       private_key: 'Clave privada',
       jwt: 'Token JWT',
-      langbot_key: 'Clave de LangBot',
+      langbot_key: 'Clave de 公安监管智能体',
       email: 'Correo electrónico',
       phone: 'Número de teléfono',
       private_url: 'URL interna',

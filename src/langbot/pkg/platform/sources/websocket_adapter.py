@@ -417,7 +417,7 @@ class WebSocketAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter)
         message_list = session.get_message_list(conversation_key)
         stream_message_indexes = session.get_stream_message_indexes(conversation_key)
 
-        # Streaming messages in LangBot have a stable resp_message_id during the same assistant reply.
+        # Streaming messages in 公安监管智能体 have a stable resp_message_id during the same assistant reply.
         # Use it as the primary key to avoid overwriting an old card from a previous reply.
         resp_message_id = str(getattr(bot_message, 'resp_message_id', '') or '')
         existing_index = stream_message_indexes.get(resp_message_id) if resp_message_id else None

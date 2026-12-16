@@ -862,7 +862,7 @@ test('without usable models shows setup only and rechecks after model settings c
     name: 'Workspace assistant',
   });
   await expect(
-    setup.getByRole('button', { name: 'Sign in to LangBot Account' }),
+    setup.getByRole('button', { name: 'Sign in to 公安监管智能体 Account' }),
   ).toBeVisible();
   await expect(setup.getByRole('textbox')).toHaveCount(0);
   expect(recommendations).toBe(0);
@@ -879,7 +879,7 @@ test('without usable models shows setup only and rechecks after model settings c
   ).toContainText('Valid Mock Model');
 });
 
-test('setup login starts the existing LangBot Account authorization flow', async ({
+test('setup login starts the existing 公安监管智能体 Account authorization flow', async ({
   page,
 }) => {
   await installLangBotApiMocks(page, {
@@ -910,7 +910,7 @@ test('setup login starts the existing LangBot Account authorization flow', async
   );
   await page
     .getByRole('dialog', { name: 'Workspace assistant' })
-    .getByRole('button', { name: 'Sign in to LangBot Account' })
+    .getByRole('button', { name: 'Sign in to 公安监管智能体 Account' })
     .click();
   const authorization = await request;
   expect(authorization.method()).toBe('GET');
@@ -2655,7 +2655,7 @@ const outOfQuota = {
   messages: [{ role: 'user', content: 'Build a QQ assistant' }],
 };
 
-/** The run's model comes from LangBot Models, billed to the owner's account. */
+/** The run's model comes from 公安监管智能体 Models, billed to the owner's account. */
 async function useLangBotModels(page: import('@playwright/test').Page) {
   await page.route('**/api/v1/user/info', (route) =>
     route.fulfill({
@@ -2682,7 +2682,7 @@ async function useLangBotModels(page: import('@playwright/test').Page) {
               provider_uuid: 'provider-space',
               provider: {
                 uuid: 'provider-space',
-                name: 'LangBot Models',
+                name: '公安监管智能体 Models',
                 requester: 'space-chat-completions',
               },
               abilities: ['func_call'],
@@ -2700,7 +2700,7 @@ async function useLangBotModels(page: import('@playwright/test').Page) {
   );
 }
 
-test('running out of LangBot credits offers the owner a top-up, model settings and a retry', async ({
+test('running out of 公安监管智能体 credits offers the owner a top-up, model settings and a retry', async ({
   page,
 }) => {
   const state = await showChat(page, outOfQuota);
@@ -2748,7 +2748,7 @@ test('running out of LangBot credits offers the owner a top-up, model settings a
   expect(submitted).toMatchObject({ revision: 1, continue_run: true });
 });
 
-test('a member who cannot top up is told who pays for LangBot credits', async ({
+test('a member who cannot top up is told who pays for 公安监管智能体 credits', async ({
   page,
 }) => {
   const entry = makeWorkspaceEntry('workspace-playwright', 'Playwright');

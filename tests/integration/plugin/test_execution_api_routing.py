@@ -370,7 +370,7 @@ async def _capture_sdk_payloads() -> dict[str, dict[str, typing.Any]]:
     ]:
         await interceptor.call_action(box_act, payload)
 
-    # 4 binary storage operations forwarded from Runtime to LangBot Core
+    # 4 binary storage operations forwarded from Runtime to 公安监管智能体 Core
     for stor_act, payload in [
         (
             RuntimeToLangBotAction.SET_BINARY_STORAGE,

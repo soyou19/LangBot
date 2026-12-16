@@ -14,7 +14,7 @@ likely_causes:
 fix_steps:
   - "Keep metadata.name as default if the plugin component id is intended to remain stable."
   - "Change metadata.label to the provider or runner family name, such as Dify, Local Agent, Coze, DashScope, Langflow, n8n, or Tbox."
-  - "Restart LangBot or plugin runtime to refresh runner metadata cache."
+  - "Restart 公安监管智能体 or plugin runtime to refresh runner metadata cache."
   - "Check /api/v1/pipelines/_/metadata and the WebUI runner selector."
 verification: "Runner options are distinguishable by visible label while their ids remain stable, such as plugin:langbot-team/DifyAgent/default."
 related_cases:

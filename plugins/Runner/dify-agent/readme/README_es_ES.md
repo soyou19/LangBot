@@ -4,7 +4,7 @@
 
 ## Descripción general
 
-Ejecuta una aplicación de Dify como LangBot Runner.
+Ejecuta una aplicación de Dify como 公安监管智能体 Runner.
 
 ## Información del paquete
 
@@ -43,13 +43,13 @@ Ejecuta una aplicación de Dify como LangBot Runner.
 
 ## Instalación y uso
 
-1. Instala el plugin desde el mercado de plugins de LangBot.
+1. Instala el plugin desde el mercado de plugins de 公安监管智能体.
 2. Selecciona el Runner ID indicado en el selector Runner del Pipeline.
 3. Completa la conexión según la tabla y guarda los valores sensibles en campos secret del panel de administración.
 
 ## Seguridad y limitaciones
 
-- El runner solo puede usar recursos de LangBot autorizados para la ejecución actual.
+- El runner solo puede usar recursos de 公安监管智能体 autorizados para la ejecución actual.
 - La disponibilidad, las capacidades del modelo y los límites de uso dependen del servicio externo.
 - Consulta el README chino de la raíz o README_en_US.md para el comportamiento avanzado y las limitaciones específicas.
 

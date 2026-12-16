@@ -8,8 +8,8 @@ Use these evidence levels consistently in adapter records:
 
 | Level | Meaning | Can Mark Complete |
 |-------|---------|-------------------|
-| `plugin-e2e-ui` | Real SDK plugin running through standalone runtime, LangBot core, the migrated adapter, and a real platform/simulator UI action. | Yes |
-| `plugin-e2e-protocol` | Real SDK plugin running through standalone runtime, LangBot core, and the migrated adapter from a protocol-boundary event injection, such as a OneBot reverse WebSocket event. | Partial; must not be claimed as UI coverage |
+| `plugin-e2e-ui` | Real SDK plugin running through standalone runtime, 公安监管智能体 core, the migrated adapter, and a real platform/simulator UI action. | Yes |
+| `plugin-e2e-protocol` | Real SDK plugin running through standalone runtime, 公安监管智能体 core, and the migrated adapter from a protocol-boundary event injection, such as a OneBot reverse WebSocket event. | Partial; must not be claimed as UI coverage |
 | `plugin-e2e-outbound` | Real SDK plugin calls an API and the bot output is visible in the real platform/simulator UI. | Yes for send/API coverage only |
 | `adapter-live` | Direct adapter probe connected to a real or simulator platform endpoint, bypassing plugin runtime. | No, auxiliary only |
 | `unit` | Unit/API-shape tests with mocked platform SDK objects or mocked APIs. | No, auxiliary only |
@@ -27,11 +27,11 @@ Real platform / simulator UI
   -> platform SDK native event
   -> adapter event converter
   -> unified EBA event/entity/message types
-  -> LangBot core event dispatch
+  -> 公安监管智能体 core event dispatch
   -> standalone SDK runtime
   -> real test plugin listener
   -> plugin calls platform APIs through SDK
-  -> LangBot core API dispatch
+  -> 公安监管智能体 core API dispatch
   -> adapter API implementation
   -> real platform / simulator UI
 ```
@@ -147,7 +147,7 @@ Destructive APIs must be opt-in and documented with the exact target used.
 The SDK must expose a plugin-side platform API escape hatch for adapter-specific actions. The acceptance plugin should call it from the same EBA event handler that received the real platform event, so the evidence proves both directions of the path:
 
 ```text
-plugin -> SDK call_platform_api -> LangBot core -> adapter call_platform_api -> platform SDK/API
+plugin -> SDK call_platform_api -> 公安监管智能体 core -> adapter call_platform_api -> platform SDK/API
 ```
 
 The result must be serialized into JSON-safe values before it is returned to the plugin runtime.

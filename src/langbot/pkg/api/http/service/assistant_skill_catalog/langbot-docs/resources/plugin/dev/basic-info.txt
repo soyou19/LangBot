@@ -1,7 +1,7 @@
 # Completing Plugin Configuration Information
 
 ## Modifying the Manifest File
-The `manifest.yaml` file in the plugin directory declares the basic information about the plugin, which will be displayed in the LangBot UI or plugin marketplace interfaces.
+The `manifest.yaml` file in the plugin directory declares the basic information about the plugin, which will be displayed in the 公安监管智能体 UI or plugin marketplace interfaces.
 The plugin-level `spec.permissions` lists the capabilities and Workspace operations the plugin needs. A Workspace member confirms them after installation; see Plugin permissions.
 ```yaml
 apiVersion: v1  # Do not modify
@@ -12,8 +12,8 @@ metadata:
   repository: 'https://github.com/langbot-app/HelloPlugin'  # Plugin repository URL
   version: 0.1.0  # Plugin version
   description:
-    en_US: 'Hello LangBot Plugin'  # Plugin description, multilingual
-    zh_Hans: 'Hello LangBot Plugin'
+    en_US: 'Hello 公安监管智能体 Plugin'  # Plugin description, multilingual
+    zh_Hans: 'Hello 公安监管智能体 Plugin'
   label:
     en_US: HelloPlugin  # Plugin label, displayed in the interface, multilingual
     zh_Hans: HelloPlugin
@@ -39,8 +39,8 @@ Plugin multilingual support follows the RFC 4646 (https://datatracker.ietf.org/d
 - `th_TH` Thai
 - `es_ES` Spanish
 
-## LangBot Version Compatibility
-Plugins can declare their compatible LangBot version range under `metadata.compatibility.langbot` in `manifest.yaml`:
+## 公安监管智能体 Version Compatibility
+Plugins can declare their compatible 公安监管智能体 version range under `metadata.compatibility.langbot` in `manifest.yaml`:
 ```yaml
 metadata:
   compatibility:
@@ -50,7 +50,7 @@ metadata:
 ```
 
 ### Fields and Shorthand Rules
-- **Optional & Omission**: `compatibility` or `langbot` can be omitted or set to `null` (equivalent to undeclared). To leave `min` or `max` unrestricted, **omit that key**—setting `min: null` or `max: null` is treated as a non-string value and rejected as an invalid declaration. If no compatibility range is declared, the plugin is treated as compatible with all LangBot versions.
+- **Optional & Omission**: `compatibility` or `langbot` can be omitted or set to `null` (equivalent to undeclared). To leave `min` or `max` unrestricted, **omit that key**—setting `min: null` or `max: null` is treated as a non-string value and rejected as an invalid declaration. If no compatibility range is declared, the plugin is treated as compatible with all 公安监管智能体 versions.
 - **Inclusive Bounds**: Both `min` and `max` are inclusive (`min <= Core version <= max`). An optional `v` prefix is allowed (e.g., `"v4.12.0"`).
 - **`min` Shorthand**: Supports `4`, `4.12`, and `4.12.3`. Missing segments are zero-padded (e.g., `"4"` equals `4.0.0`, `"4.12"` equals `4.12.0`). Wildcards (`x` or `*`) are not allowed in `min`.
 - **`max` Shorthand**: Supports `4`, `4.x`, `4.x.x`, `4.*`, `4.12`, `4.12.x`, and `4.12.3`. Missing segments or `x` / `*` mean that segment has no upper limit (e.g., `"4"` and `"4.x"` both equal `4.∞.∞`; `"4.12"` and `"4.12.x"` both equal `4.12.∞`). A wildcard must follow a numeric segment and cannot be followed by further numbers (e.g., `"4.x.5"` is invalid).
@@ -59,8 +59,8 @@ metadata:
 Both `min` and `max` values **must be strings**—always wrap version numbers in quotes (e.g., `"4.10"`). Without quotes, YAML parses `4.10` as the float `4.1` and `4` as the integer `4`, which alters the version or fails validation.
 
 ### Version Comparison & Marketplace Selection
-- **Core Prerelease Comparison**: When comparing against the LangBot Core version, only the first three numeric segments `X.Y.Z` are used (stripping any `v` prefix and ignoring prerelease or dev suffixes). For example, `4.12.0b1`, `4.12.0rc1`, and `4.12.0.dev0+g123` are all treated as `4.12.0`, so prerelease builds satisfy `min: "4.12.0"`.
-- **Selecting the Latest Compatible Release**: When the plugin marketplace selects the "latest compatible version" (`compatible_version`) for the current LangBot, it orders compatible releases by semver descending:
+- **Core Prerelease Comparison**: When comparing against the 公安监管智能体 Core version, only the first three numeric segments `X.Y.Z` are used (stripping any `v` prefix and ignoring prerelease or dev suffixes). For example, `4.12.0b1`, `4.12.0rc1`, and `4.12.0.dev0+g123` are all treated as `4.12.0`, so prerelease builds satisfy `min: "4.12.0"`.
+- **Selecting the Latest Compatible Release**: When the plugin marketplace selects the "latest compatible version" (`compatible_version`) for the current 公安监管智能体, it orders compatible releases by semver descending:
   - Plugin version parsing accepts an optional `v` prefix, pads `1.2` to `1.2.0`, and supports both SemVer prereleases (e.g., `1.2.0-beta.1`) and PEP 440 style prereleases (e.g., `1.2.0a1`, `1.2.0b1`, `1.2.0rc1`).
   - **Stable releases first**: If any compatible stable release exists, the highest stable release is selected; prereleases are only selected when no compatible stable release is available.
   - Unparseable version strings rank after all parseable versions in reverse publication order; versions with equal semver (such as `1.2` and `1.2.0`) also fall back to reverse publication order.
@@ -79,10 +79,10 @@ metadata.compatibility.langbot.min: '4.12' exceeds max '4.11'
 $ lbp build
 metadata.compatibility.langbot.min: invalid version '4.x'
 ```
-Invalid declarations are also rejected during plugin submission to the marketplace (Space). During non-marketplace installation in LangBot Core (local upload or GitHub), an invalid declaration is treated as `invalid` and requires explicit user confirmation.
+Invalid declarations are also rejected during plugin submission to the marketplace (Space). During non-marketplace installation in 公安监管智能体 Core (local upload or GitHub), an invalid declaration is treated as `invalid` and requires explicit user confirmation.
 
 ### Recommended Configuration
-Declare only the tested minimum version `min`, and omit `max` unless you have confirmed that a future LangBot release breaks compatibility:
+Declare only the tested minimum version `min`, and omit `max` unless you have confirmed that a future 公安监管智能体 release breaks compatibility:
 ```yaml
 metadata:
   compatibility:
@@ -91,7 +91,7 @@ metadata:
 ```
 
 ## Plugin Configuration Item Format
-In the `manifest.yaml` file, fields declared in `spec.config` will be rendered by LangBot as configuration item forms for users to fill out. Plugins can retrieve user-filled configuration items through APIs provided by the SDK (see later sections).
+In the `manifest.yaml` file, fields declared in `spec.config` will be rendered by 公安监管智能体 as configuration item forms for users to fill out. Plugins can retrieve user-filled configuration items through APIs provided by the SDK (see later sections).
 For example:
 ```yaml
 spec:
@@ -126,7 +126,7 @@ All types of configuration items support conditional rendering using the `show_i
     operator: eq         # The operator, supports 'eq' (equals), 'neq' (not equals), 'in' (in a list)
     value: advanced      # The value to check against
 ```
-> **Note:** Cross-form cascading relationships (e.g. `creation_schema` values reading from `retrieval_schema` values and vice versa in a Knowledge Engine) are supported in the latest LangBot frontend.
+> **Note:** Cross-form cascading relationships (e.g. `creation_schema` values reading from `retrieval_schema` values and vice versa in a Knowledge Engine) are supported in the latest 公安监管智能体 frontend.
 
 ### type: string
 String type. Optionally supports `options` for preset values — when provided, a dropdown button appears next to the input allowing users to quickly fill in a preset value. Users can still type freely.
@@ -322,7 +322,7 @@ await self.plugin.send_message(
 )
 ```
 `parse_session(value, allow_wildcard=True)` also accepts wildcards, and `format_session(kind, id)` builds a value.
-LangBot versions without these types render them as a plain text box. A `session-selector` still works there (users type `group_123456`), but a `session-multi-selector` cannot hold a list. If you use `session-multi-selector`, declare `metadata.compatibility.langbot.min` as the first LangBot version that supports it (a release later than 4.12.1).
+公安监管智能体 versions without these types render them as a plain text box. A `session-selector` still works there (users type `group_123456`), but a `session-multi-selector` cannot hold a list. If you use `session-multi-selector`, declare `metadata.compatibility.langbot.min` as the first 公安监管智能体 version that supports it (a release later than 4.12.1).
 
 ### type: tools-selector
 Tool selector. Displays a multi-select tool selector where you can choose registered tools (plugin tools and MCP tools), with the final result represented as an array of tool names.

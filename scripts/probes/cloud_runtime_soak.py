@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the final LangBot Cloud resource-stability acceptance gate.
+"""Run the final 公安监管智能体 Cloud resource-stability acceptance gate.
 
 The short synthetic probes in this repository prove that selected registries
 plateau.  This tool is for the production-candidate topology: it samples Core,
@@ -929,7 +929,7 @@ def _ratio(value: str) -> float:
 
 def create_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description='Monitor LangBot Cloud process/cgroup resources and enforce a post-load stability gate.',
+        description='Monitor 公安监管智能体 Cloud process/cgroup resources and enforce a post-load stability gate.',
     )
     parser.add_argument('--endpoint', action='append', default=[], metavar='NAME=URL')
     parser.add_argument('--cgroup', action='append', default=[], metavar='NAME=PATH')

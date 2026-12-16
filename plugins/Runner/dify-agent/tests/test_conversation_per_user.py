@@ -1,4 +1,4 @@
-"""Dify conversations belong to one end user, while a LangBot conversation may hold many senders."""
+"""Dify conversations belong to one end user, while a 公安监管智能体 conversation may hold many senders."""
 
 from types import SimpleNamespace
 

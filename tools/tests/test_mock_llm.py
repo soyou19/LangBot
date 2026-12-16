@@ -1,4 +1,4 @@
-"""Exercise the real HTTP server without LangBot, credentials or dependencies."""
+"""Exercise the real HTTP server without 公安监管智能体, credentials or dependencies."""
 
 from concurrent.futures import ThreadPoolExecutor
 import base64

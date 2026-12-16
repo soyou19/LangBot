@@ -111,7 +111,7 @@ class TaskWrapper:
     """Task scope"""
 
     instance_uuid: str | None
-    """Owning LangBot instance for a tenant user task."""
+    """Owning 公安监管智能体 instance for a tenant user task."""
 
     workspace_uuid: str | None
     """Owning Workspace for a tenant user task."""

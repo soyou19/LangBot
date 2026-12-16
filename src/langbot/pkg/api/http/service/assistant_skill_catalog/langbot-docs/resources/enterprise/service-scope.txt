@@ -2,12 +2,12 @@
 
 > What Enterprise Support covers, what it doesn't, and how first response time is calculated.
 
-Enterprise Support focuses on **LangBot Core itself**. It provides triage and guidance through a single ticket channel, not managed operations or custom development.
+Enterprise Support focuses on **公安监管智能体 Core itself**. It provides triage and guidance through a single ticket channel, not managed operations or custom development.
 
 ## Included and not included
 | Included | Not included |
 | --- | --- |
-| LangBot Core defect assessment and triage | Deployment, operations, 24/7 coverage, on-site service |
+| 公安监管智能体 Core defect assessment and triage | Deployment, operations, 24/7 coverage, on-site service |
 | Official documentation guidance | Troubleshooting your network, database, Kubernetes or model providers |
 | Upgrade compatibility advice | Maintenance of plugins, third-party adapters or private-protocol clients |
 | Public release information and security advisories | Custom development, historical data migration |
@@ -16,13 +16,13 @@ Custom work is outside the subscription and generally not accepted. Requests wit
 
 ## First response
 Both plans commit to a **first human response within 2 business days**. A first response means a person has confirmed the scope, requested more information, or given an initial classification. Automated emails don't count.
-A first response is not a fix or recovery. Resolution depends on severity, reproducibility, and whether the issue belongs to LangBot Core.
+A first response is not a fix or recovery. Resolution depends on severity, reproducibility, and whether the issue belongs to 公安监管智能体 Core.
 - **Hours**: 09:00–18:00 Beijing time on mainland China business days, including make-up working days; public holidays are skipped.
 - **Counting**: requests submitted during hours are counted from submission; requests outside hours start at 09:00 on the next business day.
 - **Example**: submitted Friday 14:00 → response by Tuesday 14:00. Submitted Friday 20:00 → response by Wednesday 09:00.
 
 ## Supported versions
-- Support covers the **current stable release** of LangBot Core. For older versions we first recommend upgrading, and confirming a defect may require reproducing it on the current release.
+- Support covers the **current stable release** of 公安监管智能体 Core. For older versions we first recommend upgrading, and confirming a defect may require reproducing it on the current release.
 - No backports, LTS branches or private patches.
 - Plugins and third-party components are outside Core maintenance.
 
@@ -48,4 +48,4 @@ Unused sessions don't roll over. Enterprise Support covers ticket triage, docume
 - Support runs through tickets only, not one-to-one group chats.
 
 ## Service term
-Language, contacts, service dates and the applicable version of this document are set in the contract. After expiry no new requests are accepted; open tickets are triaged or handed over as agreed. You can keep using open-source LangBot after expiry.
+Language, contacts, service dates and the applicable version of this document are set in the contract. After expiry no new requests are accepted; open tickets are triaged or handed over as agreed. You can keep using open-source 公安监管智能体 after expiry.

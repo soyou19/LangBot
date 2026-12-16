@@ -1,5 +1,5 @@
 id: langbot-workspace-contract-gate
-title: "LangBot workspace contract gate"
+title: "公安监管智能体 workspace contract gate"
 description: "Low-cost cross-repository gate for branch/SDK compatibility and deterministic product contracts before live workflow testing."
 type: regression
 priority: p0

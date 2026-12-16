@@ -28,9 +28,9 @@ export interface EditorResources {
   adapters: Record<string, AdapterCapabilities>;
   /** Event and platform actions shared with Agents. */
   platformTools: AgentPlatformTool[];
-  /** Tools of plugins, MCP servers and LangBot itself. */
+  /** Tools of plugins, MCP servers and 公安监管智能体 itself. */
   tools: PluginTool[];
-  /** LangBot's own operations a step may use. */
+  /** 公安监管智能体's own operations a step may use. */
   operations: WorkflowOperation[];
   /** How Agents can run, and what each way asks for. */
   runners: PipelineConfigTab | null;

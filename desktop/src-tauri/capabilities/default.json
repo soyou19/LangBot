@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Control panel window only. The dashboard window loads the local LangBot web UI and gets no IPC access.",
+  "description": "Control panel window only. The dashboard window loads the local 公安监管智能体 web UI and gets no IPC access.",
   "windows": ["main"],
   "permissions": ["core:default", "core:event:default"]
 }

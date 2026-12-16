@@ -238,8 +238,8 @@ spec:
         en_US: SSH Identity File
         zh_Hans: SSH 私钥文件
       description:
-        en_US: Optional identity file path on the LangBot host. Leave empty to use the default ssh-agent/key config.
-        zh_Hans: 可选的 LangBot 本机私钥路径。留空时使用默认 ssh-agent/key 配置。
+        en_US: Optional identity file path on the 公安监管智能体 host. Leave empty to use the default ssh-agent/key config.
+        zh_Hans: 可选的 公安监管智能体 本机私钥路径。留空时使用默认 ssh-agent/key 配置。
       type: string
       required: false
       default: ''
@@ -277,11 +277,11 @@ spec:
         value: local
     - name: langbot-assets-enabled
       label:
-        en_US: Enable LangBot Tools and Knowledge
-        zh_Hans: 启用 LangBot 工具和知识库
+        en_US: Enable 公安监管智能体 Tools and Knowledge
+        zh_Hans: 启用 公安监管智能体 工具和知识库
       description:
-        en_US: Automatically inject a run-scoped MCP bridge so the agent can call authorized LangBot tools, knowledge bases, and event APIs.
-        zh_Hans: 自动注入 run-scoped MCP bridge，让 agent 能调用本次授权的 LangBot 工具、知识库和事件 API。
+        en_US: Automatically inject a run-scoped MCP bridge so the agent can call authorized 公安监管智能体 tools, knowledge bases, and event APIs.
+        zh_Hans: 自动注入 run-scoped MCP bridge，让 agent 能调用本次授权的 公安监管智能体 工具、知识库和事件 API。
       type: boolean
       required: false
       default: true
@@ -291,8 +291,8 @@ spec:
         value: true
     - name: langbot-assets-mode
       label:
-        en_US: LangBot Asset Bridge Mode
-        zh_Hans: LangBot 资产桥接模式
+        en_US: 公安监管智能体 Asset Bridge Mode
+        zh_Hans: 公安监管智能体 资产桥接模式
       description:
         en_US: Use the existing per-run ephemeral bridge, or register this run in the long-lived HTTP MCP gateway.
         zh_Hans: 使用现有单次运行临时 bridge，或把本次运行注册到长期 HTTP MCP gateway。
@@ -321,8 +321,8 @@ spec:
         en_US: Gateway Host
         zh_Hans: Gateway 监听地址
       description:
-        en_US: Host address for the long-lived LangBot asset gateway.
-        zh_Hans: 长期 LangBot 资产 Gateway 的监听地址。
+        en_US: Host address for the long-lived 公安监管智能体 asset gateway.
+        zh_Hans: 长期 公安监管智能体 资产 Gateway 的监听地址。
       type: string
       required: false
       default: 127.0.0.1
@@ -335,8 +335,8 @@ spec:
         en_US: Gateway Port
         zh_Hans: Gateway 端口
       description:
-        en_US: Port for the long-lived LangBot asset gateway. Use 0 for an ephemeral local port, or set a fixed port for external MCP clients such as Dify.
-        zh_Hans: 长期 LangBot 资产 Gateway 端口。0 表示本机临时端口；如果要给 Dify 等外部 MCP client 使用，请设置固定端口。
+        en_US: Port for the long-lived 公安监管智能体 asset gateway. Use 0 for an ephemeral local port, or set a fixed port for external MCP clients such as Dify.
+        zh_Hans: 长期 公安监管智能体 资产 Gateway 端口。0 表示本机临时端口；如果要给 Dify 等外部 MCP client 使用，请设置固定端口。
       type: integer
       required: false
       default: 0
@@ -486,8 +486,8 @@ spec:
       default: []
     - name: append-run-scope-prompt
       label:
-        en_US: LangBot Tool Guidance Fallback
-        zh_Hans: LangBot 工具调用兼容提示
+        en_US: 公安监管智能体 Tool Guidance Fallback
+        zh_Hans: 公安监管智能体 工具调用兼容提示
       description:
         en_US: Add brief guidance when MCP instructions are unavailable or client support is unverified, plus a foreground hint for Claude Code.
         zh_Hans: MCP 说明不可用或客户端支持未验证时添加简短引导，并提示 Claude Code 在前台调用工具。
@@ -503,8 +503,8 @@ spec:
         en_US: Extra MCP Servers JSON
         zh_Hans: 额外 MCP Servers JSON
       description:
-        en_US: Optional ACP McpServer array appended before the LangBot bridge.
-        zh_Hans: 可选 ACP McpServer 数组，会在 LangBot bridge 前追加。
+        en_US: Optional ACP McpServer array appended before the 公安监管智能体 bridge.
+        zh_Hans: 可选 ACP McpServer 数组，会在 公安监管智能体 bridge 前追加。
       type: text
       required: false
       default: ''

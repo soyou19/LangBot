@@ -16,7 +16,7 @@ class MCPServer(Base):
     enable = sqlalchemy.Column(sqlalchemy.Boolean, nullable=False, default=False)
     mode = sqlalchemy.Column(sqlalchemy.String(255), nullable=False)  # stdio, remote (legacy: sse, http)
     extra_args = sqlalchemy.Column(sqlalchemy.JSON, nullable=False, default={})
-    # Markdown documentation captured from LangBot Space at install time so the
+    # Markdown documentation captured from 公安监管智能体 Space at install time so the
     # detail page can show docs even when the server is offline / has no tools.
     # Empty string for manually-created servers that have no marketplace README.
     readme = sqlalchemy.Column(sqlalchemy.Text, nullable=False, server_default='', default='')

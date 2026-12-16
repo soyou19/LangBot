@@ -1,4 +1,4 @@
-"""E2E tests for LangBot startup flow.
+"""E2E tests for 公安监管智能体 startup flow.
 
 Tests the complete startup process including:
 - boot.py startup orchestration
@@ -86,14 +86,14 @@ def startup_headers(e2e_client, startup_credentials):
 
 
 class TestStartupFlow:
-    """Tests for LangBot startup process."""
+    """Tests for 公安监管智能体 startup process."""
 
     def test_process_is_running(self, langbot_process):
-        """Verify LangBot process is running."""
+        """Verify 公安监管智能体 process is running."""
         assert langbot_process.is_running()
 
     def test_health_check(self, langbot_process, e2e_port):
-        """Verify LangBot API is responding."""
+        """Verify 公安监管智能体 API is responding."""
         assert langbot_process.health_check()
 
     def test_health_check_exposes_bounded_blocking_executor(self, e2e_client):
@@ -255,14 +255,14 @@ class TestStartupStages:
             assert isinstance(payload['data'][key], list)
             if key == 'providers':
                 assert [(item['name'], item['requester'], item['api_keys']) for item in payload['data'][key]] == [
-                    ('LangBot Models', 'space-chat-completions', [])
+                    ('公安监管智能体 Models', 'space-chat-completions', [])
                 ]
             else:
                 assert payload['data'][key] == []
 
 
 class TestMinimalStartupNoLLM:
-    """Tests verifying LangBot can start without LLM providers."""
+    """Tests verifying 公安监管智能体 can start without LLM providers."""
 
     def test_api_available_without_llm(self, e2e_client):
         """API should be available even without LLM providers configured."""

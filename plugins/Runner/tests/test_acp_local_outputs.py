@@ -137,7 +137,7 @@ async def test_local_native_output_at_run_completion(tmp_path, monkeypatch, auto
         async def turn(ctx_, config, prompt, session, agent_input):
             outputs = config.get("_local_outputs")
             if outputs is not None:
-                prefix = "LangBot output directory: "
+                prefix = "公安监管智能体 output directory: "
                 directory = Path(
                     json.loads(next(s[len(prefix) :] for s in prompt.splitlines() if s.startswith(prefix)))
                 )

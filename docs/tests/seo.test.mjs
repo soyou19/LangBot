@@ -32,7 +32,7 @@ test("the historical README_EN URL keeps its permanent canonical redirect", asyn
   assert.notEqual(redirects[0].permanent, false);
 });
 
-test("navbar keeps only the localized LangBot site link and GitHub", async () => {
+test("navbar keeps only the localized 公安监管智能体 site link and GitHub", async () => {
   const docs = JSON.parse(await readFile(new URL("docs.json", repoRoot), "utf8"));
   const languages = Object.fromEntries(
     docs.navigation.languages.map((item) => [item.language, item.navbar]),
@@ -46,7 +46,7 @@ test("navbar keeps only the localized LangBot site link and GitHub", async () =>
   for (const [language, navbar] of Object.entries({ ...languages, root: docs.navbar })) {
     const home = language === "root" ? expected.en : expected[language];
     assert.ok(home, `unexpected language: ${language}`);
-    assert.deepEqual(navbar.links, [{ label: "LangBot", href: home, icon: "langbot" }]);
+    assert.deepEqual(navbar.links, [{ label: "公安监管智能体", href: home, icon: "langbot" }]);
     assert.equal(navbar.primary.type, "button");
     assert.equal(navbar.primary.label, "GitHub");
     assert.equal(navbar.primary.icon, "github");
@@ -191,7 +191,7 @@ test("localized config examples use locale-appropriate YAML comments", async () 
 test("guide leads with entry points, goal-based navigation and a copyable AI prompt", async () => {
   const sections = {
     zh: ["从这里开始", "按目标找文档", "让 AI Agent 帮你部署和使用"],
-    en: ["Start Here", "Find Docs by Goal", "Let an AI agent help you deploy and use LangBot"],
+    en: ["Start Here", "Find Docs by Goal", "Let an AI agent help you deploy and use 公安监管智能体"],
     ja: ["はじめに", "目的別にドキュメントを探す", "AI エージェントに導入・利用を手伝ってもらう"],
   };
   for (const [locale, [start, goals, title]] of Object.entries(sections)) {

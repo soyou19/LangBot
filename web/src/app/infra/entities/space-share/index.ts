@@ -1,7 +1,7 @@
 import type { WorkflowGraph } from '@/app/infra/entities/api';
 import type { I18nObject } from '@/app/infra/entities/common';
 
-// LANG-439: sharing Skills / remote MCP servers / prompts to LangBot Space and
+// LANG-439: sharing Skills / remote MCP servers / prompts to 公安监管智能体 Space and
 // using the Space prompt library from Pipeline and Agent configuration.
 
 export type PromptKind = 'messaging' | 'agent';
@@ -43,7 +43,7 @@ export interface ShareFinding {
   excerpt: string;
 }
 
-/** An item the bound LangBot Account already published (LANG-439). */
+/** An item the bound 公安监管智能体 Account already published (LANG-439). */
 export interface SpaceOwnedItem {
   item_type: 'prompt' | 'skill' | 'mcp' | 'workflow';
   item_id: string;
@@ -123,7 +123,7 @@ export interface LibraryWorkflowSummary {
   settings: { key: string; label: string; type: string }[];
 }
 
-/** A workflow in the LangBot Space template market (LANG-816). */
+/** A workflow in the 公安监管智能体 Space template market (LANG-816). */
 export interface LibraryWorkflow {
   workflow_id: string;
   author: string;

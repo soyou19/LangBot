@@ -25,7 +25,7 @@ This design exists to solve a specific problem: naive always-on retrieval is sim
 
 ## Design
 
-This plugin is intentionally thin. It does not implement a new RAG backend. Instead, it wraps LangBot's built-in query-scoped knowledge retrieval APIs:
+This plugin is intentionally thin. It does not implement a new RAG backend. Instead, it wraps 公安监管智能体's built-in query-scoped knowledge retrieval APIs:
 
 - `list_pipeline_knowledge_bases()` for enumerating KBs visible to the current query
 - `retrieve_knowledge()` for retrieving top-k entries from one or more selected KBs
@@ -94,7 +94,7 @@ Together, they bias the model toward retrieval for factual, policy, procedural, 
 
 This plugin is optimized for a specific tradeoff:
 
-- keep LangBot's existing KB and retrieval infrastructure
+- keep 公安监管智能体's existing KB and retrieval infrastructure
 - remove unnecessary always-on retrieval
 - let the model make explicit retrieval decisions
 - still keep retrieval behavior constrained to the current pipeline
@@ -113,7 +113,7 @@ This is also why the plugin now detects tool-call capability before disabling na
 
 This tool is scoped to the current pipeline.
 
-- LangBot runtime also validates that the requested `kb_id` belongs to the current pipeline before executing retrieval
+- 公安监管智能体 runtime also validates that the requested `kb_id` belongs to the current pipeline before executing retrieval
 
 This means prompt injection alone should not allow the agent to query arbitrary KBs outside the pipeline configuration.
 

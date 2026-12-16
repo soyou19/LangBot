@@ -8,7 +8,7 @@ separate repository:
 ```
 
 Do not use this file as implementation guidance. The current source of truth is
-the local-agent repository README, tests, and the LangBot Runner Protocol v1
+the local-agent repository README, tests, and the 公安监管智能体 Runner Protocol v1
 docs.
 
 Current Protocol v1 rules:

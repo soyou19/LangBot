@@ -1,6 +1,6 @@
 # HTTP Bot Adapter — Integration Guide
 
-Integrate **any backend system** with a LangBot pipeline over plain HTTP. Push
+Integrate **any backend system** with a 公安监管智能体 pipeline over plain HTTP. Push
 messages in via a signed webhook; receive replies on a callback URL. No
 long-lived connection, full support for message **aggregation** (many inbound
 messages merged into one turn) and **multi-part replies** (one turn → many
@@ -19,31 +19,31 @@ real-time chat widget, use the embeddable Web Page Bot instead.)
 ## 1. Mental model
 
 ```
-Your backend  ──(1) POST signed message──►  LangBot   /bots/<bot_uuid>
+Your backend  ──(1) POST signed message──►  公安监管智能体   /bots/<bot_uuid>
                                             (pipeline runs: aggregate → think → reply)
-Your callback ◄─(2) POST signed reply(s)──  LangBot   one POST per reply part
+Your callback ◄─(2) POST signed reply(s)──  公安监管智能体   one POST per reply part
 ```
 
-- **(1) Inbound** is *fire-and-collect*: LangBot answers `202 Accepted`
+- **(1) Inbound** is *fire-and-collect*: 公安监管智能体 answers `202 Accepted`
   immediately and does **not** return the pipeline result on that response.
 - **(2) Outbound** replies arrive later as separate signed POSTs to your
   `callback_url`. A single turn may produce **several** callbacks (e.g. a tool
   call narration followed by the final answer).
 - Everything is keyed by a **`session_id` you choose** (e.g. a ticket number).
-  Each `session_id` maps to one isolated LangBot conversation.
+  Each `session_id` maps to one isolated 公安监管智能体 conversation.
 
 ---
 
 ## 2. Create the bot
 
-1. In the LangBot dashboard, add a bot and choose the **HTTP Bot** platform.
+1. In the 公安监管智能体 dashboard, add a bot and choose the **HTTP Bot** platform.
 2. Fill in the config:
 
    | Field | Required | Notes |
    |---|---|---|
    | **Inbound Signing Secret** | yes | Your backend signs inbound requests with this. |
-   | **Outbound Callback URL** | yes | Where LangBot POSTs replies. **Config-only** — cannot be overridden per message (SSRF protection). |
-   | **Outbound Signing Secret** | no | LangBot signs callbacks with this; defaults to the inbound secret. |
+   | **Outbound Callback URL** | yes | Where 公安监管智能体 POSTs replies. **Config-only** — cannot be overridden per message (SSRF protection). |
+   | **Outbound Signing Secret** | no | 公安监管智能体 signs callbacks with this; defaults to the inbound secret. |
    | **Default Session Type** | no | `person` (default) or `group`. |
    | **Require Inbound Signature** | no | Keep `true` in production. |
    | **Callback Timeout / Max Retries** | no | Defaults: 15s, 3 retries. |
@@ -110,13 +110,13 @@ The reply(s) will be POSTed to your configured callback URL shortly after.
 
 ```jsonc
 {
-  "session_id": "ticket-10293",     // REQUIRED. Your stable id. Maps 1:1 to a LangBot session.
+  "session_id": "ticket-10293",     // REQUIRED. Your stable id. Maps 1:1 to a 公安监管智能体 session.
   "session_type": "person",         // optional: "person" | "group"; default from config
   "sender": {                       // optional metadata, surfaced to the pipeline/plugins
     "id": "user-5567",
     "name": "Alice"
   },
-  "message": [                      // REQUIRED. A LangBot MessageChain (array of segments).
+  "message": [                      // REQUIRED. A 公安监管智能体 MessageChain (array of segments).
     { "type": "Plain", "text": "Export keeps failing on the dashboard." },
     { "type": "Image", "url": "https://example.com/screenshot.png" }
   ]
@@ -141,7 +141,7 @@ the **same `session_id`** within the aggregation window and they are merged into
 
 ## 6. Outbound callback format
 
-LangBot POSTs each reply part to your `callback_url`:
+公安监管智能体 POSTs each reply part to your `callback_url`:
 
 ```jsonc
 {
@@ -155,7 +155,7 @@ LangBot POSTs each reply part to your `callback_url`:
 }
 ```
 
-Your endpoint should return `2xx` quickly. Non-2xx / timeout → LangBot retries
+Your endpoint should return `2xx` quickly. Non-2xx / timeout → 公安监管智能体 retries
 with exponential backoff (up to `callback_max_retries`).
 
 ### Multi-part replies (1 → M)
@@ -197,7 +197,7 @@ Signed exactly like an inbound message.
 ## 8. Synchronous convenience mode
 
 If you don't need streaming/multi-part and just want one reply back on the same
-HTTP call, POST to `/sync`. LangBot waits for the turn to finish and returns all
+HTTP call, POST to `/sync`. 公安监管智能体 waits for the turn to finish and returns all
 parts **collapsed** into one array. The collector keys streamed chunks by the
 reply's `resp_message_id` and keeps only the latest snapshot, so each reply
 appears once with its final content:

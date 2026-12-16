@@ -1,6 +1,6 @@
 """Coze API client for Runner.
 
-This module provides a minimal Coze API client that doesn't depend on LangBot internals.
+This module provides a minimal Coze API client that doesn't depend on 公安监管智能体 internals.
 """
 
 from __future__ import annotations
@@ -232,7 +232,7 @@ class AsyncCozeClient:
             conversation_id: Existing conversation ID for stateful session
             auto_save_history: Whether to save chat history
             custom_variables: Optional variables referenced by the bot prompt as
-                {{key}} (e.g. a LangBot asset run token)
+                {{key}} (e.g. a 公安监管智能体 asset run token)
 
         Yields:
             Dict with 'event' and 'data' keys

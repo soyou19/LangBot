@@ -428,7 +428,7 @@ export default function WxoaMenuEditor({
   }
 
   // ---------- Remote actions ----------
-  /** Store a menu in the bot's adapter config (LangBot side only). */
+  /** Store a menu in the bot's adapter config (公安监管智能体 side only). */
   async function persist(next: CustomMenu): Promise<boolean> {
     if (!adapterConfig) return false;
     try {
@@ -449,7 +449,7 @@ export default function WxoaMenuEditor({
     return (error as PlatformApiError | null)?.data?.errcode === 46003;
   }
 
-  /** Save to LangBot, then push the saved menu to WeChat when possible. */
+  /** Save to 公安监管智能体, then push the saved menu to WeChat when possible. */
   async function saveAndSync() {
     setBusy('save');
     try {
@@ -503,7 +503,7 @@ export default function WxoaMenuEditor({
         normalizeMenu(result.menu),
         normalizeMenu(adapterConfig?.[MENU_CONFIG_KEY]),
       );
-      // Keep the imported menu as LangBot's own snapshot right away.
+      // Keep the imported menu as 公安监管智能体's own snapshot right away.
       if (!(await persist(imported))) return;
       setMenu(imported);
       setSelectedId(imported.buttons[0]?.id ?? null);

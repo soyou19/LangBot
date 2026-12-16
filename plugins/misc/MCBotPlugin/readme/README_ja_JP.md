@@ -1,8 +1,8 @@
 # MCBotPlugin
 
-Minecraft サーバーのチャットグループ向け LangBot プラグイン：サーバーをグループにバインドし、サーバーの稼働状況やオンラインプレイヤーを照会し、プレイヤーごとのプレイ時間を集計します。
+Minecraft サーバーのチャットグループ向け 公安监管智能体 プラグイン：サーバーをグループにバインドし、サーバーの稼働状況やオンラインプレイヤーを照会し、プレイヤーごとのプレイ時間を集計します。
 
-> これは旧版 [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin)（QChatGPT ベース）を新しい LangBot プラグイン SDK へ移行したバージョンです。ストレージは MongoDB からプラグイン内蔵の KV ストレージ（外部データベース不要）に変更され、Minecraft の状態照会は同期 `mctools` から非同期 `mcstatus` に、バックグラウンドのプレイ時間サンプリングはスレッドから asyncio タスクに変更されています。
+> これは旧版 [MCBotPlugin](https://github.com/langbot-app/MCBotPlugin)（QChatGPT ベース）を新しい 公安监管智能体 プラグイン SDK へ移行したバージョンです。ストレージは MongoDB からプラグイン内蔵の KV ストレージ（外部データベース不要）に変更され、Minecraft の状態照会は同期 `mctools` から非同期 `mcstatus` に、バックグラウンドのプレイ時間サンプリングはスレッドから asyncio タスクに変更されています。
 
 ## 機能
 
@@ -20,7 +20,7 @@ Minecraft サーバーのチャットグループ向け LangBot プラグイン�
 | `!mcbot status` | サーバーの状態とオンラインプレイヤーを表示 | 全員 |
 | `!mcbot time [分]` | プレイ時間統計を表示（デフォルト 1440 分 = 24 時間） | 全員 |
 
-> 管理者は LangBot の `admins` 設定（`{launcher_type}_{launcher_id}`）で決まります。
+> 管理者は 公安监管智能体 の `admins` 設定（`{launcher_type}_{launcher_id}`）で決まります。
 
 ## 設定項目
 
@@ -35,4 +35,4 @@ Minecraft サーバーのチャットグループ向け LangBot プラグイン�
 
 ## データストレージ
 
-バインド情報とオンライン記録は LangBot のプラグイン内蔵 KV ストレージに保存され、MongoDB は不要です。オンライン記録はデフォルトで 14 日間保持されます。
+バインド情報とオンライン記録は 公安监管智能体 のプラグイン内蔵 KV ストレージに保存され、MongoDB は不要です。オンライン記録はデフォルトで 14 日間保持されます。

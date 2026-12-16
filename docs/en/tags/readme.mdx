@@ -2,7 +2,7 @@
 title: "Service API Overview"
 ---
 
-LangBot provides a set of RESTful APIs for external services to integrate and automate management. These APIs are authenticated with API keys, which are a subset of the HTTP API.
+公安监管智能体 provides a set of RESTful APIs for external services to integrate and automate management. These APIs are authenticated with API keys, which are a subset of the HTTP API.
 
 <Warning>
 Service API is currently in Beta and some APIs may change frequently.
@@ -68,7 +68,7 @@ An operation log with `outcome: "unknown"` means a write started but its final r
 
 ### Provider + Model Architecture
 
-LangBot uses a **Provider + Model** two-layer architecture for AI model management:
+公安监管智能体 uses a **Provider + Model** two-layer architecture for AI model management:
 
 - **Provider**: Defines the API endpoint (`base_url`), requester type, and API keys. A single provider can be associated with multiple models.
 - **Model**: Associated with a provider (via `provider_uuid`), defining the specific model name and parameters. Models inherit the provider's API endpoint and keys.

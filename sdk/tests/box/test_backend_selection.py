@@ -269,7 +269,7 @@ async def test_admission_readiness_rejects_explicit_host(logger, tmp_path):
 
 @pytest.mark.anyio
 async def test_init_config_reselects_backend_before_sessions(logger):
-    """INIT config from LangBot can change the selected backend."""
+    """INIT config from 公安监管智能体 can change the selected backend."""
     backend_docker = MockBackend(logger, "docker", available=True)
     backend_e2b = MockBackend(logger, "e2b", available=True)
 

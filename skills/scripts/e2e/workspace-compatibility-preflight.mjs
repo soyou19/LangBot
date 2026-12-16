@@ -44,13 +44,13 @@ const result = {
 const repositories = [
   {
     id: "langbot",
-    directory: "LangBot",
+    directory: "公安监管智能体",
     envKey: "LANGBOT_REPO",
     manifest: false,
   },
   {
     id: "plugin-sdk",
-    // The SDK lives in the LangBot monorepo at sdk/; the env var may still
+    // The SDK lives in the 公安监管智能体 monorepo at sdk/; the env var may still
     // point at another SDK checkout.
     inTree: "sdk",
     envKey: "LANGBOT_PLUGIN_SDK_REPO",
@@ -152,7 +152,7 @@ try {
       } catch {
         addCheck(`repo:${repository.id}`, "fail", {
           path,
-          reason: `In-tree ${repository.inTree}/ project is missing from the LangBot checkout.`,
+          reason: `In-tree ${repository.inTree}/ project is missing from the 公安监管智能体 checkout.`,
         });
       }
       continue;
@@ -222,7 +222,7 @@ try {
   } catch {
     addCheck("langbot-venv", "fail", {
       python,
-      reason: "LangBot virtualenv Python is missing.",
+      reason: "公安监管智能体 virtualenv Python is missing.",
     });
   }
 

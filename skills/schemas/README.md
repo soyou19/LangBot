@@ -1,6 +1,6 @@
 # Schemas
 
-这个目录存放 LangBot skills 结构化资产的 JSON Schema。
+这个目录存放 公安监管智能体 skills 结构化资产的 JSON Schema。
 
 它们不是测试脚本，也不会执行浏览器动作。它们的作用是定义 agent 和维护者后续新增资产时应该遵守的文件结构。
 

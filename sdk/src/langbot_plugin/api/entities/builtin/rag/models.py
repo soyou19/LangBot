@@ -86,7 +86,7 @@ class ParseContext(pydantic.BaseModel):
     """Context passed to Parser.parse()."""
 
     file_content: bytes
-    """Raw file bytes (read by LangBot from storage)."""
+    """Raw file bytes (read by 公安监管智能体 from storage)."""
 
     mime_type: str
     """Detected MIME type of the file."""

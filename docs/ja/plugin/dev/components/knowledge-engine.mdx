@@ -2,7 +2,7 @@
 title: "コンポーネント: 知識エンジン"
 ---
 
-RAGエンジン（KnowledgeEngine）コンポーネントにより、プラグインはLangBotにナレッジベースの完全なインデックス作成と検索機能を提供できます。ユーザーがLangBotでナレッジベースを作成する際、プラグインが提供するRAGエンジンを選択して、ドキュメントの取り込み、検索、削除を管理できます。また、プラグインを通じてDify、RAGFlow、FastGPTなどの業界先進のナレッジベースサービスとブリッジすることも可能です。
+RAGエンジン（KnowledgeEngine）コンポーネントにより、プラグインは公安监管智能体にナレッジベースの完全なインデックス作成と検索機能を提供できます。ユーザーが公安监管智能体でナレッジベースを作成する際、プラグインが提供するRAGエンジンを選択して、ドキュメントの取り込み、検索、削除を管理できます。また、プラグインを通じてDify、RAGFlow、FastGPTなどの業界先進のナレッジベースサービスとブリッジすることも可能です。
 
 ## RAGエンジンコンポーネントの追加
 
@@ -39,7 +39,7 @@ kind: KnowledgeEngine  # 変更しないでください
 metadata:
   name: simple_rag  # RAGエンジン名、このエンジンを識別するために使用
   label:
-    en_US: Simple Knowledge Engine  # エンジン表示名、LangBotのUIに表示、多言語対応
+    en_US: Simple Knowledge Engine  # エンジン表示名、公安监管智能体のUIに表示、多言語対応
     zh_Hans: 简易 RAG 引擎
     ja_JP: シンプル RAG エンジン
   description:
@@ -87,7 +87,7 @@ execution:
 
 ## 能力宣言
 
-KnowledgeEngineはサポートする能力を宣言でき、LangBotはこれらの能力宣言に基づいてUIの表示と利用可能な操作を決定します:
+KnowledgeEngineはサポートする能力を宣言でき、公安监管智能体はこれらの能力宣言に基づいてUIの表示と利用可能な操作を決定します:
 
 ```python
 from langbot_plugin.api.definition.components.knowledge_engine.engine import KnowledgeEngine, KnowledgeEngineCapability
@@ -105,7 +105,7 @@ class SimpleRag(KnowledgeEngine):
 
 | 能力 | 説明 |
 |------|------|
-| `DOC_INGESTION` | ドキュメントのアップロードと処理をサポート。宣言すると、LangBotはナレッジベースの詳細に「ドキュメント」タブを表示します。プラグインが他のナレッジベースサービスとのブリッジ用である場合や、ユーザーによるドキュメントのアップロードが不要な場合は、この能力宣言を省略できます。 |
+| `DOC_INGESTION` | ドキュメントのアップロードと処理をサポート。宣言すると、公安监管智能体はナレッジベースの詳細に「ドキュメント」タブを表示します。プラグインが他のナレッジベースサービスとのブリッジ用である場合や、ユーザーによるドキュメントのアップロードが不要な場合は、この能力宣言を省略できます。 |
 | `DOC_PARSING` | ネイティブドキュメント解析（ファイルからテキストへの抽出）をサポート。宣言すると、ユーザーはドキュメントアップロード時にRAGエンジンの内蔵解析機能を選択でき、外部[Parserプラグイン](./parser)が不要になります。未宣言の場合、ドキュメントをアップロードするには外部Parserプラグインのインストールが必要です。 |
 
 <Info>
@@ -289,7 +289,7 @@ class RetrievalContext(pydantic.BaseModel):
 ```
 
 <Info>
-LangBotホストは`retrieval_settings`をプラグインに渡す前にデフォルトの`top_k`値（デフォルト5）を自動的に注入します。プラグインは`context.retrieval_settings.get('top_k', 5)`でアクセスできます。
+公安监管智能体ホストは`retrieval_settings`をプラグインに渡す前にデフォルトの`top_k`値（デフォルト5）を自動的に注入します。プラグインは`context.retrieval_settings.get('top_k', 5)`でアクセスできます。
 
 `filters`フィールドには`retrieval_settings`から抽出されたChromaスタイルの`where`フィルター条件が含まれます。呼び出し元が検索設定で`filters`を指定した場合（例：時間範囲、ファイルタイプ、カスタムメタデータフィールドによるドキュメントフィルタリング）、ホストがこのフィールドを設定し、プラグインは検索時にフィルタリングを適用できます。フィルターが指定されていない場合、このフィールドは空のdictです。
 </Info>
@@ -333,7 +333,7 @@ async def delete_document(self, kb_id: str, document_id: str) -> bool:
 
 ## ホストRAG API
 
-KnowledgeEngineコンポーネントは`self.plugin`を通じて、LangBotホストが提供する埋め込みモデル呼び出し、ベクトルデータベース操作、ファイル読み取りなどのRAG関連APIを呼び出すことができます。
+KnowledgeEngineコンポーネントは`self.plugin`を通じて、公安监管智能体ホストが提供する埋め込みモデル呼び出し、ベクトルデータベース操作、ファイル読み取りなどのRAG関連APIを呼び出すことができます。
 
 ### 埋め込みモデルの呼び出し
 
@@ -482,7 +482,7 @@ file_bytes = await self.plugin.get_knowledge_file_stream(context.file_object.sto
 
 ## RAGエンジンのテスト
 
-作成後、プラグインディレクトリでコマンド`lbp run`を実行してデバッグを開始します。その後、LangBotで:
+作成後、プラグインディレクトリでコマンド`lbp run`を実行してデバッグを開始します。その後、公安监管智能体で:
 
 1. 「ナレッジベース」ページに移動
 2. 「ナレッジベースを作成」をクリック

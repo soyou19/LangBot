@@ -318,10 +318,10 @@ class PluginsRouterGroup(group.RouterGroup):
         async def _space_access_token_for_workspace(
             request_context: RequestContext,
         ) -> str | None:
-            """Resolve the Workspace owner's or requesting account's LangBot Space token, if bound.
+            """Resolve the Workspace owner's or requesting account's 公安监管智能体 Space token, if bound.
 
             Every step is best-effort: a Space account is optional for the
-            underlying LangBot install, so an unavailable identity service must
+            underlying 公安监管智能体 install, so an unavailable identity service must
             not turn the upload page's metadata read into a 500.
             """
             try:
@@ -439,7 +439,7 @@ class PluginsRouterGroup(group.RouterGroup):
         )
         @usage.observe_share(self.ap, 'plugin')
         async def _(author: str, plugin_name: str, request_context: RequestContext) -> str:
-            """Build the debug plugin and publish it to LangBot Space.
+            """Build the debug plugin and publish it to 公安监管智能体 Space.
 
             Optionally synchronises the working directory to GitHub first, so the
             published plugin and the repository stay aligned.
@@ -481,7 +481,7 @@ class PluginsRouterGroup(group.RouterGroup):
                 if 'build_plugin_package' in message and 'not found' in message.lower():
                     message = (
                         'The debugging plugin process does not support packaging yet. '
-                        'Update the LangBot plugin SDK used by `lbp run` and restart it.'
+                        'Update the 公安监管智能体 plugin SDK used by `lbp run` and restart it.'
                     )
                 return self.http_status(400, -1, message)
 
@@ -509,7 +509,7 @@ class PluginsRouterGroup(group.RouterGroup):
                 return self.http_status(
                     400,
                     -1,
-                    'Please connect a LangBot Space account before uploading plugins',
+                    'Please connect a 公安监管智能体 Space account before uploading plugins',
                 )
 
             space_service = getattr(self.ap, 'space_service', None)

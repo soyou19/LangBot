@@ -32,11 +32,11 @@ automation_env_any:
 preconditions:
   - "LANGBOT_LOCAL_AGENT_PIPELINE_URL or LANGBOT_LOCAL_AGENT_PIPELINE_NAME points to the local-agent release pipeline."
   - "LANGBOT_ACP_RUNNER_PIPELINE_URL or LANGBOT_ACP_RUNNER_PIPELINE_NAME points to the ACP Runner release pipeline."
-  - "The active browser profile is authenticated for the same LangBot backend."
+  - "The active browser profile is authenticated for the same 公安监管智能体 backend."
   - "By default the preflight performs a cheap model test for the local-agent primary model; set LANGBOT_PREFLIGHT_TEST_MODELS=0 only when deliberately classifying model credentials outside this run."
 steps:
   - "Open LANGBOT_FRONTEND_URL with the configured browser profile."
-  - "Use the browser token to call LangBot backend readiness APIs without printing token values."
+  - "Use the browser token to call 公安监管智能体 backend readiness APIs without printing token values."
   - "Check plugin runtime status, Box status, required runner plugins, qa-plugin-smoke, and qa_plugin_echo."
   - "Resolve the local-agent and ACP Runner QA Chats from their case-specific env vars."
   - "Assert each Chat uses the expected runner id."

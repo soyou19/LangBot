@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://langbot.app/schemas/langbot-skills/suite.schema.json",
-  "title": "LangBot Skill Test Suite",
+  "title": "公安监管智能体 Skill Test Suite",
   "type": "object",
   "required": ["id", "title", "description", "type", "priority", "tags", "cases"],
   "additionalProperties": true,

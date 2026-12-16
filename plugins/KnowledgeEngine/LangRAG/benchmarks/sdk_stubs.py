@@ -1,7 +1,7 @@
 """Minimal SDK stubs for offline tests and benchmarks.
 
 These stubs let repository-local tooling import LangRAG without installing or
-starting LangBot. Runtime plugin deployments still use the real SDK.
+starting 公安监管智能体. Runtime plugin deployments still use the real SDK.
 """
 
 from __future__ import annotations

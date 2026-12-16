@@ -1,6 +1,6 @@
 ---
 title: "Telegram"
-description: "用 LangBot 搭建 Telegram AI 机器人，将 GPT、Claude、Gemini、DeepSeek 与 Dify 接入 Telegram 聊天与群组。"
+description: "用 公安监管智能体 搭建 Telegram AI 机器人，将 GPT、Claude、Gemini、DeepSeek 与 Dify 接入 Telegram 聊天与群组。"
 icon: "/images/platforms/telegram.svg"
 ---
 
@@ -8,17 +8,17 @@ icon: "/images/platforms/telegram.svg"
 
 在 Telegram 打开官方 [BotFather](https://t.me/BotFather)，发送 `/newbot`，依次设置名称和以 `bot` 结尾的用户名。保存 BotFather 返回的 Token，不要把它发到群里或放入截图。
 
-本文适用于 LangBot 4.11 的新版 Telegram 适配器（内部名称 `telegram-omni`）。不要选择标记为过时的旧版适配器。
+本文适用于 公安监管智能体 4.11 的新版 Telegram 适配器（内部名称 `telegram-omni`）。不要选择标记为过时的旧版适配器。
 
 ## 配置并启用
 
-1. 在 LangBot 配置可用的模型供应商和模型，再创建聊天、Agent 或插件处理器。
+1. 在 公安监管智能体 配置可用的模型供应商和模型，再创建聊天、Agent 或插件处理器。
 2. 在「机器人」中新建机器人，选择 Telegram，填写 Token。
 3. 为 `message.received` 配置消息处理器。聊天适合现有对话流程；Agent 通过事件与工具处理任务。插件处理器也可以独立订阅事件。
 4. 根据需要打开 Markdown 和流式回复，启用机器人并保存。修改处理器绑定后也要保存。
-5. 在 Telegram 私聊机器人，点击 **Start**，发送一条测试消息；同时在 LangBot 的处理器运行记录中检查状态和回复工具结果。
+5. 在 Telegram 私聊机器人，点击 **Start**，发送一条测试消息；同时在 公安监管智能体 的处理器运行记录中检查状态和回复工具结果。
 
-适配器通过长轮询连接 Telegram，需要 LangBot 所在环境能访问 `api.telegram.org`。不需要为收消息额外暴露入站 Webhook。一个 Token 只应由一个轮询实例使用；不要同时在另一套 LangBot 中启用同一个机器人。
+适配器通过长轮询连接 Telegram，需要 公安监管智能体 所在环境能访问 `api.telegram.org`。不需要为收消息额外暴露入站 Webhook。一个 Token 只应由一个轮询实例使用；不要同时在另一套 公安监管智能体 中启用同一个机器人。
 
 ### 选择处理器
 
@@ -38,7 +38,7 @@ icon: "/images/platforms/telegram.svg"
 
 不必为了所有群聊场景都关闭 **Privacy Mode**。隐私模式会影响 Telegram 向机器人投递哪些消息；定向命令、回复和管理员身份的行为与普通群消息不同。如果需要接收群内普通消息，可以在 BotFather 中调整隐私模式，按 Telegram 的提示重新添加机器人，或按需要授予管理员身份。详见 [Telegram 官方隐私模式说明](https://core.telegram.org/bots/features#privacy-mode)。
 
-接收成员状态、表情等更新时，需要满足 Telegram 对相应更新的管理员要求。只授予实际功能需要的权限；不要为了接收事件直接打开删除消息、封禁成员、添加管理员等全部权限。Telegram 侧投递规则和 LangBot 处理器触发条件需要同时满足。
+接收成员状态、表情等更新时，需要满足 Telegram 对相应更新的管理员要求。只授予实际功能需要的权限；不要为了接收事件直接打开删除消息、封禁成员、添加管理员等全部权限。Telegram 侧投递规则和 公安监管智能体 处理器触发条件需要同时满足。
 
 普通群升级为超级群后，群 ID 会改变。事件日志中的 Bot API 群 ID 与 Telegram Web 地址栏中的 ID 也不一定相同，不要直接从网页地址拼接群 ID。
 

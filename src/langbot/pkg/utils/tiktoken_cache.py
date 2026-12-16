@@ -9,7 +9,7 @@ blocked, the first token count of every process hangs on the download, and
 LiteLLM's cost calculation on the event loop waits on the same import lock.
 
 ``ensure_offline_tiktoken_cache`` runs before LiteLLM is imported. When the
-bundled files contain CRLF, it writes LF copies into a LangBot-owned
+bundled files contain CRLF, it writes LF copies into a 公安监管智能体-owned
 directory and points LiteLLM at it through ``CUSTOM_TIKTOKEN_CACHE_DIR``. It
 does nothing when the user already set that variable or the bundled files
 are fine (Linux and macOS wheels, Docker images).

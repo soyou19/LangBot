@@ -1,6 +1,6 @@
 # Lagrange
 
-> Connect QQ to LangBot via Lagrange (aiocqhttp). Run an AI bot in QQ groups and private chats.
+> Connect QQ to 公安监管智能体 via Lagrange (aiocqhttp). Run an AI bot in QQ groups and private chats.
 
 ## Lagrange Introduction
 Lagrange is a QQNT protocol reverse engineering framework that is lightweight and relatively stable. Connect through the OneBot 11 protocol, you need to select `OneBot v11` as the adapter.
@@ -26,13 +26,13 @@ Run it once, if a QR code is output, you can directly scan it with the bot accou
 If you cannot log in, please check if you have correctly filled in the signature address SignServerUrl in the lagrange configuration file appsettings.json. Please look for the signature address in the lagrange documentation.
 
 ## Modify Configuration
-You need to configure Lagrange to connect to LangBot. Please edit Lagrange's configuration file appsettings.json and ensure that the connection configuration in Implementations matches the content in the image below:
+You need to configure Lagrange to connect to 公安监管智能体. Please edit Lagrange's configuration file appsettings.json and ensure that the connection configuration in Implementations matches the content in the image below:
 The Type must be `ReverseWebSocket`;
-Host is the IP of the host running LangBot, if on the same host, you can write `127.0.0.1`;
+Host is the IP of the host running 公安监管智能体, if on the same host, you can write `127.0.0.1`;
 Suffix must be `/ws`;
 
 ## Lagrange Integration
-Next, open the LangBot configuration page
+Next, open the 公安监管智能体 configuration page
 Click on Bots, then click Add
 Select `OneBot v11` for `Platform/Adapter Selection`
 Note, if you have network connection issues involving multiple docker containers, please refer to Network Configuration Details

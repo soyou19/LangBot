@@ -315,7 +315,7 @@ test('platform checks are read-only and switching sources keeps the saved BYO cr
 }) => {
   const state = await setup(page, 'platform');
   const platform = page.getByRole('radio', {
-    name: /LangBot Official Sandbox/,
+    name: /公安监管智能体 Official Sandbox/,
   });
   const custom = page.getByRole('radio', { name: /Custom E2B/ });
   const save = page.getByRole('button', { name: 'Save changes', exact: true });

@@ -125,7 +125,7 @@ interface LoadedTarget {
 }
 
 /**
- * Landing page for "use this prompt" links from LangBot Space (LANG-787):
+ * Landing page for "use this prompt" links from 公安监管智能体 Space (LANG-787):
  * `/home/use-prompt?prompt=<author>/<name>`. The member picks an existing
  * Pipeline / Agent or creates one, and the prompt is written into the
  * runner's prompt field before the target opens.

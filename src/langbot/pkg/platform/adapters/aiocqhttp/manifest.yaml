@@ -29,14 +29,14 @@ spec:
       default: reverse_ws
       options:
         - name: reverse_ws
-          label: {en_US: 'Reverse WS — protocol endpoint connects to LangBot', zh_Hans: '反向 WS — 协议端连接 LangBot', zh_Hant: '反向 WS — 協定端連接 LangBot', ja_JP: '逆方向 WS — プロトコル側から LangBot に接続'}
+          label: {en_US: 'Reverse WS — protocol endpoint connects to 公安监管智能体', zh_Hans: '反向 WS — 协议端连接 公安监管智能体', zh_Hant: '反向 WS — 協定端連接 公安监管智能体', ja_JP: '逆方向 WS — プロトコル側から 公安监管智能体 に接続'}
         - name: forward_ws
-          label: {en_US: 'Forward WS — LangBot connects to protocol endpoint', zh_Hans: '正向 WS — LangBot 连接协议端', zh_Hant: '正向 WS — LangBot 連接協定端', ja_JP: '順方向 WS — LangBot からプロトコル側に接続'}
+          label: {en_US: 'Forward WS — 公安监管智能体 connects to protocol endpoint', zh_Hans: '正向 WS — 公安监管智能体 连接协议端', zh_Hant: '正向 WS — 公安监管智能体 連接協定端', ja_JP: '順方向 WS — 公安监管智能体 からプロトコル側に接続'}
       description:
-        en_US: Reverse WS uses LangBot's main service port. Forward WS requires a protocol endpoint reachable from LangBot. HTTP is not supported.
-        zh_Hans: 反向 WS 由协议端连接 LangBot 主服务端口，无需额外监听端口；正向 WS 由 LangBot 连接可访问的协议端。不支持 HTTP。
-        zh_Hant: 反向 WS 由協定端連接 LangBot 主服務連接埠；正向 WS 由 LangBot 連接可存取的協定端。不支援 HTTP。
-        ja_JP: 逆方向 WS は LangBot のメインポートを使用。順方向 WS は LangBot から到達可能なプロトコル側に接続します。HTTP は非対応です。
+        en_US: Reverse WS uses 公安监管智能体's main service port. Forward WS requires a protocol endpoint reachable from 公安监管智能体. HTTP is not supported.
+        zh_Hans: 反向 WS 由协议端连接 公安监管智能体 主服务端口，无需额外监听端口；正向 WS 由 公安监管智能体 连接可访问的协议端。不支持 HTTP。
+        zh_Hant: 反向 WS 由協定端連接 公安监管智能体 主服務連接埠；正向 WS 由 公安监管智能体 連接可存取的協定端。不支援 HTTP。
+        ja_JP: 逆方向 WS は 公安监管智能体 のメインポートを使用。順方向 WS は 公安监管智能体 から到達可能なプロトコル側に接続します。HTTP は非対応です。
     - name: __system.onebot_ws_url
       label: {en_US: Protocol endpoint connection URL, zh_Hans: 协议端连接地址, zh_Hant: 協定端連線位址, ja_JP: プロトコル側の接続先 URL}
       description:
@@ -51,10 +51,10 @@ spec:
     - name: ws_url
       label: {en_US: Protocol endpoint WebSocket URL, zh_Hans: 协议端 WebSocket 地址, zh_Hant: 協定端 WebSocket 位址, ja_JP: プロトコル側 WebSocket URL}
       description:
-        en_US: LangBot connects to this ws:// or wss:// Universal endpoint. It must be reachable from LangBot.
-        zh_Hans: LangBot 将主动连接此 ws:// 或 wss:// 地址，使用协议端同时提供事件和 API 的 Universal 端点。请确保 LangBot 能访问它。
-        zh_Hant: LangBot 主動連接此 ws:// 或 wss:// Universal 位址，請確保可存取。
-        ja_JP: LangBot がこの ws:// または wss:// Universal URL に接続します。到達可能な URL を指定してください。
+        en_US: 公安监管智能体 connects to this ws:// or wss:// Universal endpoint. It must be reachable from 公安监管智能体.
+        zh_Hans: 公安监管智能体 将主动连接此 ws:// 或 wss:// 地址，使用协议端同时提供事件和 API 的 Universal 端点。请确保 公安监管智能体 能访问它。
+        zh_Hant: 公安监管智能体 主動連接此 ws:// 或 wss:// Universal 位址，請確保可存取。
+        ja_JP: 公安监管智能体 がこの ws:// または wss:// Universal URL に接続します。到達可能な URL を指定してください。
       type: string
       required: true
       default: ''
@@ -62,10 +62,10 @@ spec:
     - name: access-token
       label: {en_US: Access token, zh_Hans: 访问令牌, zh_Hant: 存取權杖, ja_JP: アクセストークン}
       description:
-        en_US: Required in both modes. Configure the same secret token on LangBot and the protocol endpoint. Sent using Authorization Bearer.
-        zh_Hans: 两种模式均必填。在 LangBot 与协议端设置相同的保密令牌，连接时使用 Authorization Bearer 验证。
-        zh_Hant: 兩種模式皆必填。在 LangBot 與協定端設定相同的保密權杖。
-        ja_JP: 両方式で必須。LangBot とプロトコル側に同じ秘密トークンを設定してください。
+        en_US: Required in both modes. Configure the same secret token on 公安监管智能体 and the protocol endpoint. Sent using Authorization Bearer.
+        zh_Hans: 两种模式均必填。在 公安监管智能体 与协议端设置相同的保密令牌，连接时使用 Authorization Bearer 验证。
+        zh_Hant: 兩種模式皆必填。在 公安监管智能体 與協定端設定相同的保密權杖。
+        ja_JP: 両方式で必須。公安监管智能体 とプロトコル側に同じ秘密トークンを設定してください。
       type: string
       required: true
       default: ''

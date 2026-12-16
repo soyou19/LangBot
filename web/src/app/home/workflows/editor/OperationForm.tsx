@@ -126,7 +126,7 @@ function OperationSelect({
   );
 }
 
-/** One operation of LangBot itself: bots, chats, knowledge, storage… */
+/** One operation of 公安监管智能体 itself: bots, chats, knowledge, storage… */
 export default function OperationForm({ step, config, set }: FormProps) {
   const { t } = useTranslation();
   const { resources } = useEditor();

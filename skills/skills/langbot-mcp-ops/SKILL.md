@@ -1,11 +1,11 @@
 ---
 name: langbot-mcp-ops
-description: Operate a LangBot instance through its built-in MCP (Model Context Protocol) server. Use when an AI agent needs to manage LangBot — list/create/update/delete bots, agents, Chats, models, knowledge bases, MCP servers, and skills — over MCP instead of raw HTTP. Covers the /mcp endpoint, API-key auth (web-UI lbk_ keys and the config.yaml global key), the tool surface, and client configuration. Triggers on "langbot mcp", "manage langbot via mcp", "langbot /mcp", "langbot mcp server".
+description: Operate a 公安监管智能体 instance through its built-in MCP (Model Context Protocol) server. Use when an AI agent needs to manage 公安监管智能体 — list/create/update/delete bots, agents, Chats, models, knowledge bases, MCP servers, and skills — over MCP instead of raw HTTP. Covers the /mcp endpoint, API-key auth (web-UI lbk_ keys and the config.yaml global key), the tool surface, and client configuration. Triggers on "langbot mcp", "manage langbot via mcp", "langbot /mcp", "langbot mcp server".
 ---
 
-# LangBot MCP Operations
+# 公安监管智能体 MCP Operations
 
-LangBot exposes an **MCP server** so AI agents can manage an instance
+公安监管智能体 exposes an **MCP server** so AI agents can manage an instance
 programmatically. It mirrors an explicit allowlist over the Application API
 catalog (`pkg/api/application/`; see Unified API in the root `AGENTS.md`). Each
 tool reuses its catalog `Operation` input schema, permission, tenant scope and
@@ -181,7 +181,7 @@ application. Sessions expire after 15 minutes and are bound to the initiating
 Workspace, principal, and placement generation. Restarting a failed setup can
 create another Slack application; inspect the returned `app_id` first.
 
-The tools wrap the LangBot service layer. Current tools (v1):
+The tools wrap the 公安监管智能体 service layer. Current tools (v1):
 
 `create_pipeline` and HTTP `POST /api/v1/pipelines` preserve a supplied `config`
 and `extensions_preferences`; omit `config` to use installed Runner defaults.
@@ -206,7 +206,7 @@ with `enable_all_plugins=false` denies its AI-callable tools, while allowing its
 | `list_pipelines` / `get_pipeline` / `create_pipeline` / `update_pipeline` / `delete_pipeline` | Manage Chats |
 | `list_llm_models` / `get_llm_model` / `list_embedding_models` / `list_asr_models` / `list_tts_models` / `list_model_providers` | Inspect models & providers |
 | `list_knowledge_bases` / `get_knowledge_base` / `retrieve_knowledge_base` | RAG knowledge bases (incl. semantic search) |
-| `list_mcp_servers` | External MCP servers LangBot connects to (as a client) |
+| `list_mcp_servers` | External MCP servers 公安监管智能体 connects to (as a client) |
 | `list_skills` / `get_skill` | Installed skills |
 | `list_workflows` / `get_workflow` / `get_workflow_options` / `create_workflow` / `update_workflow` / `copy_workflow` / `delete_workflow` | Manage workflows; `get_workflow_options` lists step types, platform actions and operations a graph may use |
 | `test_workflow` | Test a saved or unsaved graph; requires `runtime.operate`; simulated by default |
@@ -257,9 +257,9 @@ to paste ChatGPT access tokens, refresh tokens, or a Codex auth cache into an
 MCP tool or model configuration.
 
 A human connects or disconnects the subscription through **Models → provider
-settings** in the LangBot web UI. The provider-scoped `/codex/*` authentication
+settings** in the 公安监管智能体 web UI. The provider-scoped `/codex/*` authentication
 routes deliberately require a browser-user session and are not exposed as MCP
-tools or authorized by a LangBot API key. Once connected, models are managed
+tools or authorized by a 公安监管智能体 API key. Once connected, models are managed
 and selected through the normal provider/model workflow. A disconnected
 provider must be reauthorized; do not silently replace it with API-key billing.
 
@@ -281,7 +281,7 @@ the existing refusal to delete providers that still have models. Cloud-managed
 providers remain protected. Cascade deletion removes stored Codex authorization
 state as well; it is not the same operation as disconnecting an account.
 
-## Implementation & maintenance (for LangBot developers)
+## Implementation & maintenance (for 公安监管智能体 developers)
 
 - Server: `src/langbot/pkg/api/mcp/server.py` and
   `src/langbot/pkg/api/mcp/declarative.py` (FastMCP). The declarative exposure
@@ -297,8 +297,8 @@ state as well; it is not the same operation as disconnecting an account.
 
 ## Pitfalls
 
-- `/mcp` is the **server** LangBot exposes. The `/api/v1/mcp` routes are the
-  **client** side (managing external MCP servers LangBot connects to). Don't
+- `/mcp` is the **server** 公安监管智能体 exposes. The `/api/v1/mcp` routes are the
+  **client** side (managing external MCP servers 公安监管智能体 connects to). Don't
   confuse them.
 - A `401` means the key is wrong, missing, revoked, expired, or (for the global
   key) `api.global_api_key` is empty or the instance is not an OSS singleton.
@@ -465,8 +465,8 @@ setting. Existing custom text and historical logs are not rewritten.
 requires `provider_secret.manage` and replaces the single starred model; pass
 `null` to clear it. The model must belong to the current Workspace.
 `get_default_model` resolves the favorite first, then the Space wizard chat
-recommendation only when LangBot Models is enabled and the Workspace owner is
-bound to a LangBot Account. It returns a nullable `uuid`.
+recommendation only when 公安监管智能体 Models is enabled and the Workspace owner is
+bound to a 公安监管智能体 Account. It returns a nullable `uuid`.
 New processor LLM selector defaults use this preference; existing configurations
 are not rewritten. Embedding and rerank models are not eligible.
 

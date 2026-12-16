@@ -8,7 +8,7 @@ import pydantic
 class WorkspaceExecutionScope(pydantic.BaseModel):
     """Workspace identity carried by plugin-facing execution entities.
 
-    The fields are optional so entities serialized by pre-multi-tenant LangBot
+    The fields are optional so entities serialized by pre-multi-tenant 公安监管智能体
     versions remain valid.  A trusted runtime boundary must use
     ``ActionContext`` instead; these fields are for propagation and
     observability, not authorization.

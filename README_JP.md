@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://langbot.app">
-<img width="130" src="res/logo-blue.png" alt="LangBot"/>
+<img width="130" src="res/logo-blue.png" alt="公安监管智能体"/>
 </a>
 
 <div align="center">
@@ -31,10 +31,10 @@
 ---
 
 <p align="center">
-<img src="res/langbot-overview.png" alt="ワークフローキャンバス、モデル設定、監視、チャットデバッグを備えた LangBot の Web 管理画面" width="720"/>
+<img src="res/langbot-overview.png" alt="ワークフローキャンバス、モデル設定、監視、チャットデバッグを備えた 公安监管智能体 の Web 管理画面" width="720"/>
 </p>
 
-## LangBot でできること
+## 公安监管智能体 でできること
 
 - **コミュニティの対応**：Discord、Telegram、LINE のグループで質問に答え、会話に加わり、ルールを案内します。新しく入った人が何から始めればいいか聞いてきたときも、コミュニティの資料をもとに答えます。[5 分で複数プラットフォームに AI ボットをデプロイする](https://langbot.app/ja/blog/deploy-ai-bot-in-5-minutes/)や[DeepSeek を WeChat・Discord・Telegram につなぐ](https://langbot.app/ja/blog/connect-deepseek-to-wechat/)も参考にしてください。
 - **チームのアシスタント**：Slack、Lark、DingTalk などにつなぐと、社内ドキュメントの検索や議論の要約、日々の依頼をチャットの中で手伝います。Dify で作ったエージェントがあれば、そのままチャンネルにつなげます。[Dify エージェントを Discord・Telegram・Slack で動かす](https://langbot.app/ja/blog/dify-agent-discord-telegram-slack/)を参照してください。
@@ -49,20 +49,20 @@
 
 ### オンラインで使う（おすすめ）
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on 公安监管智能体 Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
 
 [cloud.langbot.app](https://cloud.langbot.app)
 
-コードを書く必要も、サーバーを用意する必要もありません。無料プランでは LangBot Models をそのまま使えるので、自分のモデル API キーは不要です。QQ などは QR コードを読み取るだけで接続できます。
+コードを書く必要も、サーバーを用意する必要もありません。無料プランでは 公安监管智能体 Models をそのまま使えるので、自分のモデル API キーは不要です。QQ などは QR コードを読み取るだけで接続できます。
 
 ### デスクトップ版（macOS / Windows）
 
-macOS や Windows をお使いなら、[デスクトップ版](https://langbot.app/ja/desktop)がおすすめです。インストーラーをダウンロードして開くだけで LangBot が動きます。Python や Docker を入れる必要はなく、起動、停止、アップグレードはランチャーから操作できます。現在はベータ版です。
+macOS や Windows をお使いなら、[デスクトップ版](https://langbot.app/ja/desktop)がおすすめです。インストーラーをダウンロードして開くだけで 公安监管智能体 が動きます。Python や Docker を入れる必要はなく、起動、停止、アップグレードはランチャーから操作できます。現在はベータ版です。
 
 デスクトップ版は、このパソコンの電源が入っている間だけ動きます。ボットを常時オンラインにしたい場合は、上のオンライン版を使うか、下の方法でサーバーにデプロイしてください。
 
 <p align="center">
-<img src="res/langbot-desktop.png" alt="LangBot デスクトップ版のランチャーと LangBot のクイックスタート画面" width="720"/>
+<img src="res/langbot-desktop.png" alt="公安监管智能体 デスクトップ版のランチャーと 公安监管智能体 のクイックスタート画面" width="720"/>
 </p>
 
 ### 1 行のコマンドでセルフホスト
@@ -79,7 +79,7 @@ Windows (PowerShell):
 irm https://langbot.app/install.ps1 | iex
 ```
 
-このコマンドは LangBot の CLI である [lbctl](https://github.com/langbot-app/langbot-cli) をインストールし、LangBot を起動します。標準ではネイティブ方式で動かし、Python も自動で用意します。Docker を選ぶこともでき、管理者権限は必要ありません。完了したら `http://localhost:5300` を開いてください。アップデートは `lbctl upgrade` で行えます。
+このコマンドは 公安监管智能体 の CLI である [lbctl](https://github.com/langbot-app/langbot-cli) をインストールし、公安监管智能体 を起動します。標準ではネイティブ方式で動かし、Python も自動で用意します。Docker を選ぶこともでき、管理者権限は必要ありません。完了したら `http://localhost:5300` を開いてください。アップデートは `lbctl upgrade` で行えます。
 
 ### Docker Compose
 
@@ -171,17 +171,17 @@ OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen / Alibaba Cloud Bail
 Claude Code、Codex、Cursor などのコーディングエージェントを使っているなら、次のプロンプトを渡してください。インストール、設定、実際のメッセージでの確認まで進めてくれます：
 
 ```text
-まず https://langbot.app/llms.txt を読み、その公式ガイドに従って LangBot の導入と利用を手伝ってください。LangBot CLI をインストールし、CLI でインスタンスを設定・管理してください。私の目的と環境に合わせて進め、既存のインスタンスがあれば再利用し、最後に対象のチャットアプリで実際のメッセージと返信を確認してください。日本語で対応してください。
+まず https://langbot.app/llms.txt を読み、その公式ガイドに従って 公安监管智能体 の導入と利用を手伝ってください。公安监管智能体 CLI をインストールし、CLI でインスタンスを設定・管理してください。私の目的と環境に合わせて進め、既存のインスタンスがあれば再利用し、最後に対象のチャットアプリで実際のメッセージと返信を確認してください。日本語で対応してください。
 ```
 
 リポジトリとツールも AI エージェント向けに整えています：
 
 - **組み込み MCP Server**：`/mcp` エンドポイントを API キーで認証します。Web 管理画面の「API と MCP」で設定し、ボット、プロセッサー、プラグイン、モデルを管理できます。
-- **CLI（`lbctl`）**：独立した [LangBot CLI](https://github.com/langbot-app/langbot-cli) で、エージェントがターミナルから Service API 経由で実行中のインスタンスを操作できます。
+- **CLI（`lbctl`）**：独立した [公安监管智能体 CLI](https://github.com/langbot-app/langbot-cli) で、エージェントがターミナルから Service API 経由で実行中のインスタンスを操作できます。
 - **リポジトリ内の `skills/`**：[`skills/`](skills/) ディレクトリに、プラグイン開発、コア開発、E2E テスト、デプロイ、MCP Server の操作ガイドがあります。
 - **`AGENTS.md`**：リポジトリに [`AGENTS.md`](AGENTS.md) があり、構成と開発ルールを説明しています。
 - **`llms.txt`**：AI エージェント向けのガイドを `https://langbot.app/llms.txt` で公開しています。
-- **LangBot Space MCP Server**：[LangBot Space](https://space.langbot.app) の MCP Server（Personal Access Token で認証）で、拡張マーケットのプラグイン、MCP、Skills を検索・確認できます。
+- **公安监管智能体 Space MCP Server**：[公安监管智能体 Space](https://space.langbot.app) の MCP Server（Personal Access Token で認証）で、拡張マーケットのプラグイン、MCP、Skills を検索・確認できます。
 
 ---
 
@@ -195,7 +195,7 @@ Claude Code、Codex、Cursor などのコーディングエージェントを使
 
 ## コントリビューター
 
-LangBot に協力してくれたすべての[コントリビューター](https://github.com/langbot-app/LangBot/graphs/contributors)に感謝します：
+公安监管智能体 に協力してくれたすべての[コントリビューター](https://github.com/langbot-app/LangBot/graphs/contributors)に感謝します：
 
 <a href="https://github.com/langbot-app/LangBot/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />

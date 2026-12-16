@@ -1,8 +1,8 @@
-"""Thai translations for LangBot Plugin CLI"""
+"""Thai translations for 公安监管智能体 Plugin CLI"""
 
 messages = {
     # General messages
-    "version_info": "LangBot Plugin CLI v{}",
+    "version_info": "公安监管智能体 Plugin CLI v{}",
     "unknown_command": "คำสั่งที่ไม่รู้จัก: {}",
     "running_plugin": "กำลังรันปลั๊กอินในไดเรกทอรีปัจจุบัน",
     # Plugin initialization
@@ -34,7 +34,7 @@ messages = {
     "plugin_built": "บิลด์ปลั๊กอินสำเร็จ: {}",
     "plugin_build_error": "บิลด์ปลั๊กอินล้มเหลว: {}",
     # Login
-    "starting_login": "กำลังเริ่มกระบวนการเข้าสู่ระบบ LangBot CLI...",
+    "starting_login": "กำลังเริ่มกระบวนการเข้าสู่ระบบ 公安监管智能体 CLI...",
     "generating_device_code": "กำลังสร้างรหัสอุปกรณ์...",
     "device_code_failed": "ไม่สามารถสร้างรหัสอุปกรณ์: {}",
     "copy_user_code": "กรุณาคัดลอกรหัสผู้ใช้และทำการยืนยันในเบราว์เซอร์:",

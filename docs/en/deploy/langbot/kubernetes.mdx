@@ -1,6 +1,6 @@
 ---
 title: "Kubernetes Deployment"
-description: "Deploy LangBot on Kubernetes for scalable, production-grade AI bot hosting across messaging platforms."
+description: "Deploy 公安监管智能体 on Kubernetes for scalable, production-grade AI bot hosting across messaging platforms."
 ---
 
 <Warning>
@@ -10,7 +10,7 @@ description: "Deploy LangBot on Kubernetes for scalable, production-grade AI bot
   - How to configure inter-container networking and persistent storage
 </Warning>
 
-The LangBot repository ships a ready-to-use Kubernetes manifest at [`docker/kubernetes.yaml`](https://github.com/langbot-app/LangBot/blob/master/docker/kubernetes.yaml). This page is the deployment guide for that manifest, focusing on the **Box sandbox runtime** under Kubernetes — the part that differs most from the Docker Compose deployment.
+The 公安监管智能体 repository ships a ready-to-use Kubernetes manifest at [`docker/kubernetes.yaml`](https://github.com/langbot-app/LangBot/blob/master/docker/kubernetes.yaml). This page is the deployment guide for that manifest, focusing on the **Box sandbox runtime** under Kubernetes — the part that differs most from the Docker Compose deployment.
 
 ## Components
 
@@ -64,7 +64,7 @@ Box keep the default image.
 
 ### How it works & the key constraint
 
-The official LangBot image ships **nsjail and the Docker CLI**, but no dockerd. This manifest mounts the node's Docker socket (`/var/run/docker.sock`) for the Docker backend, so the node's daemon creates sandbox containers; dockerd does not run inside the Pod.
+The official 公安监管智能体 image ships **nsjail and the Docker CLI**, but no dockerd. This manifest mounts the node's Docker socket (`/var/run/docker.sock`) for the Docker backend, so the node's daemon creates sandbox containers; dockerd does not run inside the Pod.
 
 This imposes a **key constraint**: the daemon that actually creates sandbox containers is the **node's Docker daemon**, which resolves bind-mount paths against the **node filesystem**. So the Box workspace root must be the **same absolute path** in all three places:
 

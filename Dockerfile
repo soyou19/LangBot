@@ -30,7 +30,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Audio-only ffmpeg. Debian's ffmpeg package drags in ~200 packages (~400 MB:
-# Mesa/LLVM via SDL, Vulkan, every video codec) while LangBot only transcodes
+# Mesa/LLVM via SDL, Vulkan, every video codec) while 公安监管智能体 only transcodes
 # voice messages (src/langbot/pkg/utils/audio.py). Cross-compiled on the build
 # platform, so the arm64 image does not pay for QEMU emulation.
 FROM --platform=$BUILDPLATFORM debian:trixie-slim AS ffmpeg-build
@@ -96,7 +96,7 @@ ENV UV_NO_CACHE=1 \
 # The default image leaves out the optional vector-store extras (seekdb,
 # milvus, valkey; published separately as the *-<extra> tags, see the
 # langbot-extra target below) and ChromaDB's bundled ONNX MiniLM / Kubernetes
-# client stack. LangBot always passes its own embeddings to Chroma and only uses
+# client stack. 公安监管智能体 always passes its own embeddings to Chroma and only uses
 # the embedded PersistentClient, so neither is ever imported by the default image.
 ARG UV_SKIP_ONNX="--no-install-package onnxruntime --no-install-package sympy --no-install-package mpmath \
     --no-install-package coloredlogs --no-install-package humanfriendly --no-install-package flatbuffers"

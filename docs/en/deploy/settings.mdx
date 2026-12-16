@@ -1,9 +1,9 @@
 ---
 title: "System Environment Settings"
-description: "Complete reference for LangBot config.yaml: API, concurrency, databases, storage, plugins, MCP, monitoring, and Box."
+description: "Complete reference for 公安监管智能体 config.yaml: API, concurrency, databases, storage, plugins, MCP, monitoring, and Box."
 ---
 
-LangBot runtime configuration lives in `data/config.yaml`. The first startup generates it from the default template. The example below is kept aligned with [`src/langbot/templates/config.yaml`](https://github.com/langbot-app/LangBot/blob/master/src/langbot/templates/config.yaml).
+公安监管智能体 runtime configuration lives in `data/config.yaml`. The first startup generates it from the default template. The example below is kept aligned with [`src/langbot/templates/config.yaml`](https://github.com/langbot-app/LangBot/blob/master/src/langbot/templates/config.yaml).
 
 <Info>
 Most self-hosted deployments only need to change public URLs, databases/vector stores, object storage, and Box Runtime. Keep capacity and Cloud safety limits at their defaults unless you understand their operational impact.
@@ -60,7 +60,7 @@ email:
         password: ''
         starttls: true
         ssl: false
-# Workspace failure alerts (in-app, email, LangBot Space, webhooks).
+# Workspace failure alerts (in-app, email, 公安监管智能体 Space, webhooks).
 alerts:
     # false stops evaluating rules and sending notifications instance-wide.
     enabled: true
@@ -122,7 +122,7 @@ system:
         # One trusted Workspace can occupy at most this many running + queued
         # slots. This must not exceed half of max_workers.
         max_inflight_per_scope: 4
-    # Public outbound IP addresses of this LangBot deployment. Some platforms
+    # Public outbound IP addresses of this 公安监管智能体 deployment. Some platforms
     # (e.g. WeCom, WeChat Official Account, QQ Official API) require the
     # caller's IPs to be added to their trusted-IP / IP-whitelist settings.
     # When set, the web UI shows these IPs on the bot config form of such
@@ -269,7 +269,7 @@ storage:
         check_interval_hours: 1
         # Root-level uploaded files older than this will be deleted
         uploaded_file_retention_days: 7
-        # LangBot log files older than this many days will be deleted
+        # 公安监管智能体 log files older than this many days will be deleted
         log_retention_days: 3
         # Bound per-Workspace file cleanup and diagnostic candidate lists.
         # Supports STORAGE__CLEANUP__MAX_FILES_PER_RUN (hard cap: 10000).
@@ -359,7 +359,7 @@ monitoring:
         # Supports MONITORING__AUTO_CLEANUP__MAX_BATCHES_PER_TABLE_PER_RUN.
         max_batches_per_table_per_run: 4
 box:
-    # Master switch for the Box sandbox runtime. When false, LangBot does NOT
+    # Master switch for the Box sandbox runtime. When false, 公安监管智能体 does NOT
     # attempt to connect to a remote Box runtime nor start a local stdio Box
     # subprocess. Disabling Box also disables every feature that depends on it:
     # the native sandbox tools (exec/read/write/edit/glob/grep), the activate
@@ -371,7 +371,7 @@ box:
         # LANGBOT_BOX_CONTROL_TOKEN is required for non-loopback external
         # WebSocket runtimes; tokenless access is limited to loopback. Set the
         # same strong secret (at least 32 non-whitespace characters) in both
-        # LangBot and Box. Keep it out of this config file.
+        # 公安监管智能体 and Box. Keep it out of this config file.
         endpoint: ''  # External Box Runtime base URL, e.g. 'ws://127.0.0.1:5410'. Leave empty for local auto-managed runtime.
     limits:
         max_sessions: 64
@@ -485,7 +485,7 @@ Treat the global API key, JWT secret, database credentials, S3 credentials, emai
 - `box.local` controls the security profile, custom image, and optional workspace disk quota. Box Runtime manages private session workspaces internally and exchanges files with Core over authenticated RPC.
 - `box.default_memory_mb` is the default nsjail cgroup limit for each stdio MCP process. Node.js MCP servers usually need more memory than Python servers; too little commonly produces exit code `137`.
 
-### LangBot Space
+### 公安监管智能体 Space
 
 `space.url`, `models_gateway_api_url`, and `oauth_authorize_url` control Space OAuth/API and MaaS endpoints. The two `disable_*` flags independently disable model service use and telemetry.
 
@@ -503,19 +503,19 @@ Convert a nested key to uppercase and join levels with double underscores:
 - `MCP__STDIO__ENABLED` → `mcp.stdio.enabled`
 - `BOX__DEFAULT_MEMORY_MB` → `box.default_memory_mb`
 
-At startup, LangBot applies these overrides and writes the resulting configuration to `data/config.yaml`.
+At startup, 公安监管智能体 applies these overrides and writes the resulting configuration to `data/config.yaml`.
 
 For SQLite, `DATABASE__SQLITE__EXPERIMENTAL_WRITE_QUEUE` accepts `split` (separate status queue), `artifact_ledger` (Artifact and Ledger only), `true` (shared queue), or `false` (off), regardless of the previous YAML value. To change a persisted mode, set a new override or remove it and edit the YAML; removing the variable alone keeps the last saved mode.
 
 <Note>
-In Docker deployments, set unified `BOX__*` variables on the `langbot` service. LangBot sends Box configuration to `langbot_box` through INIT RPC; variables set directly on `langbot_box` are not read.
+In Docker deployments, set unified `BOX__*` variables on the `langbot` service. 公安监管智能体 sends Box configuration to `langbot_box` through INIT RPC; variables set directly on `langbot_box` are not read.
 </Note>
 
 ## Optional telemetry
 
 Telemetry is enabled by default and can be disabled.
 
-Set the following in the existing `space` section of `data/config.yaml`, preserve other settings, and restart LangBot:
+Set the following in the existing `space` section of `data/config.yaml`, preserve other settings, and restart 公安监管智能体:
 
 ```yaml
 space:

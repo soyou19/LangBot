@@ -1,10 +1,10 @@
 # HTTP Bot Adapter — Design Document
 
-> Status: **Implemented** · Branch: `feat/http-bot-adapter` · Author: LangBot core
+> Status: **Implemented** · Branch: `feat/http-bot-adapter` · Author: 公安监管智能体 core
 >
 > A first-class, **standalone** message-platform adapter (`http_bot`) that lets
-> any external system (e.g. LangBot Space ticketing, an internal back-office, a
-> CRM, a custom web app) talk to a LangBot pipeline over plain HTTP — **inbound**
+> any external system (e.g. 公安监管智能体 Space ticketing, an internal back-office, a
+> CRM, a custom web app) talk to a 公安监管智能体 pipeline over plain HTTP — **inbound**
 > by POSTing messages in, **outbound** by receiving replies on a callback URL —
 > with full support for the pipeline's native N→1 aggregation and 1→M
 > multi-reply semantics, and **without** holding a long-lived WebSocket
@@ -31,9 +31,9 @@
 
 ### 1.1 The concrete need
 
-LangBot Space wants to use a LangBot pipeline as the brain for **ticket
+公安监管智能体 Space wants to use a 公安监管智能体 pipeline as the brain for **ticket
 handling**. The integration is **server-to-server**: Space's backend pushes a
-user's ticket messages into LangBot and renders LangBot's replies back into the
+user's ticket messages into 公安监管智能体 and renders 公安监管智能体's replies back into the
 ticket thread.
 
 This interaction is **not** request/response shaped:
@@ -47,7 +47,7 @@ This interaction is **not** request/response shaped:
 
 ### 1.2 Why the existing options don't fit
 
-LangBot today exposes exactly one externally-reachable way to drive a pipeline
+公安监管智能体 today exposes exactly one externally-reachable way to drive a pipeline
 that is **not** tied to a specific IM vendor: the **WebSocket** path
 (`/api/v1/pipelines/<uuid>/ws/connect` for dashboard debug, and
 `/api/v1/embed/<bot_uuid>/ws/connect` for the embeddable web widget).
@@ -76,7 +76,7 @@ them into a "generic" mode would couple a public integration surface to one
 vendor's quirks and make the developer experience worse for everyone.
 
 Instead we ship `http_bot` as a clean, independent adapter whose **entire
-contract is LangBot's own** — documented, versioned, and designed front-to-back
+contract is 公安监管智能体's own** — documented, versioned, and designed front-to-back
 around *integrator* developer experience.
 
 ---
@@ -87,9 +87,9 @@ around *integrator* developer experience.
 
 - **G1** A standalone `http_bot` adapter, selectable like any other platform
   adapter in the dashboard, with its own config schema and docs.
-- **G2** **Inbound**: external systems POST messages to a stable LangBot URL,
-  carrying a **caller-defined `session_id`** that maps 1:1 to a LangBot session.
-- **G3** **Outbound**: LangBot delivers each reply by POSTing to a
+- **G2** **Inbound**: external systems POST messages to a stable 公安监管智能体 URL,
+  carrying a **caller-defined `session_id`** that maps 1:1 to a 公安监管智能体 session.
+- **G3** **Outbound**: 公安监管智能体 delivers each reply by POSTing to a
   caller-configured **callback URL**; one turn may produce **many** callbacks.
 - **G4** Preserve pipeline-native **N→1 aggregation** and **1→M multi-reply**.
 - **G5** Server-to-server **auth**: shared-secret HMAC request signing both
@@ -109,7 +109,7 @@ around *integrator* developer experience.
 
 ---
 
-## 3. How LangBot routes a message (the parts we plug into)
+## 3. How 公安监管智能体 routes a message (the parts we plug into)
 
 Understanding the existing flow is what makes this adapter cheap. A message
 flows through these stages (verified against current `master`):
@@ -167,7 +167,7 @@ Two framework facts we rely on:
 ```
 ┌────────────────────┐         (1) inbound: POST signed message
 │  External system   │  ──────────────────────────────────────────────►  ┌──────────────────────┐
-│ (LangBot Space,    │         POST /bots/<bot_uuid>                      │      LangBot         │
+│ (公安监管智能体 Space,    │         POST /bots/<bot_uuid>                      │      公安监管智能体         │
 │  CRM, web app …)   │         X-LB-Signature, X-LB-Timestamp             │                      │
 │                    │         { session_id, message:[...] }              │  HttpBotAdapter      │
 │  - callback server │  ◄──────────────────────────────────────────────  │   (platform/sources) │
@@ -179,9 +179,9 @@ Two framework facts we rely on:
 ```
 
 - The adapter is **stateless across requests** at the HTTP layer; session
-  continuity is carried by `session_id` and resolved by LangBot's normal
+  continuity is carried by `session_id` and resolved by 公安监管智能体's normal
   session manager.
-- **Inbound** and **outbound** are **independent HTTP exchanges**. LangBot does
+- **Inbound** and **outbound** are **independent HTTP exchanges**. 公安监管智能体 does
   not answer the inbound POST with the pipeline result; it `202 Accepts` it and
   later POSTs the reply(s) to the callback URL. This is what makes 1→M natural.
 
@@ -194,9 +194,9 @@ Follows the existing `MessagePlatformAdapter` manifest convention (cf.
 
 | field | type | required | purpose |
 |---|---|---|---|
-| `inbound_secret` | string (secret) | yes | HMAC key the **caller** uses to sign inbound POSTs; LangBot verifies. |
-| `callback_url` | string (url) | no* | Where LangBot POSTs replies. *Optional if the caller supplies `callback_url` per-message (see §6.1); a static default lives here. |
-| `outbound_secret` | string (secret) | no | HMAC key LangBot uses to sign outbound callbacks; caller verifies. Defaults to `inbound_secret` if empty. |
+| `inbound_secret` | string (secret) | yes | HMAC key the **caller** uses to sign inbound POSTs; 公安监管智能体 verifies. |
+| `callback_url` | string (url) | no* | Where 公安监管智能体 POSTs replies. *Optional if the caller supplies `callback_url` per-message (see §6.1); a static default lives here. |
+| `outbound_secret` | string (secret) | no | HMAC key 公安监管智能体 uses to sign outbound callbacks; caller verifies. Defaults to `inbound_secret` if empty. |
 | `default_session_type` | enum `person`/`group` | no | Default when a message omits `session_type`. Default `person`. |
 | `signature_required` | bool | no | If `false`, skip inbound signature check (dev only; logs a warning). Default `true`. |
 | `callback_timeout` | int (seconds) | no | Per-callback HTTP timeout. Default `15`. |
@@ -240,7 +240,7 @@ execution:
 
 ## 6. The HTTP Contract (this is the DX surface)
 
-### 6.1 Inbound — push a message into LangBot
+### 6.1 Inbound — push a message into 公安监管智能体
 
 ```
 POST /bots/{bot_uuid}
@@ -254,20 +254,20 @@ Body:
 
 ```jsonc
 {
-  "session_id": "ticket-10293",        // REQUIRED. Caller-defined. Maps 1:1 to a LangBot session.
+  "session_id": "ticket-10293",        // REQUIRED. Caller-defined. Maps 1:1 to a 公安监管智能体 session.
   "session_type": "person",            // optional, "person" | "group"; default from config
   "sender": {                          // optional metadata, surfaced to pipeline/plugins
     "id": "user-5567",
     "name": "Alice"
   },
-  "message": [                         // REQUIRED. A LangBot MessageChain (list of segments).
+  "message": [                         // REQUIRED. A 公安监管智能体 MessageChain (list of segments).
     { "type": "Plain", "text": "Export keeps failing on the dashboard." },
     { "type": "Image", "url": "https://.../screenshot.png" }
   ]
 }
 ```
 
-Response (LangBot does **not** block on the pipeline):
+Response (公安监管智能体 does **not** block on the pipeline):
 
 ```jsonc
 // 202 Accepted
@@ -287,9 +287,9 @@ aggregation window → the pipeline runs **once** with the three messages merged
 No special flag needed; this is the aggregator's default behaviour when enabled
 on the pipeline.
 
-### 6.2 Outbound — LangBot delivers replies to your callback
+### 6.2 Outbound — 公安监管智能体 delivers replies to your callback
 
-For each `reply_message` / `reply_message_chunk` the pipeline emits, LangBot
+For each `reply_message` / `reply_message_chunk` the pipeline emits, 公安监管智能体
 POSTs to `callback_url`:
 
 ```
@@ -390,7 +390,7 @@ def sign(secret: str, body: bytes, ts: int | None = None) -> tuple[str, str]:
   exponential backoff up to `callback_max_retries`. Callbacks for one
   `session_id` are delivered **in `sequence` order** (serialised per session);
   across sessions they may interleave.
-- **No persistence in v1**: if LangBot restarts mid-turn, in-flight callbacks
+- **No persistence in v1**: if 公安监管智能体 restarts mid-turn, in-flight callbacks
   may be lost. Durable replay is deferred (see §13). Callers needing exactly-once
   should dedup on `(session_id, reply_to, sequence)`.
 - **Backpressure**: the adapter must not block the pipeline on slow callbacks —
@@ -475,7 +475,7 @@ time so replies always have a destination even if config later changes).
   `signature_required: true`.
 - **Timestamp window** (±300s) + idempotency key blunt replay.
 - **SSRF on callback_url**: validate scheme (`https` in prod), and consider an
-  allow-list / block of private CIDRs since LangBot initiates the POST. Document
+  allow-list / block of private CIDRs since 公安监管智能体 initiates the POST. Document
   this; enforce in code where feasible.
 - **Secret storage**: secrets live in the bot's `adapter_config` like every
   other adapter credential; surfaced as `type: string`/secret in the dashboard.
@@ -501,7 +501,7 @@ ships:
    reply, so a developer sees N→1 and 1→M working in under five minutes.
 6. **Postman/Hoppscotch collection** (nice-to-have).
 
-DX acceptance check: *a developer who has never seen LangBot can, from the docs
+DX acceptance check: *a developer who has never seen 公安监管智能体 can, from the docs
 alone, push a message and observe a multi-part reply on their callback within
 10 minutes.*
 

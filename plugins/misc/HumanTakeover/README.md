@@ -2,12 +2,12 @@
 
 [简体中文](readme/README_zh_Hans.md) | [日本語](readme/README_ja_JP.md)
 
-A human-takeover & manual-reply plugin for LangBot. It lets a human operator take over any private or group conversation through a built-in Web console, block the AI from responding, and reply manually with text, images, voice, or files.
+A human-takeover & manual-reply plugin for 公安监管智能体. It lets a human operator take over any private or group conversation through a built-in Web console, block the AI from responding, and reply manually with text, images, voice, or files.
 
 ## Features
 
 - **Block AI on takeover**: When a conversation is taken over, the AI pipeline is stopped (`prevent_default`).
-- **Web console (single Page component)**: Two-column layout with a collapsible info panel, following the LangBot design language and dark/light themes.
+- **Web console (single Page component)**: Two-column layout with a collapsible info panel, following the 公安监管智能体 design language and dark/light themes.
 - **All conversations**: Lists every private chat and group chat; group messages distinguish individual senders.
 - **Manual reply**: Send plain text, images (base64), voice (base64), and files (base64) from the console.
 - **Copy & quote**: Each message has copy and quote actions; quoting adds a standard `Quote` component to the next reply.
@@ -20,7 +20,7 @@ A human-takeover & manual-reply plugin for LangBot. It lets a human operator tak
 - **User labels**: Tag users from their profile card; the console filters conversations by label, lists tagged users, and shows labels in profile and group cards. Labels are user-scoped and persisted per installation.
 - **Profile cards**: Click a user/group avatar to view available info (ID, username, remark, source IM, avatar, bot, adapter).
 - **Image plugin hook**: An optional upload URL lets the console hand a staged image to an image/emoji plugin and send the returned stable URL.
-- **Persistence**: Conversations and messages are stored via LangBot `plugin_storage` (database-backed) and survive restarts.
+- **Persistence**: Conversations and messages are stored via 公安监管智能体 `plugin_storage` (database-backed) and survive restarts.
 - **Clear storage**: One-click button (with a custom confirm dialog) to wipe all stored data.
 - **i18n**: Full Simplified Chinese / English interface.
 
@@ -68,7 +68,7 @@ the `plugin_tools` capability).
 
 ## Usage
 
-1. Install and enable the plugin in LangBot, configure the fields above.
+1. Install and enable the plugin in 公安监管智能体, configure the fields above.
 2. Open the **Human Takeover** page from the WebUI sidebar.
 3. Select a conversation, click **Take Over** to block the AI, then reply manually.
 4. Click the avatar to inspect user/group info; use **Clear Storage** to reset data.
@@ -153,7 +153,7 @@ failure-barrier handling, rollback/error reporting, bot-identity scoping,
 retention and clearing, plus the SDK compatibility contract, user labels,
 recall/anti-recall, voice/image extraction, cursor pagination and the no-deepcopy
 invariant. The stdio test uses the real SDK and an OS subprocess,
-with a synthetic Host KV sink; it is not a full LangBot deployment or a live
+with a synthetic Host KV sink; it is not a full 公安监管智能体 deployment or a live
 database test, and it needs a host that can spawn that child process (it fails on
 Windows with `WinError 10106`).
 

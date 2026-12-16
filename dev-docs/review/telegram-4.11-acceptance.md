@@ -1,6 +1,6 @@
 # Telegram 4.11 adapter acceptance
 
-Validated on 2026-10-11 using the Telegram Web client and LangBot WebUI through computer use. Bot registration, bot configuration, processor bindings, group membership changes, and test messages were performed through the UI. No direct Bot API calls or database mutations were used to simulate acceptance traffic.
+Validated on 2026-10-11 using the Telegram Web client and 公安监管智能体 WebUI through computer use. Bot registration, bot configuration, processor bindings, group membership changes, and test messages were performed through the UI. No direct Bot API calls or database mutations were used to simulate acceptance traffic.
 
 ## Environment
 

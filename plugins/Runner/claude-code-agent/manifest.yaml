@@ -18,14 +18,14 @@ metadata:
     es_ES: Claude Code Agent
     ru_RU: Claude Code Agent
   description:
-    en_US: Run Claude Code CLI as a LangBot Runner.
-    zh_Hans: 将 Claude Code CLI 作为 LangBot 运行器运行。
-    zh_Hant: 將 Claude Code CLI 作為 LangBot 運行器執行。
-    ja_JP: Claude Code CLI を LangBot Runner として実行します。
-    th_TH: เรียกใช้ Claude Code CLI เป็น LangBot Runner
-    vi_VN: Chạy Claude Code CLI dưới dạng LangBot Runner.
-    es_ES: Ejecuta Claude Code CLI como LangBot Runner.
-    ru_RU: Запускает Claude Code CLI как LangBot Runner.
+    en_US: Run Claude Code CLI as a 公安监管智能体 Runner.
+    zh_Hans: 将 Claude Code CLI 作为 公安监管智能体 运行器运行。
+    zh_Hant: 將 Claude Code CLI 作為 公安监管智能体 運行器執行。
+    ja_JP: Claude Code CLI を 公安监管智能体 Runner として実行します。
+    th_TH: เรียกใช้ Claude Code CLI เป็น 公安监管智能体 Runner
+    vi_VN: Chạy Claude Code CLI dưới dạng 公安监管智能体 Runner.
+    es_ES: Ejecuta Claude Code CLI como 公安监管智能体 Runner.
+    ru_RU: Запускает Claude Code CLI как 公安监管智能体 Runner.
   icon: assets/icon.svg
 spec:
   permissions:

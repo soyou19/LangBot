@@ -1026,7 +1026,7 @@ class TestCloudManagedProviderProtection:
             await service.create_provider(
                 WORKSPACE_UUID,
                 {
-                    'name': 'Fake LangBot Models',
+                    'name': 'Fake 公安监管智能体 Models',
                     'requester': SYSTEM_REQUESTER,
                     'base_url': 'https://example.invalid/v1',
                     'api_keys': ['fake'],

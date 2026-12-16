@@ -2131,7 +2131,7 @@ class Handler(abc.ABC):
     ) -> ActionEnvelopeContext:
         """Bind this connection once to a fenced Workspace.
 
-        The installation capability may be added once after LangBot resolves
+        The installation capability may be added once after 公安监管智能体 resolves
         the installation from its trusted settings store.  Changing the
         Workspace, generation, or an existing installation is rejected.
         """

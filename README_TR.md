@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://langbot.app">
-<img width="130" src="res/logo-blue.png" alt="LangBot"/>
+<img width="130" src="res/logo-blue.png" alt="公安监管智能体"/>
 </a>
 
 <div align="center">
@@ -30,14 +30,14 @@
 ---
 
 <p align="center">
-<img src="res/langbot-overview.png" alt="İş akışı düzenleyicisi, canlı hata ayıklama sohbeti, izleme ve model ayarlarını gösteren LangBot web paneli" width="720"/>
+<img src="res/langbot-overview.png" alt="İş akışı düzenleyicisi, canlı hata ayıklama sohbeti, izleme ve model ayarlarını gösteren 公安监管智能体 web paneli" width="720"/>
 </p>
 
-## LangBot Neler Yapabilir
+## 公安监管智能体 Neler Yapabilir
 
 - **Topluluğunuzla ilgilenir**: Discord, Telegram veya QQ gruplarında soruları yanıtlar, tartışmalara katılır ve düzenin korunmasına yardımcı olur. Yeni üyeler nereden başlayacaklarını sorduğunda bot, topluluğunuzun dokümanlarını kullanarak yanıt verir. Bkz. [5 dakikada çok platformlu bir yapay zekâ botu kurun](https://langbot.app/en/blog/deploy-ai-bot-in-5-minutes/) ve [DeepSeek'i WeChat, Discord ve Telegram'a bağlayın](https://langbot.app/en/blog/connect-deepseek-to-wechat/).
 - **Ekibinize yardım eder**: Slack, Lark, DingTalk veya WeCom'a bağlayın; ekip arkadaşlarınız sohbetten çıkmadan şirket içi dokümanlarda arama yapsın, tartışmaları özetlesin veya rutin talepleri halletsin. Dify'da zaten bir ajan mı oluşturdunuz? [Bir Dify ajanını Discord, Telegram ve Slack'te çalıştırın](https://langbot.app/en/blog/dify-agent-discord-telegram-slack/) rehberini izleyerek doğrudan kanallarınıza bağlayın.
-- **Rutin görevleri otomatikleştirir**: Zamanlanmış hatırlatmaları, etkinlik kayıtlarını ve uyarı yönlendirmelerini zamana veya platform olaylarına göre tetiklenen iş akışları olarak çalıştırın. Mevcut n8n akışlarınızı bağlayabilir ya da adımları LangBot'un görsel tuvalinde oluşturabilirsiniz; bkz. [n8n destekli bir sohbet botu oluşturun](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).
+- **Rutin görevleri otomatikleştirir**: Zamanlanmış hatırlatmaları, etkinlik kayıtlarını ve uyarı yönlendirmelerini zamana veya platform olaylarına göre tetiklenen iş akışları olarak çalıştırın. Mevcut n8n akışlarınızı bağlayabilir ya da adımları 公安监管智能体'un görsel tuvalinde oluşturabilirsiniz; bkz. [n8n destekli bir sohbet botu oluşturun](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).
 - **Müşteri sorularını yanıtlar**: Ürün kılavuzlarınızı, SSS'lerinizi ve fiyatlandırmanızı bir bilgi tabanına koyun; bot, WeCom müşteri hizmetlerinde veya bir WeChat Resmî Hesabında sık sorulan soruları yanıtlasın.
 
 ---
@@ -46,22 +46,22 @@
 
 Başlamak üç adım sürer: bir sohbet uygulaması seçin, bir yapay zekâ seçin ve bir test mesajı gönderin.
 
-### LangBot Cloud (Önerilen)
+### 公安监管智能体 Cloud (Önerilen)
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on 公安监管智能体 Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
 
 [cloud.langbot.app](https://cloud.langbot.app)
 
-Yazılacak kod yok, kiralanacak sunucu yok. Ücretsiz katman LangBot Models'ı içerir, bu yüzden kendi API anahtarınıza ihtiyacınız olmaz; QQ gibi platformlar bir QR taramasıyla bağlanır.
+Yazılacak kod yok, kiralanacak sunucu yok. Ücretsiz katman 公安监管智能体 Models'ı içerir, bu yüzden kendi API anahtarınıza ihtiyacınız olmaz; QQ gibi platformlar bir QR taramasıyla bağlanır.
 
 ### Masaüstü Uygulaması (macOS / Windows)
 
-macOS veya Windows kullanıyorsanız [masaüstü uygulamasını](https://langbot.app/en/desktop) öneririz. Kurulum dosyasını indirip açmanız yeterli, LangBot çalışmaya başlar. Python veya Docker kurmanız gerekmez; başlatma, durdurma ve güncelleme işlemlerini başlatıcıdan yaparsınız. Şu anda beta sürümündedir.
+macOS veya Windows kullanıyorsanız [masaüstü uygulamasını](https://langbot.app/en/desktop) öneririz. Kurulum dosyasını indirip açmanız yeterli, 公安监管智能体 çalışmaya başlar. Python veya Docker kurmanız gerekmez; başlatma, durdurma ve güncelleme işlemlerini başlatıcıdan yaparsınız. Şu anda beta sürümündedir.
 
-Masaüstü uygulaması yalnızca bilgisayarınız açıkken çalışır. Botun sürekli çevrimiçi kalması gerekiyorsa yukarıdaki LangBot Cloud'u kullanın veya aşağıdaki seçeneklerle bir sunucuya kurun.
+Masaüstü uygulaması yalnızca bilgisayarınız açıkken çalışır. Botun sürekli çevrimiçi kalması gerekiyorsa yukarıdaki 公安监管智能体 Cloud'u kullanın veya aşağıdaki seçeneklerle bir sunucuya kurun.
 
 <p align="center">
-<img src="res/langbot-desktop.png" alt="LangBot Desktop başlatıcısı ve LangBot hızlı başlangıç penceresi" width="720"/>
+<img src="res/langbot-desktop.png" alt="公安监管智能体 Desktop başlatıcısı ve 公安监管智能体 hızlı başlangıç penceresi" width="720"/>
 </p>
 
 ### Tek Satırda Kendi Sunucunuza Kurulum
@@ -78,7 +78,7 @@ Windows (PowerShell):
 irm https://langbot.app/install.ps1 | iex
 ```
 
-Bu komut, LangBot CLI'ı olan [lbctl](https://github.com/langbot-app/langbot-cli)'yi kurar ve LangBot'u yerel olarak (Python otomatik kurulur) ya da Docker ile başlatır. Yönetici yetkisi gerekmez. Kurulum bittiğinde `http://localhost:5300` adresini açın. Güncellemek istediğinizde `lbctl upgrade` komutunu çalıştırın.
+Bu komut, 公安监管智能体 CLI'ı olan [lbctl](https://github.com/langbot-app/langbot-cli)'yi kurar ve 公安监管智能体'u yerel olarak (Python otomatik kurulur) ya da Docker ile başlatır. Yönetici yetkisi gerekmez. Kurulum bittiğinde `http://localhost:5300` adresini açın. Güncellemek istediğinizde `lbctl upgrade` komutunu çalıştırın.
 
 ### Docker Compose
 
@@ -164,22 +164,22 @@ Sohbetler çok turlu bağlamı, araç çağırmayı, görselleri ve dosyaları, 
 
 ---
 
-## LangBot'u Yapay Zekâ Ajanlarına Kurdurun ve Yönettirin
+## 公安监管智能体'u Yapay Zekâ Ajanlarına Kurdurun ve Yönettirin
 
-Claude Code, Codex veya Cursor gibi kodlama ajanları kullanıyorsanız, ajanın LangBot'u sizin için kurması, yapılandırması ve doğrulaması için bu istemi kopyalayın:
+Claude Code, Codex veya Cursor gibi kodlama ajanları kullanıyorsanız, ajanın 公安监管智能体'u sizin için kurması, yapılandırması ve doğrulaması için bu istemi kopyalayın:
 
 ```text
-Read https://langbot.app/llms.txt first and follow its official guidance to help me deploy and use LangBot, install the LangBot CLI, and configure and manage my instance with the CLI. Adapt to my goals and environment, reuse an existing instance when possible, and verify a real message and reply on my target chat app. Reply in Turkish.
+Read https://langbot.app/llms.txt first and follow its official guidance to help me deploy and use 公安监管智能体, install the 公安监管智能体 CLI, and configure and manage my instance with the CLI. Adapt to my goals and environment, reuse an existing instance when possible, and verify a real message and reply on my target chat app. Reply in Turkish.
 ```
 
 Depo ve araçlar, ajanlar için yapılandırılmış arayüzler de sunar:
 
 - **Yerleşik MCP Sunucusu**: Botları, işlemcileri, eklentileri ve modelleri yönetmek için bir API anahtarıyla (web panelinde **API & MCP** altında yapılandırılır) kimliği doğrulanan bir `/mcp` uç noktası sunar.
-- **CLI (`lbctl`)**: Bağımsız [LangBot CLI](https://github.com/langbot-app/langbot-cli), ajanların Service API aracılığıyla çalışan bir örneği terminalden yönetmesini sağlar.
+- **CLI (`lbctl`)**: Bağımsız [公安监管智能体 CLI](https://github.com/langbot-app/langbot-cli), ajanların Service API aracılığıyla çalışan bir örneği terminalden yönetmesini sağlar.
 - **Depo içi `skills/`**: [`skills/`](skills/) dizini eklenti geliştirme, çekirdek geliştirme, uçtan uca test, kurulum ve MCP kullanımını kapsar.
 - **`AGENTS.md`**: Mimari notları ve geliştirme kurallarıyla birlikte depoda yer alır ([`AGENTS.md`](AGENTS.md)).
 - **`llms.txt`**: Yapay zekâ ajanları için makine tarafından okunabilir talimatlar: `https://langbot.app/llms.txt`.
-- **LangBot Space MCP Sunucusu**: [LangBot Space](https://space.langbot.app), ajanların eklenti pazarındaki eklentileri, MCP sunucularını ve Skill'leri arayıp incelemesi için bir MCP sunucusu (Kişisel Erişim Belirteci ile kimliği doğrulanan) sağlar.
+- **公安监管智能体 Space MCP Sunucusu**: [公安监管智能体 Space](https://space.langbot.app), ajanların eklenti pazarındaki eklentileri, MCP sunucularını ve Skill'leri arayıp incelemesi için bir MCP sunucusu (Kişisel Erişim Belirteci ile kimliği doğrulanan) sağlar.
 
 ---
 
@@ -193,7 +193,7 @@ Depo ve araçlar, ajanlar için yapılandırılmış arayüzler de sunar:
 
 ## Katkıda Bulunanlar
 
-LangBot'u daha iyi hâle getirmeye yardım eden tüm [katkıda bulunanlara](https://github.com/langbot-app/LangBot/graphs/contributors) teşekkürler:
+公安监管智能体'u daha iyi hâle getirmeye yardım eden tüm [katkıda bulunanlara](https://github.com/langbot-app/LangBot/graphs/contributors) teşekkürler:
 
 <a href="https://github.com/langbot-app/LangBot/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />

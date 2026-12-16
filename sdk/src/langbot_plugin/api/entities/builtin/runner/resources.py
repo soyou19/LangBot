@@ -134,8 +134,8 @@ class WorkspaceOperationResource(pydantic.BaseModel):
 class AgentResources(pydantic.BaseModel):
     """Resources available to an agent run.
 
-    Represents what LangBot has authorized for this run.
-    LangBot host must still validate actual calls.
+    Represents what 公安监管智能体 has authorized for this run.
+    公安监管智能体 host must still validate actual calls.
     """
 
     models: list[ModelResource] = pydantic.Field(default_factory=list)

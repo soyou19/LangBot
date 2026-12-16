@@ -146,7 +146,7 @@ class SandboxAdmissionController:
         if resolver is None:
             raise EntitlementUnavailableError('Workspace entitlement resolver is unavailable')
         if context.instance_uuid != resolver.instance_uuid:
-            raise EntitlementUnavailableError('Workspace entitlement targets another LangBot instance')
+            raise EntitlementUnavailableError('Workspace entitlement targets another 公安监管智能体 instance')
 
         lock = self._workspace_lock(context.workspace_uuid)
         async with lock:

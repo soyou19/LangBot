@@ -139,7 +139,7 @@ def command_version(suite, case, row):
                 and bool(reply.get('reply_to'))
                 and isinstance(parts, list)
                 and all(isinstance(part, dict) and part.get('type') == 'Plain' for part in parts)
-                and ''.join(part.get('text', '') for part in parts) == f'LangBot Version: {version}',
+                and ''.join(part.get('text', '') for part in parts) == f'公安监管智能体 Version: {version}',
                 'Version command did not return the exact Core version in the originating session',
             ),
         )

@@ -6,8 +6,8 @@ metadata:
     en_US: DashScope
     zh_Hans: 百炼
   description:
-    en_US: Run an Aliyun DashScope application as a LangBot Runner.
-    zh_Hans: 将阿里云百炼应用作为 LangBot 运行器运行。
+    en_US: Run an Aliyun DashScope application as a 公安监管智能体 Runner.
+    zh_Hans: 将阿里云百炼应用作为 公安监管智能体 运行器运行。
 spec:
   usages: [agent]
   config:
@@ -75,8 +75,8 @@ spec:
     - name: output-files-enabled
       label: {en_US: Allow run-scoped file returns, zh_Hans: 允许本轮回传文件}
       description:
-        en_US: An authorized upstream workflow can return selected bytes through its enabled LangBot MCP gateway.
-        zh_Hans: 上游工作流可以通过已启用的 LangBot MCP 网关回传本轮选定文件。
+        en_US: An authorized upstream workflow can return selected bytes through its enabled 公安监管智能体 MCP gateway.
+        zh_Hans: 上游工作流可以通过已启用的 公安监管智能体 MCP 网关回传本轮选定文件。
       type: boolean
       default: true
       required: false
@@ -93,8 +93,8 @@ spec:
         value: true
     - name: langbot-assets-enabled
       label:
-        en_US: Enable LangBot Assets
-        zh_Hans: 启用 LangBot 资产
+        en_US: Enable 公安监管智能体 Assets
+        zh_Hans: 启用 公安监管智能体 资产
       type: boolean
       required: false
       default: false
@@ -111,8 +111,8 @@ spec:
         value: true
     - name: langbot-assets-gateway-host
       label:
-        en_US: LangBot Asset Gateway Host
-        zh_Hans: LangBot 资产网关监听地址
+        en_US: 公安监管智能体 Asset Gateway Host
+        zh_Hans: 公安监管智能体 资产网关监听地址
       type: string
       required: false
       default: '0.0.0.0'
@@ -122,8 +122,8 @@ spec:
         value: true
     - name: langbot-assets-gateway-port
       label:
-        en_US: LangBot Asset Gateway Port
-        zh_Hans: LangBot 资产网关端口
+        en_US: 公安监管智能体 Asset Gateway Port
+        zh_Hans: 公安监管智能体 资产网关端口
       type: integer
       required: false
       default: 8765
@@ -133,8 +133,8 @@ spec:
         value: true
     - name: langbot-assets-gateway-request-timeout
       label:
-        en_US: LangBot Asset Gateway Request Timeout
-        zh_Hans: LangBot 资产网关请求超时
+        en_US: 公安监管智能体 Asset Gateway Request Timeout
+        zh_Hans: 公安监管智能体 资产网关请求超时
       type: integer
       required: false
       default: 60
@@ -144,8 +144,8 @@ spec:
         value: true
     - name: langbot-assets-token-ttl
       label:
-        en_US: LangBot Asset Token TTL
-        zh_Hans: LangBot 资产令牌有效期
+        en_US: 公安监管智能体 Asset Token TTL
+        zh_Hans: 公安监管智能体 资产令牌有效期
       type: integer
       required: false
       default: 3600
@@ -155,8 +155,8 @@ spec:
         value: true
     - name: langbot-assets-input-name
       label:
-        en_US: LangBot Asset Token Input Name
-        zh_Hans: LangBot 资产令牌输入变量名
+        en_US: 公安监管智能体 Asset Token Input Name
+        zh_Hans: 公安监管智能体 资产令牌输入变量名
       type: string
       required: false
       default: 'langbot_asset_run_token'

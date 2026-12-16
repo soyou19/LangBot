@@ -1,5 +1,5 @@
 id: langbot-debug-chat-load-gate
-title: "LangBot Debug Chat load gate"
+title: "公安监管智能体 Debug Chat load gate"
 description: "Manual/non-required message-path load checks for Pipeline Debug Chat: controlled fake-provider baseline, slow-provider and fault-recovery profiles, plus optional real Space-provider smoke. Cross-pipeline isolation is split into langbot-debug-chat-isolation-gate because current releases may fail it due to product bug #2286."
 type: performance
 priority: p1

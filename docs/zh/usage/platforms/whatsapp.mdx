@@ -1,10 +1,10 @@
 ---
 title: "WhatsApp"
-description: "用 LangBot 搭建 WhatsApp AI 机器人，通过 WhatsApp Business Cloud API 把大模型与智能体接入 WhatsApp 商业账号。"
+description: "用 公安监管智能体 搭建 WhatsApp AI 机器人，通过 WhatsApp Business Cloud API 把大模型与智能体接入 WhatsApp 商业账号。"
 icon: "/images/platforms/whatsapp.svg"
 ---
 
-本文介绍如何将 LangBot 与 WhatsApp Business Cloud API 对接，实现 WhatsApp 机器人功能。适配器只使用 Meta 官方 API，不使用非官方 Web 协议。
+本文介绍如何将 公安监管智能体 与 WhatsApp Business Cloud API 对接，实现 WhatsApp 机器人功能。适配器只使用 Meta 官方 API，不使用非官方 Web 协议。
 
 <Note>
 WhatsApp 适配器由社区维护，在适配器选择页上标注「社区维护」。遇到问题或想参与改进，欢迎到 [GitHub](https://github.com/langbot-app/LangBot/issues) 反馈或提交 PR。
@@ -29,9 +29,9 @@ WhatsApp 适配器由社区维护，在适配器选择页上标注「社区维�
 
 **关于访问令牌：** API Setup 页面提供的访问令牌是临时令牌，会过期，不能长期使用。需要在 **Business Settings** 中创建 System User，为其授予 WhatsApp 商业账号的权限，并生成永久访问令牌。
 
-## 对接 LangBot
+## 对接 公安监管智能体
 
-接下来打开 LangBot 配置页面：
+接下来打开 公安监管智能体 配置页面：
 
 1. 点击 "机器人"，然后点击 "添加"。
 2. 在 "平台/适配器选择" 中选择 "WhatsApp"。
@@ -47,25 +47,25 @@ WhatsApp 适配器由社区维护，在适配器选择页上标注「社区维�
    - **Inline Media Limit in bytes**（可选）：默认 `10485760`；不超过该大小的入站媒体会下载进消息，更大的资源改为按需流式读取
 4. 点击 "保存" 完成配置。
 
-页面中的 **Webhook Callback URL** 由 LangBot 生成，只用于展示和复制。
+页面中的 **Webhook Callback URL** 由 公安监管智能体 生成，只用于展示和复制。
 
 ## 配置 Webhook
 
 <Info>
-推荐您先参照[配置 HTTP 反向代理](/zh/workshop/production/proxy-and-ssl)来配置 LangBot 回调地址。
+推荐您先参照[配置 HTTP 反向代理](/zh/workshop/production/proxy-and-ssl)来配置 公安监管智能体 回调地址。
 </Info>
 
 <Tip>
-**不想配置公网和域名？** [LangBot Cloud](https://space.langbot.app/cloud) 自带域名和 HTTPS，开箱即用。
+**不想配置公网和域名？** [公安监管智能体 Cloud](https://space.langbot.app/cloud) 自带域名和 HTTPS，开箱即用。
 </Tip>
 
-1. 在 LangBot 的机器人页面复制 **Webhook Callback URL**（形如 `https://你的域名/bots/机器人UUID`）。
+1. 在 公安监管智能体 的机器人页面复制 **Webhook Callback URL**（形如 `https://你的域名/bots/机器人UUID`）。
 2. 打开 Meta 应用面板，进入 **WhatsApp > Configuration > Webhook**。
 3. 将回调地址粘贴到 Callback URL。
-4. 在 Verify Token 中填入与 LangBot 中完全相同的 **Verify Token**，点击 **Verify**。
+4. 在 Verify Token 中填入与 公安监管智能体 中完全相同的 **Verify Token**，点击 **Verify**。
 5. 验证通过后，在 Webhook fields 中订阅 `messages` 字段。
 
-入站消息通过统一的 Webhook 地址 `/bots/<机器人 UUID>`（GET + POST）进入 LangBot，不需要为该适配器单独开放端口。
+入站消息通过统一的 Webhook 地址 `/bots/<机器人 UUID>`（GET + POST）进入 公安监管智能体，不需要为该适配器单独开放端口。
 
 ### Webhook 校验
 
@@ -78,7 +78,7 @@ WhatsApp 适配器由社区维护，在适配器选择页上标注「社区维�
 
 适配器支持 `message.received`、`message.reaction`、`interaction.callback` 和 `platform.specific` 四类事件。
 
-| WhatsApp 事件 | LangBot 事件 |
+| WhatsApp 事件 | 公安监管智能体 事件 |
 | --- | --- |
 | 文本、图片、贴纸、音频、视频、文档、位置、联系人消息 | `message.received` |
 | 模板快捷回复按钮 | `message.received` |
@@ -139,15 +139,15 @@ WhatsApp 只允许在**客服窗口**内发送自由格式消息。窗口由用�
 ### Webhook 验证失败
 
 - 确认回调地址可以从公网通过 HTTPS 访问。
-- 确认 Meta 面板中填写的 Verify Token 与 LangBot 中的完全一致。
-- 确认 LangBot 服务正在运行，且反向代理把 `/bots/<机器人 UUID>` 的 GET 请求转到了 LangBot。
+- 确认 Meta 面板中填写的 Verify Token 与 公安监管智能体 中的完全一致。
+- 确认 公安监管智能体 服务正在运行，且反向代理把 `/bots/<机器人 UUID>` 的 GET 请求转到了 公安监管智能体。
 
 ### 收不到消息
 
 - 确认已在 Webhook fields 中订阅 `messages` 字段。
 - 确认机器人已启用，并且事件路由中为 `message.received` 绑定了处理器。
 - 检查号码 ID 是否填对：载荷中号码 ID 与配置不一致的请求会被忽略。
-- 查看 LangBot 日志中是否有签名校验失败（401）的记录。
+- 查看 公安监管智能体 日志中是否有签名校验失败（401）的记录。
 
 ### 窗口外发送失败
 

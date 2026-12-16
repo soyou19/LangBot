@@ -1,5 +1,5 @@
 """
-Minimal fake flow smoke tests for LangBot.
+Minimal fake flow smoke tests for 公安监管智能体.
 
 These tests verify basic component interactions using fake providers and platforms.
 Not a full pipeline integration test - tests individual factory components.
@@ -279,7 +279,7 @@ class TestFakeMessageFlow:
 class TestMessageFlowIntegration:
     """Minimal fake flow integration tests.
 
-    These tests verify component interactions but do NOT run full LangBot pipeline.
+    These tests verify component interactions but do NOT run full 公安监管智能体 pipeline.
     For real pipeline tests, integration tests are needed (planned).
     """
 
@@ -293,7 +293,7 @@ class TestMessageFlowIntegration:
         3. Fake platform captures outbound response
         4. No unexpected exception
 
-        Note: This does NOT run actual LangBot pipeline stages.
+        Note: This does NOT run actual 公安监管智能体 pipeline stages.
         """
         # Setup
         platform = FakePlatform(bot_account_id='test-bot')

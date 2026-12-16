@@ -1,9 +1,9 @@
 ---
 title: "系统环境设置"
-description: "完整说明 LangBot config.yaml 的 API、并发、数据库、向量库、存储、插件、MCP、监控与 Box 配置。"
+description: "完整说明 公安监管智能体 config.yaml 的 API、并发、数据库、向量库、存储、插件、MCP、监控与 Box 配置。"
 ---
 
-LangBot 的运行配置位于 `data/config.yaml`。首次启动会从默认模板生成该文件；下面的示例与 LangBot 仓库中的 [`src/langbot/templates/config.yaml`](https://github.com/langbot-app/LangBot/blob/master/src/langbot/templates/config.yaml) 保持一致。
+公安监管智能体 的运行配置位于 `data/config.yaml`。首次启动会从默认模板生成该文件；下面的示例与 公安监管智能体 仓库中的 [`src/langbot/templates/config.yaml`](https://github.com/langbot-app/LangBot/blob/master/src/langbot/templates/config.yaml) 保持一致。
 
 <Info>
 大多数自部署用户只需要关注公网地址、数据库/向量库、对象存储与 Box Runtime。未理解用途的容量和 Cloud 安全上限建议保持默认值。
@@ -49,7 +49,7 @@ email:
         password: ''
         starttls: true
         ssl: false
-# 工作区失败告警（站内、邮件、LangBot Space、Webhook）。
+# 工作区失败告警（站内、邮件、公安监管智能体 Space、Webhook）。
 alerts:
     # false 表示整个实例停止判定告警和发送通知。
     enabled: true
@@ -334,7 +334,7 @@ box:
         api_key: ''
         api_url: ''
         template: ''
-# LangBot Space OAuth、模型网关和遥测设置。
+# 公安监管智能体 Space OAuth、模型网关和遥测设置。
 space:
     url: 'https://space.langbot.app'
     models_gateway_api_url: 'https://api.langbot.cloud/v1'
@@ -347,7 +347,7 @@ space:
 
 ### API、WebUI 与成员邀请
 
-- `api.port`：LangBot HTTP API 与 WebUI 的监听端口，默认 `5300`。
+- `api.port`：公安监管智能体 HTTP API 与 WebUI 的监听端口，默认 `5300`。
 - `api.webhook_prefix`：对外可访问的服务地址，用于生成机器人平台的 Webhook 回调地址；生产环境通常应设置为反向代理后的 HTTPS 域名。
 - `api.extra_webhook_prefix`：需要同时展示第二个回调入口时使用，留空即不启用。
 - `api.webui_url`：WebUI 与 API 跨域部署时的浏览器端规范来源，例如开发环境的 `http://localhost:3000`。OAuth 回调只信任该配置与 `webhook_prefix`，不会信任请求中的 `Host` 或 `Origin` 请求头。
@@ -370,7 +370,7 @@ space:
 
 ### Cloud 目录安全上限
 
-`cloud.directory` 是单个 LangBot Cloud 逻辑实例的**运行安全上限**，不是套餐权益：
+`cloud.directory` 是单个 公安监管智能体 Cloud 逻辑实例的**运行安全上限**，不是套餐权益：
 
 - `max_active_workspaces`：允许加载的活跃 Workspace 数量，Core 绝对上限为 `10000`。
 - `max_snapshot_workspaces` / `max_snapshot_memberships`：一次签名目录快照允许携带的 Workspace 与成员关系数量。
@@ -425,10 +425,10 @@ space:
 - `box.docker.cpu_limit_enabled: false` 只取消 Docker 的 CPU 参数，内存与 PID 限制仍然生效。
 - `box.e2b` 用于 E2B 或自托管兼容服务。
 
-### LangBot Space
+### 公安监管智能体 Space
 
 - `space.url`：Space OAuth 与 API 服务地址。
-- `space.models_gateway_api_url`：LangBot MaaS 的 OpenAI 兼容模型网关地址。
+- `space.models_gateway_api_url`：公安监管智能体 MaaS 的 OpenAI 兼容模型网关地址。
 - `space.oauth_authorize_url`：OAuth 授权页地址。
 - `space.disable_models_service` / `disable_telemetry`：分别关闭 Space 模型服务与遥测上报。
 
@@ -446,19 +446,19 @@ space:
 - `MCP__STDIO__ENABLED` → `mcp.stdio.enabled`
 - `BOX__DEFAULT_MEMORY_MB` → `box.default_memory_mb`
 
-启动时，LangBot 会读取环境变量、应用对应配置，并写入 `data/config.yaml`。
+启动时，公安监管智能体 会读取环境变量、应用对应配置，并写入 `data/config.yaml`。
 
 SQLite 的 `DATABASE__SQLITE__EXPERIMENTAL_WRITE_QUEUE` 支持 `split`（独立状态队列）、`artifact_ledger`（仅 Artifact 和 Ledger）、`true`（共享队列）和 `false`（关闭），不受原 YAML 值类型影响。要修改已保存的模式，请设置新的覆盖值，或移除环境变量后编辑 YAML；只移除环境变量会保留上次保存的模式。
 
 <Note>
-Docker 部署中，统一把 `BOX__*` 环境变量设置在 `langbot` 服务上。LangBot 会通过 INIT RPC 将 Box 配置传给 `langbot_box`；直接在 `langbot_box` 服务上设置 `LANGBOT_BOX_*` 或 `BOX__*` 不会被读取。
+Docker 部署中，统一把 `BOX__*` 环境变量设置在 `langbot` 服务上。公安监管智能体 会通过 INIT RPC 将 Box 配置传给 `langbot_box`；直接在 `langbot_box` 服务上设置 `LANGBOT_BOX_*` 或 `BOX__*` 不会被读取。
 </Note>
 
 ## 可选遥测
 
 遥测默认开启，可以关闭。
 
-在 `data/config.yaml` 的现有 `space` 节点中设置以下值，保留其他配置，然后重启 LangBot：
+在 `data/config.yaml` 的现有 `space` 节点中设置以下值，保留其他配置，然后重启 公安监管智能体：
 
 ```yaml
 space:

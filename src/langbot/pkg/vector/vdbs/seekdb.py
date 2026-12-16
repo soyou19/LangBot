@@ -100,7 +100,7 @@ _ENGLISH_STOP_WORDS = frozenset(
 
 
 class SeekDBVectorDatabase(VectorDatabase):
-    """SeekDB vector database adapter for LangBot.
+    """SeekDB vector database adapter for 公安监管智能体.
 
     SeekDB is an AI-native search database by OceanBase that unifies
     relational, vector, text, JSON and GIS in a single engine.
@@ -115,7 +115,7 @@ class SeekDBVectorDatabase(VectorDatabase):
     def __init__(self, ap: app.Application):
         if not SEEKDB_AVAILABLE:
             raise ImportError(
-                "SeekDB support is not installed. Install LangBot with the 'seekdb' extra: "
+                "SeekDB support is not installed. Install 公安监管智能体 with the 'seekdb' extra: "
                 "uv sync --extra seekdb (source), uvx --from 'langbot[seekdb]@latest' langbot (PyPI), "
                 'or use the rockchin/langbot:<tag>-seekdb Docker image.'
             )
@@ -182,7 +182,7 @@ class SeekDBVectorDatabase(VectorDatabase):
             await bounded_executor.run_blocking_cleanup(close)
 
     def _normalize_collection_name(self, collection: str) -> str:
-        """SeekDB only accepts [a-zA-Z0-9_], while LangBot uses UUID-like KB IDs."""
+        """SeekDB only accepts [a-zA-Z0-9_], while 公安监管智能体 uses UUID-like KB IDs."""
         normalized = re.sub(r'[^A-Za-z0-9_]', '_', collection)
         if normalized != collection:
             self.ap.logger.info(f"Normalized SeekDB collection name: '{collection}' -> '{normalized}'")
@@ -227,7 +227,7 @@ class SeekDBVectorDatabase(VectorDatabase):
             )
 
         # Create HNSW + IK max_word full-text schema without built-in embedding
-        # (LangBot manages embeddings externally). ``ik_max_word`` outperforms
+        # (公安监管智能体 manages embeddings externally). ``ik_max_word`` outperforms
         # SeekDB's default ``ik_smart`` on both Chinese and English full-text recall.
         config = HNSWConfiguration(dimension=vector_size, distance='cosine')
         remember_bounded_mapping(

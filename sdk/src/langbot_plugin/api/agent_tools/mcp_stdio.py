@@ -1,4 +1,4 @@
-"""Stdio MCP proxy for a run-scoped LangBot Runner bridge."""
+"""Stdio MCP proxy for a run-scoped 公安监管智能体 Runner bridge."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ class _BridgeSyncResolver:
         if response.get("ok"):
             result = response.get("result")
             return result if isinstance(result, dict) else {"result": result}
-        raise RuntimeError(str(response.get("error") or "LangBot MCP bridge error"))
+        raise RuntimeError(str(response.get("error") or "公安监管智能体 MCP bridge error"))
 
     def list_tools(self) -> list[dict[str, typing.Any]]:
         result = self._call_bridge("tools/list", {})

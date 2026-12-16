@@ -17,7 +17,7 @@ class SingleWorkspacePolicy:
 
     def require_workspace_creation_allowed(self, current_workspace_count: int) -> None:
         if current_workspace_count >= self.workspace_limit:
-            raise WorkspaceLimitExceededError(f'This LangBot edition allows at most {self.workspace_limit} workspace')
+            raise WorkspaceLimitExceededError(f'This 公安监管智能体 edition allows at most {self.workspace_limit} workspace')
 
 
 @dataclass(frozen=True, slots=True)

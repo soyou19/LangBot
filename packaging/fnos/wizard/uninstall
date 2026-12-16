@@ -5,7 +5,7 @@
             {
                 "type": "radio",
                 "field": "wizard_keep_data",
-                "label": "是否保留 LangBot 数据（插件、配置、日志）",
+                "label": "是否保留 公安监管智能体 数据（插件、配置、日志）",
                 "initValue": "yes",
                 "options": [
                     { "label": "保留数据（重新安装后可继续使用）", "value": "yes" },

@@ -1,4 +1,4 @@
-"""LangBot entry point for package execution"""
+"""公安监管智能体 entry point for package execution"""
 
 import asyncio
 import argparse
@@ -21,7 +21,7 @@ asciiart = r"""
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description='LangBot')
+    parser = argparse.ArgumentParser(description='公安监管智能体')
     parser.add_argument(
         '--standalone-runtime',
         action='store_true',
@@ -47,7 +47,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 async def main_entry(loop: asyncio.AbstractEventLoop):
-    """Main entry point for LangBot"""
+    """Main entry point for 公安监管智能体"""
     args = _build_parser().parse_args()
 
     if args.standalone_runtime:
@@ -76,13 +76,13 @@ async def main_entry(loop: asyncio.AbstractEventLoop):
         missing_deps = await deps.check_deps()
 
         if missing_deps:
-            print('以下依赖包未安装，LangBot 无法启动：')
-            print('These dependencies are missing, LangBot cannot start:')
+            print('以下依赖包未安装，公安监管智能体 无法启动：')
+            print('These dependencies are missing, 公安监管智能体 cannot start:')
             for dep in missing_deps:
                 print('-', deps.required_deps[dep])
-            print('请重新安装 LangBot（推荐使用 lbctl 管理部署），不要在运行中的环境里手动补装。')
+            print('请重新安装 公安监管智能体（推荐使用 lbctl 管理部署），不要在运行中的环境里手动补装。')
             print(
-                'Please reinstall LangBot (lbctl-managed deployments are recommended) instead of patching this environment.'
+                'Please reinstall 公安监管智能体 (lbctl-managed deployments are recommended) instead of patching this environment.'
             )
             sys.exit(1)
 

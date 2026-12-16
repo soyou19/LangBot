@@ -186,7 +186,7 @@ async function main() {
   try {
     if (!existsSync(langbotRepo)) {
       result.status = "env_issue";
-      result.reason = `LANGBOT_REPO/default ../LangBot did not resolve: ${langbotRepo}`;
+      result.reason = `LANGBOT_REPO/default ../公安监管智能体 did not resolve: ${langbotRepo}`;
     } else {
       const childEnv = {
         ...process.env,

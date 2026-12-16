@@ -56,7 +56,7 @@ jobs:
           if-no-files-found: error
 
   sync:
-    name: Publish to LangBot Wiki
+    name: Publish to 公安监管智能体 Wiki
     if: github.event_name != 'pull_request' && github.repository == 'langbot-app/LangBot' && github.ref == 'refs/heads/master' && vars.DOCS_PUBLISH_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest

@@ -1,17 +1,17 @@
 ---
 name: langbot-eba-adapter-dev
-description: Build, refactor, and test LangBot platform adapters for the Event-Based Agents architecture. Use when adding or migrating Telegram, Discord, or other messaging platform adapters to the EBA adapter layout, validating unified event/message conversion, writing live adapter probes, or using standalone plugin runtime plus Computer Use for end-to-end platform testing.
+description: Build, refactor, and test 公安监管智能体 platform adapters for the Event-Based Agents architecture. Use when adding or migrating Telegram, Discord, or other messaging platform adapters to the EBA adapter layout, validating unified event/message conversion, writing live adapter probes, or using standalone plugin runtime plus Computer Use for end-to-end platform testing.
 ---
 
-# LangBot EBA Adapter Development
+# 公安监管智能体 EBA Adapter Development
 
-Use this skill when implementing or reviewing a LangBot platform adapter under the Event-Based Agents architecture.
+Use this skill when implementing or reviewing a 公安监管智能体 platform adapter under the Event-Based Agents architecture.
 
 Drive a live instance through the `langbot-mcp-ops` skill. Repository-wide adapter rules: "Platform Adapters" in the root `AGENTS.md`.
 
 ## Core Rule
 
-Do not let platform-native event or message shapes leak into LangBot's common path. Each adapter must convert incoming SDK objects into unified EBA entities before dispatch:
+Do not let platform-native event or message shapes leak into 公安监管智能体's common path. Each adapter must convert incoming SDK objects into unified EBA entities before dispatch:
 
 - Events: `langbot_plugin.api.entities.builtin.platform.events`
 - Message chains: `langbot_plugin.api.entities.builtin.platform.message.MessageChain`
@@ -137,7 +137,7 @@ Cover at least:
 Run the existing reference adapter tests too:
 
 ```bash
-cd LangBot
+cd 公安监管智能体
 uv run pytest tests/unit_tests/platform/test_<platform>_eba_adapter.py tests/unit_tests/platform/test_telegram_eba_adapter.py
 uv run python -m py_compile tests/e2e/live_<platform>_eba_probe.py
 git diff --check
@@ -147,8 +147,8 @@ git diff --check
 
 Direct adapter live probes are useful diagnostics, but they are not sufficient acceptance evidence for EBA. Treat `tests/e2e/live_<platform>_eba_probe.py` as an auxiliary tool only. The final adapter record must distinguish:
 
-- `plugin-e2e-ui`: real SDK plugin through standalone runtime, LangBot core, adapter, and a real/simulator UI action. This can mark an inbound UI item complete.
-- `plugin-e2e-protocol`: real SDK plugin through standalone runtime, LangBot core, adapter, and a protocol-boundary injected event. This is useful evidence but must not be claimed as UI coverage.
+- `plugin-e2e-ui`: real SDK plugin through standalone runtime, 公安监管智能体 core, adapter, and a real/simulator UI action. This can mark an inbound UI item complete.
+- `plugin-e2e-protocol`: real SDK plugin through standalone runtime, 公安监管智能体 core, adapter, and a protocol-boundary injected event. This is useful evidence but must not be claimed as UI coverage.
 - `plugin-e2e-outbound`: real SDK plugin calls an API and the bot output is visible in the real/simulator UI. This can mark send/API coverage complete.
 - `adapter-live`: direct adapter probe connected to a real/simulator endpoint. This is auxiliary only.
 - `unit`: mocked conversion/API-shape coverage. This is auxiliary only.
@@ -178,7 +178,7 @@ For media/component acceptance, keep the direction and trigger source explicit:
 
 ## Standalone Runtime + Plugin Test
 
-When validating the whole LangBot EBA path, test with the SDK standalone runtime and a real test plugin. This is the required acceptance path; direct adapter calls do not prove the EBA architecture path.
+When validating the whole 公安监管智能体 EBA path, test with the SDK standalone runtime and a real test plugin. This is the required acceptance path; direct adapter calls do not prove the EBA architecture path.
 
 The required path is:
 
@@ -187,11 +187,11 @@ Real platform / simulator UI
   -> platform SDK native event
   -> adapter event converter
   -> unified EBA event/entity/message types
-  -> LangBot core event dispatch
+  -> 公安监管智能体 core event dispatch
   -> standalone SDK runtime
   -> real test plugin listener
   -> plugin calls platform APIs through SDK
-  -> LangBot core API dispatch
+  -> 公安监管智能体 core API dispatch
   -> adapter API implementation
   -> real platform / simulator UI
 ```
@@ -207,8 +207,8 @@ uv run python -m langbot_plugin.cli.__init__ rt \
   --ws-debug-port 5401 \
   --skip-deps-check
 
-# Terminal 2, LangBot repo root
-cd LangBot
+# Terminal 2, 公安监管智能体 repo root
+cd 公安监管智能体
 export PYTHONPATH=/absolute/path/to/LangBot/sdk/src:${PYTHONPATH:-}
 uv run main.py --standalone-runtime
 
@@ -229,7 +229,7 @@ The plugin evidence should be JSONL and include:
 - adapter name
 - chat type and chat ID
 - sender/user/group IDs with secrets redacted
-- `bot_uuid` and `adapter_name`, proving LangBot filled common routing fields before plugin dispatch
+- `bot_uuid` and `adapter_name`, proving 公安监管智能体 filled common routing fields before plugin dispatch
 - received `message_chain` component list
 - API action name, input summary, result or error
 - unsupported or blocked reason when an item is skipped
@@ -269,7 +269,7 @@ Do not declare an event or API in the manifest unless it has an implementation p
 - Telegram Bot API exposes only limited member lists; document capability gaps.
 - Do not mark moderation APIs verified unless they ran against a disposable target member/bot.
 - If `leave_group` is tested, run it last because the test bot will be removed from the server/group.
-- Restore local LangBot DB/test state after live runs if you enabled temporary bots or changed plugin settings.
+- Restore local 公安监管智能体 DB/test state after live runs if you enabled temporary bots or changed plugin settings.
 
 ## Documentation Record
 

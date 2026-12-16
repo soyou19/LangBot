@@ -620,7 +620,7 @@ class Application:
                 dedicated_members = self.user_service._space_dedicated_members()
             if dedicated_members is not None:
                 # Dedicated Cloud instances re-check Space-managed members so a
-                # removal on LangBot Space takes effect without a new login.
+                # removal on 公安监管智能体 Space takes effect without a new login.
                 maintenance_intervals['dedicated_members'] = 600.0
 
             if maintenance_intervals:
@@ -789,7 +789,7 @@ class Application:
                                     removed_members = await dedicated_members.sync_all()
                                     if removed_members:
                                         self.logger.info(
-                                            f'Removed {removed_members} member(s) no longer invited on LangBot Space'
+                                            f'Removed {removed_members} member(s) no longer invited on 公安监管智能体 Space'
                                         )
                                 except asyncio.CancelledError:
                                     raise

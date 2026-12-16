@@ -58,4 +58,4 @@ plugin treats its own object as a process-wide singleton.
   to release the cache.
 - Tests use the installed SDK and a synthetic Host KV that mirrors the real row
   key; the stdio regression test uses the real SDK over an OS subprocess. They
-  are not a live LangBot database test.
+  are not a live 公安监管智能体 database test.

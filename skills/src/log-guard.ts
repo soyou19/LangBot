@@ -821,8 +821,8 @@ function langBotRepoFromRoot(root: string): string | null {
   const candidates = [
     resolve(root),
     basename(resolve(root)) === "skills" ? resolve(root, "..") : "",
-    resolve(root, "../LangBot"),
-    resolve(root, "LangBot"),
+    resolve(root, "../公安监管智能体"),
+    resolve(root, "公安监管智能体"),
   ].filter(Boolean);
 
   const seen = new Set<string>();

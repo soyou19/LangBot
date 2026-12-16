@@ -1,6 +1,6 @@
 ---
 title: "Discord"
-description: "Build a Discord AI bot with LangBot. Connect GPT, Claude, Gemini, DeepSeek and Dify to your Discord server in minutes."
+description: "Build a Discord AI bot with 公安监管智能体. Connect GPT, Claude, Gemini, DeepSeek and Dify to your Discord server in minutes."
 icon: "/images/platforms/discord.svg"
 ---
 
@@ -8,11 +8,11 @@ icon: "/images/platforms/discord.svg"
 
 Open the [Discord Developer Portal](https://discord.com/developers/applications) and choose **New Application**. Do not include `Discord` in the application name: the portal rejects it. Complete the terms confirmation and verification shown by Discord.
 
-1. Copy the **Application ID** from **General Information**. This is the **Client ID** required by LangBot, not a server or channel ID.
-2. Open **Bot**, choose **Reset Token**, and complete verification. The token is shown only once. Enter it in LangBot; never include it in screenshots, source code, or public messages. Resetting invalidates the old token, so update LangBot as well.
+1. Copy the **Application ID** from **General Information**. This is the **Client ID** required by 公安监管智能体, not a server or channel ID.
+2. Open **Bot**, choose **Reset Token**, and complete verification. The token is shown only once. Enter it in 公安监管智能体; never include it in screenshots, source code, or public messages. Resetting invalidates the old token, so update 公安监管智能体 as well.
 3. Under **Privileged Gateway Intents**, enable **Server Members Intent** and **Message Content Intent**, then **Save Changes**. The new adapter requests both. **Presence Intent is not required**.
 
-## Connect LangBot
+## Connect 公安监管智能体
 
 Create a bot using the new **Discord** adapter (`discord-omni`). Enter the Client ID and token and save.
 
@@ -43,9 +43,9 @@ Open the generated link, select your test server, and authorize installation. Ad
 
 Send a message matching the trigger rules in a server channel, then open a DM from the bot's profile. Check ordinary replies, progressive streaming, image and text-file input, and actual returned attachments in both places. A filename or output path in a text reply is not proof that a file was delivered.
 
-Discord limits each message's length, so long streaming replies must be delivered in multiple messages. Verify the final segment and end marker; a successful LangBot run alone does not prove complete delivery. Image understanding requires a vision model; file processing requires suitable runner tools and sandbox support.
+Discord limits each message's length, so long streaming replies must be delivered in multiple messages. Verify the final segment and end marker; a successful 公安监管智能体 run alone does not prove complete delivery. Image understanding requires a vision model; file processing requires suitable runner tools and sandbox support.
 
-The adapter also exposes edits, deletions, reaction additions/removals, member joins/leaves, bot joins/leaves, and platform-specific events. Chats process messages; route other events to an Agent or plugin. Interaction submissions come from interactive components sent by LangBot, not every possible Discord event.
+The adapter also exposes edits, deletions, reaction additions/removals, member joins/leaves, bot joins/leaves, and platform-specific events. Chats process messages; route other events to an Agent or plugin. Interaction submissions come from interactive components sent by 公安监管智能体, not every possible Discord event.
 
 For message events, `chat_id` is the channel ID and `group.id` is the server ID. Use the channel ID for channel delivery and the server ID for server/member queries and management. They are not interchangeable.
 
@@ -58,7 +58,7 @@ For member join/leave events, there is no originating channel. Replies use the s
 - **Gateway login fails**: check the current token and both required intents, including Save Changes. A browser login does not validate the bot token.
 - **Online without replies**: check enablement, event routes, processor model, group triggers, and channel permissions. Independent plugin subscriptions are configured separately.
 - **Attachments fail**: check attachment permissions, runner logs, Box readiness, and attachment download connectivity. CDN access is separate from Gateway connectivity.
-- **Restricted network**: the LangBot environment needs access to Discord Gateway, API, and attachment CDN. Configure a proxy appropriate to your deployment if required.
+- **Restricted network**: the 公安监管智能体 environment needs access to Discord Gateway, API, and attachment CDN. Configure a proxy appropriate to your deployment if required.
 - **Screenshots**: exclude tokens and real users' private conversations.
 
 - **Attachment 404 errors in an old conversation**: Discord attachment URLs expire, and an old image can also break later text-only requests. Upload the attachment again and reset the conversation context. Send `/new` to [start a new conversation](/en/deploy/system-commands) using your configured prefix. Resetting context preserves monitoring records.

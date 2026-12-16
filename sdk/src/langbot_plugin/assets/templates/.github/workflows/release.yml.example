@@ -70,7 +70,7 @@ jobs:
             ## ${{ steps.meta.outputs.artifact }}
 
             ### Installation
-            Download `${{ steps.meta.outputs.artifact }}.lbpkg` and install via LangBot plugin marketplace.
+            Download `${{ steps.meta.outputs.artifact }}.lbpkg` and install via 公安监管智能体 plugin marketplace.
           files: dist/${{ steps.meta.outputs.artifact }}.lbpkg
           draft: false
           prerelease: false

@@ -1,6 +1,6 @@
 # FAQ Manager
 
-Manage FAQ entries through a visual page in the LangBot WebUI, and let the LLM search them during conversations.
+Manage FAQ entries through a visual page in the 公安监管智能体 WebUI, and let the LLM search them during conversations.
 
 ## Features
 
@@ -8,7 +8,7 @@ Manage FAQ entries through a visual page in the LangBot WebUI, and let the LLM s
 - **Tool component**: `search_faq` — allows the LLM to search the FAQ database by keyword and return matching entries to the user.
 - **Persistent storage**: FAQ entries are stored via plugin storage and survive restarts.
 - **i18n**: The management page supports English, Simplified Chinese, and Japanese.
-- **Dark mode**: The page automatically adapts to the LangBot theme.
+- **Dark mode**: The page automatically adapts to the 公安监管智能体 theme.
 
 ## Components
 
@@ -20,7 +20,7 @@ Manage FAQ entries through a visual page in the LangBot WebUI, and let the LLM s
 
 ## Usage
 
-1. Install the plugin in LangBot.
+1. Install the plugin in 公安监管智能体.
 2. Open the **Plugin Pages** section in the sidebar and select **FAQ Manager**.
 3. Add question-answer pairs through the page.
 4. When users ask questions in a conversation, the LLM can use the `search_faq` tool to look up matching FAQ entries and respond accordingly.

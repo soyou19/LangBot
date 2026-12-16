@@ -2,9 +2,9 @@
 
 本目录只保留 SDK / Runtime 实现 Runner Protocol v1 所需的说明。
 
-更新：2026-09-05。LangBot `dev/4.11.x` 已集成 EBA、独立 Agent、Bot 路由与处理器 UI；SDK 负责合同和 Runtime，不另建 Agent 产品模型。当前版本配套、平台工具工作区改动和定向测试见 [SDK_RUNTIME_PLAN.md](./SDK_RUNTIME_PLAN.md)。Core 的完整状态在其 `docs/agent-runner-pluginization/STATUS.md`，不要从早期设计稿推断当前完成度。
+更新：2026-09-05。公安监管智能体 `dev/4.11.x` 已集成 EBA、独立 Agent、Bot 路由与处理器 UI；SDK 负责合同和 Runtime，不另建 Agent 产品模型。当前版本配套、平台工具工作区改动和定向测试见 [SDK_RUNTIME_PLAN.md](./SDK_RUNTIME_PLAN.md)。Core 的完整状态在其 `docs/agent-runner-pluginization/STATUS.md`，不要从早期设计稿推断当前完成度。
 
-协议 schema 的唯一事实源在 LangBot 仓库：
+协议 schema 的唯一事实源在 公安监管智能体 仓库：
 
 - `docs/agent-runner-pluginization/PROTOCOL_V1.md`
 
@@ -16,7 +16,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [PROTOCOL_V1.md](./PROTOCOL_V1.md) | 协议规范跳转页，指向 LangBot canonical spec 路径和 SDK 源码入口。 |
+| [PROTOCOL_V1.md](./PROTOCOL_V1.md) | 协议规范跳转页，指向 公安监管智能体 canonical spec 路径和 SDK 源码入口。 |
 | [SDK_RUNTIME_PLAN.md](./SDK_RUNTIME_PLAN.md) | SDK / Runtime 实现维护说明，不定义协议 schema。 |
 
 ## SDK 源码入口
@@ -32,6 +32,6 @@
 
 维护规则：
 
-- 协议合同变化先改 LangBot canonical spec，再同步 SDK 实体、Runtime、模板和测试。
-- SDK 文档发现与 LangBot spec 冲突时，以 LangBot spec 为准，并修正 SDK 文档或源码。
+- 协议合同变化先改 公安监管智能体 canonical spec，再同步 SDK 实体、Runtime、模板和测试。
+- SDK 文档发现与 公安监管智能体 spec 冲突时，以 公安监管智能体 spec 为准，并修正 SDK 文档或源码。
 - SDK 文档只保留当前实现需要的内容，不保留历史协议草案或历史 smoke 记录。

@@ -2,7 +2,7 @@
 
 > English | [中文](./README.zh.md)
 
-Minimal, dependency-light clients for the LangBot **HTTP Bot** platform adapter.
+Minimal, dependency-light clients for the 公安监管智能体 **HTTP Bot** platform adapter.
 They show the whole loop: signing a request, pushing a message, and receiving
 multi-part replies on a callback endpoint.
 
@@ -29,14 +29,14 @@ the page — with a debug panel showing the signature, the `202` ack, and each
 callback's `sequence` / signature-verification.
 
 ```bash
-# From the LangBot repo root, with the backend already running:
+# From the 公安监管智能体 repo root, with the backend already running:
 PUBLIC_IP=<your-host-ip> ./.venv/bin/python examples/http-bot/playground.py
 # then open  http://<your-host-ip>:8920/
 ```
 
-On startup it reads the LangBot API key + the `http_bot` bot from
+On startup it reads the 公安监管智能体 API key + the `http_bot` bot from
 `data/langbot.db`, and configures that bot (inbound/outbound secret +
-`callback_url`) to point back at itself via the LangBot API — the bot reloads
+`callback_url`) to point back at itself via the 公安监管智能体 API — the bot reloads
 live, no restart needed. Requirements: an enabled `http_bot` bot bound to a
 working pipeline, and port `8920` reachable from your browser.
 
@@ -70,6 +70,6 @@ npx tsx client.ts push  https://your-langbot/bots/<BOT_UUID> SHARED_SECRET ticke
 When the bot replies, the receiver prints each part with its `sequence` and an
 `[FINAL]` marker on the last one — that's the 1→M multi-reply model in action.
 
-> The bot's `callback_url` must be reachable from LangBot. For local testing,
+> The bot's `callback_url` must be reachable from 公安监管智能体. For local testing,
 > expose your receiver with a tunnel (cloudflared / ngrok) and set that URL in
 > the bot config.

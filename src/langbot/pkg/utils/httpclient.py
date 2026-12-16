@@ -5,7 +5,7 @@ creates a new `ssl.SSLContext` and loads all system root certificates. This is
 extremely expensive in both CPU and memory (~270MB total allocations observed via
 memray profiling).
 
-This module provides a shared session pool so that all HTTP client code in LangBot
+This module provides a shared session pool so that all HTTP client code in 公安监管智能体
 reuses the same underlying SSL context and connection pool.
 """
 

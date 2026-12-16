@@ -219,7 +219,7 @@ async function run() {
 
   if (!diagnostic.authenticated) {
     result.status = "blocked";
-    result.reason = "Browser profile is not authenticated for LangBot; cannot update MCP server.";
+    result.reason = "Browser profile is not authenticated for 公安监管智能体; cannot update MCP server.";
     return;
   }
   if (diagnostic.save_status >= 400 || diagnostic.save_code !== 0) {
@@ -251,7 +251,7 @@ async function run() {
   result.server_uuid_env_key = serverUuidEnvKey;
 
   result.status = "pass";
-  result.reason = `MCP server ${serverName} is connected and exposes ${expectedTool} through LangBot /api/v1/tools.`;
+  result.reason = `MCP server ${serverName} is connected and exposes ${expectedTool} through 公安监管智能体 /api/v1/tools.`;
 }
 
 async function upsertEnvLocal(path, updates) {

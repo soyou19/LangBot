@@ -2,7 +2,7 @@
 
 The plugin is driven through a stub Host that mirrors the real plugin-storage
 transport (``SET/GET/DELETE_PLUGIN_STORAGE`` / ``GET_PLUGIN_STORAGE_KEYS``)
-without needing a live LangBot instance.
+without needing a live 公安监管智能体 instance.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://langbot.app">
-<img width="130" src="res/logo-blue.png" alt="LangBot"/>
+<img width="130" src="res/logo-blue.png" alt="公安监管智能体"/>
 </a>
 
 <div align="center">
@@ -31,14 +31,14 @@
 ---
 
 <p align="center">
-<img src="res/langbot-overview.png" alt="Bảng điều khiển web của LangBot với trình soạn workflow, chat gỡ lỗi, giám sát và cài đặt mô hình" width="720"/>
+<img src="res/langbot-overview.png" alt="Bảng điều khiển web của 公安监管智能体 với trình soạn workflow, chat gỡ lỗi, giám sát và cài đặt mô hình" width="720"/>
 </p>
 
-## LangBot làm được gì
+## 公安监管智能体 làm được gì
 
 - **Chăm sóc cộng đồng**: Trả lời câu hỏi, tham gia trò chuyện và nhắc nội quy trong nhóm Discord, Telegram hoặc QQ. Khi thành viên mới hỏi nên bắt đầu từ đâu, bot trả lời dựa trên tài liệu của cộng đồng. Xem [triển khai bot AI đa nền tảng trong 5 phút](https://langbot.app/en/blog/deploy-ai-bot-in-5-minutes/) và [kết nối DeepSeek với WeChat, Discord và Telegram](https://langbot.app/en/blog/connect-deepseek-to-wechat/).
 - **Trợ lý cho nhóm**: Kết nối với Slack, Lark, DingTalk hoặc WeCom để đồng nghiệp tìm tài liệu nội bộ, tóm tắt thảo luận hay xử lý việc hằng ngày ngay trong khung chat. Nếu đã có agent dựng bằng Dify, bạn có thể nối thẳng vào các kênh; xem [chạy Dify Agent trên Discord, Telegram và Slack](https://langbot.app/en/blog/dify-agent-discord-telegram-slack/).
-- **Tự động hóa việc lặp lại**: Biến nhắc việc định kỳ, đăng ký tham gia và chuyển tiếp cảnh báo thành workflow chạy theo giờ hoặc theo sự kiện. Bạn có thể nối các luồng n8n sẵn có hoặc dựng các bước trên canvas của LangBot; xem [xây chatbot với n8n](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).
+- **Tự động hóa việc lặp lại**: Biến nhắc việc định kỳ, đăng ký tham gia và chuyển tiếp cảnh báo thành workflow chạy theo giờ hoặc theo sự kiện. Bạn có thể nối các luồng n8n sẵn có hoặc dựng các bước trên canvas của 公安监管智能体; xem [xây chatbot với n8n](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).
 - **Trả lời câu hỏi của khách hàng**: Đưa hướng dẫn sản phẩm, câu hỏi thường gặp và bảng giá vào cơ sở tri thức để bot trả lời các câu hỏi phổ biến trong kênh chăm sóc khách hàng của WeCom hoặc tài khoản chính thức WeChat.
 
 ---
@@ -47,22 +47,22 @@
 
 Chỉ cần ba bước: chọn một ứng dụng chat, chọn một AI và gửi một tin nhắn thử.
 
-### LangBot Cloud (khuyên dùng)
+### 公安监管智能体 Cloud (khuyên dùng)
 
-[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
+[![Deploy on 公安监管智能体 Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)
 
 [cloud.langbot.app](https://cloud.langbot.app)
 
-Không cần viết code hay thuê máy chủ. Gói miễn phí có sẵn LangBot Models nên bạn không cần khóa API riêng, và các nền tảng như QQ chỉ cần quét mã QR để kết nối.
+Không cần viết code hay thuê máy chủ. Gói miễn phí có sẵn 公安监管智能体 Models nên bạn không cần khóa API riêng, và các nền tảng như QQ chỉ cần quét mã QR để kết nối.
 
 ### Ứng dụng máy tính (macOS / Windows)
 
-Nếu bạn dùng macOS hoặc Windows, chúng tôi khuyên dùng [ứng dụng máy tính](https://langbot.app/en/desktop). Tải bộ cài về, mở lên là LangBot chạy. Bạn không cần cài Python hay Docker, và có thể khởi động, dừng, nâng cấp LangBot ngay trong trình khởi chạy. Hiện ứng dụng đang ở bản beta.
+Nếu bạn dùng macOS hoặc Windows, chúng tôi khuyên dùng [ứng dụng máy tính](https://langbot.app/en/desktop). Tải bộ cài về, mở lên là 公安监管智能体 chạy. Bạn không cần cài Python hay Docker, và có thể khởi động, dừng, nâng cấp 公安监管智能体 ngay trong trình khởi chạy. Hiện ứng dụng đang ở bản beta.
 
-Ứng dụng máy tính chỉ chạy khi máy của bạn đang bật. Nếu bot cần trực tuyến suốt ngày đêm, hãy dùng LangBot Cloud ở trên hoặc triển khai lên máy chủ theo các cách bên dưới.
+Ứng dụng máy tính chỉ chạy khi máy của bạn đang bật. Nếu bot cần trực tuyến suốt ngày đêm, hãy dùng 公安监管智能体 Cloud ở trên hoặc triển khai lên máy chủ theo các cách bên dưới.
 
 <p align="center">
-<img src="res/langbot-desktop.png" alt="Trình khởi chạy LangBot Desktop bên cạnh cửa sổ bắt đầu nhanh của LangBot" width="720"/>
+<img src="res/langbot-desktop.png" alt="Trình khởi chạy 公安监管智能体 Desktop bên cạnh cửa sổ bắt đầu nhanh của 公安监管智能体" width="720"/>
 </p>
 
 ### Tự cài đặt bằng một lệnh
@@ -79,7 +79,7 @@ Windows (PowerShell):
 irm https://langbot.app/install.ps1 | iex
 ```
 
-Lệnh này cài [lbctl](https://github.com/langbot-app/langbot-cli), công cụ dòng lệnh của LangBot, rồi chạy LangBot theo cách gốc (Python được chuẩn bị tự động) hoặc bằng Docker. Không cần quyền quản trị. Khi xong, mở `http://localhost:5300`. Muốn cập nhật thì chạy `lbctl upgrade`.
+Lệnh này cài [lbctl](https://github.com/langbot-app/langbot-cli), công cụ dòng lệnh của 公安监管智能体, rồi chạy 公安监管智能体 theo cách gốc (Python được chuẩn bị tự động) hoặc bằng Docker. Không cần quyền quản trị. Khi xong, mở `http://localhost:5300`. Muốn cập nhật thì chạy `lbctl upgrade`.
 
 ### Docker Compose
 
@@ -166,22 +166,22 @@ Hội thoại hỗ trợ ngữ cảnh nhiều lượt, gọi công cụ, hình �
 
 ---
 
-## Để AI agent triển khai và quản lý LangBot
+## Để AI agent triển khai và quản lý 公安监管智能体
 
-Nếu bạn dùng các agent lập trình như Claude Code, Codex hoặc Cursor, hãy sao chép lời nhắc này để agent cài đặt, cấu hình và kiểm tra LangBot giúp bạn:
+Nếu bạn dùng các agent lập trình như Claude Code, Codex hoặc Cursor, hãy sao chép lời nhắc này để agent cài đặt, cấu hình và kiểm tra 公安监管智能体 giúp bạn:
 
 ```text
-Hãy đọc https://langbot.app/llms.txt trước và làm theo hướng dẫn chính thức trong đó để giúp tôi triển khai và sử dụng LangBot, cài LangBot CLI, rồi cấu hình và quản lý phiên bản của tôi bằng CLI. Làm theo mục tiêu và môi trường của tôi, dùng lại phiên bản đang có nếu được, và cuối cùng kiểm tra một tin nhắn và câu trả lời thật trên ứng dụng chat mục tiêu. Hãy trả lời tôi bằng tiếng Việt.
+Hãy đọc https://langbot.app/llms.txt trước và làm theo hướng dẫn chính thức trong đó để giúp tôi triển khai và sử dụng 公安监管智能体, cài 公安监管智能体 CLI, rồi cấu hình và quản lý phiên bản của tôi bằng CLI. Làm theo mục tiêu và môi trường của tôi, dùng lại phiên bản đang có nếu được, và cuối cùng kiểm tra một tin nhắn và câu trả lời thật trên ứng dụng chat mục tiêu. Hãy trả lời tôi bằng tiếng Việt.
 ```
 
 Kho mã và bộ công cụ cũng có sẵn giao diện cho agent:
 
 - **Máy chủ MCP tích hợp**: Endpoint `/mcp` xác thực bằng khóa API (cấu hình trong **API & MCP** trên bảng điều khiển web) để quản lý bot, bộ xử lý, plugin và mô hình.
-- **CLI (`lbctl`)**: [LangBot CLI](https://github.com/langbot-app/langbot-cli) độc lập giúp agent điều khiển phiên bản đang chạy từ terminal qua Service API.
+- **CLI (`lbctl`)**: [公安监管智能体 CLI](https://github.com/langbot-app/langbot-cli) độc lập giúp agent điều khiển phiên bản đang chạy từ terminal qua Service API.
 - **`skills/` trong kho mã**: Thư mục [`skills/`](skills/) hướng dẫn phát triển plugin và lõi, kiểm thử đầu cuối, triển khai và sử dụng MCP.
 - **`AGENTS.md`**: Có sẵn trong kho mã ([`AGENTS.md`](AGENTS.md)), ghi chú về kiến trúc và quy ước phát triển.
 - **`llms.txt`**: Hướng dẫn cho AI agent tại `https://langbot.app/llms.txt`.
-- **Máy chủ MCP của LangBot Space**: [LangBot Space](https://space.langbot.app) cung cấp máy chủ MCP (xác thực bằng Personal Access Token) để tìm và xem plugin, máy chủ MCP và Skills trên chợ tiện ích.
+- **Máy chủ MCP của 公安监管智能体 Space**: [公安监管智能体 Space](https://space.langbot.app) cung cấp máy chủ MCP (xác thực bằng Personal Access Token) để tìm và xem plugin, máy chủ MCP và Skills trên chợ tiện ích.
 
 ---
 
@@ -195,7 +195,7 @@ Kho mã và bộ công cụ cũng có sẵn giao diện cho agent:
 
 ## Người đóng góp
 
-Cảm ơn tất cả [người đóng góp](https://github.com/langbot-app/LangBot/graphs/contributors) đã giúp LangBot tốt hơn:
+Cảm ơn tất cả [người đóng góp](https://github.com/langbot-app/LangBot/graphs/contributors) đã giúp 公安监管智能体 tốt hơn:
 
 <a href="https://github.com/langbot-app/LangBot/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=langbot-app/LangBot" />

@@ -1,6 +1,6 @@
-# LangBot Test Suite
+# 公安监管智能体 Test Suite
 
-This directory contains the LangBot backend test suite, including unit tests,
+This directory contains the 公安监管智能体 backend test suite, including unit tests,
 integration tests, startup E2E tests, and container-backed Box runtime tests.
 
 ## Find a focused test for a change
@@ -53,13 +53,13 @@ A skip leaves the behavior unverified. For broader acceptance, choose the
 
 ## Quality Gate Layers
 
-LangBot uses a layered quality gate system for developers and CI:
+公安监管智能体 uses a layered quality gate system for developers and CI:
 
 | Layer | Command | What it runs | When to use |
 |-------|---------|--------------|-------------|
 | **Quick** | `make test-quick` or `bash scripts/test-quick.sh` | Ruff lint + Unit tests + Smoke tests | Before every commit |
 | **Fast Integration** | `make test-integration-fast` or `bash scripts/test-integration-fast.sh` | SQLite/API/Pipeline integration (no external services) | Before PR, weekly |
-| **Backend E2E** | `uv run --python 3.12 pytest tests/e2e -q --tb=short` | Starts a real LangBot process with minimal config | Before release, CI |
+| **Backend E2E** | `uv run --python 3.12 pytest tests/e2e -q --tb=short` | Starts a real 公安监管智能体 process with minimal config | Before release, CI |
 | **Box Integration** | `uv run --python 3.12 pytest tests/integration/box -q --tb=short` | Real Box sandbox/runtime integration | Before Box/runtime changes, CI |
 | **Frontend E2E** | `cd web && pnpm test:e2e` | Playwright smoke tests with mocked backend and Space APIs | Before web changes, CI |
 | **Coverage Gate** | `make test-coverage` or `bash scripts/test-coverage.sh` | All tests with coverage, threshold: 18% | Before merge, CI |
@@ -148,7 +148,7 @@ tests/
 │   └── persistence/             # Database/persistence tests
 │       ├── __init__.py
 │       └── test_migrations.py   # Alembic migration tests
-├── e2e/                          # Real LangBot startup E2E tests
+├── e2e/                          # Real 公安监管智能体 startup E2E tests
 │   ├── conftest.py
 │   ├── test_startup.py
 │   └── utils/
@@ -396,7 +396,7 @@ These tests:
 
 ### Running backend E2E startup tests
 
-Backend E2E tests start a real LangBot process with a generated minimal
+Backend E2E tests start a real 公安监管智能体 process with a generated minimal
 `data/config.yaml`, SQLite database, local storage, and embedded Chroma path.
 They do not require provider keys or external services.
 
@@ -425,7 +425,7 @@ Box integration job checks Docker availability before running the tests.
 ### Running frontend E2E tests
 
 Frontend E2E tests live in `web/tests/e2e` and use Playwright. They start Vite
-and mock the LangBot backend and Space APIs, so no backend process is required.
+and mock the 公安监管智能体 backend and Space APIs, so no backend process is required.
 
 ```bash
 cd web

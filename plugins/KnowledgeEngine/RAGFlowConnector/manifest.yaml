@@ -8,14 +8,14 @@ metadata:
   description:
     en_US: Retrieve knowledge from or store files into RAGFlow knowledge bases
     zh_Hans: 从 RAGFlow 知识库中检索知识或存入文件
-    ja_JP: RAGFlowコネクタプラグイン。RAGFlowナレッジベース検索をLangBot Toolとして公開します。
-    zh_Hant: RAGFlow 連接器插件，將 RAGFlow 知識庫檢索暴露為 LangBot Tool。
+    ja_JP: RAGFlowコネクタプラグイン。RAGFlowナレッジベース検索を公安监管智能体 Toolとして公開します。
+    zh_Hant: RAGFlow 連接器插件，將 RAGFlow 知識庫檢索暴露為 公安监管智能体 Tool。
     vi_VN: Plugin kết nối RAGFlow, cung cấp khả năng truy xuất cơ sở tri thức 
-      RAGFlow dưới dạng LangBot Tool.
-    th_TH: ปลั๊กอินเชื่อมต่อ RAGFlow เปิดการค้นหาฐานความรู้ RAGFlow เป็น LangBot
+      RAGFlow dưới dạng 公安监管智能体 Tool.
+    th_TH: ปลั๊กอินเชื่อมต่อ RAGFlow เปิดการค้นหาฐานความรู้ RAGFlow เป็น 公安监管智能体
       Tool
     es_ES: Plugin conector RAGFlow que expone la búsqueda de la base de 
-      conocimientos RAGFlow como una herramienta LangBot Tool.
+      conocimientos RAGFlow como una herramienta 公安监管智能体 Tool.
   label:
     en_US: RAGFlowKnowledgeBase
     zh_Hans: RAGFlow 知识库

@@ -27,7 +27,7 @@ class SlackStart(Input):
     access_token: str = Field(min_length=1)
     refresh_token: str = Field(min_length=1)
     webhook_url: str = ''
-    name: str = 'LangBot'
+    name: str = '公安监管智能体'
     socket_mode: bool = False
     redirect_url: str = ''
 

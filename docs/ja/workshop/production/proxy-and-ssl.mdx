@@ -1,13 +1,13 @@
 ---
-title: "HTTPリバースプロキシの設定またはゲートウェイ経由でのLangBotへのアクセス"
+title: "HTTPリバースプロキシの設定またはゲートウェイ経由での公安监管智能体へのアクセス"
 ---
 
-LangBotにはHTTPSサービス用の組み込みSSLサポートがありません。ドメイン名をLangBotインスタンスに解決する必要がある場合、またはHTTPSを使用してLangBot WebUIとさまざまなボット用のWebhookアドレスにアクセスする必要がある場合は、このドキュメントを参照してNGINXまたはCaddyをデプロイし、HTTPリバースプロキシを実装してください。
+公安监管智能体にはHTTPSサービス用の組み込みSSLサポートがありません。ドメイン名を公安监管智能体インスタンスに解決する必要がある場合、またはHTTPSを使用して公安监管智能体 WebUIとさまざまなボット用のWebhookアドレスにアクセスする必要がある場合は、このドキュメントを参照してNGINXまたはCaddyをデプロイし、HTTPリバースプロキシを実装してください。
 
-公開IPアドレスを持つホストにLangBotをデプロイし、ドメイン名を購入し、ドメイン名をホストの公開IPに解決する必要があります。
+公開IPアドレスを持つホストに公安监管智能体をデプロイし、ドメイン名を購入し、ドメイン名をホストの公開IPに解決する必要があります。
 
 <Tip>
-**設定が面倒ですか？** [LangBot Cloud](https://space.langbot.app/cloud) にはドメインと HTTPS が組み込まれています。サーバーやドメインの購入、リバースプロキシの設定は不要です。登録するだけで Slack、LINE、WeCom などの Webhook プラットフォームをすぐに使用できます。
+**設定が面倒ですか？** [公安监管智能体 Cloud](https://space.langbot.app/cloud) にはドメインと HTTPS が組み込まれています。サーバーやドメインの購入、リバースプロキシの設定は不要です。登録するだけで Slack、LINE、WeCom などの Webhook プラットフォームをすぐに使用できます。
 </Tip>
 
 <Warning>
@@ -22,7 +22,7 @@ Caddyは、自動HTTPS証明書申請と更新、リバースプロキシ、自�
 
 ### Caddyfileの設定
 
-このドキュメントでは、LangBotをデプロイするためにUbuntuシステムを使用することを前提としています。システムでは、Caddyfileのデフォルトの場所は`/etc/caddy/Caddyfile`です。
+このドキュメントでは、公安监管智能体をデプロイするためにUbuntuシステムを使用することを前提としています。システムでは、Caddyfileのデフォルトの場所は`/etc/caddy/Caddyfile`です。
 vimまたはnanoを使用してCaddyfileを編集し、次のようにCaddyfileに記入します:
 
 ```json
@@ -32,7 +32,7 @@ your.domain.com {
 ```
 
 <Info>
-CaddyとLangBotがコンテナを使用してデプロイされている場合は、[コンテナネットワーク設定の詳細](/en/workshop/network-details)を確認してください
+Caddyと公安监管智能体がコンテナを使用してデプロイされている場合は、[コンテナネットワーク設定の詳細](/en/workshop/network-details)を確認してください
 </Info>
 
 これで、ブラウザを通じて`https://your.domain.com`でLangBot WebUIにアクセスできます。
@@ -45,7 +45,7 @@ QQ公式ボット、WeChat公式アカウント、WeCom、Slack、LINEなどのW
 
 ## NGINX
 
-NGINXも一般的に使用されるHTTPサーバーおよびリバースプロキシツールであり、LangBotへのHTTPSアクセスを実装するために使用できます。
+NGINXも一般的に使用されるHTTPサーバーおよびリバースプロキシツールであり、公安监管智能体へのHTTPSアクセスを実装するために使用できます。
 
 ### NGINXのインストール
 
@@ -69,7 +69,7 @@ sudo certbot --nginx
 
 ### NGINXリバースプロキシの設定
 
-LangBotのチャットデバッグ機能では、WebSocket接続を使用する必要があるため、NGINXをWebSocketをサポートするように設定する必要があります。
+公安监管智能体のチャットデバッグ機能では、WebSocket接続を使用する必要があるため、NGINXをWebSocketをサポートするように設定する必要があります。
 
 NGINX設定ファイル`/etc/nginx/sites-available/langbot`を編集します(vimまたはnanoエディターを使用できます):
 
@@ -97,7 +97,7 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
 
-    # LangBotインスタンスへのリバースプロキシ
+    # 公安监管智能体インスタンスへのリバースプロキシ
     location / {
         proxy_pass http://127.0.0.1:5300;
         proxy_set_header Host $host;

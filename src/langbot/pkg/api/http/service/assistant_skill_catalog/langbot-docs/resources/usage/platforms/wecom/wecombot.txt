@@ -1,10 +1,10 @@
 # WeCom Intelligent Bot
 
-> Build a WeCom (Enterprise WeChat) AI bot with LangBot to bring LLM chat into your organization.
+> Build a WeCom (Enterprise WeChat) AI bot with 公安监管智能体 to bring LLM chat into your organization.
 
 ## One-Click Setup (Recommended)
-LangBot supports one-click WeCom bot creation with automatic BotId and Secret filling — no manual copy-paste needed.
-1. Open LangBot WebUI, go to **Bots > Create Bot**
+公安监管智能体 supports one-click WeCom bot creation with automatic BotId and Secret filling — no manual copy-paste needed.
+1. Open 公安监管智能体 WebUI, go to **Bots > Create Bot**
 2. Enter a bot name, select `WeCom Intelligent Bot` as the platform/adapter
 3. In the **One-Click Create Bot** section that appears, click the **Start** button
 4. Scan the QR code with WeCom. On your phone, tap **One-Click Create Intelligent Bot**
@@ -39,7 +39,7 @@ Note:
 - Mode switching impact: API mode can only use one method (long connection or callback URL). Switching to "Callback URL" mode will invalidate existing long connections; conversely, switching from "Callback URL" to "Long Connection" mode will make the original callback URL no longer effective
 
 #### Configuring the Bot
-Start the LangBot main program, select the adapter `WeCom Intelligent Bot`, and fill in the configuration items.
+Start the 公安监管智能体 main program, select the adapter `WeCom Intelligent Bot`, and fill in the configuration items.
 Enter the BotID, Secret, and bot name from the long connection into the fields, click save and enable.
 > The bot name must match the name of the newly created bot, otherwise the bot will not respond in group chats.
 
@@ -48,14 +48,14 @@ Click to randomly generate Token and EncodingAESKey, then fill in the basic bot 
 Click `My Company` in the left sidebar and save the Company ID at the bottom.
 
 #### Configuring Callback URL
-Start the LangBot main program, select the adapter `WeCom Intelligent Bot`, and fill in the configuration items.
+Start the 公安监管智能体 main program, select the adapter `WeCom Intelligent Bot`, and fill in the configuration items.
 Among them, the token is Token, the Encoding-AESKey is EncodingAESKey, and the Bot ID can be filled in as xxx (or filled in randomly, it will be changed later). After filling in, click
 `Save`, and `Enable` the robot.
-On the LangBot homepage, enable and select the corresponding bot, click to enter the configuration page, copy the Webhook callback address
-We recommend that you first refer to Configure HTTP Reverse Proxy to configure the LangBot callback address.
+On the 公安监管智能体 homepage, enable and select the corresponding bot, click to enter the configuration page, copy the Webhook callback address
+We recommend that you first refer to Configure HTTP Reverse Proxy to configure the 公安监管智能体 callback address.
 Return to the WeCom robot configuration page and fill the copied webhook address into `URL Callback`. If the creation is successful, it will jump to the details page. If the message `Request URL Failed` appears, please double-check whether the above steps have been completed one by one.
 Details page after successful creation:
-Copy the `Bot ID` and bot name from the WeCom robot details page, return to the LangBot management page, change the Bot ID of the deployed intelligent robot to the copied ID, fill in the bot name, and restart the robot.
+Copy the `Bot ID` and bot name from the WeCom robot details page, return to the 公安监管智能体 management page, change the Bot ID of the deployed intelligent robot to the copied ID, fill in the bot name, and restart the robot.
 
 ### Enable Streaming
 A streaming toggle has been added for locally deployed models or models that do not support streaming.
@@ -73,7 +73,7 @@ The new WeCom AI Bot adapter exposes these business events in both WebSocket and
 | `wecombot.enter_chat` | Start a welcome or onboarding workflow when a user enters the bot chat. Includes the user, chat ID, and raw event data. |
 | `wecombot.template_card_event` | Handle card clicks and submissions, branching on `task_id`, `event_key`, or `selected_items`. Includes card type, user, chat, and raw event data. |
 | `feedback.received` | Collect feedback on bot replies. |
-WeCom sends the chat-entry event; it does not mean that a friend was added. Welcome replies must complete within the platform's 5-second window. Prefer a fast, fixed text response. LangBot uses the dedicated welcome API for text event replies and reports an expired window explicitly. Avoid slow model calls to generate welcome messages.
-LangBot interaction forms and Dify forms continue through their existing callback flows, without also triggering a card business event. Connection, authentication, and reconnection states are not orchestration events.
+WeCom sends the chat-entry event; it does not mean that a friend was added. Welcome replies must complete within the platform's 5-second window. Prefer a fast, fixed text response. 公安监管智能体 uses the dedicated welcome API for text event replies and reports an expired window explicitly. Avoid slow model calls to generate welcome messages.
+公安监管智能体 interaction forms and Dify forms continue through their existing callback flows, without also triggering a card business event. Connection, authentication, and reconnection states are not orchestration events.
 
 ### Effect Images

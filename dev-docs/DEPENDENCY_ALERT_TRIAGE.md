@@ -8,7 +8,7 @@ asks maintainers to follow.
 ## The alert count is not a vulnerability count
 
 A Dependabot alert says a resolved package version falls inside an advisory's
-range. It says nothing about whether a reachable code path in LangBot triggers
+range. It says nothing about whether a reachable code path in 公安监管智能体 triggers
 the bug. Do the reachability step before writing either a fix or a "not
 affected" verdict, and record which one you did.
 
@@ -53,7 +53,7 @@ acceptance has to record, concretely:
   (`src/langbot/pkg/vector/vdbs/chroma.py`), so no collection HTTP surface is
   exposed by a stock install.
 - **The exposure window.** Anyone running chromadb as a standalone service
-  beside LangBot is exposed today; embedded users are not.
+  beside 公安监管智能体 is exposed today; embedded users are not.
 - **The compensating control.** Embedded-only stays the documented shape, and a
   standalone deployment note points the operator at the chromadb release that
   fixes it once one exists.
@@ -67,7 +67,7 @@ replace.
 
 1. The current resolved version and the advisory's vulnerable range, from the
    alert — not from the issue text.
-2. Whether LangBot is on the affected side of the API. `webauthn` pulls
+2. Whether 公安监管智能体 is on the affected side of the API. `webauthn` pulls
    `pyasn1`, so its quadratic-time DER decoding is on the auth path;
    `pypdf` had no importer in `src/` or `plugins/`, which is different evidence.
 3. A measurement or a passing test on both the accept and reject path. Quote the

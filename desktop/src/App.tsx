@@ -114,7 +114,7 @@ export default function App() {
       <header className="flex items-center gap-3 px-5 pt-5 pb-4">
         <img src={logo} alt="" className="size-9 rounded-[10px]" />
         <div className="flex min-w-0 flex-1 items-baseline gap-2">
-          <h1 className="text-[17px] font-semibold tracking-tight">LangBot</h1>
+          <h1 className="text-[17px] font-semibold tracking-tight">公安监管智能体</h1>
           <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
             Desktop {t.beta}
           </span>
@@ -532,7 +532,7 @@ function useDesktopLogin(): LoginEvent | null {
 
 /**
  * "Updated to ..." notices: the launcher's when this launch follows a
- * launcher update, LangBot's when an upgrade just finished.
+ * launcher update, 公安监管智能体's when an upgrade just finished.
  */
 function useUpdatedNotice(coreVersion: string | null) {
   const [app, setApp] = useState<string | null>(null);

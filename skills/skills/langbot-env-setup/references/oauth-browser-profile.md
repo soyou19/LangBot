@@ -1,6 +1,6 @@
 # OAuth Browser Profile
 
-Use this reference when LangBot or LangBot Space needs GitHub OAuth login and the agent must reuse the authenticated browser state later.
+Use this reference when 公安监管智能体 or 公安监管智能体 Space needs GitHub OAuth login and the agent must reuse the authenticated browser state later.
 
 Read `skills/.env` first for `LANGBOT_BACKEND_URL`, `LANGBOT_FRONTEND_URL`, `LANGBOT_BROWSER_PROFILE`, `LANGBOT_CHROMIUM_EXECUTABLE`, and proxy defaults.
 
@@ -13,7 +13,7 @@ Read `skills/.env` first for `LANGBOT_BACKEND_URL`, `LANGBOT_FRONTEND_URL`, `LAN
 
 ## Manual Visible Login Flow
 
-1. Verify LangBot backend is reachable with `service-startup.md`.
+1. Verify 公安监管智能体 backend is reachable with `service-startup.md`.
 2. Launch a visible Chromium window with the persistent profile:
 
 ```bash
@@ -37,12 +37,12 @@ Login with Space -> Login with GitHub -> GitHub credentials / 2FA -> authorize
 
 ## Expected Successful State
 
-After login, LangBot should redirect away from `/login`, for example to a `/home/...` URL on the selected origin.
+After login, 公安监管智能体 should redirect away from `/login`, for example to a `/home/...` URL on the selected origin.
 
 Expected visible signals:
 
 ```text
-LangBot
+公安监管智能体
 Dashboard
 Home
 Bots

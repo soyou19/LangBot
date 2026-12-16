@@ -2,7 +2,7 @@
 title: "メッセージプラットフォームエンティティ"
 ---
 
-LangBotは複数のメッセージングプラットフォームをサポートしており、各プラットフォームには異なる`メッセージエンティティ`フォーマットがあります。これらの違いを抽象化するために、統一された標準を実装しました。プラグイン開発者は、プラグイン内でこのページに記載されているメッセージエンティティを習得して使用するだけで、LangBotの内部メッセージ処理ロジックがメッセージの解析と変換を自動的に処理します。
+公安监管智能体は複数のメッセージングプラットフォームをサポートしており、各プラットフォームには異なる`メッセージエンティティ`フォーマットがあります。これらの違いを抽象化するために、統一された標準を実装しました。プラグイン開発者は、プラグイン内でこのページに記載されているメッセージエンティティを習得して使用するだけで、公安监管智能体の内部メッセージ処理ロジックがメッセージの解析と変換を自動的に処理します。
 
 ## メッセージチェーン
 
@@ -21,22 +21,22 @@ LangBotは複数のメッセージングプラットフォームをサポート�
 ```python
 from langbot_plugin.api.entities.builtin.platform.message import *
 
-# テキスト「Hello LangBot」と画像(URLから)を含むメッセージを構築
+# テキスト「Hello 公安监管智能体」と画像(URLから)を含むメッセージを構築
 msg_chain = MessageChain([
-    Plain(text="Hello LangBot"),
+    Plain(text="Hello 公安监管智能体"),
     Image(url='https://qchatgpt.rockchin.top/langbot-logo.png')
 ])
 
-# @全員とテキスト「Hello LangBot」を含むメッセージを構築
+# @全員とテキスト「Hello 公安监管智能体」を含むメッセージを構築
 msg_chain = MessageChain([
     AtAll(),
-    Plain(text="Hello LangBot")
+    Plain(text="Hello 公安监管智能体")
 ])
 
-# @特定のメンバーとテキスト「Hello LangBot」を含むメッセージを構築
+# @特定のメンバーとテキスト「Hello 公安监管智能体」を含むメッセージを構築
 msg_chain = MessageChain([
     At(target=123456),
-    Plain(text="Hello LangBot")
+    Plain(text="Hello 公安监管智能体")
 ])
 ```
 

@@ -17,7 +17,7 @@ class SpaceAccountBindingRequiredError(AccountEmailMismatchError):
     code = 'space_account_binding_required'
 
     def __str__(self) -> str:
-        return 'This local account must bind a LangBot Account from Account settings before LangBot Account login'
+        return 'This local account must bind a 公安监管智能体 Account from Account settings before 公安监管智能体 Account login'
 
 
 class SpaceDedicatedMemberRequiredError(AccountEmailMismatchError):
@@ -26,4 +26,4 @@ class SpaceDedicatedMemberRequiredError(AccountEmailMismatchError):
     code = 'space_dedicated_member_required'
 
     def __str__(self) -> str:
-        return 'This LangBot Account is not a member of this instance'
+        return 'This 公安监管智能体 Account is not a member of this instance'

@@ -2,21 +2,21 @@
 title: "プラグインマーケットプレイスに公開"
 ---
 
-CLI経由で[LangBotプラグインマーケットプレイス](https://space.langbot.app/market)にプラグインを公開します。
+CLI経由で[公安监管智能体プラグインマーケットプレイス](https://space.langbot.app/market)にプラグインを公開します。
 
-## LangBot Spaceでアカウントを作成
+## 公安监管智能体 Spaceでアカウントを作成
 
-LangBot SpaceはLangBotの集中サービスプラットフォームです。[LangBot Space](https://space.langbot.app)にアクセスし、右上隅をクリックしてGitHubでログインし、アカウントを作成してください。
+公安监管智能体 Spaceは公安监管智能体の集中サービスプラットフォームです。[公安监管智能体 Space](https://space.langbot.app)にアクセスし、右上隅をクリックしてGitHubでログインし、アカウントを作成してください。
 
 <img width="600" src="/images/zh/plugin/dev/login_space.png" />
 
 GitHubの認証ページにリダイレクトされますので、プロンプトに従って認証を完了してください。
 
-## CLIを使用してLangBot Spaceにログイン
+## CLIを使用して公安监管智能体 Spaceにログイン
 
 ### 方法1：個人アクセストークンを使用（推奨）
 
-1. [LangBot Space](https://space.langbot.app)にログインし、アバターをクリックして**アカウント設定**を開き、**アカウント**タブの**個人アクセストークン**で新しいトークンを作成します。
+1. [公安监管智能体 Space](https://space.langbot.app)にログインし、アバターをクリックして**アカウント設定**を開き、**アカウント**タブの**個人アクセストークン**で新しいトークンを作成します。
 2. 生成されたトークンをコピーし（一度しか表示されません）、ターミナルで以下を実行します：
 
 ```bash
@@ -34,7 +34,7 @@ GitHubの認証ページにリダイレクトされますので、プロンプ�
 
 ```bash
 ➜  HelloPlugin > lbp login
-Starting LangBot CLI login process...
+Starting 公安监管智能体 CLI login process...
 Generating device code...
 
 ==================================================
@@ -47,7 +47,7 @@ Device code expires in: 120 seconds
 Waiting for verification...
 ```
 
-`Verification URL`をクリックしてLangBot Spaceにリダイレクトし、`User Code`を入力してログインを完了してください。
+`Verification URL`をクリックして公安监管智能体 Spaceにリダイレクトし、`User Code`を入力してログインを完了してください。
 
 <img width="600" src="/images/zh/plugin/dev/space_device_flow.png" />
 
@@ -76,7 +76,7 @@ Plugin built successfully: dist/tmp/RockChinQ-HelloPlugin-0.1.0.lbpkg
 ✅ Plugin published successfully. You can check it on https://https://space.langbot.app/market
 ```
 
-[LangBotプラグインマーケットプレイス](https://space.langbot.app/market)でプラグイン提出タスクを確認できます。承認をお待ちください。承認後、マーケットプレイスでプラグインを表示できます。
+[公安监管智能体プラグインマーケットプレイス](https://space.langbot.app/market)でプラグイン提出タスクを確認できます。承認をお待ちください。承認後、マーケットプレイスでプラグインを表示できます。
 
 <img width="600" src="/images/zh/plugin/dev/plugin_submission.png" />
 
@@ -86,4 +86,4 @@ Plugin built successfully: dist/tmp/RockChinQ-HelloPlugin-0.1.0.lbpkg
 
 ## WebUI からローカルインストールのプラグインを共有
 
-デバッグ中のプラグインに加え、ローカルアップロードや GitHub からインストールしたプラグインも「インストール済み」一覧のメニューにある「Space に共有」から投稿できます。インストール済みの `.lbpkg` がそのままアップロードされ、作者・名前・バージョンは `manifest.yaml` に従います（ダイアログでは変更できません）。作者は LangBot Space のクリエイター識別子と一致している必要があります。変更する場合はソースを修正し、バージョンを上げて再パッケージ・再インストールしてから共有してください。
+デバッグ中のプラグインに加え、ローカルアップロードや GitHub からインストールしたプラグインも「インストール済み」一覧のメニューにある「Space に共有」から投稿できます。インストール済みの `.lbpkg` がそのままアップロードされ、作者・名前・バージョンは `manifest.yaml` に従います（ダイアログでは変更できません）。作者は 公安监管智能体 Space のクリエイター識別子と一致している必要があります。変更する場合はソースを修正し、バージョンを上げて再パッケージ・再インストールしてから共有してください。

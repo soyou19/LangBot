@@ -1,12 +1,12 @@
 # Coze Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 `remove-think` is a strict boolean (default `false`). Set it to `true` to hide reasoning fields and `<think>` blocks, including split streaming delimiters; answer text and tool-call content are preserved.
 
-Run a Coze bot as a LangBot Runner.
+Run a Coze bot as a 公安监管智能体 Runner.
 
 ## Runner ID
 
@@ -22,9 +22,9 @@ Run a Coze bot as a LangBot Runner.
 | advanced-settings | boolean | no | false | Show history and timeout tuning controls |
 | auto-save-history | boolean | no | true | Auto-save conversation history |
 | timeout | number | no | 120 | Request timeout (seconds) |
-| langbot-assets-enabled | boolean | no | false | Register a short-lived LangBot asset token for each run and pass it via custom_variables |
-| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local LangBot Asset Gateway |
-| langbot-assets-gateway-port | integer | no | 8765 | Port for the local LangBot Asset Gateway |
+| langbot-assets-enabled | boolean | no | false | Register a short-lived 公安监管智能体 asset token for each run and pass it via custom_variables |
+| langbot-assets-gateway-host | string | no | 0.0.0.0 | Host for the local 公安监管智能体 Asset Gateway |
+| langbot-assets-gateway-port | integer | no | 8765 | Port for the local 公安监管智能体 Asset Gateway |
 | langbot-assets-gateway-request-timeout | integer | no | 60 | Timeout for individual gateway tool calls |
 | langbot-assets-token-ttl | integer | no | 3600 | Lifetime of each run token in seconds |
 | langbot-assets-input-name | string | no | langbot_asset_run_token | custom_variables key that receives the run token |
@@ -34,11 +34,11 @@ Run a Coze bot as a LangBot Runner.
 - `streaming`: yes
 - `multimodal_input`: yes
 
-## LangBot Asset Callback Through Coze MCP
+## 公安监管智能体 Asset Callback Through Coze MCP
 
-A Coze bot can call back into LangBot assets through the SDK Asset Gateway, the
+A Coze bot can call back into 公安监管智能体 assets through the SDK Asset Gateway, the
 same mechanism the Dify runner uses. The gateway is a run-token-authorized MCP
-server (`POST /mcp`, JSON-RPC) exposing the run-authorized LangBot tools:
+server (`POST /mcp`, JSON-RPC) exposing the run-authorized 公安监管智能体 tools:
 `langbot_list_assets`, `langbot_get_current_event`, `langbot_history_page`,
 `langbot_retrieve_knowledge`, `langbot_get_tool_detail`, and `langbot_call_tool`.
 
@@ -49,7 +49,7 @@ server (`POST /mcp`, JSON-RPC) exposing the run-authorized LangBot tools:
    `custom_variables` under the key `langbot-assets-input-name` (default
    `langbot_asset_run_token`).
 2. The bot prompt references it as `{{langbot_asset_run_token}}` and passes it as
-   the `run_token` argument on every LangBot MCP tool call.
+   the `run_token` argument on every 公安监管智能体 MCP tool call.
 3. The runner removes the token when the run ends. Tool calls without a valid
    token are rejected by the gateway.
 
@@ -58,15 +58,15 @@ The gateway accepts the token via an `Authorization: Bearer` header or via a
 
 ### Configure Coze
 
-1. Add the LangBot Asset Gateway as an MCP plugin/tool on the bot, with a URL
+1. Add the 公安监管智能体 Asset Gateway as an MCP plugin/tool on the bot, with a URL
    routing to the gateway `/mcp` (a public HTTPS URL for Coze Cloud).
 2. Declare a bot variable named `langbot_asset_run_token` (matching
    `langbot-assets-input-name`) so `custom_variables` can populate it.
 3. In the bot prompt, instruct it to pass `{{langbot_asset_run_token}}` as
-   `run_token` on every LangBot MCP tool call, and to call `langbot_list_assets`
+   `run_token` on every 公安监管智能体 MCP tool call, and to call `langbot_list_assets`
    first when it needs to discover the run's assets.
 
-### Configure LangBot
+### Configure 公安监管智能体
 
 Select the Coze runner and set:
 
@@ -95,7 +95,7 @@ langbot-assets-input-name = langbot_asset_run_token
 
 ## Legacy Runner
 
-Migrated from `coze-api` in LangBot.
+Migrated from `coze-api` in 公安监管智能体.
 
 ## Native migration notes
 
@@ -119,4 +119,4 @@ This release is unsigned and dedicated. Historical shared-runtime notes in [SHAR
 
 Current-run attachments are uploaded to Coze as bytes and referenced by their file IDs in user messages. The v3 chat message contract defines assistant answers as text. The file detail endpoint returns upload metadata. Text links in answers remain text. [Coze message types](https://docs.coze.cn/developer_guides_message_type) · [File details](https://docs.coze.cn/developer_guides_retrieve_files)
 
-To return a generated file, configure an upstream workflow node on the existing langbot-assets-enabled gateway to call deliver_output_bytes(filename, content_base64, mime_type, upload_id) with the current run_token. Supply the selected bytes encoded as base64 (up to 512 KiB per file), reusing the same upload_id on retries. LangBot delivers the file to its authorized reply target after the provider confirms completion. Set output-files-enabled: false to keep the other gateway tools while disabling file returns.
+To return a generated file, configure an upstream workflow node on the existing langbot-assets-enabled gateway to call deliver_output_bytes(filename, content_base64, mime_type, upload_id) with the current run_token. Supply the selected bytes encoded as base64 (up to 512 KiB per file), reusing the same upload_id on retries. 公安监管智能体 delivers the file to its authorized reply target after the provider confirms completion. Set output-files-enabled: false to keep the other gateway tools while disabling file returns.

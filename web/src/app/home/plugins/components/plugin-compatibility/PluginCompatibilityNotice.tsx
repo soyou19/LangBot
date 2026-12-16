@@ -49,7 +49,7 @@ export function PluginCompatibilityBadge({
 }
 
 /**
- * Warning for a package whose declared LangBot range excludes this Core.
+ * Warning for a package whose declared 公安监管智能体 range excludes this Core.
  * `context="install"` adds the explicit acknowledgement checkbox required
  * before a non-marketplace install may send `allow_incompatible`.
  */

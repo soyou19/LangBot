@@ -84,7 +84,7 @@ the authority for that installation's storage row.
 `tests/test_installation_scope.py` drives two distinct `InstallationBinding`s (same
 instance and Workspace, different installation uuids) through one plugin object with
 the installed SDK's `bind_invocation`, over a stub Host whose row key mirrors
-LangBot's flat shape. It asserts that B cannot see A's binding or playtime records,
+公安监管智能体's flat shape. It asserts that B cannot see A's binding or playtime records,
 that the Host receives two distinct binding rows (pre-fix: one shared row that B
 overwrote), that records flush only to the owning installation's row, that the
 tracker is registered per binding and stopped (and its records dropped) by

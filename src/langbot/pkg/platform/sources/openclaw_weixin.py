@@ -1,7 +1,7 @@
-"""OpenClaw WeChat adapter for LangBot.
+"""OpenClaw WeChat adapter for 公安监管智能体.
 
 Uses the OpenClaw WeChat HTTP JSON API (long-poll getUpdates + sendMessage)
-to integrate personal WeChat accounts with LangBot.
+to integrate personal WeChat accounts with 公安监管智能体.
 
 Reference: https://github.com/epiral/weixin-bot
 """
@@ -44,11 +44,11 @@ logger = logging.getLogger('langbot.openclaw-weixin')
 
 
 class OpenClawWeixinMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
-    """Converts between LangBot MessageChain and OpenClaw WeChat message items."""
+    """Converts between 公安监管智能体 MessageChain and OpenClaw WeChat message items."""
 
     @staticmethod
     async def yiri2target(message_chain: platform_message.MessageChain) -> list[dict]:
-        """Convert LangBot MessageChain to a list of OpenClaw message item dicts."""
+        """Convert 公安监管智能体 MessageChain to a list of OpenClaw message item dicts."""
         items = []
         for component in message_chain:
             if isinstance(component, platform_message.Plain):
@@ -88,7 +88,7 @@ class OpenClawWeixinMessageConverter(abstract_platform_adapter.AbstractMessageCo
     async def target2yiri(
         msg: WeixinMessage,
     ) -> platform_message.MessageChain:
-        """Convert an OpenClaw WeixinMessage to LangBot MessageChain."""
+        """Convert an OpenClaw WeixinMessage to 公安监管智能体 MessageChain."""
         components: list[platform_message.MessageComponent] = []
 
         if not msg.item_list:
@@ -211,7 +211,7 @@ class OpenClawWeixinMessageConverter(abstract_platform_adapter.AbstractMessageCo
 
 
 class OpenClawWeixinEventConverter(abstract_platform_adapter.AbstractEventConverter):
-    """Converts OpenClaw WeChat messages to LangBot events."""
+    """Converts OpenClaw WeChat messages to 公安监管智能体 events."""
 
     @staticmethod
     async def yiri2target(event: platform_events.MessageEvent) -> dict:
@@ -219,7 +219,7 @@ class OpenClawWeixinEventConverter(abstract_platform_adapter.AbstractEventConver
 
     @staticmethod
     async def target2yiri(msg: WeixinMessage) -> typing.Optional[platform_events.MessageEvent]:
-        """Convert an inbound WeixinMessage to a LangBot event."""
+        """Convert an inbound WeixinMessage to a 公安监管智能体 event."""
         if msg.message_type != WeixinMessage.TYPE_USER:
             return None
 
@@ -246,7 +246,7 @@ class OpenClawWeixinEventConverter(abstract_platform_adapter.AbstractEventConver
 
 
 class OpenClawWeixinAdapter(abstract_platform_adapter.AbstractMessagePlatformAdapter):
-    """LangBot adapter for OpenClaw WeChat (long-poll based)."""
+    """公安监管智能体 adapter for OpenClaw WeChat (long-poll based)."""
 
     name: str = 'openclaw-weixin'
 
@@ -307,7 +307,7 @@ class OpenClawWeixinAdapter(abstract_platform_adapter.AbstractMessagePlatformAda
                     expected_generation=execution_context.placement_generation,
                 )
                 if binding.instance_uuid != execution_context.instance_uuid:
-                    raise RuntimeError('Weixin Bot Workspace belongs to another LangBot instance')
+                    raise RuntimeError('Weixin Bot Workspace belongs to another 公安监管智能体 instance')
 
                 await ap.persistence_mgr.execute_async(
                     sqlalchemy.update(persistence_bot.Bot)
@@ -713,7 +713,7 @@ class OpenClawWeixinAdapter(abstract_platform_adapter.AbstractMessagePlatformAda
             while len(self._context_tokens) > 4096:
                 self._context_tokens.pop(next(iter(self._context_tokens)), None)
 
-        # Download CDN media (files, images) before converting to LangBot events
+        # Download CDN media (files, images) before converting to 公安监管智能体 events
         await self._download_media_items(msg)
 
         event = await OpenClawWeixinEventConverter.target2yiri(msg)

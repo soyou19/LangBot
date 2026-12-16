@@ -1,14 +1,14 @@
 # Tbox Agent
 
-> **Community maintained.** This plugin is not maintained by the LangBot team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
+> **Community maintained.** This plugin is not maintained by the 公安监管智能体 team. It stays in the repository for existing users and is maintained by the community. The official team does not fix bugs in, test, or guarantee compatibility for it, and automated tests and certification do not cover it. Community pull requests are welcome.
 >
-> **社区维护。** 本插件不由 LangBot 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
+> **社区维护。** 本插件不由 公安监管智能体 官方维护，保留在仓库中供现有用户继续使用，由社区维护。官方不负责修复问题、不做测试，也不保证兼容性，自动化测试和认证不覆盖本插件。欢迎社区提交 PR。
 
 `remove-think` 为严格布尔值（默认 `false`）。设为 `true` 可隐藏推理字段和 `<think>` 块，支持跨流式分块边界，保留正文及工具内容。
 
-Tbox Agent 将蚂蚁百宝箱应用接入 LangBot 运行器。插件调用 Tbox SDK，把 LangBot 文本和图片输入发送给目标应用，并将流式结果转换为 Runner Protocol v1 消息。
+Tbox Agent 将蚂蚁百宝箱应用接入 公安监管智能体 运行器。插件调用 Tbox SDK，把 公安监管智能体 文本和图片输入发送给目标应用，并将流式结果转换为 Runner Protocol v1 消息。
 
-它适合已经在百宝箱中完成应用编排、希望通过 LangBot 统一接入聊天渠道的场景。
+它适合已经在百宝箱中完成应用编排、希望通过 公安监管智能体 统一接入聊天渠道的场景。
 
 ## 运行器 ID
 
@@ -32,14 +32,14 @@ Tbox Agent 将蚂蚁百宝箱应用接入 LangBot 运行器。插件调用 Tbox 
 
 ## 多模态输入
 
-runner 会把 LangBot 输入中的图片 URL 或 base64 图片转换为 Tbox SDK 支持的消息结构。最终能否正确识别图片取决于目标百宝箱应用及其模型能力。无法转换的附件会以可诊断方式处理，不会直接暴露运行机器文件路径。
+runner 会把 公安监管智能体 输入中的图片 URL 或 base64 图片转换为 Tbox SDK 支持的消息结构。最终能否正确识别图片取决于目标百宝箱应用及其模型能力。无法转换的附件会以可诊断方式处理，不会直接暴露运行机器文件路径。
 
-## LangBot 资产回调限制
+## 公安监管智能体 资产回调限制
 
-当前插件不支持通过 SDK Asset Gateway 让 Tbox 反向调用 LangBot 工具。原因是：
+当前插件不支持通过 SDK Asset Gateway 让 Tbox 反向调用 公安监管智能体 工具。原因是：
 
 - Tbox 外部 MCP 插件目前要求旧版 HTTP+SSE 传输。
-- LangBot SDK Asset Gateway 实现的是 Streamable HTTP `POST /mcp`。
+- 公安监管智能体 SDK Asset Gateway 实现的是 Streamable HTTP `POST /mcp`。
 - Tbox 的 MCP URL 是静态配置，也没有已确认的每次运行 token 注入通道。
 
 因此两端传输和授权模型不兼容。未来需要 Asset Gateway 增加 SSE endpoint，或 Tbox 支持 Streamable HTTP 和动态运行 token 后，才能安全接入。
@@ -49,7 +49,7 @@ runner 会把 LangBot 输入中的图片 URL 或 base64 图片转换为 Tbox SDK
 - API key 使用密钥字段保存。
 - 不要在 prompt、日志或普通字符串字段中写入长期凭据。
 - `timeout` 应根据应用复杂度设置，避免长任务过早终止。
-- 插件不会把未授权的 LangBot 工具或 Host 内部 API 暴露给 Tbox。
+- 插件不会把未授权的 公安监管智能体 工具或 Host 内部 API 暴露给 Tbox。
 
 ## 开发检查
 

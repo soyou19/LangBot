@@ -44,7 +44,7 @@ OpenAI形式の画像生成APIに対応したAIイラストプラグインです
 
 ## インストール手順
 
-1. LangBotのプラグイン管理ページから本プラグインをインストール
+1. 公安监管智能体のプラグイン管理ページから本プラグインをインストール
 2. APIキーを取得: [https://api.qhaigc.net/console/token](https://api.qhaigc.net/console/token)
 3. プラグインの設定画面でAPIキーを入力
 4. APIアドレス・モデル名・デフォルト画像サイズを任意で設定（オプション）

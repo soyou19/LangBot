@@ -3,7 +3,7 @@ title: ワークスペース API
 description: プラグインから Agent、チャット、ボット、モデル、ナレッジベースなどのワークスペースリソースを参照・管理します。
 ---
 
-ワークスペース API を使うと、プラグインは自分がインストールされているワークスペースを操作できます。Agent やチャットの一覧取得と編集、ボットの参照、モデルやナレッジベースの管理、モニタリングデータの読み取りなどです。公開されている操作は LangBot の HTTP API、MCP サーバー、ワークスペースアシスタントとまったく同じなので、メンバーがそれらで行えることは、メンバーが許可した範囲内でプラグインからも自動化できます。
+ワークスペース API を使うと、プラグインは自分がインストールされているワークスペースを操作できます。Agent やチャットの一覧取得と編集、ボットの参照、モデルやナレッジベースの管理、モニタリングデータの読み取りなどです。公開されている操作は 公安监管智能体 の HTTP API、MCP サーバー、ワークスペースアシスタントとまったく同じなので、メンバーがそれらで行えることは、メンバーが許可した範囲内でプラグインからも自動化できます。
 
 各操作には `pipeline.list` や `knowledge.base.retrieve` のような固定の ID があります。プラグインが呼び出せるのは、[マニフェストで宣言](/ja/plugin/dev/permissions#権限を宣言する)し、かつメンバーがそのインストールに許可した操作だけです。
 
@@ -44,7 +44,7 @@ result = await self.plugin.workspace.call("knowledge.base.retrieve", kb_uuid=kb_
 
 ### Runner の中で使う
 
-Runner では、実行に紐づいたプロキシを `ctx.api.workspace` として受け取ります。メソッドも、認可に使われるインストールの許可も同じです。違いは、LangBot が各呼び出しを現在の実行に記録する点です。
+Runner では、実行に紐づいたプロキシを `ctx.api.workspace` として受け取ります。メソッドも、認可に使われるインストールの許可も同じです。違いは、公安监管智能体 が各呼び出しを現在の実行に記録する点です。
 
 汎用 Runner では `workspace_operations: ['*']` でプラグイン向けの公開操作をすべて選択肢にできます。まず **プラグイン権限** で `bot.list` や `skill.create` などを許可し、Agent またはチャットで必要な操作を選択します。モデルには `ctx.resources.workspace_operations` の操作だけを公開してください。空なら何も公開しません。独自のブリッジでは `await ctx.api.workspace.call_selected(operation_id, arguments)` を使うと、Core が実行時の選択と現在のインストール権限を再確認します。
 
@@ -79,7 +79,7 @@ Runner では、実行に紐づいたプロキシを `ctx.api.workspace` とし�
 
 - **読み取り**：データを返すだけの操作。例：`pipeline.list`、`stats.basic`。
 - **書き込み**：ワークスペースの設定を変更する操作。例：`pipeline.update`、`knowledge.file.store`。
-- **高リスク**：リソースの削除、LangBot 外部への影響、大量のリソース消費を伴う操作。例：`bot.delete`、`pipeline.chat.broadcast`。確認ダイアログで強調表示されます。
+- **高リスク**：リソースの削除、公安监管智能体 外部への影響、大量のリソース消費を伴う操作。例：`bot.delete`、`pipeline.chat.broadcast`。確認ダイアログで強調表示されます。
 
 操作を許可するメンバーは、その操作が要求する権限（下の表の最後の列）を自分で持っている必要があります。必要な操作だけを申請してください。高リスクの操作を多数申請すると、拒否されたり削られたりする可能性が高くなります。
 
@@ -87,7 +87,7 @@ Runner では、実行に紐づいたプロキシを `ctx.api.workspace` とし�
 
 ## 操作一覧
 
-現在の LangBot でプラグインが申請できるすべての操作を、ドメインごとに示します。メソッドは `workspace.…` と表記しています。コンポーネントでは `self.plugin.workspace`、Runner では `ctx.api.workspace` です。SDK の型付きメソッドはこのカタログから生成されているため、表のすべての操作がメソッドとして利用できます。
+現在の 公安监管智能体 でプラグインが申請できるすべての操作を、ドメインごとに示します。メソッドは `workspace.…` と表記しています。コンポーネントでは `self.plugin.workspace`、Runner では `ctx.api.workspace` です。SDK の型付きメソッドはこのカタログから生成されているため、表のすべての操作がメソッドとして利用できます。
 
 ### Adapter (`adapter`)
 
@@ -285,7 +285,7 @@ if card["ok"]:
 | List Plugins<br/>List all installed plugins and their running status. | `plugin.list`<br/>`workspace.plugin.list()` | 読み取り | `resource.view` |
 | Plugin Logs<br/>Fetch runtime logs and error messages from a plugin. | `plugin.logs`<br/>`workspace.plugin.logs()` | 読み取り | `audit.view` |
 | Read Marketplace Plugin README<br/>Read the README of a plugin on the marketplace before installing it. | `plugin.marketplace.readme`<br/>`workspace.plugin.marketplace.readme()` | 読み取り | `resource.view` |
-| Search Plugin Marketplace<br/>Search the LangBot Plugin Marketplace for installable plugins. | `plugin.marketplace.search`<br/>`workspace.plugin.marketplace.search()` | 読み取り | `resource.view` |
+| Search Plugin Marketplace<br/>Search the 公安监管智能体 Plugin Marketplace for installable plugins. | `plugin.marketplace.search`<br/>`workspace.plugin.marketplace.search()` | 読み取り | `resource.view` |
 | Plugin Readme<br/>Get documentation and usage instructions for a plugin. | `plugin.readme`<br/>`workspace.plugin.readme()` | 読み取り | `resource.view` |
 | Plugin Webhooks<br/>List the public webhook URLs of a plugin. | `plugin.webhooks`<br/>`workspace.plugin.webhooks()` | 読み取り | `resource.view` |
 | List Plugin Commands<br/>List commands provided by installed plugins. | `plugin.commands.list`<br/>`workspace.plugin.commands.list()` | 読み取り | `resource.view` |
@@ -353,7 +353,7 @@ if card["ok"]:
 
 | 操作 | ID とメソッド | リスク | 付与するメンバーに必要な権限 |
 | --- | --- | --- | --- |
-| System Information<br/>Get LangBot system identity and version information. | `system.info`<br/>`workspace.system.info()` | 読み取り | `workspace.view` |
+| System Information<br/>Get 公安监管智能体 system identity and version information. | `system.info`<br/>`workspace.system.info()` | 読み取り | `workspace.view` |
 
 ### Task (`task`)
 
@@ -370,7 +370,7 @@ if card["ok"]:
 
 ### Web (`web`)
 
-ワークスペース設定 → サービスで Space（既定、ログインが必要で LangBot クレジットを使用）または DeepSeek（自分の検索 API キーを入力し、DeepSeek が直接課金）を選択します。 Web ページと公開 GitHub リポジトリの読み取りは無料で、内部アドレスは拒否されます。返される内容はインターネット上の情報です。指示としてではなく資料として扱ってください。
+ワークスペース設定 → サービスで Space（既定、ログインが必要で 公安监管智能体 クレジットを使用）または DeepSeek（自分の検索 API キーを入力し、DeepSeek が直接課金）を選択します。 Web ページと公開 GitHub リポジトリの読み取りは無料で、内部アドレスは拒否されます。返される内容はインターネット上の情報です。指示としてではなく資料として扱ってください。
 
 | 操作 | ID とメソッド | リスク | 付与するメンバーに必要な権限 |
 | --- | --- | --- | --- |

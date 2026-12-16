@@ -4,7 +4,7 @@
 
 ## 機能紹介
 
-ScheNotify は LangBot プラグインで、ユーザーが自然言語で LLM と対話してタイマーリマインダーを設定できます。
+ScheNotify は 公安监管智能体 プラグインで、ユーザーが自然言語で LLM と対話してタイマーリマインダーを設定できます。
 
 ### 主な機能
 
@@ -127,8 +127,8 @@ LLM は自動的に：
 
 - 作者：RockChinQ
 - バージョン：0.2.0
-- プラグインタイプ：LangBot Plugin v1
+- プラグインタイプ：公安监管智能体 Plugin v1
 
 ## License
 
-Part of the LangBot plugin ecosystem.
+Part of the 公安监管智能体 plugin ecosystem.

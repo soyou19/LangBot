@@ -42,7 +42,7 @@ def _websocket_url(server_url: str) -> str:
 
 
 class MattermostMessageConverter(abstract_platform_adapter.AbstractMessageConverter):
-    """Translate Mattermost post text to and from LangBot message chains."""
+    """Translate Mattermost post text to and from 公安监管智能体 message chains."""
 
     @staticmethod
     async def yiri2target(message_chain: platform_message.MessageChain) -> str:

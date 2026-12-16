@@ -8,14 +8,14 @@ metadata:
   description:
     en_US: Tool for llm to search web
     zh_Hans: 用于供 LLM 访问网页的工具
-    zh_Hant: 網路搜尋插件，提供多種搜尋引擎的網路搜尋功能作為 LangBot Tool。
-    ja_JP: Web検索プラグイン。複数の検索エンジンによるWeb検索機能をLangBot Toolとして提供します。
+    zh_Hant: 網路搜尋插件，提供多種搜尋引擎的網路搜尋功能作為 公安监管智能体 Tool。
+    ja_JP: Web検索プラグイン。複数の検索エンジンによるWeb検索機能を公安监管智能体 Toolとして提供します。
     vi_VN: Plugin tìm kiếm web, cung cấp chức năng tìm kiếm web từ nhiều công cụ
-      tìm kiếm dưới dạng LangBot Tool.
+      tìm kiếm dưới dạng 公安监管智能体 Tool.
     th_TH: ปลั๊กอินค้นหาเว็บ ให้ฟังก์ชันค้นหาเว็บจากเครื่องมือค้นหาหลายตัวเป็น 
-      LangBot Tool
+      公安监管智能体 Tool
     es_ES: Plugin de búsqueda web que proporciona funciones de búsqueda web con 
-      múltiples motores de búsqueda como herramienta LangBot Tool.
+      múltiples motores de búsqueda como herramienta 公安监管智能体 Tool.
   label:
     en_US: WebSearch
     zh_Hans: WebSearch

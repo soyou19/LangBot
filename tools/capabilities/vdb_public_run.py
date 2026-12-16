@@ -1,4 +1,4 @@
-"""Upload and score BEIR SciFact through an isolated LangBot Core."""
+"""Upload and score BEIR SciFact through an isolated 公安监管智能体 Core."""
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime

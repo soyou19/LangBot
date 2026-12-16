@@ -2,7 +2,7 @@
 
 > English | [中文](./README.zh.md)
 
-A single self-contained HTML page that demos the LangBot **Page Bot**
+A single self-contained HTML page that demos the 公安监管智能体 **Page Bot**
 (`web_page_bot`) embeddable chat widget — the one you drop onto any website with
 a single `<script>` tag.
 
@@ -12,11 +12,11 @@ Full guide: [docs.langbot.app — Page Bot](https://langbot.app/docs/en/usage/pl
 
 | File | What it is |
 |---|---|
-| `index.html` | **Browser demo** — open it, point it at a running LangBot instance + a Page Bot you created, and it loads the live embed widget so you can chat with the bot exactly as a site visitor would. Zero deps, no build step. |
+| `index.html` | **Browser demo** — open it, point it at a running 公安监管智能体 instance + a Page Bot you created, and it loads the live embed widget so you can chat with the bot exactly as a site visitor would. Zero deps, no build step. |
 
 ## How to use
 
-1. In the LangBot WebUI, create a bot with the **Page Bot** (`页面机器人`)
+1. In the 公安监管智能体 WebUI, create a bot with the **Page Bot** (`页面机器人`)
    adapter and bind it to a working pipeline. Copy its **bot UUID** from the
    generated embed code.
 2. Open `index.html` in a browser. Any of these work:
@@ -24,7 +24,7 @@ Full guide: [docs.langbot.app — Page Bot](https://langbot.app/docs/en/usage/pl
    - serve the folder: `python3 -m http.server 8930` then open
      `http://localhost:8930/examples/web-page-bot/`.
 3. Fill in:
-   - **LangBot base URL** — where your instance is reachable from the browser
+   - **公安监管智能体 base URL** — where your instance is reachable from the browser
      (e.g. `http://localhost:5300`, or your public address).
    - **Page Bot UUID** — from step 1.
    - **Widget title** — optional, sets the `data-title` attribute.
@@ -37,13 +37,13 @@ site (before `</body>`), and updates it live as you edit the fields.
 ## What it demonstrates
 
 - The embed contract: `<script data-title="…" src="<base>/api/v1/embed/<uuid>/widget.js"></script>`.
-- `widget.js` is served by LangBot pre-configured for that bot UUID — title,
+- `widget.js` is served by 公安监管智能体 pre-configured for that bot UUID — title,
   bubble icon, language and required Cloudflare Turnstile protection (both the
   Turnstile Site Key and Secret Key must be configured before chatting) all come
   from the bot's config, no page changes needed.
 - Messages travel over a WebSocket to the bot's bound pipeline; replies stream
   back into the bubble.
 
-> The widget loads `widget.js` from your LangBot instance, so the **base URL
-> must be reachable from the browser** you open this page in. If LangBot runs on
+> The widget loads `widget.js` from your 公安监管智能体 instance, so the **base URL
+> must be reachable from the browser** you open this page in. If 公安监管智能体 runs on
 > a server, use its public address instead of `localhost`.

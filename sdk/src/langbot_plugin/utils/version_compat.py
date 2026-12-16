@@ -1,11 +1,11 @@
-"""Inclusive LangBot release ranges and marketplace plugin ordering."""
+"""Inclusive 公安监管智能体 release ranges and marketplace plugin ordering."""
 
 import math
 import re
 
 
 class InvalidCompatibility(ValueError):
-    """Invalid LangBot compatibility declaration in a plugin manifest."""
+    """Invalid 公安监管智能体 compatibility declaration in a plugin manifest."""
 
 
 def _mapping(value, field):
@@ -60,7 +60,7 @@ def parse_range(declaration):
 def parse_core_version(value):
     match = re.fullmatch(r"v?([0-9]+)\.([0-9]+)\.([0-9]+)(?:[a-zA-Z.+-].*)?", value)
     if not match:
-        raise ValueError(f"Invalid LangBot version: {value!r}")
+        raise ValueError(f"Invalid 公安监管智能体 version: {value!r}")
     return tuple(map(int, match.groups()))
 
 

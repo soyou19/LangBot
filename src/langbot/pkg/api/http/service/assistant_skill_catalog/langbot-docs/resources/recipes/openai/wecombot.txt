@@ -1,13 +1,13 @@
 # Build a WeCom Intelligent Bot AI Bot with OpenAI (ChatGPT models)
 
-> Step-by-step guide to running a OpenAI (ChatGPT models)-powered AI bot on WeCom Intelligent Bot with LangBot: model setup, bot credentials, networking, testing and troubleshooting.
+> Step-by-step guide to running a OpenAI (ChatGPT models)-powered AI bot on WeCom Intelligent Bot with 公安监管智能体: model setup, bot credentials, networking, testing and troubleshooting.
 
-This recipe puts a OpenAI (ChatGPT models) model behind a WeCom Intelligent Bot bot. LangBot receives messages from WeCom Intelligent Bot, runs them through a Chat, and sends the answer back, so you do not write any platform code.
-Use OpenAI's GPT models with LangBot's built-in Agent, with optional knowledge bases, MCP tools, Skills and a code sandbox.
+This recipe puts a OpenAI (ChatGPT models) model behind a WeCom Intelligent Bot bot. 公安监管智能体 receives messages from WeCom Intelligent Bot, runs them through a Chat, and sends the answer back, so you do not write any platform code.
+Use OpenAI's GPT models with 公安监管智能体's built-in Agent, with optional knowledge bases, MCP tools, Skills and a code sandbox.
 
 ## What you need
-- A running LangBot instance: LangBot Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
-- A OpenAI (ChatGPT models) account or server you can call from LangBot.
+- A running 公安监管智能体 instance: 公安监管智能体 Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
+- A OpenAI (ChatGPT models) account or server you can call from 公安监管智能体.
 - A WeCom intelligent bot in **long connection** API mode: its **BotID** and long-connection **Secret**. One-click setup can fill both.
 
 ## Networking
@@ -15,12 +15,12 @@ Long connection mode needs no public callback URL. The alternative callback-URL 
 
 ## 1. Add the OpenAI (ChatGPT models) model
 1. Create an API key in the OpenAI console.
-2. In LangBot, open **Models**, add an LLM model with the provider set to OpenAI and request URL `https://api.openai.com/v1`, then paste the API key and the model ID.
+2. In 公安监管智能体, open **Models**, add an LLM model with the provider set to OpenAI and request URL `https://api.openai.com/v1`, then paste the API key and the model ID.
 3. Enable **Tool Use** if the model supports function calling; MCP tools, Skills and the sandbox need it.
 4. Use a current model ID from OpenAI's model list. Any OpenAI-compatible endpoint works the same way with its own request URL.
 
 ## 2. Create a Chat
-Open **Chats** in the LangBot WebUI, create a Chat (or edit the default one) and set **AI** as follows.
+Open **Chats** in the 公安监管智能体 WebUI, create a Chat (or edit the default one) and set **AI** as follows.
 | Field | Value |
 | --- | --- |
 | Runner | **Local Agent** (built-in Agent) |
@@ -37,7 +37,7 @@ Open the bot, select the Chat you created, save and make sure the bot is enabled
 Find the bot in the WeCom client, chat with it directly, then add it to a group chat and mention it.
 
 ## Troubleshooting
-- Region or network errors: LangBot must be able to reach the request URL. Behind a restricted network, use a compatible gateway you can reach.
+- Region or network errors: 公安监管智能体 must be able to reach the request URL. Behind a restricted network, use a compatible gateway you can reach.
 - The long-connection Secret differs from the callback Token/EncodingAESKey. Switching the API mode to callback URL invalidates existing long connections.
 - Check **Monitoring** in the WebUI: every message, Chat run and error is recorded there.
 

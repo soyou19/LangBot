@@ -1,16 +1,16 @@
 ---
 title: "用 Claude 搭建Discord AI 机器人"
-description: "使用 LangBot 搭建由 Claude 驱动的Discord AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
+description: "使用 公安监管智能体 搭建由 Claude 驱动的Discord AI 机器人：模型配置、机器人凭据、网络要求、测试与常见问题。"
 ---
 
-本文把 Claude 模型接到Discord机器人上。LangBot 接收Discord消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
+本文把 Claude 模型接到Discord机器人上。公安监管智能体 接收Discord消息，交给聊天处理后把答案发回去，你不需要写任何平台对接代码。
 
-用 LangBot 内置 Agent 调用 Anthropic 的 Claude 模型，可配合 MCP、Skills 和代码沙箱使用工具。
+用 公安监管智能体 内置 Agent 调用 Anthropic 的 Claude 模型，可配合 MCP、Skills 和代码沙箱使用工具。
 
 ## 准备工作
 
-- 一个运行中的 LangBot：[LangBot Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
-- 可以从 LangBot 调用的 Claude 账号或服务。
+- 一个运行中的 公安监管智能体：[公安监管智能体 Cloud](https://space.langbot.app/cloud)（无需服务器），或用[一行命令安装](/zh/deploy/langbot/one-line)（`curl -fsSL https://langbot.app/install.sh | bash`）或 [Docker](/zh/deploy/langbot/docker) 自行部署。
+- 可以从 公安监管智能体 调用的 Claude 账号或服务。
 - 在 [Discord Developer Portal](https://discord.com/developers/applications) 创建的应用与机器人：**Client ID** 和 **Bot Token**，并开启 **Server Members Intent** 与 **Message Content Intent**。
 
 ## 网络要求
@@ -20,13 +20,13 @@ Discord 机器人主动连接 Discord Gateway，不需要公网 Webhook 地址�
 ## 1. 添加 Claude 模型
 
 1. 在 Anthropic 控制台创建 API Key。
-2. 在 LangBot 的 **模型** 页面新增 LLM 模型，供应商选择 Anthropic，再填入 API Key 和模型名称。
+2. 在 公安监管智能体 的 **模型** 页面新增 LLM 模型，供应商选择 Anthropic，再填入 API Key 和模型名称。
 3. 如果模型支持函数调用，请勾选 **工具调用**；MCP 工具、Skills 和沙箱都依赖它。
 4. 除非使用网关，请保留供应商默认请求地址；模型名请使用 Anthropic 文档中当前可用的 Claude 模型 ID。
 
 ## 2. 创建聊天
 
-在 LangBot WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
+在 公安监管智能体 WebUI 打开 **聊天**，新建聊天（或编辑默认聊天），按下表配置 **AI** 能力。
 
 | 配置项 | 填写 |
 | --- | --- |

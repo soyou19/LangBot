@@ -17,7 +17,7 @@ async def run(uri: str) -> None:
         'Authorization': 'Bearer ' + os.environ['ONEBOT_PROBE_TOKEN'],
         'X-Self-ID': '900001',
         'X-Client-Role': 'Universal',
-        'User-Agent': 'LangBot-E2E-OneBot/1.0',
+        'User-Agent': '公安监管智能体-E2E-OneBot/1.0',
     }
     connect_deadline = time.monotonic() + 15
     connection = None
@@ -58,7 +58,7 @@ async def run(uri: str) -> None:
             action = request.get('action', '')
             actions.append(action)
             if action == 'get_group_info':
-                data = {'group_id': 20001, 'group_name': 'LangBot Runtime QA'}
+                data = {'group_id': 20001, 'group_name': '公安监管智能体 Runtime QA'}
             elif action == 'get_group_member_info':
                 data = {
                     'group_id': 20001,

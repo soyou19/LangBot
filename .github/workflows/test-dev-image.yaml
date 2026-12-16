@@ -110,7 +110,7 @@ jobs:
           echo "=== Docker Compose Status ==="
           docker compose ps
           echo ""
-          echo "=== LangBot Logs ==="
+          echo "=== 公安监管智能体 Logs ==="
           docker compose logs langbot
           echo ""
           echo "=== Plugin Runtime Logs ==="

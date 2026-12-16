@@ -45,7 +45,7 @@ setup_provides_env:
   - LANGBOT_ACP_RUNNER_PIPELINE_NAME
 preconditions:
   - "The remote machine has a working Claude Code login and can run npx -y @agentclientprotocol/claude-agent-acp."
-  - "LangBot can non-interactively SSH to the remote machine; the runner opens the MCP reverse tunnel automatically."
+  - "公安监管智能体 can non-interactively SSH to the remote machine; the runner opens the MCP reverse tunnel automatically."
 steps:
   - "Open LANGBOT_FRONTEND_URL."
   - "Open the ACP Runner QA pipeline."

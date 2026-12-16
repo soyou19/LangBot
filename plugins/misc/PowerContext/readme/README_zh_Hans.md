@@ -1,17 +1,17 @@
-# PowerContext for LangBot
+# PowerContext for 公安监管智能体
 
-这是一个把 LangBot 连接到 [PowerContext](https://github.com/oceanbase/powercontext) Server 的插件。PowerContext
-仍然是上下文与记忆的唯一真相源；插件只负责 LangBot 侧的 Scope 解析、上下文注入、Source 捕获、工具和诊断。
+这是一个把 公安监管智能体 连接到 [PowerContext](https://github.com/oceanbase/powercontext) Server 的插件。PowerContext
+仍然是上下文与记忆的唯一真相源；插件只负责 公安监管智能体 侧的 Scope 解析、上下文注入、Source 捕获、工具和诊断。
 
 ## 功能
 
-- 使用固定 Scope ID，或根据 LangBot 的会话、说话人、机器人身份解析持久 Scope 绑定。
+- 使用固定 Scope ID，或根据 公安监管智能体 的会话、说话人、机器人身份解析持久 Scope 绑定。
 - 模型调用前请求 `/v1/context/prepare`，只注入 Server 返回的有界上下文。
 - 召回完成后把当前普通用户消息写入 `/v1/sources/content`，避免本轮消息召回自己。
 - 提供 `powercontext_remember`、`powercontext_recall`、`powercontext_forget` 三个工具。
 - 提供 `!powercontext`、`!powercontext health` 诊断命令。
 - 管理员可使用 `!powercontext bind <scope_id>` 和 `!powercontext clear` 管理当前身份绑定。
-- PowerContext 不可用时失败放行，不阻断 LangBot 原有回复链路。
+- PowerContext 不可用时失败放行，不阻断 公安监管智能体 原有回复链路。
 
 插件不会内嵌或启动 PowerContext，也不会重复实现它的存储、检索和记忆处理逻辑。
 
@@ -30,7 +30,7 @@ Scope 有两种设置方式：
    !powercontext bind <已有的-powercontext-scope-id>
    ```
 
-`allow_default_scope` 默认关闭，避免未绑定的不同群聊意外共用 Server 默认 Scope。绑定键只包含 LangBot 身份的
+`allow_default_scope` 默认关闭，避免未绑定的不同群聊意外共用 Server 默认 Scope。绑定键只包含 公安监管智能体 身份的
 SHA-256 摘要，不会发送原始 bot、session、sender ID。`speaker` 模式要求当前消息具有 sender ID。
 
 ## 工作方式

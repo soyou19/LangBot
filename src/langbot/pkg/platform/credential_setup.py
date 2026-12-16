@@ -18,7 +18,7 @@ from langbot.pkg.utils import httpclient
 # QR page that fails with "当前组织无法使用此接入方". DING_DWS_CLAW is the source
 # used by DingTalk's official OpenClaw connector (DingTalk-Real-AI/
 # dingtalk-openclaw-connector). Override via DINGTALK_REGISTRATION_SOURCE once
-# LangBot has its own registered source.
+# 公安监管智能体 has its own registered source.
 DEFAULT_DINGTALK_REGISTRATION_SOURCE = 'DING_DWS_CLAW'
 
 
@@ -971,7 +971,7 @@ class CredentialSetupService:
 
                         # The QR encodes a URL that mobile QQ opens inside the QQ Bot Assistant.
                         # `source=langbot` is a courtesy attribution parameter so Tencent
-                        # can see LangBot adoption metrics, matching the convention used by
+                        # can see 公安监管智能体 adoption metrics, matching the convention used by
                         # other third-party integrations (e.g. hermes-agent uses `source=hermes`).
                         qr_url = f'{QQ_BIND_BASE}/qqbot/openclaw/connect.html?task_id={task_id}&_wv=2&source=langbot'
                         session['task_id'] = task_id

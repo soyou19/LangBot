@@ -1,6 +1,6 @@
 # Page UI example
 
-This notification form runs inside LangBot's Plugin Page iframe. It keeps changes in memory until the Page reloads.
+This notification form runs inside 公安监管智能体's Plugin Page iframe. It keeps changes in memory until the Page reloads.
 
 1. In a plugin directory, run `lbp comp Page` and enter `notifications` on a host with Page UI support.
 2. Copy [index.html](index.html) over the generated `components/pages/notifications.html`. Keep the generated YAML and Python files. No frontend build is needed.

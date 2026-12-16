@@ -2,7 +2,7 @@ export default {
   tab: 'Menu tùy chỉnh',
   title: 'Menu tùy chỉnh của Official Account',
   description:
-    'Chỉnh sửa các nút ở cuối khung chat của Official Account. Sau khi tài khoản được kết nối với LangBot, WeChat sẽ vô hiệu hóa menu chỉnh sửa trong bảng điều khiển web của nó, vì vậy hãy xuất bản menu từ đây.',
+    'Chỉnh sửa các nút ở cuối khung chat của Official Account. Sau khi tài khoản được kết nối với 公安监管智能体, WeChat sẽ vô hiệu hóa menu chỉnh sửa trong bảng điều khiển web của nó, vì vậy hãy xuất bản menu từ đây.',
   status: {
     published: 'Đã xuất bản',
     outOfSync: 'Thay đổi chưa đồng bộ',
@@ -117,7 +117,7 @@ export default {
     aiText: 'Tin nhắn gửi đến AI',
     aiTextPlaceholder: 'vd. Hãy giới thiệu về sản phẩm của bạn',
     aiTextHint:
-      'LangBot coi đây là tin nhắn từ người dùng và để pipeline chat hoặc Agent hiện tại trả lời.',
+      '公安监管智能体 coi đây là tin nhắn từ người dùng và để pipeline chat hoặc Agent hiện tại trả lời.',
     eventKey: 'Khóa sự kiện',
     eventKeyPlaceholder: 'ORDER_QUERY',
     eventKeyHint:
@@ -144,18 +144,18 @@ export default {
     title: 'Thay menu hiện tại bằng menu từ WeChat?',
     confirm: 'Nhập',
     description:
-      'Đọc menu hiện có trên Official Account (kể cả menu chỉnh sửa trong bảng điều khiển web và bị WeChat vô hiệu hóa) và lưu vào LangBot, thay thế menu ở đây. Menu chỉ đến WeChat sau khi bạn nhấp Lưu và đồng bộ lên WeChat.',
+      'Đọc menu hiện có trên Official Account (kể cả menu chỉnh sửa trong bảng điều khiển web và bị WeChat vô hiệu hóa) và lưu vào 公安监管智能体, thay thế menu ở đây. Menu chỉ đến WeChat sau khi bạn nhấp Lưu và đồng bộ lên WeChat.',
   },
   deleteConfirm: {
     title: 'Xóa menu trên WeChat?',
     description:
-      'Khung chat Official Account sẽ không còn hiển thị menu. Menu đã lưu trong LangBot được giữ lại và có thể xuất bản lại.',
+      'Khung chat Official Account sẽ không còn hiển thị menu. Menu đã lưu trong 公安监管智能体 được giữ lại và có thể xuất bản lại.',
     confirm: 'Xóa',
   },
   toasts: {
     saved: 'Đã lưu menu',
     imported:
-      'Đã nhập và lưu vào LangBot. Hãy xem lại, rồi nhấp Lưu và đồng bộ lên WeChat.',
+      'Đã nhập và lưu vào 公安监管智能体. Hãy xem lại, rồi nhấp Lưu và đồng bộ lên WeChat.',
     importedEmpty: 'Hiện tài khoản chưa có menu',
     importWarnings: 'Có {{count}} nút cần thay đổi',
     deleted: 'Đã xóa menu trên WeChat',
@@ -163,14 +163,14 @@ export default {
     importFailed: 'Nhập thất bại',
     deleteFailed: 'Xóa thất bại',
     savedBotDisabled: 'Đã lưu. Hãy bật bot và lưu lại để đồng bộ lên WeChat.',
-    savedNotSynced: 'Đã lưu vào LangBot, nhưng chưa thể đồng bộ lên WeChat',
+    savedNotSynced: 'Đã lưu vào 公安监管智能体, nhưng chưa thể đồng bộ lên WeChat',
     synced: 'Đã lưu và đồng bộ lên WeChat',
-    syncFailed: 'Đã lưu vào LangBot, nhưng đồng bộ lên WeChat thất bại',
+    syncFailed: 'Đã lưu vào 公安监管智能体, nhưng đồng bộ lên WeChat thất bại',
   },
   wechatErrors: {
     credentials: 'AppID hoặc AppSecret sai. Hãy kiểm tra cấu hình bot.',
     ipWhitelist:
-      'IP đi ra của máy chủ LangBot không nằm trong danh sách trắng IP của tài khoản. Hãy sao chép các địa chỉ trong "IP Whitelist" ở tab Cấu hình rồi thêm vào danh sách trắng IP API trên nền tảng nhà phát triển WeChat.',
+      'IP đi ra của máy chủ 公安监管智能体 không nằm trong danh sách trắng IP của tài khoản. Hãy sao chép các địa chỉ trong "IP Whitelist" ở tab Cấu hình rồi thêm vào danh sách trắng IP API trên nền tảng nhà phát triển WeChat.',
     unauthorized:
       'Tài khoản này không có quyền dùng API menu tùy chỉnh. Tài khoản đăng ký chưa xác minh thường không có; tài khoản dịch vụ và tài khoản đăng ký đã xác minh thì có.',
     url: 'Có URL không hợp lệ. Hãy kiểm tra các URL trong nút của bạn.',

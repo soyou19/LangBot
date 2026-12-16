@@ -3,7 +3,7 @@ title: "LLM リクエスト設定"
 description: "プラグインと Runner のリトライ、タイムアウト、思考予算、キャッシュ、ストリーム終了"
 ---
 
-本ページの設定には [Core #2661](https://github.com/langbot-app/LangBot/pull/2661) を含む Core が必要です。マージとリリースは別です。既存の `extra_args` で指定し、プラグインと Runner のシグネチャ、メッセージ型、権限確認は変わりません。[LangBot API](/ja/plugin/dev/apis/common) と[コンテキスト API](/ja/plugin/dev/apis/agent-run)も参照してください。
+本ページの設定には [Core #2661](https://github.com/langbot-app/LangBot/pull/2661) を含む Core が必要です。マージとリリースは別です。既存の `extra_args` で指定し、プラグインと Runner のシグネチャ、メッセージ型、権限確認は変わりません。[公安监管智能体 API](/ja/plugin/dev/apis/common) と[コンテキスト API](/ja/plugin/dev/apis/agent-run)も参照してください。
 
 ## リトライとタイムアウト
 
@@ -102,7 +102,7 @@ OpenAI モードは対応する互換ルートおよび OpenRouter の OpenAI �
 
 ## アプリとセッションのヘッダー
 
-OpenRouter 直結では `HTTP-Referer: https://langbot.app`、`X-OpenRouter-Title: LangBot`、会話コンテキストがあれば `x-session-id: lb-<opaque scoped hash>` を自動付与します。独自の中継 URL には自動付与しません。`request_policy.attribution=False` は自動アプリ識別のみを無効化します。明示した `extra_headers` は保持され、大文字小文字を区別せず優先されます。
+OpenRouter 直結では `HTTP-Referer: https://langbot.app`、`X-OpenRouter-Title: 公安监管智能体`、会話コンテキストがあれば `x-session-id: lb-<opaque scoped hash>` を自動付与します。独自の中継 URL には自動付与しません。`request_policy.attribution=False` は自動アプリ識別のみを無効化します。明示した `extra_headers` は保持され、大文字小文字を区別せず優先されます。
 
 中継サービスに合わせてセッションヘッダーを指定できます：
 
@@ -111,7 +111,7 @@ OpenRouter 直結では `HTTP-Referer: https://langbot.app`、`X-OpenRouter-Titl
   "request_policy": {"conversation_header": "x-litellm-session-id"},
   "extra_headers": {
     "HTTP-Referer": "https://langbot.app",
-    "X-OpenRouter-Title": "LangBot"
+    "X-OpenRouter-Title": "公安监管智能体"
   }
 }
 ```

@@ -1,4 +1,4 @@
-"""External tool adapters for LangBot Runner components."""
+"""External tool adapters for 公安监管智能体 Runner components."""
 
 from langbot_plugin.api.agent_tools.decorators import (
     AgentToolSpec,

@@ -1,6 +1,6 @@
 ---
 title: "Discord"
-description: "用 LangBot 搭建 Discord AI 机器人，几分钟内将 GPT、Claude、Gemini、DeepSeek 与 Dify 接入 Discord 服务器。"
+description: "用 公安监管智能体 搭建 Discord AI 机器人，几分钟内将 GPT、Claude、Gemini、DeepSeek 与 Dify 接入 Discord 服务器。"
 icon: "/images/platforms/discord.svg"
 ---
 
@@ -8,11 +8,11 @@ icon: "/images/platforms/discord.svg"
 
 在 [Discord 开发者门户](https://discord.com/developers/applications)中选择 **New Application（新 APP）**。应用名称不要包含 `Discord`，否则门户会拒绝创建。按页面提示完成条款确认和人机验证。
 
-1. 在 **General Information（基本信息）** 复制 **Application ID**。它也是 LangBot 所需的 **客户端 ID**，不是服务器 ID 或频道 ID。
-2. 打开 **Bot（机器人）**，点击 **Reset Token（重置令牌）** 并完成验证。令牌只显示一次；将它填写到 LangBot，不要放进截图、代码或公开消息。重置后，旧令牌立即失效，需要同步更新 LangBot。
+1. 在 **General Information（基本信息）** 复制 **Application ID**。它也是 公安监管智能体 所需的 **客户端 ID**，不是服务器 ID 或频道 ID。
+2. 打开 **Bot（机器人）**，点击 **Reset Token（重置令牌）** 并完成验证。令牌只显示一次；将它填写到 公安监管智能体，不要放进截图、代码或公开消息。重置后，旧令牌立即失效，需要同步更新 公安监管智能体。
 3. 在 **Privileged Gateway Intents** 开启 **Server Members Intent** 和 **Message Content Intent**，点击 **Save Changes**。新版适配器会请求这两项；**Presence Intent 不需要开启**。
 
-## 连接 LangBot
+## 连接 公安监管智能体
 
 创建机器人，选择新版 **Discord** 适配器（`discord-omni`），填写客户端 ID 和令牌并保存。
 
@@ -43,9 +43,9 @@ icon: "/images/platforms/discord.svg"
 
 先在服务器频道发送一条符合触发条件的消息，再从机器人的资料卡打开私信。分别检查普通回复、逐步更新的流式回复、图片和文本文件输入，以及返回的真实附件。文件名或下载路径出现在文字中不能代替附件送达。
 
-Discord 单条消息有长度限制，长流式输出需要分段送达。检查最后一段和结束标记，不能仅凭 LangBot 运行日志的“成功”判断内容完整。图片理解需要视觉模型；文件处理需要运行器具备相应工具与沙箱能力。
+Discord 单条消息有长度限制，长流式输出需要分段送达。检查最后一段和结束标记，不能仅凭 公安监管智能体 运行日志的“成功”判断内容完整。图片理解需要视觉模型；文件处理需要运行器具备相应工具与沙箱能力。
 
-新版适配器还提供消息编辑、删除、添加/移除表情、成员加入/离开、机器人加入/离开服务器，以及平台特定事件。聊天仅处理消息；其他事件应交给 Agent 或对应插件。平台特定事件中的交互提交来自 LangBot 发出的交互组件，不代表任意 Discord 事件都会透传。
+新版适配器还提供消息编辑、删除、添加/移除表情、成员加入/离开、机器人加入/离开服务器，以及平台特定事件。聊天仅处理消息；其他事件应交给 Agent 或对应插件。平台特定事件中的交互提交来自 公安监管智能体 发出的交互组件，不代表任意 Discord 事件都会透传。
 
 消息事件的 `chat_id` 是频道 ID，`group.id` 是服务器 ID。发送到频道时使用频道 ID，查询或管理服务器成员时使用服务器 ID；两者不能互换。
 
@@ -58,6 +58,6 @@ Discord 单条消息有长度限制，长流式输出需要分段送达。检查
 - **无法登录网关**：核对最新 Token，并确认两个必需 Intent 已开启且保存；浏览器登录成功不代表机器人 Token 正确。
 - **在线但不回复**：核对启用状态、事件路由、处理器模型、群响应规则和频道权限。独立插件订阅与主路由分开检查。
 - **附件失败**：同时检查 Discord 的附件权限、运行器日志、Box 状态和附件下载网络；图片 CDN 可达性与网关连接是两回事。
-- **网络受限**：LangBot 所在环境必须能够连接 Discord 网关、API 和附件 CDN。按部署环境配置网络代理。
+- **网络受限**：公安监管智能体 所在环境必须能够连接 Discord 网关、API 和附件 CDN。按部署环境配置网络代理。
 - **文档截图**：不要截取令牌显示页或真实用户的私人消息。
 - **旧会话突然出现附件 404**：Discord 附件链接会过期，历史图片也可能让后续纯文本请求失败。重新上传附件，并使用会话上下文重置；发送 `/new` [开始新会话](/zh/deploy/system-commands)，前缀以机器人设置为准。 重置上下文不删除监控记录。

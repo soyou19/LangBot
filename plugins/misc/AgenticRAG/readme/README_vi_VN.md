@@ -25,7 +25,7 @@ Thiết kế này tồn tại để giải quyết một vấn đề cụ thể:
 
 ## Thiết kế
 
-Plugin này có chủ ý mỏng. Nó không triển khai chương trình phụ trợ RAG mới. Thay vào đó, nó bao gồm các API truy xuất kiến ​​thức trong phạm vi truy vấn được tích hợp sẵn của LangBot:
+Plugin này có chủ ý mỏng. Nó không triển khai chương trình phụ trợ RAG mới. Thay vào đó, nó bao gồm các API truy xuất kiến ​​thức trong phạm vi truy vấn được tích hợp sẵn của 公安监管智能体:
 
 -`list_pipeline_know_bases()`để liệt kê các KB hiển thị cho truy vấn hiện tại
 -`retrieve_know()`để truy xuất các mục hàng đầu từ một hoặc nhiều KB đã chọn
@@ -94,7 +94,7 @@ Cùng nhau, họ thiên về mô hình theo hướng truy xuất các câu hỏi
 
 Plugin này được tối ưu hóa cho một sự cân bằng cụ thể:
 
-- giữ KB hiện có của LangBot và cơ sở hạ tầng truy xuất
+- giữ KB hiện có của 公安监管智能体 và cơ sở hạ tầng truy xuất
 - loại bỏ truy xuất luôn bật không cần thiết
 - để mô hình đưa ra quyết định truy xuất rõ ràng
 - vẫn giữ hành vi truy xuất bị hạn chế đối với quy trình hiện tại
@@ -113,7 +113,7 @@ Nhược điểm cũng có thực: nếu mô hình không bao giờ gọi công 
 
 Công cụ này nằm trong phạm vi quy trình hiện tại.
 
-- Thời gian chạy LangBot cũng xác thực rằng`kb_id`được yêu cầu thuộc về đường dẫn hiện tại trước khi thực hiện truy xuất
+- Thời gian chạy 公安监管智能体 cũng xác thực rằng`kb_id`được yêu cầu thuộc về đường dẫn hiện tại trước khi thực hiện truy xuất
 
 Điều này có nghĩa là chỉ riêng việc tiêm nhắc sẽ không cho phép tác nhân truy vấn các KB tùy ý bên ngoài cấu hình đường ống.
 

@@ -683,9 +683,9 @@ class RuntimeToPluginAction(str, Enum):
 }
 ```
 
-### 5.3 LangBot 侧 Handler 实现
+### 5.3 公安监管智能体 侧 Handler 实现
 
-在 `ControlConnectionHandler`（LangBot → Runtime 侧）和 `PluginConnectionHandler`（Runtime → Plugin 侧）中新增对应的 action 处理逻辑：
+在 `ControlConnectionHandler`（公安监管智能体 → Runtime 侧）和 `PluginConnectionHandler`（Runtime → Plugin 侧）中新增对应的 action 处理逻辑：
 
 ```python
 # PluginConnectionHandler 中新增
@@ -737,4 +737,4 @@ async def _handle_call_platform_api(self, data):
 - 现有版本：`langbot-plugin >= x.y.z`
 - 新版本：`langbot-plugin >= x.(y+1).0`
 
-插件的 `manifest.yaml` 中的 `min_sdk_version` 决定是否能使用新 API。使用旧 SDK 版本的插件在新 LangBot 上正常运行（兼容层保证），只是无法调用新 API。
+插件的 `manifest.yaml` 中的 `min_sdk_version` 决定是否能使用新 API。使用旧 SDK 版本的插件在新 公安监管智能体 上正常运行（兼容层保证），只是无法调用新 API。

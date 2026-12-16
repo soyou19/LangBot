@@ -711,7 +711,7 @@ class RouterGroup(abc.ABC):
         if resolver is None:
             raise EntitlementUnavailableError('Workspace entitlement resolver is unavailable')
         if instance_uuid != resolver.instance_uuid:
-            raise EntitlementUnavailableError('Workspace entitlement targets another LangBot instance')
+            raise EntitlementUnavailableError('Workspace entitlement targets another 公安监管智能体 instance')
         snapshot = await resolver.resolve(workspace_uuid)
         return snapshot.entitlement_revision
 

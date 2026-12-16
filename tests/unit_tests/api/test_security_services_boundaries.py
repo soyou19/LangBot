@@ -171,7 +171,7 @@ async def test_pending_factor_can_be_rescanned_but_cannot_authenticate_or_disabl
     assert enrolled == totp.TotpEnrollment('credential-a', 'data:image/png;base64,fixture', 'SHA1', 6, 30)
     render.assert_called_once_with(
         'otpauth://totp/a%40example.org?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ'
-        '&issuer=LangBot&algorithm=SHA1&digits=6&period=30'
+        '&issuer=%E5%85%AC%E5%AE%89%E7%9B%91%E7%AE%A1%E6%99%BA%E8%83%BD%E4%BD%93&algorithm=SHA1&digits=6&period=30'
     )
     with pytest.raises(totp.TotpNotEnrolledError):
         await service.verify_code('account-a', '969429', consume_counter=False)

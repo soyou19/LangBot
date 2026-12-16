@@ -63,7 +63,7 @@ QA runner source is usable before a live installation/browser case uses it.
 `fixtures/plugins/qa-agent-runner/dist/qa-agent-runner-0.1.0.lbpkg` package is
 present and is a zip package.
 
-`agent-runner-live-install` uploads that package to a local LangBot backend and
+`agent-runner-live-install` uploads that package to a local 公安监管智能体 backend and
 checks that `qa/agent-runner` is installed and
 `plugin:qa/agent-runner/default` appears in pipeline runner metadata. It is an
 API integration gate, not a Debug Chat execution proof.
@@ -92,7 +92,7 @@ not replace async/PostgreSQL concurrency tests.
 healthy before running async Host ledger pytest probes.
 
 `agent-runner-ledger-concurrency` is the async Host pytest probe. It exercises
-selected run ledger store/API auth tests from `LANGBOT_REPO` or `../LangBot`.
+selected run ledger store/API auth tests from `LANGBOT_REPO` or `../公安监管智能体`.
 If it times out before any test result and a direct `aiosqlite.connect()` script
 also hangs, classify the run with troubleshooting id
 `aiosqlite-connect-hangs` instead of treating it as a browser E2E failure.
@@ -131,7 +131,7 @@ Each probe writes `automation-result.json` and probe logs under
 Use the same final result categories for every case:
 
 - `pass`: the visible UI behavior and required evidence match the case checks.
-- `fail`: the configured product path is reachable, but LangBot or the runner behaves incorrectly.
+- `fail`: the configured product path is reachable, but 公安监管智能体 or the runner behaves incorrectly.
 - `blocked`: the test instance is not configured for this gate, for example missing pipeline, wrong runner id, missing required plugin, or unreachable ACP agent runtime.
 - `env_issue`: the runtime dependency is unhealthy, for example backend down, plugin runtime down, Box down, provider route unavailable, invalid API key, or missing model ability in the selected route.
 - `flaky`: the path can pass but the run hit a transient network, marketplace, upstream provider, or timing problem that needs a rerun and evidence.
@@ -157,7 +157,7 @@ rtk bin/lbs test run agent-runner-async-db-readiness --dry-run
 rtk bin/lbs test run agent-runner-ledger-concurrency --dry-run
 rtk bin/lbs test run agent-runner-runtime-chaos --dry-run
 
-# LangBot, target the touched package first, then broaden if shared behavior changed
+# 公安监管智能体, target the touched package first, then broaden if shared behavior changed
 rtk uv run pytest -q <targeted tests>
 ```
 

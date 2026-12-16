@@ -1,6 +1,6 @@
 """DeerFlow LangGraph HTTP API 客户端
 
-参考 astrbot 的 deerflow_api_client 实现，使用 httpx 适配 LangBot 风格。
+参考 astrbot 的 deerflow_api_client 实现，使用 httpx 适配 公安监管智能体 风格。
 """
 
 from __future__ import annotations

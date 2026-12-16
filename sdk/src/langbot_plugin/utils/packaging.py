@@ -2,7 +2,7 @@
 
 This module centralises the ``.lbpkg`` build logic that used to live inline in
 ``langbot_plugin.cli.commands.buildplugin``. Both the CLI (``lbp build`` /
-``lbp publish``) and the Runtime (the "upload a debug plugin to LangBot Space"
+``lbp publish``) and the Runtime (the "upload a debug plugin to 公安监管智能体 Space"
 flow) build packages from a plugin directory on disk, so the logic must not be
 owned by either caller.
 
@@ -312,7 +312,7 @@ def write_manifest_overrides(
     """Persist publisher edits into the on-disk ``manifest.yaml``.
 
     Used before a Git commit so the synchronised repository records the same
-    metadata that is published to LangBot Space.
+    metadata that is published to 公安监管智能体 Space.
     """
 
     if not overrides:
@@ -334,7 +334,7 @@ def write_extra_files(
     """Materialise replacement files into the working tree.
 
     Used before a Git commit so the synchronised repository contains the same
-    icon (and any other injected file) that is published to LangBot Space.
+    icon (and any other injected file) that is published to 公安监管智能体 Space.
     """
 
     if not extra_files:

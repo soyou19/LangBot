@@ -1,6 +1,6 @@
 ---
-title: "LangBotの更新"
-description: "LangBot を最新版へ更新。セルフホスト型 AI チャットボットを安全にアップグレードする手順。"
+title: "公安监管智能体の更新"
+description: "公安监管智能体 を最新版へ更新。セルフホスト型 AI チャットボットを安全にアップグレードする手順。"
 ---
 
 起動時にはリリース版とインストール済みのバージョン番号の先頭 3 つの数値（メジャー、マイナー、パッチ）だけを比較します。同じメジャーバージョン内の新しいリリースだけを通知し、メジャーバージョンの更新は通知しません。
@@ -17,17 +17,17 @@ lbctl upgrade --yes
 - 指定したバージョンにアップグレード：`lbctl upgrade --version v4.11.8 --yes`
 - lbctl 自体の更新：`lbctl update`、またはワンラインインストールを再実行
 
-詳しくは [lbctl で LangBot を管理する](/ja/deploy/lbctl#langbot-のアップグレード)を参照してください。
+詳しくは [lbctl で 公安监管智能体 を管理する](/ja/deploy/lbctl#langbot-のアップグレード)を参照してください。
 
 ## パッケージマネージャー（uvx）を使用
 
-LangBotをデプロイしたディレクトリで再度実行してください:
+公安监管智能体をデプロイしたディレクトリで再度実行してください:
 
 ```bash
 uvx langbot@latest
 ```
 
-このコマンドは最新バージョンのLangBotをダウンロードして起動します。
+このコマンドは最新バージョンの公安监管智能体をダウンロードして起動します。
 
 ## Dockerを使用(またはDockerベースのワンクリックデプロイ)
 
@@ -35,7 +35,7 @@ uvx langbot@latest
 `docker compose` でデプロイしたインスタンスは [lbctl に移行](/ja/deploy/lbctl#既存の-docker-compose-デプロイを-lbctl-に移行する)できます。移行後は `lbctl upgrade --yes` だけでアップグレードでき、毎回事前にデータがバックアップされます。以下は lbctl を使わない場合の手動の手順です。
 </Tip>
 
-LangBotをクローンしたディレクトリで実行してください:
+公安监管智能体をクローンしたディレクトリで実行してください:
 
 ```bash
 git pull
@@ -49,7 +49,7 @@ git pull
 docker compose up --force-recreate --pull always -d
 ```
 
-このコマンドは最新のLangBotイメージをプルしてコンテナを再構築します。
+このコマンドは最新の公安监管智能体イメージをプルしてコンテナを再構築します。
 
 <Info>
 4.3.0バージョンでは`docker-compose.yaml`ファイルの内容と場所が変更されました。以前のバージョンから更新した場合は、[ドキュメントに従って再デプロイ](/en/deploy/langbot/docker)してください。

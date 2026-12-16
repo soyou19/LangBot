@@ -32,7 +32,7 @@ automation_pipeline_name_env: LANGBOT_LOCAL_AGENT_PIPELINE_NAME
 automation_expected_runner_id: "plugin:langbot-team/LocalAgent/default"
 automation_reset_debug_chat: "1"
 automation_stream_output: "1"
-automation_prompt: "You are running the LangBot steering E2E test. First call the qa_plugin_sleep tool with seconds=8 and text=steering-e2e-anchor. Do not answer before the tool result is available. After the tool returns, answer the latest user follow-up. If no follow-up was injected, reply only STEERING_NO_FOLLOWUP."
+automation_prompt: "You are running the 公安监管智能体 steering E2E test. First call the qa_plugin_sleep tool with seconds=8 and text=steering-e2e-anchor. Do not answer before the tool result is available. After the tool returns, answer the latest user follow-up. If no follow-up was injected, reply only STEERING_NO_FOLLOWUP."
 automation_expected_text: "qa_steering_sentinel_6194"
 automation_response_timeout_ms: "240000"
 setup_automation:
