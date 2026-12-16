@@ -53,13 +53,13 @@ jobs:
       ANONYMIZED_TELEMETRY: 'False'
       LANGBOT_SCHEDULE_E2E_LOG_DIR: .qa/scheduled-tasks-e2e/logs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
       - run: uv sync --dev --frozen
       - id: lbctl
         uses: ./.github/actions/build-lbctl
@@ -78,7 +78,7 @@ jobs:
           uv run --no-sync python -m tools.runners.log_scan \
             --input "$LANGBOT_SCHEDULE_E2E_LOG_DIR/*.log" \
             --allowlist tools/log_scan_allowlist.yaml --output .qa/scheduled-tasks-e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: scheduled-tasks-e2e
@@ -95,13 +95,13 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 8.9.2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: pnpm
@@ -115,7 +115,7 @@ jobs:
         run: |
           pnpm test:e2e tests/e2e/schedules.spec.ts --reporter=list,html,junit
           python ../tools/verify_junit.py schedules-junit.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: scheduled-tasks-webui-e2e
@@ -151,13 +151,13 @@ jobs:
           --health-timeout=5s
           --health-retries=5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
       - run: uv sync --dev --frozen
       - name: Exercise scale, contention and sustained cleanup
         run: |
@@ -165,7 +165,7 @@ jobs:
             --junitxml=.qa/scheduled-tasks-soak/junit.xml
           python tools/verify_junit.py .qa/scheduled-tasks-soak/junit.xml
           jq -e '.status == "PASS" and (.cases | length == 3)' "$LANGBOT_SCHEDULE_SOAK_EVIDENCE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: scheduled-tasks-load-soak

@@ -83,6 +83,8 @@ Lệnh này cài [lbctl](https://github.com/langbot-app/langbot-cli), công cụ
 
 ### Docker Compose
 
+Trước lần khởi chạy đầu tiên, hãy tạo `LangBot/docker/.env` với `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` và `LANGBOT_BOX_CONTROL_TOKEN`, mỗi biến đặt một giá trị ngẫu nhiên khác nhau dài ít nhất 32 ký tự không chứa khoảng trắng ([triển khai Docker](https://langbot.app/docs/en/deploy/langbot/docker)).
+
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker

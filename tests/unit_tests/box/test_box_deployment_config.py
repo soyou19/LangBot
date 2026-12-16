@@ -1,4 +1,5 @@
 from pathlib import Path
+from pathlib import PurePosixPath
 import json
 
 import pytest
@@ -11,12 +12,12 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 def test_deployed_image_commands_preserve_the_built_environment():
     image_command = next(
         json.loads(line.removeprefix('CMD '))
-        for line in (_REPO_ROOT / 'Dockerfile').read_text().splitlines()
+        for line in (_REPO_ROOT / 'Dockerfile').read_text(encoding='utf-8').splitlines()
         if line.startswith('CMD ')
     )
     deployments = [
         item
-        for item in yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text())
+        for item in yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text(encoding='utf-8'))
         if item and item.get('kind') == 'Deployment'
     ]
     assert {item['metadata']['name'] for item in deployments} == {
@@ -25,14 +26,14 @@ def test_deployed_image_commands_preserve_the_built_environment():
         'langbot-box',
     }
     containers = [item['spec']['template']['spec']['containers'][0] for item in deployments]
-    compose = yaml.safe_load((_REPO_ROOT / 'docker/docker-compose.yaml').read_text())
+    compose = yaml.safe_load((_REPO_ROOT / 'docker/docker-compose.yaml').read_text(encoding='utf-8'))
     services = [compose['services'][name] for name in ('langbot', 'langbot_plugin_runtime', 'langbot_box')]
     for container in [*containers, *services]:
         assert container.get('command', image_command)[:3] == ['uv', 'run', '--no-sync']
 
 
 def test_kubernetes_startup_probe_protects_pre_http_migration():
-    documents = yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text())
+    documents = yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text(encoding='utf-8'))
     deployment = next(
         item
         for item in documents
@@ -48,14 +49,16 @@ def test_kubernetes_startup_probe_protects_pre_http_migration():
 
 
 def test_kubernetes_network_artifact_root_is_visible_to_docker_daemon():
-    documents = yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text())
+    documents = yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text(encoding='utf-8'))
     deployments = {item['metadata']['name']: item for item in documents if item and item.get('kind') == 'Deployment'}
     box_spec = deployments['langbot-box']['spec']['template']['spec']
     box_container = next(item for item in box_spec['containers'] if item['name'] == 'langbot-box')
     environment = {item['name']: item.get('value') for item in box_container['env']}
-    data_dir = Path(environment['LANGBOT_BOX_DATA_DIR'])
+    data_dir = PurePosixPath(environment['LANGBOT_BOX_DATA_DIR'])
     assert data_dir.is_absolute()
-    mount = next(item for item in box_container['volumeMounts'] if data_dir.is_relative_to(Path(item['mountPath'])))
+    mount = next(
+        item for item in box_container['volumeMounts'] if data_dir.is_relative_to(PurePosixPath(item['mountPath']))
+    )
     volume = next(item for item in box_spec['volumes'] if item['name'] == mount['name'])
     assert volume['hostPath']['path'] == mount['mountPath']
     # Core no longer mounts the Box hostPath volume or pins podAffinity to it.
@@ -104,14 +107,54 @@ def _kubernetes_control_token(deployment, variable):
 
 
 @pytest.mark.parametrize('link', _CONTROL_LINKS)
-def test_compose_control_links_use_the_same_interpolated_token(link):
+def test_compose_control_links_require_the_same_interpolated_token(link):
     service_name, _, variable, _ = link
     compose = yaml.safe_load((_REPO_ROOT / 'docker/docker-compose.yaml').read_text(encoding='utf-8'))
     services = compose['services']
-    # With the variable unset, both OSS processes must take the same empty default.
-    expected = '${' + variable + ':-}'
+    # `:?` makes Compose fail before startup with this actionable message when
+    # the shared secret is unset or empty; `:-` would silently run tokenless.
+    expected = (
+        '${'
+        + variable
+        + ':?Set '
+        + variable
+        + ' to a strong shared secret of at least 32 non-whitespace characters '
+        + '(generate one with openssl rand -hex 32) before starting Docker Compose}'
+    )
+    assert ':?Set ' in expected
+    assert variable in expected
     assert _compose_control_token(services['langbot'], variable) == expected
     assert _compose_control_token(services[service_name], variable) == expected
+
+
+def _command_flag_value(command, flag):
+    values = []
+    for index, argument in enumerate(command):
+        if argument == flag:
+            assert index + 1 < len(command), f'{flag} has no value in {command}'
+            values.append(command[index + 1])
+        elif argument.startswith(flag + '='):
+            values.append(argument.split('=', 1)[1])
+    assert len(values) == 1, f'Expected one {flag} in {command}'
+    return values[0]
+
+
+def test_deployed_control_servers_explicitly_bind_all_interfaces():
+    compose = yaml.safe_load((_REPO_ROOT / 'docker/docker-compose.yaml').read_text(encoding='utf-8'))
+    documents = yaml.safe_load_all((_REPO_ROOT / 'docker/kubernetes.yaml').read_text(encoding='utf-8'))
+    deployments = {item['metadata']['name']: item for item in documents if item and item.get('kind') == 'Deployment'}
+    runtime_commands = [
+        compose['services']['langbot_plugin_runtime']['command'],
+        deployments['langbot-plugin-runtime']['spec']['template']['spec']['containers'][0]['command'],
+    ]
+    box_commands = [
+        compose['services']['langbot_box']['command'],
+        deployments['langbot-box']['spec']['template']['spec']['containers'][0]['command'],
+    ]
+    for command in runtime_commands:
+        assert _command_flag_value(command, '--ws-control-host') == '0.0.0.0'
+    for command in box_commands:
+        assert _command_flag_value(command, '--host') == '0.0.0.0'
 
 
 @pytest.mark.parametrize('link', _CONTROL_LINKS)

@@ -54,6 +54,7 @@ Plugin Runtime accepts the following parameters:
 - `--debug-only`: Do not start plugins in the `data/plugins` directory, only allow loading plugins through debug connections.
 - `--ws-debug-port`: Debug port to listen on, default is `5401`.
 - `--ws-control-port`: Control port to listen on (for LangBot main program connection), default is `5400`.
+- `--ws-control-host`: Bind address for the control WebSocket, default is `127.0.0.1`. Binding to a non-loopback address requires `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`.
 - `-s`: Use `stdio` to accept control connections. **Use only in production environment**.
 - `--skip-deps-check`: To ensure that all plugin dependencies are installed, the Runtime will check and install all installed plugin dependencies on every startup. Use this parameter to disable this check.
 
@@ -79,7 +80,16 @@ plugin:
 
 Run `uv run main.py --standalone-runtime` from the LangBot repository root. After restarting, LangBot connects to this Runtime using WebSocket.
 
-`LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` is optional by default. When it is unset on both LangBot and Runtime, the local OSS control connection is established without a token. To protect an exposed port 5400, configure the same high-entropy value of at least 32 characters on both sides. Once the Runtime configures a token, it rejects LangBot clients without the same value; configuring only the LangBot side does not enable authentication on the Runtime.
+In WebSocket mode, the control server binds to `127.0.0.1` by default and needs no token for local development. Without `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` it refuses to start on a non-loopback `--ws-control-host` address, so the control channel is never exposed unauthenticated. For Plugin Runtime, the stdio control transport (`-s`) used by LangBot for local plugins does not use the WebSocket control listener and therefore needs no control token.
+
+To let LangBot on another host or in a container connect to this Runtime, configure the same high-entropy value of at least 32 non-whitespace characters on both sides and bind the Runtime explicitly to a reachable address:
+
+```bash
+export LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN='<same strong secret on both sides>'
+python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
+```
+
+Start LangBot with the same `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`; it sends the token in the control WebSocket handshake. Once the Runtime configures a token, it rejects clients without the same value; a value shorter than 32 characters or containing whitespace is rejected by both sides. Docker Compose requires both control tokens before startup; see [Docker deployment](/en/deploy/langbot/docker). Do not commit the real secret to configuration files or Git.
 
 ### Debug a plugin with `lbp run`
 
@@ -104,7 +114,7 @@ Instead of storing the key in `.env`, you may run `python -m langbot_plugin.cli.
 
 ## Start Box Runtime in standalone mode
 
-Box Runtime follows the same control-connection rules as Plugin Runtime: a token is optional for OSS standalone development, and the connection works when `LANGBOT_BOX_CONTROL_TOKEN` is unset on both sides:
+`lbp box` binds its control WebSocket to `127.0.0.1` by default and needs no token for local standalone development. Without `LANGBOT_BOX_CONTROL_TOKEN` it refuses to start on a non-loopback `--host`, so port 5410 is never exposed unauthenticated. The local example below works without a token:
 
 ```bash
 # Terminal 1: LangBot directory (virtual environment activated)
@@ -126,13 +136,14 @@ box:
 python main.py --standalone-runtime --standalone-box
 ```
 
-To protect an exposed port 5410, set the same high-entropy, non-whitespace value of at least 32 characters before starting each process:
+To accept connections from other hosts or containers, set the same high-entropy, non-whitespace value of at least 32 characters on both sides and bind Box Runtime explicitly to a non-loopback address:
 
 ```bash
 export LANGBOT_BOX_CONTROL_TOKEN='<the exact same high-entropy secret on both sides>'
+python -m langbot_plugin.cli.__init__ box --host 0.0.0.0
 ```
 
-Once Box Runtime configures a token, it rejects LangBot clients without the same value. Configuring only the LangBot side does not enable authentication on Box Runtime; an explicitly configured value shorter than 32 characters is still rejected by both sides. Do not commit the real value to configuration or Git.
+Once Box Runtime configures a token, it rejects LangBot clients without the same value. Configuring only the LangBot side does not enable authentication on Box Runtime; a configured value shorter than 32 characters or containing whitespace is rejected by both sides. A WebSocket-controlled `host` backend requires a token even on loopback, while the local stdio Box Runtime needs no token only while its relay listener stays on loopback (the default); a non-loopback `--host` still requires `LANGBOT_BOX_CONTROL_TOKEN`. Docker Compose requires both control tokens before startup; see [Docker deployment](/en/deploy/langbot/docker). Do not commit the real value to configuration or Git.
 
 Core and Box always transfer attachments, Skill packages/drafts, and exported outputs over the authenticated Box connection without a shared Core/Runtime directory. File bytes use chunked RPC. Small sandbox commands prepare output snapshots and acknowledge cleanup, including files outside `/workspace`. Temporary export snapshots require writable workspace disk space (`offline_readonly` does not support output export). E2B workspace files stay in the sandbox instead of being mirrored to the host.
 

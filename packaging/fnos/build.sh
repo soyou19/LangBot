@@ -93,9 +93,16 @@ for arch in x86_64 aarch64; do
         echo "    uv-${arch} already present, skip"
         continue
     fi
+    # Official uv ${UV_VERSION} release checksums (uv-<arch>-unknown-linux-gnu.tar.gz.sha256).
+    case "${arch}" in
+        x86_64) uv_sha256="ec7a99cd05e0cd7f80243f135ce1361c76835cb0ee60055d14d20eba8eba1460" ;;
+        aarch64) uv_sha256="c36fe17937ff6bd16dc42fc13854b5465999fcab2efe0af559381e945e3c6001" ;;
+        *) echo "ERROR: unsupported uv architecture: ${arch}" >&2; exit 1 ;;
+    esac
     tmp="$(mktemp -d)"
     curl -fsSL -o "${tmp}/uv.tar.gz" \
         "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-${arch}-unknown-linux-gnu.tar.gz" \
+        && echo "${uv_sha256}  ${tmp}/uv.tar.gz" | sha256sum -c - \
         && tar xzf "${tmp}/uv.tar.gz" -C "${tmp}" \
         && cp "${tmp}/uv-${arch}-unknown-linux-gnu/uv" "${out}" \
         && chmod +x "${out}" \

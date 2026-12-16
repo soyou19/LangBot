@@ -46,23 +46,28 @@ workspace = /path/to/workspace
 acp-command = opencode acp
 ```
 
-For a user workstation behind NAT, enable the plugin daemon hub and run the user-side daemon:
+For a user workstation behind NAT, enable the plugin daemon hub and connect the user-side daemon through an encrypted, authenticated tunnel or reverse proxy. Daemon mode requires `daemon-enabled=true` and a non-empty shared token. Loopback is the recommended bind address; a non-loopback `daemon-host` is allowed only with a strong token (at least 32 non-whitespace characters with at least 12 distinct characters, for example generated with `python -c 'import secrets; print(secrets.token_urlsafe(32))'`), and should be protected by TLS because the hub itself serves plain `ws://`:
 
 ```text
-# Plugin config
+# Plugin config (daemon mode)
 daemon-enabled = true
-daemon-host = 0.0.0.0
+daemon-host = 127.0.0.1
 daemon-port = 8766
-daemon-token = <shared-token>
+daemon-token = <strong-shared-token>
 ```
 
+For example, forward the loopback port over SSH from the workstation, then point the daemon at the local end of the tunnel:
+
 ```bash
+ssh -N -L 8766:127.0.0.1:8766 <langbot-host>
 cd acp-agent-runner
 python daemon.py \
-  --url ws://<langbot-public-host>:8766 \
+  --url ws://127.0.0.1:8766 \
   --daemon-id alice-laptop \
-  --token <shared-token>
+  --token <strong-shared-token>
 ```
+
+If you intentionally bind a non-loopback address, set `daemon-host` to that reachable address and provide a strong `daemon-token`; put a TLS reverse proxy or encrypted tunnel in front so the shared token is not sent in cleartext.
 
 Then configure the runner:
 

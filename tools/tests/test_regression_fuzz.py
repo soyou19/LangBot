@@ -451,14 +451,19 @@ class FuzzTests(unittest.TestCase):
                 if created['/api/v1/platform/bots/owned']['adapter'] != 'web_page_bot':
                     return 404, {}, b''
                 return 200, {}, widget
-            elif path == '/api/v1/embed/owned/messages/person':
-                result = {'messages': []}
-            elif path == '/api/v1/embed/owned/reset/person':
-                result = {'message': 'reset'}
-            elif path == '/api/v1/embed/owned/feedback':
-                return 400, {}, b'{"code":-1}'
-            elif path == '/api/v1/embed/owned/turnstile/verify':
-                result = {'token': 'fixture.dummy'}
+            elif path in (
+                '/api/v1/embed/owned/messages/person',
+                '/api/v1/embed/owned/reset/person',
+                '/api/v1/embed/owned/feedback',
+                '/api/v1/embed/owned/turnstile/verify',
+            ):
+                return (
+                    503,
+                    {},
+                    json.dumps(
+                        {'code': 'embed_auth_not_configured', 'msg': 'Cloudflare Turnstile is not configured.'}
+                    ).encode(),
+                )
             elif path.startswith('/api/v1/embed/'):
                 return 404, {}, b'{"code":-1}'
             elif path.endswith('/invitations'):

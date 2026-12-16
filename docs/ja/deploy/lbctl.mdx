@@ -27,6 +27,8 @@ lbctl はシステムの言語に合わせて英語または中国語で出力�
 | lbctl 自体の更新 | 再ダウンロード | `lbctl update` |
 | コマンドラインからローカルインスタンスに接続 | WebUI で API キーを作成して `lbctl context add` | インストール後に自動接続、そのまま `lbctl bot list` |
 
+上記の従来の `docker compose` コマンドは、[Docker デプロイ](/ja/deploy/langbot/docker) に従って `docker/.env` に 2 つの制御 token が設定されていることを前提としています。どちらかが未設定または空の場合 Compose は起動を拒否します。
+
 ## 状態の確認と診断
 
 ```bash

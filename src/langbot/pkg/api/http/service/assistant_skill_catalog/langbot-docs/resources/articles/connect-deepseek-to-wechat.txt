@@ -27,6 +27,10 @@ If you haven't deployed LangBot yet, run this one command:
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker
+
+# Generate the two shared control tokens required by docker-compose.yaml
+printf 'LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 Access your dashboard at `http://localhost:5300` (or your server IP).

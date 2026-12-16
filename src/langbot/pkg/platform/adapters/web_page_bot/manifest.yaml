@@ -162,8 +162,8 @@ spec:
         en_US: Turnstile Site Key
         zh_Hans: Turnstile 站点密钥
       description:
-        en_US: "Cloudflare Turnstile site key for bot protection. Get it from the Cloudflare dashboard (Turnstile > Add Site). Leave empty to disable."
-        zh_Hans: "Cloudflare Turnstile 站点密钥，用于防止机器人滥用。在 Cloudflare 控制台（Turnstile > 添加站点）中获取。留空则不启用。"
+        en_US: "Cloudflare Turnstile site key for bot protection. Required for embedded chat and enforced at request time together with the secret key; bots can still be saved before both keys are configured. Get both from the Cloudflare dashboard (Turnstile > Add Site)."
+        zh_Hans: "Cloudflare Turnstile 站点密钥，用于防止机器人滥用。嵌入聊天必须配置，请求时会要求同时配置站点密钥和服务端密钥；两项密钥就绪前仍可保存机器人。两者均在 Cloudflare 控制台（Turnstile > 添加站点）中获取。"
       type: string
       required: false
       default: ""
@@ -172,8 +172,8 @@ spec:
         en_US: Turnstile Secret Key
         zh_Hans: Turnstile 服务端密钥
       description:
-        en_US: "Cloudflare Turnstile secret key for server-side token verification. Found alongside the site key in the Cloudflare dashboard. Required if site key is set."
-        zh_Hans: "Cloudflare Turnstile 服务端密钥，用于服务端验证令牌。与站点密钥一起在 Cloudflare 控制台中获取。设置了站点密钥时必填。"
+        en_US: "Cloudflare Turnstile secret key for server-side token verification and embed session signing. Required for embedded chat and enforced at request time together with the site key; bots can still be saved before both keys are configured."
+        zh_Hans: "Cloudflare Turnstile 服务端密钥，用于服务端验证令牌和签发嵌入会话。嵌入聊天必须配置，请求时会要求同时配置站点密钥和服务端密钥；两项密钥就绪前仍可保存机器人。"
       type: string
       required: false
       default: ""

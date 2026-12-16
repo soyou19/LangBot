@@ -537,7 +537,12 @@ async def test_daemon_job_failure_is_reported_and_next_job_can_finish(monkeypatc
     with pytest.raises(relay.AgentRuntimeDaemonError, match="not started"):
         await collect(hub.run_job(daemon_id="a", payload={}, tools=None, timeout=3))
     await hub.ensure_started_from_config(
-        {"daemon-host": "127.0.0.1", "daemon-port": "0", "daemon-token": TOKEN}
+        {
+            "daemon-enabled": True,
+            "daemon-host": "127.0.0.1",
+            "daemon-port": "0",
+            "daemon-token": TOKEN,
+        }
     )
 
     class Client(relay.AgentRuntimeDaemonClient):

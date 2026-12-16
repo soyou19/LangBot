@@ -243,6 +243,8 @@ async def test_slow_mcp_request_does_not_block_connection(monkeypatch):
 @pytest.mark.asyncio
 async def test_disconnect_releases_daemon_id_and_cancels_inflight_mcp(monkeypatch):
     hub = coding_relay.AgentRuntimeDaemonHub()
+    token = "context-test-token-8f69c142049db2bc"
+    hub.token = token
     started = asyncio.Event()
     cancelled = asyncio.Event()
 
@@ -268,6 +270,7 @@ async def test_disconnect_releases_daemon_id_and_cancels_inflight_mcp(monkeypatc
                     "type": "daemon.hello",
                     "daemon_id": "daemon-1",
                     "protocol": "coding-relay-v1",
+                    "token": token,
                 }
             )
 

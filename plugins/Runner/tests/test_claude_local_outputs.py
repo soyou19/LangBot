@@ -109,6 +109,16 @@ async def test_remote_and_older_sdk_keep_normal_prompt(runner, monkeypatch, tmp_
         monkeypatch.setitem(sys.modules, "langbot_plugin.api.agent_tools.local_outputs", None)
     else:
         context.config.update({"location": location, "ssh-target": "host", "daemon-id": "daemon"})
+        if location == "daemon":
+            monkeypatch.setattr(
+                runner,
+                "get_plugin_config",
+                lambda: {
+                    "daemon-enabled": True,
+                    "daemon-host": "127.0.0.1",
+                    "daemon-token": "secret-token",
+                },
+            )
     context.state.conversation[native.SESSION_STATE_KEY] = "previous-session"
     runner.get_run_api = lambda ctx: pytest.fail("must not transfer local files")
 

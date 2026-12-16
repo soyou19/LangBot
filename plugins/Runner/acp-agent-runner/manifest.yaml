@@ -59,8 +59,8 @@ spec:
         en_US: Enable Runner Daemon Hub
         zh_Hans: 启用 Runner Daemon Hub
       description:
-        en_US: Start a WebSocket hub so user-side runner daemons can connect outward to this plugin.
-        zh_Hans: 启动 WebSocket Hub，让用户侧 runner daemon 主动连接到此插件。
+        en_US: Required for location=daemon. Enable and start the WebSocket hub so user-side runner daemons can connect outward to this plugin.
+        zh_Hans: 使用 location=daemon 时必须启用。启动 WebSocket Hub，让用户侧 runner daemon 主动连接到此插件。
       type: boolean
       required: false
       default: false
@@ -69,8 +69,8 @@ spec:
         en_US: Daemon Hub Host
         zh_Hans: Daemon Hub 监听地址
       description:
-        en_US: Bind host for the daemon WebSocket hub. Use 0.0.0.0 only when the container or reverse proxy intentionally exposes it.
-        zh_Hans: Daemon WebSocket Hub 的监听地址。仅在容器或反向代理明确暴露时使用 0.0.0.0。
+        en_US: Bind host for the daemon WebSocket hub. Loopback is the recommended default. A non-loopback host requires a strong daemon-token (at least 32 non-whitespace characters with at least 12 distinct characters); protect remote access with TLS.
+        zh_Hans: Daemon WebSocket Hub 的监听地址。推荐使用默认回环地址；非回环地址必须配置强 daemon-token（至少 32 个非空白字符且至少 12 个不同字符），并通过 TLS 保护远程访问。
       type: string
       required: false
       default: 127.0.0.1
@@ -86,8 +86,8 @@ spec:
         en_US: Daemon Shared Token
         zh_Hans: Daemon 共享 Token
       description:
-        en_US: Optional shared token required from user-side runner daemons.
-        zh_Hans: 可选，用户侧 runner daemon 连接时必须提供的共享 Token。
+        en_US: Shared token required from user-side runner daemons when daemon mode is used. An empty token is always rejected; non-loopback hosts require at least 32 non-whitespace characters with at least 12 distinct characters. Generate one with python -c 'import secrets; print(secrets.token_urlsafe(32))'.
+        zh_Hans: 使用 daemon 模式时用户侧 runner daemon 必须提供的共享 Token。空 Token 始终会被拒绝；非回环地址要求至少 32 个非空白字符且至少 12 个不同字符，可用 python -c 'import secrets; print(secrets.token_urlsafe(32))' 生成。
       type: secret
       required: false
       default: ''

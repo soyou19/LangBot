@@ -8,8 +8,11 @@ Run: uv run pytest tests/integration/api/test_embed.py -q
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import os
+import time
 from pathlib import Path
 
 import pytest
@@ -21,6 +24,44 @@ from tests.factories import FakeApp
 
 pytestmark = pytest.mark.integration
 SESSION_ID = '31c0f2e9-b115-4ee6-8f15-3e624d6456b1'
+TURNSTILE_SECRET = 'test-secret'
+TURNSTILE_SITE_KEY = 'test-site-key'
+
+
+def _mint_session_token(secret: str = TURNSTILE_SECRET, timestamp: float | None = None) -> str:
+    ts_str = str(time.time() if timestamp is None else timestamp)
+    mac = hmac.new(secret.encode(), ts_str.encode(), hashlib.sha256).hexdigest()
+    return f'{ts_str}.{mac}'
+
+
+VALID_SESSION_TOKEN = _mint_session_token()
+
+
+def _mock_turnstile_siteverify(monkeypatch, result: dict) -> list:
+    import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
+
+    calls = []
+
+    class FakeAsyncClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, data=None, **kwargs):
+            calls.append((url, data))
+            return object()
+
+    async def parse_json_response(response):
+        return result
+
+    monkeypatch.setattr(embed.httpx, 'AsyncClient', FakeAsyncClient)
+    monkeypatch.setattr(embed.httpclient, 'parse_json_response', parse_json_response)
+    return calls
 
 
 @pytest.fixture(scope='module')
@@ -77,8 +118,8 @@ def fake_embed_app():
     mock_bot_entity.use_pipeline_uuid = 'test-pipeline-uuid'
     mock_bot_entity.name = 'Test Web Bot'
     mock_bot_entity.adapter_config = {
-        'turnstile_secret_key': '',
-        'turnstile_site_key': '',
+        'turnstile_secret_key': TURNSTILE_SECRET,
+        'turnstile_site_key': TURNSTILE_SITE_KEY,
         'language': 'en_US',
         'bubble_icon': 'logo',
     }
@@ -127,10 +168,13 @@ def fake_embed_app():
 
 
 @pytest.fixture(scope='module')
-async def quart_test_client(fake_embed_app, http_controller_cls):
-    """Create Quart test client (module scope)."""
+async def quart_test_client(fake_embed_app, http_controller_cls, mock_circular_import_chain):
+    """Create a Quart test client with only the embed router group registered."""
+    import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
+
     controller = http_controller_cls(fake_embed_app)
-    await controller.initialize()
+    embed_group = embed.EmbedRouterGroup(fake_embed_app, controller.quart_app)
+    await embed_group.initialize()
 
     client = controller.quart_app.test_client()
     yield client
@@ -152,6 +196,32 @@ class TestEmbedWidgetEndpoint:
         body = await response.get_data(as_text=True)
         assert 'a1b2c3d4-5678-90ab-cdef-123456789abc' in body
         assert 'baseUrl: "http://localhost"' in body
+        assert f'turnstileSiteKey: "{TURNSTILE_SITE_KEY}"' in body
+        assert 'turnstileConfigured: "true"' in body
+        assert '__LANGBOT_' not in body
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ('key', 'value'),
+        [
+            ('turnstile_secret_key', ''),
+            ('turnstile_secret_key', '   '),
+            ('turnstile_site_key', ''),
+            ('turnstile_site_key', '   '),
+        ],
+    )
+    async def test_widget_js_reports_unconfigured_turnstile(
+        self, quart_test_client, fake_embed_app, monkeypatch, key, value
+    ):
+        config = fake_embed_app.platform_mgr.resolve_public_bot.side_effect(
+            'a1b2c3d4-5678-90ab-cdef-123456789abc'
+        ).bot_entity.adapter_config
+        monkeypatch.setitem(config, key, value)
+        response = await quart_test_client.get('/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/widget.js')
+
+        assert response.status_code == 200
+        body = await response.get_data(as_text=True)
+        assert 'turnstileConfigured: "false"' in body
         assert '__LANGBOT_' not in body
 
     @pytest.mark.asyncio
@@ -224,21 +294,88 @@ class TestEmbedTurnstileVerifyEndpoint:
     """Tests for Turnstile verification endpoint."""
 
     @pytest.mark.asyncio
-    async def test_turnstile_verify_no_secret(self, quart_test_client, monkeypatch):
-        """POST turnstile verify without secret returns dummy token."""
-        import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
-
-        monkeypatch.setattr(embed.time, 'time', lambda: 1720000000.25)
+    @pytest.mark.parametrize(
+        ('site_key', 'secret'),
+        [
+            (TURNSTILE_SITE_KEY, ''),
+            (TURNSTILE_SITE_KEY, '   '),
+            ('', TURNSTILE_SECRET),
+            ('   ', TURNSTILE_SECRET),
+        ],
+    )
+    async def test_turnstile_verify_requires_both_keys(
+        self, quart_test_client, fake_embed_app, monkeypatch, site_key, secret
+    ):
+        """POST turnstile verify never issues a token with either key missing."""
+        config = fake_embed_app.platform_mgr.resolve_public_bot.side_effect(
+            'a1b2c3d4-5678-90ab-cdef-123456789abc'
+        ).bot_entity.adapter_config
+        monkeypatch.setitem(config, 'turnstile_site_key', site_key)
+        monkeypatch.setitem(config, 'turnstile_secret_key', secret)
         response = await quart_test_client.post(
             '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/turnstile/verify', json={'token': 'test-token'}
         )
 
+        assert response.status_code == 503
+        data = await response.get_json()
+        assert data['code'] == 'embed_auth_not_configured'
+        assert 'data' not in data
+        assert 'Turnstile' in data['msg']
+        assert 'Turnstile Secret Key' in data['msg']
+
+    @pytest.mark.asyncio
+    async def test_turnstile_verify_with_secret_returns_signed_token(self, quart_test_client, monkeypatch):
+        """Configured Turnstile verifies the challenge and signs a session token."""
+        calls = _mock_turnstile_siteverify(monkeypatch, {'success': True})
+        response = await quart_test_client.post(
+            '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/turnstile/verify', json={'token': 'challenge-token'}
+        )
+
         assert response.status_code == 200
         data = await response.get_json()
-        assert data['code'] == 0
-        assert 'token' in data['data']
+        token = data['data']['token']
+        assert not token.endswith('.dummy')
+        ts_str, mac = token.rsplit('.', 1)
+        expected_mac = hmac.new(TURNSTILE_SECRET.encode(), ts_str.encode(), hashlib.sha256).hexdigest()
+        assert hmac.compare_digest(mac, expected_mac)
+        assert calls == [
+            (
+                'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+                {'secret': TURNSTILE_SECRET, 'response': 'challenge-token'},
+            )
+        ]
 
-        assert data['data']['token'] == '1720000000.25.dummy'
+        messages = await quart_test_client.get(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/person?session_id={SESSION_ID}',
+            headers={'Authorization': f'Bearer {token}'},
+        )
+        assert messages.status_code == 200
+
+    @pytest.mark.asyncio
+    async def test_turnstile_verify_rejects_failed_challenge(self, quart_test_client, monkeypatch):
+        """A failed Cloudflare challenge does not mint a session token."""
+        _mock_turnstile_siteverify(monkeypatch, {'success': False})
+        response = await quart_test_client.post(
+            '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/turnstile/verify', json={'token': 'bad-challenge'}
+        )
+
+        assert response.status_code == 403
+        assert 'data' not in await response.get_json()
+
+    @pytest.mark.asyncio
+    async def test_session_token_validation_requires_both_turnstile_keys(self, fake_embed_app, monkeypatch):
+        """Signed tokens only authenticate while both Turnstile keys are configured."""
+        import langbot.pkg.api.http.controller.groups.pipelines.embed as embed
+
+        router = embed.EmbedRouterGroup(fake_embed_app, None)
+        runtime_bot = fake_embed_app.platform_mgr.resolve_public_bot.side_effect('a1b2c3d4-5678-90ab-cdef-123456789abc')
+        assert router._verify_session_token_value(VALID_SESSION_TOKEN, runtime_bot) is True
+        with monkeypatch.context() as patch:
+            patch.setitem(runtime_bot.bot_entity.adapter_config, 'turnstile_site_key', '')
+            assert router._verify_session_token_value(VALID_SESSION_TOKEN, runtime_bot) is False
+        with monkeypatch.context() as patch:
+            patch.setitem(runtime_bot.bot_entity.adapter_config, 'turnstile_secret_key', '')
+            assert router._verify_session_token_value(VALID_SESSION_TOKEN, runtime_bot) is False
 
     @pytest.mark.asyncio
     async def test_turnstile_verify_invalid_uuid(self, quart_test_client):
@@ -268,7 +405,7 @@ class TestEmbedMessagesEndpoint:
         """GET messages/person returns messages."""
         response = await quart_test_client.get(
             f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/person?session_id={SESSION_ID}',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
         )
 
         assert response.status_code == 200
@@ -283,7 +420,7 @@ class TestEmbedMessagesEndpoint:
         """GET messages/group returns messages."""
         response = await quart_test_client.get(
             f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/group?session_id={SESSION_ID}',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
         )
 
         assert response.status_code == 200
@@ -299,7 +436,7 @@ class TestEmbedMessagesEndpoint:
         """GET messages without a client session identifier returns 400."""
         response = await quart_test_client.get(
             '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/person',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
         )
 
         assert response.status_code == 400
@@ -309,12 +446,56 @@ class TestEmbedMessagesEndpoint:
         """GET messages with invalid session_type returns 400."""
         response = await quart_test_client.get(
             f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/invalid?session_id={SESSION_ID}',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
         )
 
         assert response.status_code == 400
 
         assert (await response.get_json())['msg'] == 'session_type must be person or group'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        'token',
+        [
+            '1234567890.dummy',
+            _mint_session_token(timestamp=time.time() - 86401),
+            _mint_session_token(secret='wrong-secret'),
+        ],
+    )
+    async def test_get_messages_rejects_invalid_or_expired_tokens(self, quart_test_client, fake_embed_app, token):
+        fake_embed_app.platform_mgr.get_websocket_proxy_bot.reset_mock()
+        response = await quart_test_client.get(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/person?session_id={SESSION_ID}',
+            headers={'Authorization': f'Bearer {token}'},
+        )
+
+        assert response.status_code == 403
+        fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('missing_key', ['turnstile_secret_key', 'turnstile_site_key'])
+    @pytest.mark.parametrize(
+        'auth_header', [None, 'Bearer ', 'Bearer 1234567890.dummy', f'Bearer {VALID_SESSION_TOKEN}']
+    )
+    async def test_get_messages_with_partial_turnstile_config_fails_closed(
+        self, quart_test_client, fake_embed_app, monkeypatch, missing_key, auth_header
+    ):
+        config = fake_embed_app.platform_mgr.resolve_public_bot.side_effect(
+            'a1b2c3d4-5678-90ab-cdef-123456789abc'
+        ).bot_entity.adapter_config
+        monkeypatch.setitem(config, missing_key, '')
+        fake_embed_app.platform_mgr.get_websocket_proxy_bot.reset_mock()
+        headers = {'Authorization': auth_header} if auth_header is not None else {}
+        response = await quart_test_client.get(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/messages/person?session_id={SESSION_ID}',
+            headers=headers,
+        )
+
+        assert response.status_code == 503
+        data = await response.get_json()
+        assert data['code'] == 'embed_auth_not_configured'
+        assert 'Turnstile Secret Key' in data['msg']
+        fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
 
 
 @pytest.mark.usefixtures('mock_circular_import_chain')
@@ -326,7 +507,7 @@ class TestEmbedResetEndpoint:
         """POST reset/person resets session."""
         response = await quart_test_client.post(
             f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/reset/person?session_id={SESSION_ID}',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
         )
 
         assert response.status_code == 200
@@ -340,7 +521,7 @@ class TestEmbedResetEndpoint:
         """POST reset without a client session identifier returns 400."""
         response = await quart_test_client.post(
             '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/reset/person',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
         )
 
         assert response.status_code == 400
@@ -349,10 +530,30 @@ class TestEmbedResetEndpoint:
     async def test_reset_session_invalid_uuid(self, quart_test_client):
         """POST reset with invalid UUID returns 400."""
         response = await quart_test_client.post(
-            '/api/v1/embed/invalid-uuid/reset/person', headers={'Authorization': 'Bearer 1234567890.dummy'}
+            '/api/v1/embed/invalid-uuid/reset/person', headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'}
         )
 
         assert response.status_code == 400
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('missing_key', ['turnstile_secret_key', 'turnstile_site_key'])
+    async def test_reset_session_with_partial_turnstile_config_fails_closed(
+        self, quart_test_client, fake_embed_app, monkeypatch, missing_key
+    ):
+        config = fake_embed_app.platform_mgr.resolve_public_bot.side_effect(
+            'a1b2c3d4-5678-90ab-cdef-123456789abc'
+        ).bot_entity.adapter_config
+        monkeypatch.setitem(config, missing_key, '')
+        adapter = fake_embed_app.platform_mgr.get_websocket_proxy_bot.return_value.adapter
+        adapter.reset_session.reset_mock()
+        response = await quart_test_client.post(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/reset/person?session_id={SESSION_ID}',
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
+        )
+
+        assert response.status_code == 503
+        assert (await response.get_json())['code'] == 'embed_auth_not_configured'
+        adapter.reset_session.assert_not_called()
 
 
 @pytest.mark.usefixtures('mock_circular_import_chain')
@@ -368,7 +569,7 @@ class TestEmbedFeedbackEndpoint:
         fake_embed_app.monitoring_service.record_feedback.reset_mock()
         response = await quart_test_client.post(
             '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/feedback',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
             json={'message_id': 'msg-123', 'feedback_type': 1},
         )
 
@@ -402,7 +603,7 @@ class TestEmbedFeedbackEndpoint:
         fake_embed_app.monitoring_service.record_feedback.reset_mock()
         response = await quart_test_client.post(
             '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/feedback',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
             json={'message_id': 'msg-123', 'feedback_type': 2},
         )
 
@@ -429,11 +630,31 @@ class TestEmbedFeedbackEndpoint:
         """POST feedback with invalid type returns 400."""
         response = await quart_test_client.post(
             '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/feedback',
-            headers={'Authorization': 'Bearer 1234567890.dummy'},
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
             json={'message_id': 'msg-123', 'feedback_type': 99},
         )
 
         assert response.status_code == 400
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('missing_key', ['turnstile_secret_key', 'turnstile_site_key'])
+    async def test_submit_feedback_with_partial_turnstile_config_fails_closed(
+        self, quart_test_client, fake_embed_app, monkeypatch, missing_key
+    ):
+        config = fake_embed_app.platform_mgr.resolve_public_bot.side_effect(
+            'a1b2c3d4-5678-90ab-cdef-123456789abc'
+        ).bot_entity.adapter_config
+        monkeypatch.setitem(config, missing_key, '')
+        fake_embed_app.monitoring_service.record_feedback.reset_mock()
+        response = await quart_test_client.post(
+            '/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/feedback',
+            headers={'Authorization': f'Bearer {VALID_SESSION_TOKEN}'},
+            json={'message_id': 'msg-123', 'feedback_type': 1},
+        )
+
+        assert response.status_code == 503
+        assert (await response.get_json())['code'] == 'embed_auth_not_configured'
+        fake_embed_app.monitoring_service.record_feedback.assert_not_awaited()
 
 
 @pytest.mark.usefixtures('mock_circular_import_chain')
@@ -470,7 +691,7 @@ class TestEmbedWebSocketEndpoint:
             f'?session_type=person&session_id={SESSION_ID}',
             headers={'Origin': 'http://localhost'},
         ) as websocket:
-            await websocket.send(json.dumps({'type': 'authenticate', 'token': ''}))
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': VALID_SESSION_TOKEN}))
             connected = json.loads(await websocket.receive())
             assert connected['type'] == 'connected'
             assert connected['bot_uuid'] == 'a1b2c3d4-5678-90ab-cdef-123456789abc'
@@ -499,21 +720,37 @@ class TestEmbedWebSocketEndpoint:
     @pytest.mark.asyncio
     async def test_rejects_invalid_turnstile_session_before_runtime_lookup(self, quart_test_client, fake_embed_app):
         fake_embed_app.platform_mgr.get_websocket_proxy_bot.reset_mock()
+
+        async with quart_test_client.websocket(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
+            f'?session_type=person&session_id={SESSION_ID}',
+            headers={'Origin': 'http://localhost'},
+        ) as websocket:
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': 'invalid'}))
+            response = json.loads(await websocket.receive())
+            assert response == {'type': 'error', 'message': 'Unauthorized'}
+
+        fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize('missing_key', ['turnstile_secret_key', 'turnstile_site_key'])
+    async def test_rejects_websocket_with_partial_turnstile_config(
+        self, quart_test_client, fake_embed_app, monkeypatch, missing_key
+    ):
         config = fake_embed_app.platform_mgr.resolve_public_bot.side_effect(
             'a1b2c3d4-5678-90ab-cdef-123456789abc'
         ).bot_entity.adapter_config
-        config['turnstile_secret_key'] = 'test-secret'
-        try:
-            async with quart_test_client.websocket(
-                f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
-                f'?session_type=person&session_id={SESSION_ID}',
-                headers={'Origin': 'http://localhost'},
-            ) as websocket:
-                await websocket.send(json.dumps({'type': 'authenticate', 'token': 'invalid'}))
-                response = json.loads(await websocket.receive())
-                assert response == {'type': 'error', 'message': 'Unauthorized'}
-        finally:
-            config['turnstile_secret_key'] = ''
+        monkeypatch.setitem(config, missing_key, '')
+        fake_embed_app.platform_mgr.get_websocket_proxy_bot.reset_mock()
+
+        async with quart_test_client.websocket(
+            f'/api/v1/embed/a1b2c3d4-5678-90ab-cdef-123456789abc/ws/connect'
+            f'?session_type=person&session_id={SESSION_ID}',
+            headers={'Origin': 'http://localhost'},
+        ) as websocket:
+            response = json.loads(await websocket.receive())
+            assert response['type'] == 'error'
+            assert 'Turnstile' in response['message']
 
         fake_embed_app.platform_mgr.get_websocket_proxy_bot.assert_not_awaited()
 
@@ -528,7 +765,7 @@ class TestEmbedWebSocketEndpoint:
             f'?session_type=person&session_id={SESSION_ID}',
             headers={'Origin': 'http://localhost'},
         ) as websocket:
-            await websocket.send(json.dumps({'type': 'authenticate', 'token': ''}))
+            await websocket.send(json.dumps({'type': 'authenticate', 'token': VALID_SESSION_TOKEN}))
             assert json.loads(await websocket.receive())['type'] == 'connected'
             runtime_bot.bot_entity.enable = False
             try:

@@ -8,6 +8,7 @@ import contextlib
 import datetime
 import functools
 import hashlib
+import ipaddress
 import json
 import logging
 import os
@@ -61,6 +62,45 @@ CODEX_STDIO_LIMIT_BYTES = 16 * 1024 * 1024
 # Leave room for the envelope even at 12 JSON bytes per Unicode character.
 MAX_COALESCED_CHARS = 32 * 1024
 logger = logging.getLogger(__name__)
+
+
+DAEMON_TOKEN_MIN_LENGTH = 32
+DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS = 12
+
+
+def _is_loopback_daemon_host(host: str) -> bool:
+    address = host[1:-1] if host.startswith("[") and host.endswith("]") else host
+    try:
+        return ipaddress.ip_address(address).is_loopback
+    except ValueError:
+        return address.lower() == "localhost"
+
+
+def _daemon_hub_config_error(config: typing.Any) -> str | None:
+    if not isinstance(config, dict):
+        return "daemon configuration is invalid"
+    if config.get("enabled") is not True:
+        return "daemon mode is disabled; set daemon-enabled=true in the plugin config before using location=daemon"
+    token = str(config.get("token") or "")
+    if not token or token != token.strip() or any(character.isspace() for character in token):
+        return (
+            "daemon mode requires a non-empty daemon-token without whitespace; set daemon-token "
+            "in the plugin config (or the daemon token environment variable)"
+        )
+    host = str(config.get("host") or "").strip()
+    if not host:
+        return "daemon mode requires a non-empty daemon-host"
+    if not _is_loopback_daemon_host(host) and (
+        len(token) < DAEMON_TOKEN_MIN_LENGTH or len(set(token)) < DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS
+    ):
+        return (
+            f"daemon mode requires a strong daemon-token for non-loopback daemon-host {host!r}: "
+            f"use at least {DAEMON_TOKEN_MIN_LENGTH} non-whitespace characters with at least "
+            f"{DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS} distinct characters, for example generated with "
+            "python -c 'import secrets; print(secrets.token_urlsafe(32))'"
+        )
+    return None
+
 
 APPROVAL_METHOD_CATEGORIES = {
     "item/commandExecution/requestApproval": "command",
@@ -777,6 +817,15 @@ class NativeCodexRunner(Runner):
             raise NativeCliError("daemon-id is required when location=daemon", code="codex.config_invalid")
         if location == "daemon" and os.environ.get("LANGBOT_PLUGIN_RUNTIME_PROFILE") == "shared":
             raise NativeCliError("daemon mode is unavailable in shared runtime", code="codex.config_invalid")
+        daemon_hub = agent_runtime_daemon_config_from_plugin_config(
+            self.get_plugin_config(),
+            env_prefix="LANGBOT_CODEX_DAEMON",
+            default_port=8768,
+        )
+        if location == "daemon":
+            daemon_hub_error = _daemon_hub_config_error(daemon_hub)
+            if daemon_hub_error:
+                raise NativeCliError(daemon_hub_error, code="codex.daemon_config_invalid")
         approval_policy = str(data.get("approval-policy", "never") or "never").strip()
         if approval_policy not in {"inherit", "untrusted", "on-request", "never"}:
             raise NativeCliError(
@@ -819,11 +868,7 @@ class NativeCodexRunner(Runner):
             "local_output_files": data.get("local-output-files-enabled", True) is True,
             "mcp_bridge_transport": str(data.get("mcp-bridge-transport", "auto") or "auto").strip(),
             "mcp_servers": _parse_json_list(data.get("mcp-servers-json"), label="mcp-servers-json"),
-            "daemon_hub": agent_runtime_daemon_config_from_plugin_config(
-                self.get_plugin_config(),
-                env_prefix="LANGBOT_CODEX_DAEMON",
-                default_port=8768,
-            ),
+            "daemon_hub": daemon_hub,
         }
 
     def _stored_session_id(self, ctx: RunnerContext) -> str:
@@ -1145,11 +1190,15 @@ class NativeCodexRunner(Runner):
         *,
         approval_grant: dict[str, str] | None = None,
     ) -> typing.AsyncGenerator[RunnerResult, None]:
+        daemon_hub = config.get("daemon_hub")
+        daemon_hub_error = _daemon_hub_config_error(daemon_hub)
+        if daemon_hub_error:
+            raise NativeCliError(daemon_hub_error, code="codex.daemon_config_invalid")
         hub = get_agent_runtime_daemon_hub("codex", error_code_prefix="codex")
         await hub.start(
-            host=config["daemon_hub"]["host"],
-            port=config["daemon_hub"]["port"],
-            token=config["daemon_hub"]["token"],
+            host=daemon_hub["host"],
+            port=daemon_hub["port"],
+            token=daemon_hub["token"],
         )
         tools = AgentRunExternalTools(self.get_run_api(ctx), ctx) if config["langbot_assets_enabled"] else None
         await hub.wait_for_daemon(config["daemon_id"], config["daemon_connect_timeout"])

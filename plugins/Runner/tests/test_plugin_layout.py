@@ -144,7 +144,8 @@ def test_acp_runner_validates_daemon_location_config() -> None:
     module = _load_runner_module("acp-agent-runner")
     runner = object.__new__(module.DefaultRunner)
     runner.get_plugin_config = lambda: {
-        "daemon-host": "0.0.0.0",
+        "daemon-enabled": True,
+        "daemon-host": "127.0.0.1",
         "daemon-port": 18766,
         "daemon-token": "secret",
     }
@@ -162,8 +163,8 @@ def test_acp_runner_validates_daemon_location_config() -> None:
     assert config["location"] == "daemon"
     assert config["daemon_id"] == "alice-laptop"
     assert config["daemon_hub"] == {
-        "enabled": False,
-        "host": "0.0.0.0",
+        "enabled": True,
+        "host": "127.0.0.1",
         "port": 18766,
         "token": "secret",
     }
@@ -176,6 +177,42 @@ def test_acp_runner_validates_daemon_location_config() -> None:
         assert "daemon-id is required" in exc.message
     else:
         raise AssertionError("daemon-id should be required when location=daemon")
+
+
+def test_acp_runner_rejects_unsafe_daemon_hub_config() -> None:
+    module = _load_runner_module("acp-agent-runner")
+    runner = object.__new__(module.DefaultRunner)
+    ctx = types.SimpleNamespace(
+        config={
+            "provider": "codex",
+            "location": "daemon",
+            "daemon-id": "alice-laptop",
+            "workspace": "/tmp/project",
+        }
+    )
+    cases = [
+        (
+            {"daemon-host": "127.0.0.1", "daemon-token": "secret"},
+            "daemon-enabled",
+        ),
+        (
+            {"daemon-enabled": True, "daemon-host": "127.0.0.1", "daemon-token": "  "},
+            "daemon-token",
+        ),
+        (
+            {"daemon-enabled": True, "daemon-host": "0.0.0.0", "daemon-token": "secret"},
+            "strong daemon-token",
+        ),
+    ]
+    for hub_config, expected_error in cases:
+        runner.get_plugin_config = lambda hub_config=hub_config: hub_config
+        try:
+            runner._validate_config(ctx)
+        except module.AcpError as exc:
+            assert exc.code == "acp.daemon_config_invalid"
+            assert expected_error in exc.message
+        else:
+            raise AssertionError(f"unsafe daemon hub config was accepted: {hub_config}")
 
 
 def test_acp_claude_sessions_only_load_explicit_mcp_servers() -> None:

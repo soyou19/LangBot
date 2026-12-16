@@ -8,7 +8,7 @@ Use OpenAI's GPT models with LangBot's built-in Agent, with optional knowledge b
 ## What you need
 - A running LangBot instance: LangBot Cloud (https://space.langbot.app/cloud) (no server needed) or a self-hosted instance installed with the one-line installer (`curl -fsSL https://langbot.app/install.sh | bash`) or Docker.
 - A OpenAI (ChatGPT models) account or server you can call from LangBot.
-- Nothing from a third party. Optionally a Cloudflare Turnstile site key and secret key for anti-abuse.
+- Nothing from a third party except the required Cloudflare Turnstile site key and secret key for the embedded chat widget.
 
 ## Networking
 Visitors' browsers talk to LangBot directly, so LangBot must be reachable at a public HTTPS address. LangBot Cloud includes one.

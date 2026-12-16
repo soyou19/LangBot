@@ -38,10 +38,10 @@ jobs:
       MINIO_IMAGE: langbot/cold-recovery-minio:ci
       POSTGRES_IMAGE: postgres@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - name: Prepare real FUSE and disposable storage services
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,7 +89,7 @@ jobs:
             --rounds "$rounds" > "$RUNNER_TEMP/cold-recovery.json"
       - name: Retain every sample and package versions
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: box-cold-workspace-${{ github.run_attempt }}
           path: |

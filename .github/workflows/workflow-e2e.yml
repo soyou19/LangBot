@@ -59,13 +59,13 @@ jobs:
           --health-timeout=5s
           --health-retries=5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - run: uv sync --dev --frozen
@@ -77,7 +77,7 @@ jobs:
             tests/integration/persistence/test_workflow_migration.py \
             -o xfail_strict=true -q --tb=short -rs --durations=10 --junitxml=workflow-contracts.xml
           python tools/verify_junit.py workflow-contracts.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: workflow-contracts
@@ -95,13 +95,13 @@ jobs:
       LANGBOT_TEST_RENDER_URL: http://127.0.0.1:18080
       LANGBOT_TEST_WORKFLOW_BOX_IMAGE: python:3.12-alpine
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - run: uv sync --dev --frozen
@@ -110,7 +110,7 @@ jobs:
           docker info
           docker pull "$LANGBOT_TEST_WORKFLOW_BOX_IMAGE"
       - name: Check out renderer source when not bundled
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: ${{ hashFiles('renderer/Dockerfile') == '' }}
         with:
           ref: 6a0cfb98698ec6774bc9a8602663dbfb35fb8f51
@@ -141,7 +141,7 @@ jobs:
         run: |
           docker logs workflow-test-renderer > renderer.log 2>&1
           uv run --no-sync python -m tools.runners.log_scan --input renderer.log --allowlist tools/log_scan_allowlist.yaml --output .qa/renderer-log-scan
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: workflow-e2e
@@ -159,13 +159,13 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 8.9.2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: pnpm
@@ -179,7 +179,7 @@ jobs:
         run: |
           pnpm test:e2e tests/e2e/workflow.spec.ts --reporter=list,html,junit
           python ../tools/verify_junit.py workflow-junit.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: workflow-webui-e2e

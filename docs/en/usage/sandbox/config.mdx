@@ -120,7 +120,7 @@ Host means the environment **where Box Runtime runs**. With LangBot's local stdi
 
 The Host MVP supports POSIX systems with `sh` (Linux / macOS). Use WSL on Windows; a native Windows process backend is not yet supported.
 
-When Host is used through an external WebSocket Box Runtime, set the same strong random `LANGBOT_BOX_CONTROL_TOKEN` on both LangBot and Box Runtime. The locally managed stdio Runtime needs no extra token configuration. Cloud environments with managed-sandbox admission still validate isolation capabilities and the required backend; Host does not bypass those checks.
+When Host is used through an external WebSocket Box Runtime, set the same strong random `LANGBOT_BOX_CONTROL_TOKEN` on both LangBot and Box Runtime. The locally managed stdio Runtime needs no extra token configuration while its relay stays on loopback (the default); binding its `--host` to a non-loopback address still requires `LANGBOT_BOX_CONTROL_TOKEN`. Cloud environments with managed-sandbox admission still validate isolation capabilities and the required backend; Host does not bypass those checks.
 
 ## Box Sandbox Memory Configuration
 
@@ -279,16 +279,20 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - LANGBOT_BOX_DATA_DIR=${LANGBOT_BOX_ROOT:-${PWD}/data/box}/runtime
-    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box"]
+      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN in .env}
+    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box", "--host", "0.0.0.0"]
 
   langbot:
     image: rockchin/langbot:latest
     volumes:
       - ./data:/app/data
     environment:
+      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN in .env}
       - SKILLS__ROOT=${LANGBOT_SKILLS_ROOT:-/app/data/skills}
       - BOX__DOCKER__CPU_LIMIT_ENABLED=${LANGBOT_BOX_DOCKER_CPU_LIMIT_ENABLED:-true}
 ```
+
+The `langbot_box` command binds all container interfaces so Core can reach it; `LANGBOT_BOX_CONTROL_TOKEN` must be set to the same strong value on both services, otherwise Compose refuses to start. See [Docker deployment](/en/deploy/langbot/docker).
 
 <Warning>
 `langbot_box` needs the Docker daemon. Only mount `docker.sock` in trusted environments, and keep the `LANGBOT_BOX_DATA_DIR` path identical on the host and inside the `langbot_box` container.

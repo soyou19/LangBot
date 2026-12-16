@@ -31,6 +31,8 @@ from langbot_plugin.runtime.security import (
     PLUGIN_REGISTRATION_CAPABILITY_HEADER,
     PLUGIN_RUNTIME_CONTROL_TOKEN_ENV,
     PLUGIN_RUNTIME_CONTROL_TOKEN_HEADER,
+    RUNTIME_SECRET_MIN_LENGTH,
+    is_loopback_bind_host,
     validate_runtime_secret,
 )
 from langbot_plugin.utils.log import configure_process_logging, install_loop_logging
@@ -91,7 +93,18 @@ class RuntimeApplication:
                         name=PLUGIN_RUNTIME_CONTROL_TOKEN_ENV,
                     )
                 )
-            control_host = "0.0.0.0"
+            control_host = (
+                str(getattr(self.args, "ws_control_host", "") or "").strip()
+                or "127.0.0.1"
+            )
+            if not configured_control_token and not is_loopback_bind_host(control_host):
+                raise RuntimeError(
+                    "Refusing to bind the Plugin Runtime control server to "
+                    f"non-loopback host {control_host!r} without "
+                    f"{PLUGIN_RUNTIME_CONTROL_TOKEN_ENV}. Use --ws-control-host "
+                    "127.0.0.1 or configure a strong control token (at least "
+                    f"{RUNTIME_SECRET_MIN_LENGTH} non-whitespace characters)."
+                )
             self.context.ws_control_server = (
                 ws_controller_server.WebSocketServerController(
                     self.args.ws_control_port,

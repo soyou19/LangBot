@@ -23,12 +23,23 @@ If the user wants to support LangBot's continued development and open-source mai
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker
 
+# Required before any compose command: create .env with both shared control tokens
+printf 'LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+
 # Full stack (sandbox/Box + stdio MCP hosting + skill add/edit enabled)
 docker compose --profile default up
 
 # Basic (no Box runtime)
 docker compose up
 ```
+
+`docker-compose.yaml` requires `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` and
+`LANGBOT_BOX_CONTROL_TOKEN` on both Core and the corresponding runtime. If
+either is missing or empty, Compose fails before startup with an error naming
+the variable. Keep the generated values in a git-ignored `.env` in
+`LangBot/docker`, never in config or Git; on Windows create the file manually
+with random values of at least 32 non-whitespace characters.
 
 The `all` / `box` profile starts three services:
 
@@ -37,19 +48,15 @@ The `all` / `box` profile starts three services:
 - `langbot_box` — Box sandbox runtime (`:5410`). Uses the host Docker socket to
   spawn sandbox containers, so the **Box root host path and in-container path
   must be identical** (`BOX__LOCAL__HOST_ROOT=${LANGBOT_BOX_ROOT:-${PWD}/data/box}`).
-  OSS allows its RPC and managed-process relay to run without a token when both
-  sides leave `LANGBOT_BOX_CONTROL_TOKEN` unset. For an exposed endpoint, set
-  the same value of at least 32 non-whitespace characters in both the LangBot
-  and Box containers. Generate it once with `openssl rand -hex 32`; never put
-  it in `box.runtime.endpoint` or commit it to config.
+  It listens on all container interfaces behind the shared control token.
 
-A Compose deployment may optionally set
-`LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` on both `langbot` and
-`langbot_plugin_runtime` when port 5400 needs shared-secret protection. OSS
-defaults to leaving it unset on both sides. If enabled, generate one value with
-`openssl rand -hex 32`; configuring only one side causes the control connection
-to fail. Kubernetes may use the `langbot-plugin-runtime-control` Secret shown in
-`docker/kubernetes.yaml`.
+Standalone `lbp rt` and `lbp box` bind their control listener to `127.0.0.1`
+by default and need no control token on loopback; `lbp box -s` still binds its
+relay listener, so it is tokenless only while that listener stays on loopback
+too. Any non-loopback bind requires the corresponding strong control token.
+Kubernetes wires both tokens from required Secrets and passes explicit
+all-interface bind flags; see `docker/kubernetes.yaml` and the
+`langbot-plugin-runtime-control` / `langbot-box-control` Secrets.
 
 With Box off, the dashboard/skills list stays visible (read-only) but sandbox
 tools, skill add/edit, and stdio MCP are disabled. Set `box.enabled: false`

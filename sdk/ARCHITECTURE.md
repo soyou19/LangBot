@@ -402,11 +402,18 @@ the same manifest identity after initialization. On Windows the child receives
 an explicit environment allowlist, so Runtime and Box control secrets are not
 inherited.
 
-WebSocket control may use the high-entropy
-`LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` in the
-`X-LangBot-Plugin-Runtime-Token` handshake header. OSS defaults to no control
-token when both LangBot and Runtime leave it unset; if either side configures
-one, both sides must use the same value. The debug server instead accepts only
+WebSocket control binds `127.0.0.1` by default. Binding a non-loopback
+`--ws-control-host` requires the high-entropy
+`LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`, sent in the
+`X-LangBot-Plugin-Runtime-Token` handshake header, or startup fails. When no
+control token is configured, the unauthenticated listener is loopback-only.
+If the Runtime configures a token, LangBot must send the same value. A
+locally managed Plugin Runtime's stdio control transport needs no control
+token. Box Runtime's stdio mode still starts its relay listener; it needs no
+token only while `--host` stays on loopback (the default), and a non-loopback
+bind requires the control token. Box Runtime also follows the
+loopback-by-default policy for its WebSocket `--host` control listener. The
+debug server instead accepts only
 Workspace-scoped random credentials issued through the authenticated control
 channel. Each Workspace gets a different token, valid for two hours, and
 `lbp run` sends it in the `X-LangBot-Plugin-Debug-Key` handshake header

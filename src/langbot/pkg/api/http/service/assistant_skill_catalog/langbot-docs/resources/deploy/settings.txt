@@ -181,7 +181,9 @@ database:
         host: '127.0.0.1'
         port: 5432
         user: 'postgres'
-        password: 'postgres'
+        # No default password is shipped. Set a strong password (or `url` above)
+        # before switching `database.use` from sqlite to postgresql.
+        password: ''
         database: 'postgres'
         # Omit both for OSS 20 + 0 or Cloud 10 + 10. Connections open on demand.
         # Setting just one keeps the other at 10. To retain fewer idle connections, uncomment both.
@@ -237,7 +239,8 @@ vdb:
         port: 5433
         database: 'langbot'
         user: 'postgres'
-        password: 'postgres'
+        # No default password is shipped. Provide credentials before enabling pgvector.
+        password: ''
     # Valkey Search is optional: install the `valkey` extra (not on Windows) or use
     # the -valkey image tags.
     valkey_search:
@@ -361,9 +364,10 @@ box:
     enabled: true
     backend: 'local'  # 'local' (Docker/nsjail), 'docker', 'nsjail', or 'e2b'. Can be written via BOX__BACKEND.
     runtime:
-        # LANGBOT_BOX_CONTROL_TOKEN is optional for OSS external WebSocket
-        # runtimes. To protect an exposed endpoint, set the same strong secret
-        # in both LangBot and Box. Keep it out of this config file.
+        # LANGBOT_BOX_CONTROL_TOKEN is required for non-loopback external
+        # WebSocket runtimes; tokenless access is limited to loopback. Set the
+        # same strong secret (at least 32 non-whitespace characters) in both
+        # LangBot and Box. Keep it out of this config file.
         endpoint: ''  # External Box Runtime base URL, e.g. 'ws://127.0.0.1:5410'. Leave empty for local auto-managed runtime.
     limits:
         max_sessions: 64
@@ -447,7 +451,7 @@ Treat the global API key, JWT secret, database credentials, S3 credentials, emai
 - Values under `system.limitation` are instance limits; `-1` means unlimited. `force_box_session_id_template` is intended for SaaS sandbox confinement and should remain empty for normal self-hosting.
 
 ### Databases and vector stores
-- `database.use` selects SQLite or PostgreSQL. A non-empty `database.postgresql.url` overrides the structured connection fields and preserves TLS/query options.
+- `database.use` selects SQLite or PostgreSQL. No default PostgreSQL password is shipped: set `database.postgresql.password` (or `database.postgresql.url`) before switching. A non-empty `database.postgresql.url` overrides the structured connection fields and preserves TLS/query options.
 - PostgreSQL pool and timeout settings bound shared runtime resources. `database.cloud_migration.operator_dsn_env` names the environment variable containing the operator-only migration DSN; keep that role separate from the runtime role.
 - `vdb.use` selects the vector backend. Configure only the selected backend. `runtime_cache_limit` bounds process-local collection/index handles.
 - SeekDB, Milvus and Valkey Search are optional dependencies that neither the default installation nor the default image includes. For `vdb.use: seekdb` / `milvus` / `valkey_search`, run `lbctl install --extra seekdb` (or `milvus`, `valkey`) for the one-line (lbctl native) install, `uv sync --extra seekdb` (or `milvus`, `valkey`) for a source deployment, `uvx --from 'langbot[seekdb]@latest' langbot` (or `[milvus]`, `[valkey]`) for a package deployment, and switch the `langbot` service to the matching image tag for Docker/Kubernetes, such as `rockchin/langbot:latest-seekdb`, `latest-milvus` or `latest-valkey`. Chroma, Qdrant and pgvector need nothing extra.

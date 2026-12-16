@@ -150,7 +150,8 @@ database:
         host: '127.0.0.1'
         port: 5432
         user: 'postgres'
-        password: 'postgres'
+        # 默认不提供密码。切换到 postgresql 前请设置强密码（或在上方填写 url）。
+        password: ''
         database: 'postgres'
         # 连接按需建立。两项都省略时，开源版默认保留最多 20 条连接，无额外连接。Cloud 默认各 10 条。
         # 只设置一项时，另一项默认为 10。要减少开源版空闲连接数，可取消以下两行注释。
@@ -202,7 +203,8 @@ vdb:
         port: 5433
         database: 'langbot'
         user: 'postgres'
-        password: 'postgres'
+        # 默认不提供密码。启用 pgvector 前请配置数据库凭据。
+        password: ''
     # Valkey Search 是可选功能：需安装 langbot[valkey] extra（不支持 Windows），或使用 -valkey 镜像标签。
     # 需要启用 Search 模块的 Valkey 服务。
     valkey_search:
@@ -390,7 +392,7 @@ space:
 
 ### 数据库与向量数据库
 
-- `database.use` 支持 `sqlite` 与 `postgresql`。SQLite 适合单机轻量部署；多实例或较高并发建议使用 PostgreSQL。
+- `database.use` 支持 `sqlite` 与 `postgresql`。默认不提供 PostgreSQL 密码，切换前请设置 `database.postgresql.password`（或 `database.postgresql.url`）。SQLite 适合单机轻量部署；多实例或较高并发建议使用 PostgreSQL。
 - `database.postgresql.url` 非空时优先于拆分的 `host`、`port`、`user`、`password`、`database` 字段，并可保留 TLS 与查询参数。
 - PostgreSQL 的 `pool_size`、`max_overflow`、连接池超时与回收参数共同限制连接资源；三个数据库超时字段只应用于 Cloud 运行时连接。
 - `database.cloud_migration.operator_dsn_env` 指定 Cloud 发布迁移读取的运维级 DSN 环境变量。运维角色必须与运行时角色分离，密码不要写入配置文件或命令行参数。

@@ -1,7 +1,8 @@
-import FingerprintJS, { type LoadOptions } from '@fingerprintjs/fingerprintjs';
 import { getCloudServiceClient } from '@/app/infra/http';
 
 const MARKETPLACE_LIKE_CHANGED_EVENT = 'langbot-marketplace-like-changed';
+const MARKETPLACE_ANONYMOUS_ID_STORAGE_KEY = 'langbot_marketplace_anonymous_id';
+const MARKETPLACE_LIKED_KEYS_STORAGE_KEY = 'langbot_marketplace_liked_keys';
 
 export interface MarketplaceLikeChange {
   key: string;
@@ -9,8 +10,8 @@ export interface MarketplaceLikeChange {
   likeCount: number;
 }
 
-let fingerprintPromise: Promise<string> | undefined;
-let likedKeysPromise: Promise<Set<string>> | undefined;
+let anonymousIdFallback: string | undefined;
+let likedKeysFallback: Set<string> | undefined;
 
 export function marketplaceExtensionKey(
   type: string | undefined,
@@ -20,43 +21,101 @@ export function marketplaceExtensionKey(
   return `${type || 'plugin'}:${author}/${name}`;
 }
 
-export function getMarketplaceFingerprint(): Promise<string> {
-  if (!fingerprintPromise) {
-    fingerprintPromise = FingerprintJS.load({
-      monitoring: false,
-    } as LoadOptions & { monitoring: boolean })
-      .then((agent) => agent.get())
-      .then((result) => result.visitorId)
-      .catch((error) => {
-        fingerprintPromise = undefined;
-        throw error;
-      });
+function getStorage(): Storage | null {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+  } catch {
+    // localStorage can be unavailable in private mode or restricted frames.
   }
-  return fingerprintPromise;
+  return null;
 }
 
-async function loadLikedKeys(): Promise<Set<string>> {
-  if (!likedKeysPromise) {
-    likedKeysPromise = Promise.all([
-      getMarketplaceFingerprint(),
-      getCloudServiceClient(),
-    ])
-      .then(([fingerprint, client]) =>
-        client.getMarketplaceLikedExtensions(fingerprint),
-      )
-      .then((data) => {
-        const keys = new Set<string>();
-        for (const ref of data.extensions || []) {
-          keys.add(`${ref.type}:${ref.extension_id}`);
-        }
-        return keys;
-      })
-      .catch((error) => {
-        likedKeysPromise = undefined;
-        throw error;
-      });
+function createAnonymousId(): string {
+  const webCrypto = typeof crypto !== 'undefined' ? crypto : undefined;
+  if (webCrypto && typeof webCrypto.randomUUID === 'function') {
+    return webCrypto.randomUUID();
   }
-  return likedKeysPromise;
+  if (webCrypto && typeof webCrypto.getRandomValues === 'function') {
+    const bytes = webCrypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (byte) =>
+      byte.toString(16).padStart(2, '0'),
+    ).join('');
+    return [
+      hex.slice(0, 8),
+      hex.slice(8, 12),
+      hex.slice(12, 16),
+      hex.slice(16, 20),
+      hex.slice(20),
+    ].join('-');
+  }
+  throw new Error('A secure random source is required for marketplace likes');
+}
+
+function getMarketplaceAnonymousId(): string {
+  const storage = getStorage();
+  if (storage) {
+    try {
+      const stored = storage.getItem(MARKETPLACE_ANONYMOUS_ID_STORAGE_KEY);
+      if (stored) {
+        anonymousIdFallback = stored;
+        return stored;
+      }
+    } catch {
+      // Fall back to the in-memory id below.
+    }
+  }
+  if (!anonymousIdFallback) {
+    anonymousIdFallback = createAnonymousId();
+    if (storage) {
+      try {
+        storage.setItem(
+          MARKETPLACE_ANONYMOUS_ID_STORAGE_KEY,
+          anonymousIdFallback,
+        );
+      } catch {
+        // Keep the id for this page session if persistence is unavailable.
+      }
+    }
+  }
+  return anonymousIdFallback;
+}
+
+function loadLikedKeys(): Set<string> {
+  const storage = getStorage();
+  if (storage) {
+    try {
+      const raw = storage.getItem(MARKETPLACE_LIKED_KEYS_STORAGE_KEY);
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      likedKeysFallback = new Set(
+        Array.isArray(parsed)
+          ? parsed.filter((item): item is string => typeof item === 'string')
+          : [],
+      );
+      return likedKeysFallback;
+    } catch {
+      // Ignore corrupt or unavailable storage and use session state instead.
+    }
+  }
+  if (!likedKeysFallback) likedKeysFallback = new Set();
+  return likedKeysFallback;
+}
+
+function saveLikedKeys(keys: Set<string>): void {
+  likedKeysFallback = keys;
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    storage.setItem(
+      MARKETPLACE_LIKED_KEYS_STORAGE_KEY,
+      JSON.stringify(Array.from(keys)),
+    );
+  } catch {
+    // The in-memory set still reflects the successful like request.
+  }
 }
 
 export async function getMarketplaceExtensionLiked(
@@ -64,8 +123,9 @@ export async function getMarketplaceExtensionLiked(
   author: string,
   name: string,
 ): Promise<boolean> {
-  const likedKeys = await loadLikedKeys();
-  return likedKeys.has(marketplaceExtensionKey(type, author, name));
+  // Viewer state is local only: browsing never creates an anonymous id and
+  // never sends a marketplace request.
+  return loadLikedKeys().has(marketplaceExtensionKey(type, author, name));
 }
 
 export async function toggleMarketplaceExtensionLike(
@@ -75,24 +135,25 @@ export async function toggleMarketplaceExtensionLike(
   liked: boolean,
 ): Promise<MarketplaceLikeChange> {
   const extensionType = type || 'plugin';
-  const [fingerprint, likedKeys, client] = await Promise.all([
-    getMarketplaceFingerprint(),
-    loadLikedKeys(),
-    getCloudServiceClient(),
-  ]);
+  const client = await getCloudServiceClient();
+  // The legacy `fingerprint` wire field now carries a random anonymous id
+  // generated only when the user explicitly likes or unlikes an extension.
+  const anonymousId = getMarketplaceAnonymousId();
   const result = await client.setMarketplaceExtensionLike(
     extensionType,
     author,
     name,
-    fingerprint,
+    anonymousId,
     liked,
   );
   const key = marketplaceExtensionKey(extensionType, author, name);
+  const likedKeys = loadLikedKeys();
   if (result.liked) {
     likedKeys.add(key);
   } else {
     likedKeys.delete(key);
   }
+  saveLikedKeys(likedKeys);
   const change: MarketplaceLikeChange = {
     key,
     liked: result.liked,

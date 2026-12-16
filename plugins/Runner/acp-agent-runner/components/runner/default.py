@@ -40,7 +40,13 @@ from pkg.acp_client import AcpError, AcpStdioClient
 from pkg.prompt import acp_prompt_blocks, has_acp_prompt_input, prompt_capabilities, with_mcp_instruction_fallback
 from pkg.scheduled_input import turn_input
 from pkg.session import CLAUDE_ENV_VARS_TO_UNSET, apply_session_selection, build_session_params, mcp_server_to_acp
-from pkg.session_management import read_json, runner_session_identity, storage_key, write_json
+from pkg.session_management import (
+    daemon_hub_config_error,
+    read_json,
+    runner_session_identity,
+    storage_key,
+    write_json,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -351,6 +357,14 @@ class DefaultRunner(Runner):
                 f"location must be one of: {', '.join(sorted(SUPPORTED_LOCATIONS))}",
                 code="acp.config_invalid",
             )
+        daemon_hub = agent_runtime_daemon_config_from_plugin_config(
+            self.get_plugin_config(),
+            env_prefix="LANGBOT_ACP_DAEMON",
+        )
+        if location == "daemon":
+            daemon_hub_error = daemon_hub_config_error(daemon_hub)
+            if daemon_hub_error:
+                raise AcpError(daemon_hub_error, code="acp.daemon_config_invalid")
 
         command = str(config.get("command", "") or "").strip()
         command_args = _parse_args(config.get("args"))
@@ -466,10 +480,7 @@ class DefaultRunner(Runner):
             ),
             "asset_gateway_token_ttl": _to_float(config.get("langbot-assets-token-ttl"), 3600.0),
             "asset_gateway_public_url": _first_config_value(config, ASSET_GATEWAY_PUBLIC_URL_CONFIG_KEYS),
-            "daemon_hub": agent_runtime_daemon_config_from_plugin_config(
-                self.get_plugin_config(),
-                env_prefix="LANGBOT_ACP_DAEMON",
-            ),
+            "daemon_hub": daemon_hub,
         }
 
     def _input_text(self, ctx: RunnerContext) -> str:
@@ -874,11 +885,17 @@ class DefaultRunner(Runner):
         prompt_text: str,
         stored_session_id: str,
     ) -> typing.AsyncGenerator[RunnerResult, None]:
+        daemon_hub = config.get("daemon_hub")
+        if not isinstance(daemon_hub, dict):
+            daemon_hub = {}
+        daemon_hub_error = daemon_hub_config_error(daemon_hub)
+        if daemon_hub_error:
+            raise AgentRuntimeDaemonError(daemon_hub_error, code="acp.daemon_config_invalid")
         hub = get_agent_runtime_daemon_hub("acp", error_code_prefix="acp")
         await hub.start(
-            host=config["daemon_hub"]["host"],
-            port=config["daemon_hub"]["port"],
-            token=config["daemon_hub"]["token"],
+            host=daemon_hub["host"],
+            port=daemon_hub["port"],
+            token=daemon_hub["token"],
         )
 
         await hub.wait_for_daemon(config["daemon_id"], config["daemon_connect_timeout"])

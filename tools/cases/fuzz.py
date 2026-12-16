@@ -675,14 +675,23 @@ def workspace_embed_ops(suite, row):
         _, widget = client.response('GET', embed + '/widget.js', envelope=False)
         require(uid.encode() in widget, 'Widget did not embed the owned Bot identity')
         session = '?session_id=' + str(uuid4())
-        require(api('GET', embed + '/messages/person' + session)['messages'] == [], 'New embed session has history')
-        api('POST', embed + '/reset/person' + session, {})
-        # Successful feedback persists a monitoring record without a deletion API.
-        client.response('POST', embed + '/feedback', {'feedback_type': 0}, allowed=(400,))
+        # Without a configured Turnstile secret, public embed session routes
+        # must fail closed instead of trusting empty or legacy '*.dummy' tokens.
+        for method, suffix, payload in (
+            ('GET', '/messages/person' + session, None),
+            ('POST', '/reset/person' + session, {}),
+            ('POST', '/feedback', {'message_id': 'msg-offline', 'feedback_type': 1}),
+        ):
+            _, content = client.response(method, embed + suffix, payload, allowed=(503,))
+            error = json.loads(content)
+            require(error.get('code') == 'embed_auth_not_configured', 'Unconfigured embed route was not rejected')
+            require('Turnstile' in error.get('msg', ''), 'Embed rejection did not explain Turnstile configuration')
+        _, content = client.response('POST', embed + '/turnstile/verify', {'token': 'offline'}, allowed=(503,))
+        error = json.loads(content)
         require(
-            api('POST', embed + '/turnstile/verify', {'token': 'offline'})['token'].endswith('.dummy'),
-            'Token verification did not use the offline configuration',
+            error.get('code') == 'embed_auth_not_configured', 'Unconfigured Turnstile verification was not rejected'
         )
+        require('token' not in (error.get('data') or {}), 'Unconfigured Turnstile verification issued a token')
         absent = '/api/v1/embed/' + str(uuid4())
         for method, suffix in (
             ('GET', '/widget.js'),

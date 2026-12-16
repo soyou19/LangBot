@@ -19,8 +19,8 @@ icon: "/images/platforms/webpage.svg"
 | 组件标题 | 显示在聊天组件顶部的标题，默认为 LangBot |
 | 气泡图标 | 浮动聊天气泡上显示的图标 |
 | 组件语言 | 聊天组件的显示语言，支持简体中文、English 等 |
-| Turnstile 站点密钥 | Cloudflare Turnstile 站点密钥，用于防止机器人滥用。留空则不启用 |
-| Turnstile 服务端密钥 | Cloudflare Turnstile 服务端密钥，与站点密钥一起在 Cloudflare 控制台中获取。设置了站点密钥时必填 |
+| Turnstile 站点密钥 | Cloudflare Turnstile 站点密钥。嵌入聊天组件必填，需与服务端密钥一起配置 |
+| Turnstile 服务端密钥 | Cloudflare Turnstile 服务端密钥，与站点密钥一起在 Cloudflare 控制台中获取。必填；两项密钥都配置前，嵌入会话相关接口会拒绝请求 |
 
 ## 获取嵌入代码
 
@@ -38,14 +38,18 @@ icon: "/images/platforms/webpage.svg"
 嵌入代码中的 URL 默认为 `localhost`，如果你的 LangBot 部署在服务器上，请将 `localhost:5300` 替换为你的实际访问地址。
 </Warning>
 
-## 防滥用（可选）
+## Cloudflare Turnstile（必填）
 
-如果担心接口被滥用，可以在 Cloudflare 控制台中开启 Turnstile：
+嵌入聊天必须配置 Cloudflare Turnstile。未同时配置 **Turnstile 站点密钥** 和 **Turnstile 服务端密钥** 时，组件会显示配置指引，嵌入会话、历史、重置、反馈与验证接口都会拒绝请求。
 
 1. 前往 [Cloudflare Turnstile](https://dash.cloudflare.com/) > 添加站点
 2. 获取**站点密钥**和**服务端密钥**
-3. 分别填入 LangBot 页面机器人的对应配置项
-4. 保存即可生效
+3. 在页面机器人配置中分别填入 **Turnstile 站点密钥** 和 **Turnstile 服务端密钥** 两个字段
+4. 保存后刷新嵌入了组件的页面
+
+<Warning>
+请妥善保管服务端密钥，不要暴露在前端代码中或提交到代码仓库。
+</Warning>
 
 ## 本地预览 / 演示
 

@@ -42,10 +42,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - if: needs.scope.outputs.sdk_suite == 'true'
         run: uv run --python 3.12 pytest -qs tests/box/test_windows_host_backend.py
         working-directory: sdk
@@ -64,7 +64,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.versions }}
       sdk_suite: ${{ steps.matrix.outputs.sdk_suite }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: github.event_name == 'pull_request'
         with:
           fetch-depth: 0
@@ -105,10 +105,10 @@ jobs:
       matrix:
         python-version: ${{ fromJSON(needs.scope.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           enable-cache: true
           cache-dependency-glob: sdk/pyproject.toml
@@ -135,7 +135,7 @@ jobs:
           if not total or 100 * covered < int(sys.argv[2]) * total:
               sys.exit(f"SDK coverage {covered}/{total} is below {sys.argv[2]}%")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ !cancelled() }}
         with:
           name: sdk-unit-${{ matrix.python-version }}-${{ github.run_attempt }}
@@ -152,10 +152,10 @@ jobs:
       run:
         working-directory: sdk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           enable-cache: true
           cache-dependency-glob: sdk/pyproject.toml
@@ -179,7 +179,7 @@ jobs:
       - name: Installed wheel CLI smoke
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: uv run --no-sync pytest -q tests/packaging --junitxml="$RUNNER_TEMP/sdk-package.xml"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         with:
           name: sdk-package-${{ github.run_attempt }}

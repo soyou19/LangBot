@@ -54,6 +54,7 @@ python -m langbot_plugin.cli.__init__ rt
 - `--debug-only`: `data/plugins`ディレクトリのプラグインを起動せず、デバッグ接続を通じたプラグインの読み込みのみを許可します。
 - `--ws-debug-port`: リッスンするデバッグポート、デフォルトは`5401`です。
 - `--ws-control-port`: リッスンする制御ポート(LangBotメインプログラム接続用)、デフォルトは`5400`です。
+- `--ws-control-host`: 制御 WebSocket のバインドアドレス、デフォルトは `127.0.0.1` です。非ループバックアドレスにバインドするには `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` の設定が必要です。
 - `-s`: `stdio`を使用して制御接続を受け入れます。**本番環境でのみ使用してください**。
 - `--skip-deps-check`: すべてのプラグイン依存関係がインストールされていることを確認するため、ランタイムは起動時に毎回すべてのインストール済みプラグインの依存関係をチェックしてインストールします。このパラメーターを使用してこのチェックを無効にします。
 
@@ -79,7 +80,16 @@ plugin:
 
 LangBot リポジトリのルートで `uv run main.py --standalone-runtime` を実行します。再起動後、LangBot は WebSocket でこの Runtime に接続します。
 
-`LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` は既定では省略可能です。LangBot と Runtime の両方で未設定の場合、ローカル OSS の制御接続はトークンなしで確立されます。公開された 5400 ポートを保護する場合は、両側に同じ 32 文字以上の高エントロピー値を設定してください。Runtime 側に token を設定すると、同じ値を送信しない LangBot は拒否されます。LangBot 側だけに設定しても Runtime 側の認証は有効になりません。
+WebSocket モードの制御サーバーは既定で `127.0.0.1` のみにバインドし、ローカル開発では token は不要です。`LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` が未設定のまま `--ws-control-host` に非ループバックアドレスを指定すると Runtime は起動を拒否するため、制御チャネルが認証なしで公開されることはありません。Plugin Runtime では、LangBot がローカルで自動起動するプラグインは WebSocket 制御リスナーを経由しない stdio 制御転送（`-s`）を使うため、制御 token 設定は不要です。
+
+別ホストやコンテナ内の LangBot からこの Runtime に接続する場合は、両側に同じ 32 文字以上で空白を含まない高エントロピー値を設定し、Runtime を到達可能なアドレスに明示的にバインドしてください：
+
+```bash
+export LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN='<両側で完全に同じ高エントロピーシークレット>'
+python -m langbot_plugin.cli.__init__ rt --ws-control-host 0.0.0.0
+```
+
+LangBot を起動する際にも同じ `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` を設定すると、制御 WebSocket のハンドシェイクで token が送信されます。Runtime 側に token を設定した場合、同じ値を送信しないクライアントは拒否されます。32 文字未満または空白を含む値は両側で拒否されます。Docker Compose では起動前に 2 つの制御 token の設定が必須です。[Docker デプロイ](/ja/deploy/langbot/docker) を参照してください。実際のシークレットを設定ファイルや Git にコミットしないでください。
 
 ### `lbp run` でプラグインをデバッグする
 
@@ -104,7 +114,7 @@ python -m langbot_plugin.cli.__init__ run
 
 ## Box Runtime を standalone モードで起動する
 
-Box Runtime の制御接続ルールは Plugin Runtime と同じです。OSS standalone 開発では token は省略可能で、両側で `LANGBOT_BOX_CONTROL_TOKEN` が未設定の場合も接続できます：
+`lbp box` の制御 WebSocket は既定で `127.0.0.1` のみにバインドし、ローカルでの standalone 開発では token は不要です。`LANGBOT_BOX_CONTROL_TOKEN` が未設定のまま `--host` に非ループバックアドレスを指定すると Box Runtime は起動を拒否するため、5410 ポートが認証なしで公開されることはありません。以下のローカル例は token なしで動作します：
 
 ```bash
 # ターミナル 1：LangBot ディレクトリ（仮想環境を有効化済み）
@@ -126,13 +136,14 @@ box:
 python main.py --standalone-runtime --standalone-box
 ```
 
-公開された 5410 ポートを保護する場合は、両方のプロセスを起動する前に、同じ 32 文字以上で空白を含まない高エントロピー値を設定してください：
+他のホストやコンテナからの接続を受け付ける場合は、両方のプロセスを起動する前に、同じ 32 文字以上で空白を含まない高エントロピー値を設定し、Box Runtime を到達可能なアドレスに明示的にバインドしてください：
 
 ```bash
 export LANGBOT_BOX_CONTROL_TOKEN='<両側で完全に同じ高エントロピーシークレット>'
+python -m langbot_plugin.cli.__init__ box --host 0.0.0.0
 ```
 
-Box Runtime 側に token を設定すると、同じ値を送信しない LangBot は拒否されます。LangBot 側だけに設定しても Box Runtime 側の認証は有効になりません。明示的に設定した値が 32 文字未満の場合は、引き続き両側で拒否されます。実際の値を設定ファイルや Git にコミットしないでください。
+Box Runtime 側に token を設定すると、同じ値を送信しない LangBot は拒否されます。LangBot 側だけに設定しても Box Runtime 側の認証は有効になりません。明示的に設定した値が 32 文字未満または空白を含む場合は、引き続き両側で拒否されます。WebSocket 制御で `host` バックエンドを使う場合はループバックにバインドしていても token が必要ですが、ローカル stdio Box Runtime では、中継リスナーがループバック（既定）に留まる場合に限り token は不要です。非ループバックの `--host` では `LANGBOT_BOX_CONTROL_TOKEN` が必要です。Docker Compose では起動前に 2 つの制御 token の設定が必須です。[Docker デプロイ](/ja/deploy/langbot/docker) を参照してください。実際の値を設定ファイルや Git にコミットしないでください。
 
 Core と Box は常に認証済み Box 接続経由で添付ファイル、Skill パッケージ／下書き、出力ファイルを転送するため、Core と Runtime 間の共有ディレクトリは不要です。ファイルバイトは分割 RPC で転送され、小さなサンドボックスコマンドが出力スナップショットの作成と削除確認を行います（`/workspace` 外のファイルもエクスポート可能）。一時スナップショットには書き込み可能なワークスペース容量が必要です（`offline_readonly` ではエクスポート不可）。E2B のワークスペースファイルはホストにミラーされず、サンドボックス内に保持されます。
 

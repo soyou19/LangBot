@@ -171,6 +171,7 @@
   "Option {number}": "Lựa chọn {number}",
   "Confirmation needed": "Cần xác nhận",
   "Session reset successfully": "Đã đặt lại phiên",
+  "Embed chat is unavailable: Cloudflare Turnstile is not configured. Ask an administrator to set both Turnstile Site Key and Turnstile Secret Key for this Web Page Bot in LangBot WebUI > Bots, then save and retry.": "Trò chuyện nhúng không khả dụng: Cloudflare Turnstile chưa được cấu hình. Hãy nhờ quản trị viên mở bot trang web này trong LangBot WebUI > Bot, nhập cả Turnstile Site Key và Turnstile Secret Key, lưu lại rồi thử lại.",
   "Voice transcription failed.": "Chuyển đổi giọng nói thành văn bản thất bại.",
   "Voice message exceeds maximum duration.": "Tin nhắn thoại vượt quá thời lượng tối đa.",
   "Voice synthesis failed.": "Tổng hợp giọng nói thất bại.",

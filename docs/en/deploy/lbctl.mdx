@@ -27,6 +27,8 @@ lbctl prints English or Chinese based on your system language; override it with 
 | Update lbctl itself | Download again | `lbctl update` |
 | Connect the CLI to a local instance | Create an API key in the WebUI, then `lbctl context add` | Connected automatically after install; just run `lbctl bot list` |
 
+The legacy `docker compose` commands shown above assume `docker/.env` contains the two control tokens described in [Docker deployment](/en/deploy/langbot/docker); Compose refuses to start when either is missing or empty.
+
 ## Status and diagnostics
 
 ```bash

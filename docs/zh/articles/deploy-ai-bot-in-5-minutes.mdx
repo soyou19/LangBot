@@ -86,6 +86,9 @@ LangBot 的本地 Agent 不仅仅是聊天封装 —— 它是一个完整的智
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker
+# Generate the two shared control tokens required by docker-compose.yaml
+printf 'LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 
@@ -164,6 +167,9 @@ LangBot 为生产环境而生：
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker
+# Generate the two shared control tokens required by docker-compose.yaml
+printf 'LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 

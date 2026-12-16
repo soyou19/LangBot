@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
         with:
           persist-credentials: false
 
@@ -34,21 +34,25 @@ jobs:
           fi
 
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@7c12f8017d5436eb855f1ed4399f037a36fbd9e8 # v2
         with:
           node-version: '22'
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 
       - name: Install build tools
         run: |
-          pip install pillow
+          pip install pillow==13.0.0
           # fnpack：飞牛官方打包 CLI（静态二进制）
+          # SHA-256 of the official vendor-hosted binary, measured 2026-12-16.
+          # The vendor does not publish a checksum file for this version.
+          FNPACK_SHA256=54b97fa7b70968c4d05c79840f5daeff508957d0bb2062fdb0376d00d9615c93
           curl -fsSL -o /usr/local/bin/fnpack \
             https://static2.fnnas.com/fnpack/fnpack-1.2.3-linux-amd64
+          echo "${FNPACK_SHA256}  /usr/local/bin/fnpack" | sha256sum -c -
           chmod +x /usr/local/bin/fnpack
 
       - name: Build FPK
@@ -59,7 +63,7 @@ jobs:
           test -f packaging/fnos/langbot.fpk
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: langbot-${{ steps.check_version.outputs.version }}-fnos
           path: packaging/fnos/langbot.fpk

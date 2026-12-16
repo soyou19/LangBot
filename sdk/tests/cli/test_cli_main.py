@@ -179,6 +179,23 @@ def test_rt_dispatches(monkeypatch):
     _run(monkeypatch, ["rt", "--ws-control-port", "1234"])
 
     assert captured["args"].ws_control_port == 1234
+    assert captured["args"].ws_control_host == "127.0.0.1"
+
+
+def test_rt_dispatches_explicit_control_host(monkeypatch):
+    captured: dict = {}
+    monkeypatch.setattr(
+        "langbot_plugin.runtime.app.main",
+        lambda args: captured.setdefault("args", args),
+    )
+
+    _run(
+        monkeypatch,
+        ["rt", "--ws-control-host", "0.0.0.0", "--ws-control-port", "1235"],
+    )
+
+    assert captured["args"].ws_control_host == "0.0.0.0"
+    assert captured["args"].ws_control_port == 1235
 
 
 def test_box_dispatches(monkeypatch):
@@ -190,3 +207,15 @@ def test_box_dispatches(monkeypatch):
     _run(monkeypatch, ["box", "--ws-control-port", "2222"])
 
     assert captured["args"].ws_control_port == 2222
+    assert captured["args"].host == "127.0.0.1"
+
+
+def test_box_dispatches_explicit_host(monkeypatch):
+    captured: dict = {}
+    monkeypatch.setattr(
+        box_server, "main", lambda args: captured.setdefault("args", args)
+    )
+
+    _run(monkeypatch, ["box", "--host", "0.0.0.0"])
+
+    assert captured["args"].host == "0.0.0.0"

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import pytest
 import base64
+from unittest.mock import AsyncMock
 
+from langbot.pkg.utils import image as image_utils
 from langbot.pkg.utils.image import (
     decode_base64_limited,
     encode_base64,
@@ -22,6 +24,47 @@ async def test_base64_media_helpers_round_trip_within_limit():
     encoded = await encode_base64(b'1234')
 
     assert await decode_base64_limited(encoded, max_bytes=4) == b'1234'
+
+
+class _FakeQQImageResponse:
+    status = 200
+    headers = {'Content-Type': 'image/png'}
+
+    def raise_for_status(self):
+        return None
+
+
+class _FakeQQImageGet:
+    async def __aenter__(self):
+        return _FakeQQImageResponse()
+
+    async def __aexit__(self, exc_type, exc, traceback):
+        return False
+
+
+class _FakeQQImageSession:
+    def __init__(self):
+        self.kwargs = None
+
+    def get(self, _url, **kwargs):
+        self.kwargs = kwargs
+        return _FakeQQImageGet()
+
+
+@pytest.mark.asyncio
+async def test_qq_image_download_keeps_default_verified_tls(monkeypatch):
+    session = _FakeQQImageSession()
+    monkeypatch.setattr(image_utils.httpclient, 'get_session', lambda: session)
+    monkeypatch.setattr(image_utils.httpclient, 'read_limited', AsyncMock(return_value=b'png-bytes'))
+
+    file_bytes, image_format = await image_utils.get_qq_image_bytes(
+        'https://gchat.qpic.cn/gchatpic_new/abc/0?term=2', {'is_origin': '1'}
+    )
+
+    assert (file_bytes, image_format) == (b'png-bytes', 'png')
+    assert 'ssl' not in session.kwargs, 'QQ image downloads must use aiohttp default TLS verification'
+    assert session.kwargs['params'] == {'term': ['2'], 'is_origin': '1'}
+    assert not hasattr(image_utils, '_INSECURE_SSL_CONTEXT')
 
 
 @pytest.mark.asyncio

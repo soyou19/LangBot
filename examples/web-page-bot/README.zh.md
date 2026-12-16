@@ -36,7 +36,8 @@
 
 - 嵌入契约：`<script data-title="…" src="<base>/api/v1/embed/<uuid>/widget.js"></script>`。
 - `widget.js` 由 LangBot 针对该机器人 UUID 预配置后下发 —— 标题、气泡图标、语言
-  以及可选的 Cloudflare Turnstile 防护，全部来自机器人配置，无需改动页面。
+  以及必需的 Cloudflare Turnstile 防护（需要同时配置 Turnstile 站点密钥和
+  服务端密钥后才能对话），全部来自机器人配置，无需改动页面。
 - 消息通过 WebSocket 发往机器人绑定的流水线，回复流式回到气泡中。
 
 > 组件会从你的 LangBot 实例加载 `widget.js`，因此 **base URL 必须能从你打开本页

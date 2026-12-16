@@ -83,6 +83,8 @@ irm https://langbot.app/install.ps1 | iex
 
 ### Docker Compose
 
+처음 시작하기 전에 `LangBot/docker/.env`에 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN`과 `LANGBOT_BOX_CONTROL_TOKEN`을 각각 서로 다른 32자 이상의 공백 없는 임의 값으로 설정하세요([Docker 배포](https://langbot.app/docs/en/deploy/langbot/docker)).
+
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker

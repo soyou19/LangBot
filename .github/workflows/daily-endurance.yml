@@ -152,13 +152,13 @@ jobs:
       EXTRA_PLUGINS: ${{ github.event_name == 'schedule' && 'misc/EssentialCommands misc/FAQManager' || inputs.extra_plugins }}
       RESTART_SERVICES: ${{ github.event_name == 'schedule' || inputs.restart_services }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - name: Install locked dependencies
@@ -385,7 +385,7 @@ jobs:
           exit "$status"
       - name: Preserve verdicts and observations
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -446,7 +446,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/run-api-contracts
@@ -461,13 +461,13 @@ jobs:
       SPACE__DISABLE_TELEMETRY: 'true'
       ANONYMIZED_TELEMETRY: 'False'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - name: Install locked dependencies
@@ -571,7 +571,7 @@ jobs:
           exit "$status"
       - name: Preserve state, isolation, CLI, and plugin-lifecycle evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-state-isolation-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -614,13 +614,13 @@ jobs:
       SPACE__DISABLE_TELEMETRY: 'true'
       ANONYMIZED_TELEMETRY: 'False'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - name: Install locked dependencies
@@ -697,7 +697,7 @@ jobs:
           exit "$rc"
       - name: Preserve fuzz verdicts, observations, and coverage
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-fuzz-${{ github.run_id }}-${{ github.run_attempt }}
           include-hidden-files: true
@@ -753,13 +753,13 @@ jobs:
           --health-timeout=5s
           --health-retries=5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - name: Install locked dependencies
@@ -901,7 +901,7 @@ jobs:
           exit "$status"
       - name: Preserve PostgreSQL endurance and durable state evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-pg-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -965,39 +965,39 @@ jobs:
       RESTART_SERVICES: ${{ github.event_name == 'schedule' || inputs.restart_services }}
       COMPARE_NIGHTLY: ${{ github.event_name == 'schedule' || (inputs.extended_load && !inputs.perf_trace) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Download daily endurance artifacts
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: daily-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/artifacts/daily
       - name: Download daily API artifacts
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: daily-api-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/artifacts/api
       - name: Download daily state and isolation artifacts
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: daily-state-isolation-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/artifacts/state-isolation
       - name: Download daily fuzz artifacts
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: daily-fuzz-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/artifacts/fuzz
       - name: Download daily PostgreSQL artifacts
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: daily-pg-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/artifacts/pg
@@ -1125,7 +1125,7 @@ jobs:
           exit "$status"
       - name: Preserve unified blackbox coverage dashboard
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -1205,7 +1205,7 @@ jobs:
           exit "$status"
       - name: Preserve Endurance comparisons
         if: always() && env.COMPARE_NIGHTLY == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-performance-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/performance/*.json
@@ -1224,13 +1224,13 @@ jobs:
       run:
         working-directory: plugins/Runner
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - name: Install locked Runner dependencies
@@ -1257,7 +1257,7 @@ jobs:
           python -c 'import json, sys; sys.exit(json.load(open(sys.argv[1])).get("passed") is not True)' "$summary"
       - name: Preserve Dify regression evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-dify-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/dify-live/summary.json
@@ -1271,7 +1271,7 @@ jobs:
       run:
         working-directory: plugins/Runner
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Start latest n8n container
@@ -1327,10 +1327,10 @@ jobs:
             fi
             sleep 2
           done
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
         with:
           enable-cache: true
       - name: Install Runner dependencies
@@ -1359,7 +1359,7 @@ jobs:
           python -c 'import json, sys; sys.exit(json.load(open(sys.argv[1])).get("passed") is not True)' "$summary"
       - name: Preserve latest n8n evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: daily-n8n-latest-${{ github.run_id }}-${{ github.run_attempt }}
           path: .qa/n8n-live
@@ -1383,13 +1383,13 @@ jobs:
       LANGBOT_PROTOCOL_DIAGNOSTICS: ${{ github.workspace }}/.qa/external-runners-protocol/diagnostics
       LANGBOT_PROTOCOL_LOGS: ${{ github.workspace }}/.qa/external-runner-logs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
       - name: Install Core and prefetch locked plugin dependencies
         run: |
           uv sync --dev --frozen
@@ -1407,7 +1407,7 @@ jobs:
         run: python tools/verify_junit.py .qa/external-runners-protocol/results.xml
       - name: Scan successful protocol turns
         run: uv run --no-sync python -m tools.runners.log_scan --input "$LANGBOT_PROTOCOL_LOGS"/*.log --allowlist tools/log_scan_allowlist.yaml --output .qa/external-runners-protocol/log-scan
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: external-runners-protocol

@@ -1314,11 +1314,13 @@ def test_agent_runtime_daemon_relay_round_trips_mcp_tools() -> None:
 
     async def run_probe() -> FakeRunAPI:
         api = FakeRunAPI()
+        token = "daemon-round-trip-token-2f69c142049db2bc1a7e"
         hub = AgentRuntimeDaemonHub()
-        await hub.start(host="127.0.0.1", port=0)
+        await hub.start(host="127.0.0.1", port=0, token=token)
         daemon = ProbeDaemon(
             url=hub.endpoint,
             daemon_id="probe",
+            token=token,
             reconnect_delay=0.1,
         )
         daemon_task = asyncio.create_task(daemon.run_forever())

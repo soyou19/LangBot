@@ -16,21 +16,25 @@ services:
       - ./data/plugin-runtime:/app/data/plugin-runtime
     ports:
       - 5401:5401
-      # ACP Agent Runner daemon hub. With `daemon-enabled = true` in the plugin
-      # config, a user-side runner daemon behind NAT connects outward to
-      # ws://<langbot-public-host>:8766. Harmless when the hub is disabled.
+      # ACP Agent Runner daemon hub. Set daemon-enabled=true in the plugin config first.
+      # For a hub in this container, also set daemon-host=0.0.0.0 and a strong daemon-token;
+      # a loopback bind is not reachable through the published port. Expose 8766 only behind TLS/firewall. Harmless when disabled.
       - 8766:8766
     restart: on-failure
     environment:
       - TZ=Asia/Shanghai
-      # Optional. Leave unset on both OSS services, or set the same value on
-      # both to protect the control WebSocket. Generate with: openssl rand -hex 32
-      - LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=${LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN:-}
+      # Required strong shared secret (at least 32 non-whitespace characters)
+      # for the control WebSocket. Compose refuses to start when it is missing
+      # or empty. Set the same value on langbot and langbot_plugin_runtime.
+      # Generate one with: openssl rand -hex 32
+      - "LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=${LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN:?Set LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN to a strong shared secret of at least 32 non-whitespace characters (generate one with openssl rand -hex 32) before starting Docker Compose}"
       # Process-wide admission for every asyncio.to_thread() call.
       - LANGBOT_BLOCKING_EXECUTOR_MAX_WORKERS=${LANGBOT_BLOCKING_EXECUTOR_MAX_WORKERS:-8}
       - LANGBOT_BLOCKING_EXECUTOR_MAX_PENDING=${LANGBOT_BLOCKING_EXECUTOR_MAX_PENDING:-128}
       - LANGBOT_BLOCKING_EXECUTOR_MAX_INFLIGHT_PER_SCOPE=${LANGBOT_BLOCKING_EXECUTOR_MAX_INFLIGHT_PER_SCOPE:-4}
-    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "rt"]
+    # Containers must listen on the bridge interface so Core can reach them.
+    # The control listener refuses non-loopback binds without a strong token.
+    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "rt", "--ws-control-host", "0.0.0.0"]
     # The control WebSocket port also serves an unauthenticated GET /healthz
     # (see langbot_plugin runtime/io/controllers/ws/server.py). curl is removed
     # from the image, so probe with the always-present python.
@@ -68,11 +72,11 @@ services:
       # artifact projections under LANGBOT_BOX_DATA_DIR on this host-visible mount.
       - LANGBOT_BOX_DATA_DIR=${LANGBOT_BOX_ROOT:-${PWD}/data/box}/runtime
       - LANGBOT_BOX_INSTANCE_ID=${LANGBOT_BOX_INSTANCE_ID:-}
-      # Optional shared control-plane secret used to authenticate both the RPC
-      # socket and managed-process relay. Leave unset on both OSS services, or
-      # generate one with ``openssl rand -hex 32`` and set the same value on
-      # both ends. Strongly recommended when the deployment is Internet-accessible.
-      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:-}
+      # Required strong shared secret (at least 32 non-whitespace characters)
+      # used to authenticate both the RPC socket and managed-process relay.
+      # Compose refuses to start when it is missing or empty. Set the same
+      # value on langbot and langbot_box. Generate one with: openssl rand -hex 32
+      - "LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN to a strong shared secret of at least 32 non-whitespace characters (generate one with openssl rand -hex 32) before starting Docker Compose}"
       # Box has its own process-wide blocking-work budget.
       - LANGBOT_BLOCKING_EXECUTOR_MAX_WORKERS=${LANGBOT_BLOCKING_EXECUTOR_MAX_WORKERS:-8}
       - LANGBOT_BLOCKING_EXECUTOR_MAX_PENDING=${LANGBOT_BLOCKING_EXECUTOR_MAX_PENDING:-128}
@@ -84,7 +88,7 @@ services:
     # control transport — mirrors `rt`, which also runs with no flag. Pass
     # `-s` / `--stdio-control` only for the stdio mode LangBot uses outside
     # containers.
-    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box"]
+    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box", "--host", "0.0.0.0"]
     # Box serves GET /healthz (liveness) and GET /readyz (readiness, 503 until
     # the configured backend and isolation guarantees are ready) on the control
     # port (default 5410). Use /readyz so the container is only reported healthy
@@ -115,14 +119,15 @@ services:
     restart: on-failure
     environment:
       - TZ=Asia/Shanghai
-      # Optional. Leave unset on both OSS services, or match plugin Runtime.
+      # Required: must match langbot_plugin_runtime. Compose refuses to start
+      # when this token is missing or empty.
       # Without the renderer profile or all, Core treats rendering as unavailable.
       - RENDER__URL=http://langbot_renderer:8080
-      - LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=${LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN:-}
-      # When set, this must match langbot_box. If both ends leave it unset,
-      # OSS permits the connection without token authentication. The token is
-      # sent only in WebSocket handshake headers, never in URLs or payloads.
-      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:-}
+      - "LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=${LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN:?Set LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN to a strong shared secret of at least 32 non-whitespace characters (generate one with openssl rand -hex 32) before starting Docker Compose}"
+      # Required: must match langbot_box. Compose refuses to start when this
+      # token is missing or empty. It is sent only in WebSocket handshake
+      # headers, never in URLs or payloads.
+      - "LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN to a strong shared secret of at least 32 non-whitespace characters (generate one with openssl rand -hex 32) before starting Docker Compose}"
       # Core process-wide blocking-work admission. These are native config
       # overrides and are persisted with the effective data/config.yaml.
       - SYSTEM__BLOCKING_EXECUTOR__MAX_WORKERS=${LANGBOT_BLOCKING_EXECUTOR_MAX_WORKERS:-8}

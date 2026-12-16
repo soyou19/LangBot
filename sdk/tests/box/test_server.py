@@ -1139,6 +1139,164 @@ async def test_run_server_fails_closed_and_cleans_up_on_ws_bind_error(
     ]
 
 
+@pytest.mark.parametrize("mode", ["ws", "stdio"])
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.168.1.20", "box.example"])
+async def test_run_server_rejects_non_loopback_without_control_token_before_runtime(
+    monkeypatch, host, mode
+):
+    calls = []
+
+    def unexpected_runtime(*_args, **_kwargs):
+        calls.append("runtime")
+        raise AssertionError("runtime must not be constructed")
+
+    monkeypatch.delenv(server.BOX_CONTROL_TOKEN_ENV, raising=False)
+    monkeypatch.setattr(server, "BoxRuntime", unexpected_runtime)
+    monkeypatch.setattr(
+        server,
+        "configure_bounded_default_executor_from_env",
+        lambda **_kwargs: calls.append("executor"),
+    )
+
+    with pytest.raises(RuntimeError) as exc_info:
+        await server._run_server(host, 5410, mode)
+
+    message = str(exc_info.value)
+    assert server.BOX_CONTROL_TOKEN_ENV in message
+    assert "--host" in message
+    assert host in message
+    assert calls == []
+
+
+class _ReachedRuntimeInitialization(RuntimeError):
+    pass
+
+
+@pytest.mark.parametrize(
+    ("mode", "host", "token"),
+    [
+        ("ws", "127.0.0.1", None),
+        ("ws", "::1", None),
+        ("ws", "0.0.0.0", _CONTROL_TOKEN),
+        ("stdio", "127.0.0.1", None),
+    ],
+)
+async def test_run_server_allows_loopback_or_token_authenticated_bind(
+    monkeypatch, mode, host, token
+):
+    calls = []
+
+    class FakeRuntime:
+        max_admission_records = 100
+
+        def __init__(self, *, logger, instance_id=None, data_dir=None):
+            calls.append("runtime")
+
+        async def initialize(self):
+            calls.append("initialize")
+            raise _ReachedRuntimeInitialization("reached runtime initialization")
+
+        async def shutdown(self):
+            calls.append("shutdown")
+
+        async def stop_background_reaper(self):
+            calls.append("stop_background_reaper")
+
+    if token is None:
+        monkeypatch.delenv(server.BOX_CONTROL_TOKEN_ENV, raising=False)
+    else:
+        monkeypatch.setenv(server.BOX_CONTROL_TOKEN_ENV, token)
+    if mode == "stdio":
+        monkeypatch.setenv(
+            server.BOX_TRUSTED_INSTANCE_ENV, _ACTION_CONTEXT.instance_uuid
+        )
+    monkeypatch.setattr(server, "BoxRuntime", FakeRuntime)
+    monkeypatch.setattr(
+        server,
+        "configure_bounded_default_executor_from_env",
+        lambda **_kwargs: object(),
+    )
+
+    with pytest.raises(
+        _ReachedRuntimeInitialization, match="reached runtime initialization"
+    ):
+        await server._run_server(host, 5410, mode)
+
+    assert calls == ["runtime", "initialize"]
+
+
+async def test_run_server_binds_tokenless_loopback_control(monkeypatch):
+    calls = []
+
+    class FakeRuntime:
+        max_admission_records = 100
+
+        def __init__(self, *, logger, instance_id=None, data_dir=None):
+            pass
+
+        async def initialize(self):
+            calls.append("initialize")
+
+        async def shutdown(self):
+            calls.append("shutdown")
+
+        async def stop_background_reaper(self):
+            calls.append("stop_background_reaper")
+
+    class FakeRunner:
+        def __init__(self, _app):
+            pass
+
+        async def setup(self):
+            calls.append("runner_setup")
+
+        async def cleanup(self):
+            calls.append("runner_cleanup")
+
+    class RecordingSite:
+        def __init__(self, _runner, host, port):
+            calls.append(("site", host, port))
+
+        async def start(self):
+            raise OSError("stop after recording host")
+
+    monkeypatch.delenv(server.BOX_CONTROL_TOKEN_ENV, raising=False)
+    monkeypatch.setattr(server, "BoxRuntime", FakeRuntime)
+    monkeypatch.setattr(
+        server,
+        "configure_bounded_default_executor_from_env",
+        lambda **_kwargs: object(),
+    )
+    monkeypatch.setattr(server.web, "AppRunner", FakeRunner)
+    monkeypatch.setattr(server.web, "TCPSite", RecordingSite)
+
+    with pytest.raises(OSError, match="stop after recording host"):
+        await server._run_server("127.0.0.1", 5410, "ws")
+
+    assert ("site", "127.0.0.1", 5410) in calls
+    assert "runner_setup" in calls
+    assert "runner_cleanup" in calls
+    assert "shutdown" in calls
+    assert "stop_background_reaper" in calls
+
+
+async def test_run_server_rejects_weak_control_token_before_runtime(monkeypatch):
+    calls = []
+
+    monkeypatch.setenv(server.BOX_CONTROL_TOKEN_ENV, "too-short")
+    monkeypatch.setattr(server, "BoxRuntime", lambda **_kwargs: calls.append("runtime"))
+    monkeypatch.setattr(
+        server,
+        "configure_bounded_default_executor_from_env",
+        lambda **_kwargs: calls.append("executor"),
+    )
+
+    with pytest.raises(ValueError, match=server.BOX_CONTROL_TOKEN_ENV):
+        await server._run_server("127.0.0.1", 5410, "ws")
+
+    assert calls == []
+
+
 async def test_healthz_is_liveness_only():
     blocking_executor = mock.MagicMock()
     blocking_executor.snapshot.return_value = {

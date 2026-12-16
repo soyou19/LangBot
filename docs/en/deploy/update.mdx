@@ -41,6 +41,8 @@ Please execute in the directory you cloned LangBot:
 git pull
 ```
 
+Before running the upgrade command, make sure `docker/.env` exists with `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` and `LANGBOT_BOX_CONTROL_TOKEN`, each set to a different random value of at least 32 non-whitespace characters. Compose refuses to start when either is missing or empty; existing deployments without this file must create it first ([Docker deployment](/en/deploy/langbot/docker)).
+
 Please execute in the `docker/` directory:
 
 ```bash

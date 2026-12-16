@@ -171,6 +171,7 @@
   "Option {number}": "Opção {number}",
   "Confirmation needed": "Confirmação necessária",
   "Session reset successfully": "Sessão redefinida com sucesso",
+  "Embed chat is unavailable: Cloudflare Turnstile is not configured. Ask an administrator to set both Turnstile Site Key and Turnstile Secret Key for this Web Page Bot in LangBot WebUI > Bots, then save and retry.": "O chat incorporado está indisponível: o Cloudflare Turnstile não está configurado. Peça a um administrador para abrir este bot de página em LangBot WebUI > Bots, preencher tanto o Turnstile Site Key quanto o Turnstile Secret Key, salvar e tentar novamente.",
   "Voice transcription failed.": "A transcrição de voz falhou.",
   "Voice message exceeds maximum duration.": "A mensagem de voz excede a duração máxima.",
   "Voice synthesis failed.": "A síntese de voz falhou.",

@@ -119,7 +119,7 @@ Host は **Box Runtime が動作する環境**を指します。LangBot がロ�
 
 Host MVP は `sh` を備えた POSIX システム（Linux / macOS）をサポートします。Windows では WSL を使用してください。Windows ネイティブのプロセスバックエンドはまだサポートされていません。
 
-外部 WebSocket Box Runtime で Host を使う場合、LangBot と Box Runtime の両方に同じ強力なランダム値の `LANGBOT_BOX_CONTROL_TOKEN` を設定してください。ローカル管理の stdio Runtime では追加のトークン設定は不要です。管理サンドボックス admission を有効にした Cloud 環境では、隔離能力と必須バックエンドの検証が継続され、Host がこれらを迂回することはありません。
+外部 WebSocket Box Runtime で Host を使う場合、LangBot と Box Runtime の両方に同じ強力なランダム値の `LANGBOT_BOX_CONTROL_TOKEN` を設定してください。ローカル管理の stdio Runtime では、中継がループバック（既定）に留まる限り追加の token 設定は不要です。非ループバックの `--host` を指定する場合は `LANGBOT_BOX_CONTROL_TOKEN` が必要です。管理サンドボックス admission を有効にした Cloud 環境では、隔離能力と必須バックエンドの検証が継続され、Host がこれらを迂回することはありません。
 
 ## Docker バックエンド設定（box.docker.*）
 
@@ -257,16 +257,20 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - LANGBOT_BOX_DATA_DIR=${LANGBOT_BOX_ROOT:-${PWD}/data/box}/runtime
-    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box"]
+      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN in .env}
+    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box", "--host", "0.0.0.0"]
 
   langbot:
     image: rockchin/langbot:latest
     volumes:
       - ./data:/app/data
     environment:
+      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN in .env}
       - SKILLS__ROOT=${LANGBOT_SKILLS_ROOT:-/app/data/skills}
       - BOX__DOCKER__CPU_LIMIT_ENABLED=${LANGBOT_BOX_DOCKER_CPU_LIMIT_ENABLED:-true}
 ```
+
+`langbot_box` は Core から到達できるようコンテナ内の全インターフェースにバインドします。`LANGBOT_BOX_CONTROL_TOKEN` は両サービスで同じ強力な値に設定する必要があり、未設定の場合は Compose が起動を拒否します。生成手順は [Docker デプロイ](/ja/deploy/langbot/docker) を参照してください。
 
 <Warning>
 `langbot_box` は Docker daemon にアクセスします。`docker.sock` のマウントは信頼できる環境でのみ行い、`LANGBOT_BOX_DATA_DIR` のパスをホストと `langbot_box` コンテナ内で一致させてください。

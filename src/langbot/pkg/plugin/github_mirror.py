@@ -1,12 +1,21 @@
 import asyncio
+import json
 import re
 from time import monotonic
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import httpx
 
 from ..utils.bounded_executor import BlockingWorkCapacityError
 from .management import parse_github_repo_url
+
+_SHA_PATTERN = re.compile('[0-9a-f]{40}')
+_GITHUB_API_HEADERS = {
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'LangBot-Plugin-Installer',
+}
+_GITHUB_ARCHIVE_HOSTS = frozenset({'github.com', 'codeload.github.com'})
 
 
 def parse_refs(body: bytes):
@@ -77,14 +86,166 @@ class GitHubSources:
         self.ap = ap
         self.cache = getattr(ap, '_github_ref_cache', {})
         ap._github_ref_cache = self.cache
+        self.official_cache = getattr(ap, '_github_official_ref_cache', {})
+        ap._github_official_ref_cache = self.official_cache
 
-    async def ranked(self, owner, repo, fresh=False):
+    @staticmethod
+    def _validate_repository(owner, repo):
         if (
             not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}', owner)
             or not re.fullmatch(r'[A-Za-z0-9._-]{1,100}', repo)
             or repo in ('.', '..')
         ):
             raise ValueError('Invalid GitHub repository')
+
+    @staticmethod
+    def _valid_sha(value):
+        return isinstance(value, str) and _SHA_PATTERN.fullmatch(value) is not None
+
+    def _remember_official_refs(self, key, refs):
+        if key not in self.official_cache and len(self.official_cache) >= 16:
+            del self.official_cache[next(iter(self.official_cache))]
+        self.official_cache[key] = monotonic() + 600, refs
+
+    async def _direct_refs(self, owner, repo):
+        """Fetch repository refs from github.com itself, never from a configured mirror."""
+        url = f'https://github.com/{owner}/{repo}.git/info/refs?service=git-upload-pack'
+        async with httpx.AsyncClient(trust_env=False, timeout=self.timeout) as client:
+            deadline = monotonic() + self.timeout
+            while True:
+                started = monotonic()
+                try:
+                    async with asyncio.timeout(max(deadline - started, 0.001)):
+                        default, branches, tags = parse_refs(await fetch(client, url, {'github.com'}, 2 << 20))
+                    return {
+                        'default_branch': default,
+                        'branches': branches,
+                        'tags': tags,
+                        'source': {
+                            'kind': 'direct',
+                            'host': 'github.com',
+                            'latency_ms': round((monotonic() - started) * 1000),
+                        },
+                    }
+                except BlockingWorkCapacityError:
+                    if monotonic() >= deadline:
+                        return None
+                    await asyncio.sleep(0.05)
+                except (httpx.HTTPError, ValueError, TimeoutError):
+                    return None
+
+    @staticmethod
+    async def _api_json(client, path, limit=4 << 20):
+        data = await fetch(client, f'https://api.github.com{path}', {'api.github.com'}, limit)
+        return json.loads(data)
+
+    @classmethod
+    def _parse_api_branch_sha(cls, payload):
+        if not isinstance(payload, dict):
+            return None
+        target = payload.get('object')
+        if isinstance(target, dict) and target.get('type') in (None, 'commit'):
+            if cls._valid_sha(target.get('sha')):
+                return target['sha']
+        commit = payload.get('commit')
+        if isinstance(commit, dict) and cls._valid_sha(commit.get('sha')):
+            return commit['sha']
+        if cls._valid_sha(payload.get('sha')):
+            return payload['sha']
+        return None
+
+    async def _api_branch_sha(self, owner, repo, ref):
+        path = f'/repos/{owner}/{repo}/git/ref/heads/{quote(ref, safe="/")}'
+        try:
+            async with httpx.AsyncClient(trust_env=False, timeout=self.timeout, headers=_GITHUB_API_HEADERS) as client:
+                payload = await self._api_json(client, path)
+        except (httpx.HTTPError, ValueError, TimeoutError, BlockingWorkCapacityError):
+            return None
+        return self._parse_api_branch_sha(payload)
+
+    async def _api_ref_collection(self, client, owner, repo, kind):
+        values = {}
+        for page in range(1, 7):
+            batch = await self._api_json(client, f'/repos/{owner}/{repo}/{kind}?per_page=100&page={page}')
+            if not isinstance(batch, list):
+                raise ValueError('Invalid GitHub API ref list')
+            if len(values) >= 500:
+                return values, bool(batch)
+            for item in batch:
+                if not isinstance(item, dict):
+                    raise ValueError('Invalid GitHub API ref')
+                name = item.get('name')
+                commit = item.get('commit')
+                sha = commit.get('sha') if isinstance(commit, dict) else None
+                if not isinstance(name, str) or not name or not self._valid_sha(sha):
+                    raise ValueError('Invalid GitHub API ref')
+                values[name] = sha
+            if len(batch) < 100:
+                return values, False
+        return values, True
+
+    async def _api_refs(self, owner, repo):
+        started = monotonic()
+        try:
+            async with httpx.AsyncClient(trust_env=False, timeout=self.timeout, headers=_GITHUB_API_HEADERS) as client:
+                repository = await self._api_json(client, f'/repos/{owner}/{repo}', 1 << 20)
+                if not isinstance(repository, dict) or not isinstance(repository.get('default_branch'), str):
+                    return None
+                branches, branches_truncated = await self._api_ref_collection(client, owner, repo, 'branches')
+                tags, tags_truncated = await self._api_ref_collection(client, owner, repo, 'tags')
+        except (httpx.HTTPError, ValueError, TimeoutError, BlockingWorkCapacityError):
+            return None
+        return {
+            'default_branch': repository['default_branch'],
+            'branches': branches,
+            'tags': tags,
+            'truncated': branches_truncated or tags_truncated,
+            'source': {
+                'kind': 'direct',
+                'host': 'api.github.com',
+                'latency_ms': round((monotonic() - started) * 1000),
+            },
+        }
+
+    async def official_refs(self, owner, repo, fresh=False):
+        """Return refs anchored by github.com or api.github.com; mirrors are never consulted."""
+        self._validate_repository(owner, repo)
+        key = (owner, repo)
+        cached = self.official_cache.get(key)
+        if cached and not fresh and monotonic() < cached[0]:
+            return cached[1]
+        refs = await self._direct_refs(owner, repo)
+        if refs is None:
+            refs = await self._api_refs(owner, repo)
+        if refs is None:
+            raise ValueError(
+                'No official GitHub source returned repository refs '
+                '(github.com ref advertisement and api.github.com are unavailable)'
+            )
+        self._remember_official_refs(key, refs)
+        return refs
+
+    async def official_branch_sha(self, owner, repo, ref):
+        """Resolve a branch head from github.com or api.github.com, never from mirrors."""
+        self._validate_repository(owner, repo)
+        refs = await self._direct_refs(owner, repo)
+        if refs is not None:
+            self._remember_official_refs((owner, repo), refs)
+            sha = refs['branches'].get(ref)
+            if not sha:
+                raise ValueError('Unknown GitHub branch')
+            return sha
+        sha = await self._api_branch_sha(owner, repo, ref)
+        if not sha:
+            raise ValueError(
+                'No official GitHub source returned the commit for this branch '
+                '(github.com ref advertisement and api.github.com are unavailable)'
+            )
+        return sha
+
+    async def ranked(self, owner, repo, fresh=False):
+        """Probe sources for download ordering only; their refs are untrusted hints."""
+        self._validate_repository(owner, repo)
         url = f'https://github.com/{owner}/{repo}.git/info/refs?service=git-upload-pack'
         key = (url, tuple(self.prefixes))
         cached = self.cache.get(key)
@@ -122,7 +283,10 @@ class GitHubSources:
         parts = parse_github_repo_url(url)
         if not parts:
             raise ValueError('Invalid GitHub repository URL')
-        prefix, latency, (default, branches, tags) = (await self.ranked(parts['owner'], parts['repo']))[0]
+        refs = await self.official_refs(parts['owner'], parts['repo'])
+        default = refs['default_branch']
+        branches = refs['branches']
+        tags = refs['tags']
         requested = '/'.join(filter(None, (parts['ref'], parts['subdir'])))
         matching = [name for name in branches if requested == name or requested.startswith(name + '/')]
         ref = max(matching, key=len, default=parts['ref'])
@@ -138,33 +302,26 @@ class GitHubSources:
             'source_subdir': requested[len(ref) :].lstrip('/'),
             'branches': entries(branches),
             'tags': entries(tags),
-            'truncated': max(len(branches), len(tags)) > 500,
-            'source': {
-                'kind': 'mirror' if prefix else 'direct',
-                'host': urlsplit(prefix).hostname or 'github.com',
-                'latency_ms': latency,
-            },
+            'truncated': bool(refs.get('truncated')) or max(len(branches), len(tags)) > 500,
+            'source': dict(refs['source']),
         }
 
     async def branch_package(self, info):
         from .github_archive import package_archive
         import zipfile
 
-        # Resolve the branch head now; a cached advertisement may predate a push.
-        ranked = await self.ranked(info['owner'], info['repo'], fresh=True)
-        sha = ranked[0][2][1].get(info['ref'])
-        if not sha:
-            raise ValueError('Unknown GitHub branch')
+        # Always re-resolve the branch head from an official GitHub source and
+        # download the archive only from official GitHub hosts. Archive checks
+        # validate the anchored sha naming, not the archive's content, so a mirror
+        # that knows the official sha could otherwise serve a forged archive.
+        sha = await self.official_branch_sha(info['owner'], info['repo'], info['ref'])
         url = f'https://github.com/{info["owner"]}/{info["repo"]}/archive/{sha}.zip'
         async with httpx.AsyncClient(trust_env=False, timeout=30) as client:
-            for prefix, _, _ in ranked:
-                try:
-                    data = await fetch(client, source_url(prefix, url), self.hosts, 32 << 20)
-                    package = await asyncio.to_thread(package_archive, data, sha, info['source_subdir'])
-                except (httpx.HTTPError, ValueError, zipfile.BadZipFile):
-                    continue
-                host = urlsplit(prefix).hostname or 'github.com'
-                info.update(commit_sha=sha, download_source=host)
-                self.ap.logger.info(f'GitHub branch package downloaded from {host}')
-                return package
-        raise ValueError('No source returned a valid GitHub branch archive')
+            try:
+                data = await fetch(client, url, _GITHUB_ARCHIVE_HOSTS, 32 << 20)
+                package = await asyncio.to_thread(package_archive, data, sha, info['source_subdir'])
+            except (httpx.HTTPError, ValueError, zipfile.BadZipFile) as exc:
+                raise ValueError('GitHub did not return a valid official branch archive') from exc
+        info.update(commit_sha=sha, download_source='github.com')
+        self.ap.logger.info('GitHub branch package downloaded from official GitHub')
+        return package

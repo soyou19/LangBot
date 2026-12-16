@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ipaddress
 import json
 import logging
 import os
@@ -27,6 +28,20 @@ WORKSPACE_DEBUG_TOKEN_TTL_SECONDS = int(
 )
 
 _SECRET_PATTERN = re.compile(r"^[^\s]{32,}$")
+
+
+def is_loopback_bind_host(host: str) -> bool:
+    """Return whether a bind address only accepts loopback connections."""
+
+    value = str(host or "").strip()
+    if value.startswith("[") and value.endswith("]"):
+        value = value[1:-1]
+    if value.lower() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(value).is_loopback
+    except ValueError:
+        return False
 
 
 def validate_runtime_secret(value: str, *, name: str) -> str:

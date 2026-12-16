@@ -17,6 +17,7 @@ import weakref
 from typing import Any
 import typing
 import os
+import re
 import sys
 import httpx
 import sqlalchemy
@@ -2380,6 +2381,7 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
             event_hooks=httpclient.httpx_response_limit_hooks(_GITHUB_PLUGIN_DOWNLOAD_MAX_BYTES),
         ) as client:
             asset_id: int | None = None
+            asset: dict[str, Any] | None = None
             if 'asset_id' in normalized:
                 release_id = normalized['release_id']
                 asset_id = normalized['asset_id']
@@ -2426,25 +2428,23 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
                 package = await self._read_github_asset(
                     client, asset_url, owner, repo, release_tag, asset_id, task_context
                 )
-            except httpx.HTTPError:
+            except httpx.HTTPError as direct_error:
                 from .github_mirror import GitHubSources, fetch, source_url
-                from urllib.parse import quote
 
                 sources = GitHubSources(self.ap)
                 if not any(sources.prefixes):
-                    raise
+                    raise direct_error
                 if asset_id is None:
-                    response = await client.get(
-                        f'https://api.github.com/repos/{owner}/{repo}/releases/tags/{quote(release_tag, safe="")}'
-                    )
-                    response.raise_for_status()
-                    release = await httpclient.parse_json_response(response)
-                    asset = next(
-                        (item for item in release.get('assets', []) if item.get('browser_download_url') == asset_url),
-                        None,
-                    )
-                    if asset is None:
-                        raise ValueError('GitHub release asset metadata not found')
+                    try:
+                        asset = await self._fetch_github_release_asset_metadata(
+                            client, owner, repo, release_tag, asset_url
+                        )
+                    except (httpx.HTTPError, ValueError):
+                        raise direct_error from None
+                # Mirrors are only an alternate transport for content pinned by
+                # a valid sha256 digest in the official GitHub API metadata.
+                if asset is None or self._release_asset_digest(asset) is None:
+                    raise direct_error
                 browser_url = validate_github_release_asset_url(
                     asset.get('browser_download_url'), owner=owner, repo=repo, release_tag=release_tag
                 )
@@ -2461,16 +2461,66 @@ class PluginRuntimeConnector(ManagedRuntimeConnector):
                     self.ap.logger.info(f'GitHub release asset downloaded from {urlparse(prefix).hostname}')
                     return package
                 raise ValueError('No mirror returned the requested release asset')
-            if asset_id is not None:
-                self._verify_release_asset(package, asset)
+            if asset is None:
+                try:
+                    asset = await self._fetch_github_release_asset_metadata(client, owner, repo, release_tag, asset_url)
+                except (httpx.HTTPError, ValueError):
+                    # The direct download already came from an allowlisted GitHub
+                    # host over TLS. Without API metadata there is no digest to
+                    # compare, and no mirror is consulted.
+                    return package
+            self._verify_release_asset(package, asset)
             return package
 
     @staticmethod
-    def _verify_release_asset(package, asset):
+    async def _fetch_github_release_asset_metadata(
+        client, owner: str, repo: str, release_tag: str, asset_url: str
+    ) -> dict[str, Any]:
+        from urllib.parse import quote
+
+        response = await client.get(
+            f'https://api.github.com/repos/{owner}/{repo}/releases/tags/{quote(release_tag, safe="")}',
+            headers={
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'User-Agent': 'LangBot-Plugin-Installer',
+            },
+        )
+        if response.status_code in _HTTP_REDIRECT_STATUSES:
+            raise ValueError('GitHub release metadata unexpectedly redirected')
+        response.raise_for_status()
+        release = await httpclient.parse_json_response(response)
+        if not isinstance(release, dict):
+            raise ValueError('GitHub release metadata is invalid')
+        assets = release.get('assets')
+        if not isinstance(assets, list):
+            raise ValueError('GitHub release asset metadata not found')
+        asset = next(
+            (item for item in assets if isinstance(item, dict) and item.get('browser_download_url') == asset_url),
+            None,
+        )
+        if asset is None:
+            raise ValueError('GitHub release asset metadata not found')
+        return asset
+
+    @staticmethod
+    def _release_asset_digest(asset: dict[str, Any]) -> str | None:
+        digest = asset.get('digest') if isinstance(asset, dict) else None
+        if isinstance(digest, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', digest):
+            return digest
+        return None
+
+    @classmethod
+    def _verify_release_asset(cls, package, asset):
         if len(package) != asset.get('size'):
             raise ValueError('GitHub release asset size mismatch')
         digest = asset.get('digest')
-        if digest and digest != 'sha256:' + hashlib.sha256(package).hexdigest():
+        if digest is None or digest == '':
+            return
+        expected = cls._release_asset_digest(asset)
+        if expected is None:
+            raise ValueError('GitHub release asset digest is invalid')
+        if expected != 'sha256:' + hashlib.sha256(package).hexdigest():
             raise ValueError('GitHub release asset digest mismatch')
 
     async def _read_github_asset(self, client, asset_url, owner, repo, release_tag, asset_id, task_context):

@@ -30,6 +30,8 @@
       botVerificationFailed: "Bot verification failed",
       botVerificationNetworkError: "Bot verification network error",
       botVerificationError: "Bot verification error",
+      embedAuthNotConfigured:
+        "Chat is unavailable: Turnstile is not configured. An administrator must enter both Turnstile Site Key and Turnstile Secret Key in LangBot WebUI > Bots, save, and reload this page.",
       poweredBy:
         'Powered by <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
     },
@@ -47,6 +49,8 @@
       botVerificationFailed: "机器人验证失败",
       botVerificationNetworkError: "机器人验证网络错误",
       botVerificationError: "机器人验证错误",
+      embedAuthNotConfigured:
+        "聊天暂不可用：尚未配置 Turnstile。请管理员在 LangBot WebUI 的「机器人」中填写 Turnstile 站点密钥和 Turnstile 服务端密钥，保存后刷新本页。",
       poweredBy:
         '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> 提供支持',
     },
@@ -64,6 +68,8 @@
       botVerificationFailed: "機器人驗證失敗",
       botVerificationNetworkError: "機器人驗證網路錯誤",
       botVerificationError: "機器人驗證錯誤",
+      embedAuthNotConfigured:
+        "聊天暫不可用：尚未設定 Turnstile。請管理員在 LangBot WebUI 的「機器人」中填寫 Turnstile 站點金鑰和 Turnstile 伺服器金鑰，儲存後重新整理本頁。",
       poweredBy:
         '由 <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> 提供支持',
     },
@@ -81,6 +87,8 @@
       botVerificationFailed: "ボット認証に失敗しました",
       botVerificationNetworkError: "ボット認証のネットワークエラー",
       botVerificationError: "ボット認証エラー",
+      embedAuthNotConfigured:
+        "チャットは利用できません: Turnstile が設定されていません。管理者は LangBot WebUI の [ボット] で Turnstile サイトキーと Turnstile シークレットキーを両方入力して保存し、このページを再読み込みしてください。",
       poweredBy:
         '<a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a> で動作',
     },
@@ -98,6 +106,8 @@
       botVerificationFailed: "Verificación del bot fallida",
       botVerificationNetworkError: "Error de red en verificación del bot",
       botVerificationError: "Error de verificación del bot",
+      embedAuthNotConfigured:
+        "El chat no está disponible: Turnstile no está configurado. Un administrador debe introducir Turnstile Site Key y Turnstile Secret Key en LangBot WebUI > Bots, guardar y recargar esta página.",
       poweredBy:
         'Desarrollado con <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
     },
@@ -115,6 +125,8 @@
       botVerificationFailed: "Проверка бота не пройдена",
       botVerificationNetworkError: "Ошибка сети при проверке бота",
       botVerificationError: "Ошибка проверки бота",
+      embedAuthNotConfigured:
+        "Чат недоступен: Turnstile не настроен. Администратор должен указать оба ключа Turnstile Site Key и Turnstile Secret Key в LangBot WebUI > «Боты», сохранить настройки и перезагрузить эту страницу.",
       poweredBy:
         'Работает на <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
     },
@@ -132,6 +144,8 @@
       botVerificationFailed: "Falha na verificação do bot",
       botVerificationNetworkError: "Erro de rede na verificação do bot",
       botVerificationError: "Erro na verificação do bot",
+      embedAuthNotConfigured:
+        "O chat está indisponível: o Turnstile não está configurado. Um administrador deve preencher o Turnstile Site Key e o Turnstile Secret Key em LangBot WebUI > Bots, salvar e recarregar esta página.",
       poweredBy:
         'Desenvolvido com <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
     },
@@ -149,6 +163,8 @@
       botVerificationFailed: "การยืนยันบอทล้มเหลว",
       botVerificationNetworkError: "เกิดข้อผิดพลาดเครือข่ายในการยืนยันบอท",
       botVerificationError: "เกิดข้อผิดพลาดในการยืนยันบอท",
+      embedAuthNotConfigured:
+        "แชทใช้งานไม่ได้: ยังไม่ได้กำหนดค่า Turnstile ผู้ดูแลระบบต้องกรอกทั้ง Turnstile Site Key และ Turnstile Secret Key ใน LangBot WebUI > บอท บันทึก แล้วโหลดหน้านี้ใหม่",
       poweredBy:
         'ขับเคลื่อนโดย <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
     },
@@ -166,6 +182,8 @@
       botVerificationFailed: "Xác minh bot thất bại",
       botVerificationNetworkError: "Lỗi mạng khi xác minh bot",
       botVerificationError: "Lỗi xác minh bot",
+      embedAuthNotConfigured:
+        "Trò chuyện không khả dụng: Turnstile chưa được cấu hình. Quản trị viên cần nhập cả Turnstile Site Key và Turnstile Secret Key trong LangBot WebUI > Bot, lưu rồi tải lại trang này.",
       poweredBy:
         'Được hỗ trợ bởi <a href="https://langbot.app" target="_blank" rel="noopener noreferrer">LangBot</a>',
     },
@@ -188,6 +206,7 @@
     reconnectDelay: 3000,
     heartbeatInterval: 30000,
     turnstileSiteKey: "__LANGBOT_TURNSTILE_SITE_KEY__",
+    turnstileConfigured: "__LANGBOT_TURNSTILE_CONFIGURED__",
     bubbleIcon: "__LANGBOT_BUBBLE_ICON__",
   };
 
@@ -1145,11 +1164,22 @@
   }
 
   function ensureTurnstileVerified(callback) {
+    if (state.sessionToken) {
+      return callback();
+    }
+    if (CONFIG.turnstileConfigured === "false") {
+      showError(t("embedAuthNotConfigured"));
+      return;
+    }
     if (
-      state.sessionToken ||
       !CONFIG.turnstileSiteKey ||
       CONFIG.turnstileSiteKey.indexOf("__LANGBOT") === 0
     ) {
+      if (CONFIG.turnstileConfigured === "true") {
+        showError(t("embedAuthNotConfigured"));
+        return;
+      }
+      // Un-injected templates are only used by static previews and tests.
       return callback();
     }
     if (state.turnstileQueue) {
@@ -1192,7 +1222,11 @@
                 state.sessionToken = data.data.token;
                 flushQueue(true);
               } else {
-                showError(t("botVerificationFailed"));
+                showError(
+                  data && data.code === "embed_auth_not_configured"
+                    ? t("embedAuthNotConfigured")
+                    : t("botVerificationFailed"),
+                );
                 flushQueue(false);
               }
             })

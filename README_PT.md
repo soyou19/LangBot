@@ -83,6 +83,8 @@ Isso instala o [lbctl](https://github.com/langbot-app/langbot-cli), a CLI do Lan
 
 ### Docker Compose
 
+Antes do primeiro início, crie `LangBot/docker/.env` com `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` e `LANGBOT_BOX_CONTROL_TOKEN`, cada um com um valor aleatório diferente de pelo menos 32 caracteres sem espaços ([implantação com Docker](https://langbot.app/docs/en/deploy/langbot/docker)).
+
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker

@@ -40,7 +40,16 @@ Save the file before starting. No other configuration changes are needed.
   On a server, use a firewall to restrict dashboard and runtime ports to trusted sources only.
 </Note>
 
-In the same terminal, run:
+Before starting, create `.env` in `LangBot/docker` with one strong random value per shared control token (at least 32 non-whitespace characters):
+
+```dotenv
+LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=<random secret of at least 32 characters>
+LANGBOT_BOX_CONTROL_TOKEN=<another random secret of at least 32 characters>
+```
+
+Generate two different values with any password manager or random-value tool (at least 32 non-whitespace characters each) and fill both entries above. The `langbot`, `langbot_plugin_runtime`, and `langbot_box` services in `docker-compose.yaml` share these values. Keep `.env` private and never commit it to Git. If either token is missing or empty, `docker compose` stops before startup with an error naming the variable; fix `.env` and run again. A value shorter than 32 characters or containing whitespace is rejected by the runtimes. Existing `docker-compose.yaml` deployments must create `.env` before upgrading.
+
+Then run:
 
 ```bash
 docker compose --profile default up -d

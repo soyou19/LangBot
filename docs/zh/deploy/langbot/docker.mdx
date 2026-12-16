@@ -40,6 +40,15 @@ docker.langbot.app/langbot-public/rockchin/langbot:latest
   如果部署在服务器上，请通过防火墙限制管理页面和运行时端口的访问，仅允许可信来源连接。
 </Note>
 
+启动前，请在 `LangBot/docker` 目录创建 `.env`，为两个共享控制令牌各生成一个至少 32 位、不含空白的随机值：
+
+```dotenv
+LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=<至少 32 位的随机密钥>
+LANGBOT_BOX_CONTROL_TOKEN=<另一个至少 32 位的随机密钥>
+```
+
+请使用任意密码管理器或随机值工具生成两个不同的值（每个至少 32 位且不含空白），分别填入上述两项。`docker-compose.yaml` 中的 `langbot`、`langbot_plugin_runtime` 和 `langbot_box` 共用这两项，请确保 `.env` 只在本机可读且不要提交到 Git。缺少任一令牌或值为空时，`docker compose` 会在启动前直接报错并指出变量名，请修正 `.env` 后重新执行。不足 32 位或包含空白的值会被运行时拒绝。由已有的 `docker-compose.yaml` 升级时，同样需要先创建 `.env`。
+
 在刚才的终端中执行：
 
 ```bash

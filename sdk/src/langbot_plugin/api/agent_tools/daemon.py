@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import hmac
+import ipaddress
 import json
 import logging
 import os
@@ -36,6 +37,8 @@ DEFAULT_DAEMON_HUB_HOST = "127.0.0.1"
 DEFAULT_DAEMON_HUB_PORT = 8766
 DEFAULT_DAEMON_CONNECT_TIMEOUT = 30.0
 DAEMON_MCP_SERVER_INFO = {"name": "langbot-agent-daemon", "version": "0.1.0"}
+DAEMON_TOKEN_MIN_LENGTH = 32
+DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS = 12
 
 
 class AgentRuntimeDaemonError(Exception):
@@ -88,6 +91,69 @@ def _to_int(value: typing.Any, default: int) -> int:
         return int(value)
     except (TypeError, ValueError):
         return default
+
+
+def _daemon_is_loopback_host(host: str) -> bool:
+    address = host[1:-1] if host.startswith("[") and host.endswith("]") else host
+    try:
+        return ipaddress.ip_address(address).is_loopback
+    except ValueError:
+        return address.lower() == "localhost"
+
+
+def _daemon_token_has_whitespace(token: str) -> bool:
+    return token != token.strip() or any(character.isspace() for character in token)
+
+
+def _daemon_token_error(token: str) -> str | None:
+    if not token or _daemon_token_has_whitespace(token):
+        return (
+            "daemon mode requires a non-empty daemon-token without whitespace; set daemon-token "
+            "in the plugin config (or the daemon token environment variable)"
+        )
+    return None
+
+
+def agent_runtime_daemon_hub_binding_error(*, host: str, token: str) -> str | None:
+    """Return why a daemon hub listener binding is unsafe, or None when valid."""
+
+    host = str(host or "").strip()
+    token = str(token or "")
+    if not host:
+        return "daemon mode requires a non-empty daemon-host"
+    token_error = _daemon_token_error(token)
+    if token_error is not None:
+        return token_error
+    if not _daemon_is_loopback_host(host) and not (
+        len(token) >= DAEMON_TOKEN_MIN_LENGTH
+        and len(set(token)) >= DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS
+    ):
+        return (
+            f"daemon mode requires a strong daemon-token for non-loopback daemon-host {host!r}: "
+            f"use at least {DAEMON_TOKEN_MIN_LENGTH} non-whitespace characters with at least "
+            f"{DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS} distinct characters, for example generated with "
+            "python -c 'import secrets; print(secrets.token_urlsafe(32))'"
+        )
+    return None
+
+
+def agent_runtime_daemon_hub_config_error(config: typing.Any) -> str | None:
+    """Return why resolved daemon hub settings are unsafe, or None when valid."""
+
+    if not isinstance(config, dict):
+        return "daemon configuration is invalid"
+    if config.get("enabled") is not True:
+        return (
+            "daemon mode is disabled; set daemon-enabled=true in the plugin config "
+            "before using location=daemon"
+        )
+    token = str(config.get("token") or "")
+    token_error = _daemon_token_error(token)
+    if token_error is not None:
+        return token_error
+    return agent_runtime_daemon_hub_binding_error(
+        host=str(config.get("host") or ""), token=token
+    )
 
 
 def agent_runtime_daemon_config_from_plugin_config(
@@ -162,6 +228,14 @@ class AgentRuntimeDaemonHub:
         return f"ws://{self.host}:{self.port}"
 
     async def start(self, *, host: str, port: int, token: str = "") -> None:
+        host = str(host or "").strip()
+        token = str(token or "")
+        binding_error = agent_runtime_daemon_hub_binding_error(host=host, token=token)
+        if binding_error is not None:
+            raise AgentRuntimeDaemonError(
+                binding_error,
+                code=f"{self.error_code_prefix}.daemon_config_invalid",
+            )
         if self._server is not None:
             if self.host == host and self.port == port and self.token == token:
                 return
@@ -178,6 +252,14 @@ class AgentRuntimeDaemonHub:
 
     async def ensure_started_from_config(self, config: dict[str, typing.Any]) -> None:
         hub_config = agent_runtime_daemon_config_from_plugin_config(config)
+        if hub_config["enabled"] is not True:
+            return
+        config_error = agent_runtime_daemon_hub_config_error(hub_config)
+        if config_error is not None:
+            raise AgentRuntimeDaemonError(
+                config_error,
+                code=f"{self.error_code_prefix}.daemon_config_invalid",
+            )
         await self.start(
             host=hub_config["host"],
             port=hub_config["port"],
@@ -321,7 +403,7 @@ class AgentRuntimeDaemonHub:
                 return
 
             provided_token = str(hello.get("token") or "")
-            if self.token and not hmac.compare_digest(provided_token, self.token):
+            if not self.token or not hmac.compare_digest(provided_token, self.token):
                 await websocket.close(code=1008, reason="invalid token")
                 return
 

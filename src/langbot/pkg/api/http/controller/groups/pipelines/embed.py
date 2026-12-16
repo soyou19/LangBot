@@ -29,6 +29,12 @@ from .websocket_chat import create_scoped_duplex_tasks, wait_for_duplex_tasks
 
 logger = logging.getLogger(__name__)
 _AUTH_TIMEOUT_SECONDS = 10.0
+_EMBED_AUTH_NOT_CONFIGURED_CODE = 'embed_auth_not_configured'
+_EMBED_AUTH_NOT_CONFIGURED_MESSAGE = (
+    'Embed chat is unavailable: Cloudflare Turnstile is not configured. '
+    'Ask an administrator to set both Turnstile Site Key and Turnstile Secret Key '
+    'for this Web Page Bot in LangBot WebUI > Bots, then save and retry.'
+)
 
 # Cache the widget template content
 _widget_template_cache: str | None = None
@@ -83,13 +89,32 @@ class EmbedRouterGroup(group.RouterGroup):
     def _get_bot_config(runtime_bot) -> dict:
         return runtime_bot.bot_entity.adapter_config
 
+    def _get_turnstile_keys(self, runtime_bot) -> tuple[str, str]:
+        """Return the trimmed Turnstile (site_key, secret_key) pair."""
+        config = self._get_bot_config(runtime_bot) or {}
+        site_key = str(config.get('turnstile_site_key') or '').strip()
+        secret_key = str(config.get('turnstile_secret_key') or '').strip()
+        return site_key, secret_key
+
+    def _is_turnstile_configured(self, runtime_bot) -> bool:
+        """Embed auth requires both Turnstile keys; a partial config fails closed."""
+        site_key, secret_key = self._get_turnstile_keys(runtime_bot)
+        return bool(site_key and secret_key)
+
+    def _embed_auth_not_configured(self):
+        return self.http_status(503, _EMBED_AUTH_NOT_CONFIGURED_CODE, t(_EMBED_AUTH_NOT_CONFIGURED_MESSAGE))
+
     def _verify_session_token_value(self, token: str, runtime_bot) -> bool:
-        config = self._get_bot_config(runtime_bot)
-        secret = config.get('turnstile_secret_key', '')
-        if not secret:
-            return True
+        site_key, secret = self._get_turnstile_keys(runtime_bot)
+        if not site_key or not secret:
+            # Fail closed unless both keys are configured. Legacy tokens from
+            # the old "*.dummy" fallback must never authenticate embed requests.
+            return False
         try:
-            ts_str, mac = token.split('.', 1)
+            if not isinstance(token, str) or not token:
+                return False
+            # Issued timestamps are floats, so the MAC follows the final dot.
+            ts_str, mac = token.rsplit('.', 1)
             ts = float(ts_str)
             if time.time() - ts > 86400:
                 return False
@@ -158,11 +183,9 @@ class EmbedRouterGroup(group.RouterGroup):
                 if not token:
                     return self.http_status(400, -1, 'Token is required')
 
-                config = self._get_bot_config(runtime_bot)
-                secret = config.get('turnstile_secret_key', '')
-                if not secret:
-                    ts = time.time()
-                    return self.success(data={'token': f'{ts}.dummy'})
+                site_key, secret = self._get_turnstile_keys(runtime_bot)
+                if not site_key or not secret:
+                    return self._embed_auth_not_configured()
 
                 async with httpx.AsyncClient(event_hooks=httpclient.httpx_response_limit_hooks()) as client:
                     resp = await client.post(
@@ -209,11 +232,15 @@ class EmbedRouterGroup(group.RouterGroup):
             if not re.match(r'^https?://[a-zA-Z0-9._:/-]+$', base_url):
                 base_url = quart.request.host_url.rstrip('/')
 
-            config = self._get_bot_config(runtime_bot)
-            site_key = config.get('turnstile_site_key', '')
+            config = self._get_bot_config(runtime_bot) or {}
+            site_key, secret_key = self._get_turnstile_keys(runtime_bot)
+            turnstile_configured = bool(site_key and secret_key)
             locale = config.get('language', 'en_US') or 'en_US'
             bubble_icon = config.get('bubble_icon', 'logo') or 'logo'
             widget_js = template.replace('__LANGBOT_TURNSTILE_SITE_KEY__', site_key)
+            widget_js = widget_js.replace(
+                '__LANGBOT_TURNSTILE_CONFIGURED__', 'true' if turnstile_configured else 'false'
+            )
             widget_js = widget_js.replace('__LANGBOT_BOT_UUID__', bot_uuid)
             widget_js = widget_js.replace('__LANGBOT_BASE_URL__', base_url)
             widget_js = widget_js.replace('__LANGBOT_LOCALE__', locale)
@@ -242,6 +269,8 @@ class EmbedRouterGroup(group.RouterGroup):
             runtime_bot, pipeline_uuid = await self._resolve_bot(bot_uuid)
             if runtime_bot is None:
                 return self.http_status(404, -1, 'Bot not found or not available')
+            if not self._is_turnstile_configured(runtime_bot):
+                return self._embed_auth_not_configured()
             if not await self._verify_session_token(quart.request, runtime_bot):
                 return self.http_status(403, -1, 'Unauthorized or session expired')
             try:
@@ -271,6 +300,8 @@ class EmbedRouterGroup(group.RouterGroup):
             runtime_bot, pipeline_uuid = await self._resolve_bot(bot_uuid)
             if runtime_bot is None:
                 return self.http_status(404, -1, 'Bot not found or not available')
+            if not self._is_turnstile_configured(runtime_bot):
+                return self._embed_auth_not_configured()
             if not await self._verify_session_token(quart.request, runtime_bot):
                 return self.http_status(403, -1, 'Unauthorized or session expired')
             try:
@@ -300,6 +331,8 @@ class EmbedRouterGroup(group.RouterGroup):
             runtime_bot, pipeline_uuid = await self._resolve_bot(bot_uuid)
             if runtime_bot is None:
                 return self.http_status(404, -1, 'Bot not found or not available')
+            if not self._is_turnstile_configured(runtime_bot):
+                return self._embed_auth_not_configured()
             if not await self._verify_session_token(quart.request, runtime_bot):
                 return self.http_status(403, -1, 'Unauthorized or session expired')
             try:
@@ -356,6 +389,12 @@ class EmbedRouterGroup(group.RouterGroup):
             session_id = quart.websocket.args.get('session_id', '')
             if not is_valid_session_id(session_id):
                 await quart.websocket.send(json.dumps({'type': 'error', 'message': 'Valid session_id is required'}))
+                return
+
+            if not self._is_turnstile_configured(runtime_bot):
+                await quart.websocket.send(
+                    json.dumps({'type': 'error', 'message': t(_EMBED_AUTH_NOT_CONFIGURED_MESSAGE)})
+                )
                 return
 
             try:

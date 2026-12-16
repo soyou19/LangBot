@@ -21,6 +21,7 @@ lbctl prints English or Chinese based on your system language; override it with 
 | Uninstall | Remove containers and directories by hand | `lbctl uninstall` (keeps data by default) |
 | Update lbctl itself | Download again | `lbctl update` |
 | Connect the CLI to a local instance | Create an API key in the WebUI, then `lbctl context add` | Connected automatically after install; just run `lbctl bot list` |
+The legacy `docker compose` commands shown above assume `docker/.env` contains the two control tokens described in Docker deployment; Compose refuses to start when either is missing or empty.
 
 ## Status and diagnostics
 ```bash

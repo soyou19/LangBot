@@ -134,6 +134,7 @@ def _args(**overrides):
         "ws_debug_port": 5401,
         "stdio_control": True,
         "ws_control_port": 5400,
+        "ws_control_host": "127.0.0.1",
         "skip_deps_check": False,
         "debug_only": False,
     }
@@ -224,6 +225,7 @@ def test_runtime_application_initializes_websocket_control_mode(monkeypatch):
     assert app._control_connection_mode is runtime_app.ControlConnectionMode.WS
     assert app.context.stdio_server is None
     assert app.context.ws_control_server.port == 5500
+    assert app.context.ws_control_server.kwargs["host"] == "127.0.0.1"
     assert app.context.ws_control_server.kwargs["expected_headers"] == {
         PLUGIN_RUNTIME_CONTROL_TOKEN_HEADER: "c" * 48,
     }
@@ -234,17 +236,94 @@ def test_runtime_application_initializes_websocket_control_mode(monkeypatch):
     assert app.context.ws_debug_server.port == 5501
 
 
-def test_runtime_application_binds_unauthenticated_control_to_all_interfaces(
+def _stub_ws_controllers(monkeypatch):
+    monkeypatch.setattr(runtime_app.plugin_mgr_cls, "PluginManager", FakePluginManager)
+    monkeypatch.setattr(
+        runtime_app.ws_controller_server,
+        "WebSocketServerController",
+        FakeServerController,
+    )
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "127.0.0.2", "::1", "localhost"])
+def test_is_loopback_bind_host_accepts_loopback_addresses(host):
+    assert runtime_app.is_loopback_bind_host(host) is True
+
+
+@pytest.mark.parametrize(
+    "host", ["", "0.0.0.0", "::", "192.168.1.10", "runtime.example", "[::]"]
+)
+def test_is_loopback_bind_host_rejects_non_loopback_addresses(host):
+    assert runtime_app.is_loopback_bind_host(host) is False
+
+
+def test_runtime_application_binds_ws_control_to_loopback_when_token_is_unset(
     monkeypatch,
 ):
-    monkeypatch.setattr(runtime_app.plugin_mgr_cls, "PluginManager", FakePluginManager)
+    _stub_ws_controllers(monkeypatch)
     monkeypatch.delenv(PLUGIN_RUNTIME_CONTROL_TOKEN_ENV)
 
     app = runtime_app.RuntimeApplication(_args(stdio_control=False))
 
-    assert app.context.ws_control_server is not None
-    assert app.context.ws_control_server.expected_headers == {}
-    assert app.context.ws_control_server.host == "0.0.0.0"
+    assert app.context.ws_control_server.kwargs["host"] == "127.0.0.1"
+    assert app.context.ws_control_server.kwargs["expected_headers"] == {}
+
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.168.1.10", "runtime.example"])
+def test_runtime_application_rejects_non_loopback_ws_control_without_token(
+    monkeypatch, host
+):
+    _stub_ws_controllers(monkeypatch)
+    monkeypatch.delenv(PLUGIN_RUNTIME_CONTROL_TOKEN_ENV)
+
+    with pytest.raises(RuntimeError) as exc_info:
+        runtime_app.RuntimeApplication(_args(stdio_control=False, ws_control_host=host))
+
+    message = str(exc_info.value)
+    assert PLUGIN_RUNTIME_CONTROL_TOKEN_ENV in message
+    assert "--ws-control-host" in message
+    assert host in message
+
+
+def test_runtime_application_allows_non_loopback_ws_control_with_strong_token(
+    monkeypatch,
+):
+    _stub_ws_controllers(monkeypatch)
+
+    app = runtime_app.RuntimeApplication(
+        _args(stdio_control=False, ws_control_host="0.0.0.0")
+    )
+
+    assert app.context.ws_control_server.kwargs["host"] == "0.0.0.0"
+    assert app.context.ws_control_server.kwargs["expected_headers"] == {
+        PLUGIN_RUNTIME_CONTROL_TOKEN_HEADER: "c" * 48,
+    }
+
+
+def test_runtime_application_rejects_weak_ws_control_token_on_loopback(monkeypatch):
+    _stub_ws_controllers(monkeypatch)
+    monkeypatch.setenv(PLUGIN_RUNTIME_CONTROL_TOKEN_ENV, "too-short")
+
+    with pytest.raises(ValueError, match=PLUGIN_RUNTIME_CONTROL_TOKEN_ENV):
+        runtime_app.RuntimeApplication(_args(stdio_control=False))
+
+
+def test_runtime_application_stdio_control_works_without_control_token(monkeypatch):
+    _stub_ws_controllers(monkeypatch)
+    monkeypatch.setattr(
+        runtime_app.stdio_controller_server,
+        "StdioServerController",
+        FakeServerController,
+    )
+    monkeypatch.delenv(PLUGIN_RUNTIME_CONTROL_TOKEN_ENV)
+
+    app = runtime_app.RuntimeApplication(
+        _args(stdio_control=True, ws_control_host="0.0.0.0")
+    )
+
+    assert app._control_connection_mode is runtime_app.ControlConnectionMode.STDIO
+    assert app.context.stdio_server is not None
+    assert app.context.ws_control_server is None
 
 
 def test_workspace_debug_tokens_are_distinct_and_rotate(monkeypatch):

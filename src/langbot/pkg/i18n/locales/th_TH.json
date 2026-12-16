@@ -171,6 +171,7 @@
   "Option {number}": "ตัวเลือก {number}",
   "Confirmation needed": "ต้องยืนยัน",
   "Session reset successfully": "รีเซ็ตเซสชันแล้ว",
+  "Embed chat is unavailable: Cloudflare Turnstile is not configured. Ask an administrator to set both Turnstile Site Key and Turnstile Secret Key for this Web Page Bot in LangBot WebUI > Bots, then save and retry.": "แชทแบบฝังใช้งานไม่ได้: ยังไม่ได้กำหนดค่า Cloudflare Turnstile โปรดให้ผู้ดูแลระบบเปิดบอทหน้าเว็บนี้ใน LangBot WebUI > บอท กรอกทั้ง Turnstile Site Key และ Turnstile Secret Key แล้วบันทึกและลองอีกครั้ง",
   "Voice transcription failed.": "การแปลงเสียงเป็นข้อความล้มเหลว",
   "Voice message exceeds maximum duration.": "ข้อความเสียงมีความยาวเกินกำหนดสูงสุด",
   "Voice synthesis failed.": "การสังเคราะห์เสียงล้มเหลว",

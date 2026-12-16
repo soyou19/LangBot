@@ -41,12 +41,12 @@ ACP Runner 用于把兼容 Agent Client Protocol（ACP）的编码 Agent 接入 
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `daemon-enabled` | `boolean` | `false` | 是否启动 daemon WebSocket Hub |
-| `daemon-host` | `string` | `127.0.0.1` | Hub 监听地址 |
+| `daemon-enabled` | `boolean` | `false` | 是否允许 `location=daemon` 并启动 daemon WebSocket Hub |
+| `daemon-host` | `string` | `127.0.0.1` | Hub 监听地址；非回环地址要求强 daemon-token |
 | `daemon-port` | `integer` | `8766` | Hub 端口 |
-| `daemon-token` | `secret` | 空 | daemon 连接共享令牌 |
+| `daemon-token` | `secret` | 空 | daemon 连接共享令牌；daemon 模式必填，非回环监听须使用强随机值 |
 
-只有在容器或反向代理明确暴露端口时才应使用 `0.0.0.0`，并应配置高强度 token 和 TLS 反向代理。
+`location=daemon` 要求 `daemon-enabled=true` 且 `daemon-token` 非空。推荐保持 `daemon-host` 为回环地址；确需监听非回环地址时，必须配置强 `daemon-token`（至少 32 个非空白字符且至少 12 个不同字符，例如用 `python -c 'import secrets; print(secrets.token_urlsafe(32))'` 生成）。Hub 本身提供明文 `ws://`，非回环部署应放在 TLS 反向代理或加密隧道之后。
 
 ## 运行器配置
 
@@ -131,20 +131,25 @@ runner 会根据 ACP 初始化响应中声明的 prompt capability 决定如何�
 
 ## Daemon 示例
 
+`location=daemon` 必须启用 Hub 并设置非空共享 token。推荐保持回环监听并经由加密隧道或反向代理接入，例如从开发者电脑转发 LangBot 主机的回环端口：
+
 ```text
 # 插件配置
 daemon-enabled = true
-daemon-host = 0.0.0.0
+daemon-host = 127.0.0.1
 daemon-port = 8766
-daemon-token = <shared-token>
+daemon-token = <strong-shared-token>
 ```
 
 ```bash
+ssh -N -L 8766:127.0.0.1:8766 <langbot-host>
 python daemon.py \
-  --url wss://your-domain.example/daemon \
+  --url ws://127.0.0.1:8766 \
   --daemon-id developer-laptop \
-  --token '<shared-token>'
+  --token '<strong-shared-token>'
 ```
+
+推荐让 TLS 反向代理转发到 `daemon-host=127.0.0.1`，并令 `--url` 指向代理的 `wss://` 地址。若确需直接监听非回环地址，必须同时使用至少 32 个非空白字符且至少 12 个不同字符的强 token，并确保入口由 TLS 反向代理或加密隧道保护。
 
 ## 开发检查
 

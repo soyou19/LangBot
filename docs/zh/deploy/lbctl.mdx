@@ -27,6 +27,8 @@ lbctl 默认按系统语言输出中文或英文，可用 `--lang zh-Hans` / `--
 | 升级 lbctl 本身 | 重新下载 | `lbctl update` |
 | 命令行连接本地实例 | 在 WebUI 创建 API Key，再 `lbctl context add` | 安装后自动连接，直接 `lbctl bot list` |
 
+上表列出的旧版 `docker compose` 命令假定 `docker/.env` 已按 [Docker 部署](/zh/deploy/langbot/docker) 设置两个控制 token；缺少任一令牌或值为空时 Compose 会拒绝启动。
+
 ## 查看状态与诊断
 
 ```bash

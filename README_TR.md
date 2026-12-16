@@ -82,6 +82,8 @@ Bu komut, LangBot CLI'ı olan [lbctl](https://github.com/langbot-app/langbot-cli
 
 ### Docker Compose
 
+İlk başlatmadan önce `LangBot/docker/.env` dosyasını `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` ve `LANGBOT_BOX_CONTROL_TOKEN` değişkenleriyle oluşturun; her biri en az 32 boşluksuz karakterden oluşan farklı bir rastgele değer olmalıdır ([Docker ile dağıtım](https://langbot.app/docs/en/deploy/langbot/docker)).
+
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker

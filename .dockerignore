@@ -10,6 +10,12 @@ __pycache__
 .vscode
 .data
 .temp
+# Local runtime state and secrets must never enter a Docker build context.
+data/
+.env
+# Docker Compose keeps control tokens and persistent state under docker/.
+docker/.env
+docker/data/
 web/.next
 web/node_modules
 web/.env

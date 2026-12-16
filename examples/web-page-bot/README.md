@@ -38,7 +38,8 @@ site (before `</body>`), and updates it live as you edit the fields.
 
 - The embed contract: `<script data-title="…" src="<base>/api/v1/embed/<uuid>/widget.js"></script>`.
 - `widget.js` is served by LangBot pre-configured for that bot UUID — title,
-  bubble icon, language and optional Cloudflare Turnstile protection all come
+  bubble icon, language and required Cloudflare Turnstile protection (both the
+  Turnstile Site Key and Secret Key must be configured before chatting) all come
   from the bot's config, no page changes needed.
 - Messages travel over a WebSocket to the bot's bound pipeline; replies stream
   back into the bubble.

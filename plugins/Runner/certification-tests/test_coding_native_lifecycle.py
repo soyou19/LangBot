@@ -257,7 +257,12 @@ async def test_same_installation_two_agent_configs_and_reconfiguration(folder, t
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
-    plugin_config = {"daemon-host": "127.0.0.1", "daemon-port": port, "daemon-token": "installation-fixture"}
+    plugin_config = {
+        "daemon-enabled": True,
+        "daemon-host": "127.0.0.1",
+        "daemon-port": port,
+        "daemon-token": "installation-fixture",
+    }
     runner.bind_runtime(plugin_runtime_handler=object(), plugin_config=plugin_config, plugin_identity="fixture")
     hub = relay.get_agent_runtime_daemon_hub(key)
     await hub.start(host="127.0.0.1", port=port, token="installation-fixture")

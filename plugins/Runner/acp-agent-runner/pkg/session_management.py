@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import ipaddress
 import json
 import typing
 
@@ -15,6 +16,53 @@ from langbot_plugin.api.entities.builtin.runner.errors import AgentAPIException
 from langbot_plugin.entities.io.errors import ActionCallError
 
 STORAGE_PREFIX = "acp-session:v1"
+DAEMON_TOKEN_MIN_LENGTH = 32
+DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS = 12
+
+
+def _is_loopback_daemon_host(host: str) -> bool:
+    address = host[1:-1] if host.startswith("[") and host.endswith("]") else host
+    try:
+        return ipaddress.ip_address(address).is_loopback
+    except ValueError:
+        return address.lower() == "localhost"
+
+
+def _is_strong_daemon_token(token: str) -> bool:
+    return (
+        len(token) >= DAEMON_TOKEN_MIN_LENGTH
+        and len(set(token)) >= DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS
+        and not any(character.isspace() for character in token)
+    )
+
+
+def daemon_hub_config_error(config: typing.Any) -> str | None:
+    """Return why daemon hub settings are unsafe, or None when valid."""
+
+    if not isinstance(config, dict):
+        return "ACP daemon configuration is invalid"
+    if config.get("enabled") is not True:
+        return (
+            "ACP daemon mode is disabled; set daemon-enabled=true in the ACP Agent Runner plugin config "
+            "before using location=daemon"
+        )
+    token = str(config.get("token") or "")
+    if not token.strip():
+        return (
+            "ACP daemon mode requires a non-empty daemon-token; set a strong shared token in the "
+            "ACP Agent Runner plugin config (or LANGBOT_ACP_DAEMON_TOKEN) before using location=daemon"
+        )
+    host = str(config.get("host") or "").strip()
+    if not host:
+        return "ACP daemon mode requires a non-empty daemon-host"
+    if not _is_loopback_daemon_host(host) and not _is_strong_daemon_token(token):
+        return (
+            f"ACP daemon mode requires a strong daemon-token for non-loopback daemon-host {host!r}: "
+            f"use at least {DAEMON_TOKEN_MIN_LENGTH} non-whitespace characters with at least "
+            f"{DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS} distinct characters, for example generated with "
+            "python -c 'import secrets; print(secrets.token_urlsafe(32))'"
+        )
+    return None
 
 
 def _storage_key_missing(exc: Exception) -> bool:
@@ -181,6 +229,9 @@ async def run_daemon_control(
         plugin.get_config(),
         env_prefix="LANGBOT_ACP_DAEMON",
     )
+    daemon_config_error = daemon_hub_config_error(daemon_config)
+    if daemon_config_error:
+        raise RuntimeError(daemon_config_error)
     hub = get_agent_runtime_daemon_hub("acp", error_code_prefix="acp")
     await hub.start(
         host=daemon_config["host"],

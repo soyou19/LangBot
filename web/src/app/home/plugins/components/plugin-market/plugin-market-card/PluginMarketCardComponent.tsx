@@ -85,12 +85,14 @@ export default function PluginMarketCardComponent({
 
   useEffect(() => {
     let cancelled = false;
+    // Viewer state is read from local storage only; browsing never contacts
+    // the likes service or generates an anonymous identifier.
     getMarketplaceExtensionLiked(cardVO.type, cardVO.author, cardVO.pluginName)
       .then((value) => {
         if (!cancelled) setLiked(value);
       })
       .catch(() => {
-        // The count still renders if the viewer-state request is unavailable.
+        // The count still renders if local viewer state is unavailable.
       });
     return () => {
       cancelled = true;

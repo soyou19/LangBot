@@ -48,6 +48,7 @@ from langbot_plugin.runtime.bounded_executor import (
     configure_bounded_default_executor_from_env,
     run_blocking_with_backpressure,
 )
+from langbot_plugin.runtime.security import is_loopback_bind_host
 from langbot_plugin.utils import perf
 from langbot_plugin.utils.log import configure_process_logging, install_loop_logging
 
@@ -80,6 +81,7 @@ from .security import (
     BOX_PLACEMENT_GENERATION_HEADER,
     BOX_TRUSTED_INSTANCE_ENV,
     BOX_WORKSPACE_HEADER,
+    CONTROL_TOKEN_MIN_LENGTH,
     normalize_instance_uuid,
     validate_control_token,
 )
@@ -1458,13 +1460,22 @@ async def _run_server(
     instance_id: str | None = None,
     data_dir: str | None = None,
 ) -> None:
+    control_token = str(os.environ.get(BOX_CONTROL_TOKEN_ENV, "")).strip()
+    if control_token:
+        control_token = validate_control_token(control_token)
+    effective_host = str(host or "").strip() or "127.0.0.1"
+    if not control_token and not is_loopback_bind_host(effective_host):
+        raise RuntimeError(
+            "Refusing to bind the Box Runtime control server to non-loopback "
+            f"host {effective_host!r} without {BOX_CONTROL_TOKEN_ENV}. Use "
+            "--host 127.0.0.1 or configure a strong control token (at least "
+            f"{CONTROL_TOKEN_MIN_LENGTH} non-whitespace characters)."
+        )
+    host = effective_host
     blocking_executor = configure_bounded_default_executor_from_env(
         thread_name_prefix="langbot-box-runtime-blocking",
     )
     install_loop_logging()
-    control_token = str(os.environ.get(BOX_CONTROL_TOKEN_ENV, "")).strip()
-    if control_token:
-        control_token = validate_control_token(control_token)
     configured_instance_uuid = (
         os.environ.get(BOX_TRUSTED_INSTANCE_ENV, "").strip() or None
     )

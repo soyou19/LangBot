@@ -13,14 +13,18 @@ RUN cd web && npm install && npx vite build
 # (libprotobuf, libnl-route-3) are carried over.
 FROM python:3.12-slim-trixie AS nsjail-build
 
-ARG NSJAIL_VERSION=3.6
+# nsjail release 3.6 (unpeeled tag: f78475530b46d0186111a9096b30725f816b55fe).
+ARG NSJAIL_COMMIT=f78475530b46d0186111a9096b30725f816b55fe
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates git build-essential \
         autoconf bison flex libtool pkg-config \
         protobuf-compiler libprotobuf-dev libnl-route-3-dev \
-    && git clone --depth 1 --branch "${NSJAIL_VERSION}" https://github.com/google/nsjail.git /nsjail \
+    && git init -q /nsjail \
+    && git -C /nsjail remote add origin https://github.com/google/nsjail.git \
+    && git -C /nsjail fetch -q --depth 1 origin "${NSJAIL_COMMIT}" \
+    && git -C /nsjail checkout -q --detach FETCH_HEAD \
     && make -C /nsjail \
     && install -m 0755 /nsjail/nsjail /usr/local/bin/nsjail \
     && rm -rf /var/lib/apt/lists/*
@@ -101,7 +105,7 @@ ARG UV_SKIP_K8S="--no-install-package kubernetes --no-install-package requests-o
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends gcc libc6-dev \
-    && python -m pip install --no-cache-dir uv \
+    && python -m pip install --no-cache-dir uv==0.13.5 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

@@ -150,7 +150,9 @@ database:
         host: '127.0.0.1'
         port: 5432
         user: 'postgres'
-        password: 'postgres'
+        # 既定のパスワードは同梱されません。sqlite から postgresql に切り替える前に
+        # 強いパスワード（または上記の url）を設定してください。
+        password: ''
         database: 'postgres'
         # 接続は必要に応じて開きます。両方を省略した場合、OSS は 20 + 0、Cloud は 10 + 10 です。
         # 片方だけ指定すると、もう一方は 10 です。OSS の待機接続を減らすには次の 2 行を有効にします。
@@ -202,7 +204,8 @@ vdb:
         port: 5433
         database: 'langbot'
         user: 'postgres'
-        password: 'postgres'
+        # 既定のパスワードは同梱されません。pgvector を有効にする前に接続情報を設定してください。
+        password: ''
     # Valkey Search はオプションです。`valkey` extra（Windows 非対応）または -valkey イメージタグが必要です。
     # Search モジュールを有効にした Valkey が必要です。
     valkey_search:
@@ -366,7 +369,7 @@ space:
 
 ### データベースとベクトルストア
 
-- `database.use` で SQLite または PostgreSQL を選択します。`database.postgresql.url` が空でなければ分割された接続項目より優先され、TLS/クエリオプションも保持できます。
+- `database.use` で SQLite または PostgreSQL を選択します。PostgreSQL の既定パスワードは同梱されないため、切り替える前に `database.postgresql.password`（または `database.postgresql.url`）を設定してください。`database.postgresql.url` が空でなければ分割された接続項目より優先され、TLS/クエリオプションも保持できます。
 - PostgreSQL のプールとタイムアウトは共有ランタイム資源を制限します。`database.cloud_migration.operator_dsn_env` は運用者専用のマイグレーション DSN を格納する環境変数名で、ランタイムロールとは分離してください。
 - `vdb.use` で利用するベクトルバックエンドを選びます。実際に選択したバックエンドだけを設定します。
 - SeekDB、Milvus、Valkey Search はオプション依存関係で、デフォルトのインストールにもデフォルトイメージにも含まれません。`vdb.use: seekdb` / `milvus` / `valkey_search` を使う場合、ワンラインインストール（lbctl ネイティブ）では `lbctl install --extra seekdb`（または `milvus`、`valkey`）、ソースデプロイでは `uv sync --extra seekdb`（または `milvus`、`valkey`）、パッケージデプロイでは `uvx --from 'langbot[seekdb]@latest' langbot`（または `[milvus]`、`[valkey]`）を使用し、Docker/Kubernetes では `langbot` サービスのイメージを対応するタグ（例：`rockchin/langbot:latest-seekdb`、`latest-milvus`、`latest-valkey`）に変更してください。Chroma、Qdrant、pgvector は追加の依存関係が不要です。

@@ -58,7 +58,7 @@ class _FakeHub:
 def _daemon_config(streaming: bool = True) -> dict:
     return {
         "streaming": streaming,
-        "daemon_hub": {"host": "127.0.0.1", "port": 0, "token": "t"},
+        "daemon_hub": {"enabled": True, "host": "127.0.0.1", "port": 0, "token": "t"},
         "daemon_id": "daemon-1",
         "daemon_connect_timeout": 1,
         "mcp_bridge_enabled": False,

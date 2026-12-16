@@ -24,9 +24,10 @@ Commands:
     rt: Run the runtime
         - [--stdio-control -s]: Use stdio for control connection
         - [--ws-control-port]: The port for control connection
+        - [--ws-control-host]: The bind address for control connection, default is 127.0.0.1
         - [--ws-debug-port]: The port for debug connection
     box: Run the sandbox box runtime
-        - [--host]: Bind address, default is 0.0.0.0
+        - [--host]: Bind address, default is 127.0.0.1
         - [--stdio-control]: Use stdio for control connection
         - [--ws-control-port]: The port for control connection, default is 5410
 """
@@ -123,6 +124,15 @@ def main():
         default=5400,
     )
     rt_parser.add_argument(
+        "--ws-control-host",
+        default="127.0.0.1",
+        help=(
+            "Bind address for the control WebSocket (default: 127.0.0.1). "
+            "Binding to a non-loopback address requires "
+            "LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN."
+        ),
+    )
+    rt_parser.add_argument(
         "--ws-debug-port", type=int, help="The port for debug connection", default=5401
     )
     rt_parser.add_argument(
@@ -148,7 +158,14 @@ def main():
 
     # box command
     box_parser = subparsers.add_parser("box", help="Run the sandbox box runtime")
-    box_parser.add_argument("--host", default="0.0.0.0", help="Bind address")
+    box_parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help=(
+            "Bind address for the control WebSocket (default: 127.0.0.1). "
+            "Binding to a non-loopback address requires LANGBOT_BOX_CONTROL_TOKEN."
+        ),
+    )
     box_parser.add_argument("--instance-id", help="Stable Box instance ID")
     box_parser.add_argument(
         "--data-dir", help="Persistent Box identity and lock directory"

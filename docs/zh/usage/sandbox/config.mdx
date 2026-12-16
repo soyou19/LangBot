@@ -120,7 +120,7 @@ Host 指的是 **Box Runtime 所在的环境**。LangBot 直接启动本地 stdi
 
 Host MVP 支持带 `sh` 的 POSIX 系统（Linux / macOS）。Windows 请先使用 WSL；原生 Windows 进程后端尚未支持。
 
-外部 WebSocket Box Runtime 使用 Host 时，必须在 LangBot 与 Box Runtime 两侧设置相同的强随机 `LANGBOT_BOX_CONTROL_TOKEN`。本地自动管理的 stdio Box Runtime 不需要额外配置该令牌。启用了托管沙箱 admission 的 Cloud 环境仍会按隔离能力和指定后端进行校验，Host 不会绕过这些检查。
+外部 WebSocket Box Runtime 使用 Host 时，必须在 LangBot 与 Box Runtime 两侧设置相同的强随机 `LANGBOT_BOX_CONTROL_TOKEN`。本地自动管理的 stdio Box Runtime 在默认回环监听下不需要额外配置该令牌；若显式指定非回环 `--host`，仍必须配置 `LANGBOT_BOX_CONTROL_TOKEN`。启用了托管沙箱 admission 的 Cloud 环境仍会按隔离能力和指定后端进行校验，Host 不会绕过这些检查。
 
 ## Box 沙箱内存配置
 
@@ -279,16 +279,20 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - LANGBOT_BOX_DATA_DIR=${LANGBOT_BOX_ROOT:-${PWD}/data/box}/runtime
-    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box"]
+      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN in .env}
+    command: ["uv", "run", "--no-sync", "-m", "langbot_plugin.cli.__init__", "box", "--host", "0.0.0.0"]
 
   langbot:
     image: rockchin/langbot:latest
     volumes:
       - ./data:/app/data
     environment:
+      - LANGBOT_BOX_CONTROL_TOKEN=${LANGBOT_BOX_CONTROL_TOKEN:?Set LANGBOT_BOX_CONTROL_TOKEN in .env}
       - SKILLS__ROOT=${LANGBOT_SKILLS_ROOT:-/app/data/skills}
       - BOX__DOCKER__CPU_LIMIT_ENABLED=${LANGBOT_BOX_DOCKER_CPU_LIMIT_ENABLED:-true}
 ```
+
+`langbot_box` 显式绑定容器内所有网卡以便 Core 访问；`LANGBOT_BOX_CONTROL_TOKEN` 必须在两个服务上配置为相同的强密钥，否则 Compose 会拒绝启动。生成方式见 [Docker 部署](/zh/deploy/langbot/docker)。
 
 <Warning>
 `langbot_box` 需要访问 Docker daemon。只在受信任环境中挂载 `docker.sock`；并保持 `LANGBOT_BOX_DATA_DIR` 所在路径在主机和 `langbot_box` 容器内一致。

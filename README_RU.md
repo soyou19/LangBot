@@ -83,6 +83,8 @@ irm https://langbot.app/install.ps1 | iex
 
 ### Docker Compose
 
+Перед первым запуском создайте `LangBot/docker/.env` с переменными `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` и `LANGBOT_BOX_CONTROL_TOKEN` — для каждой укажите своё случайное значение длиной не менее 32 символов без пробелов ([развёртывание через Docker](https://langbot.app/docs/en/deploy/langbot/docker)).
+
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker

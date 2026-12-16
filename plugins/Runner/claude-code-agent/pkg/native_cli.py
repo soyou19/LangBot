@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import contextlib
+import ipaddress
 import json
 import os
 import re
@@ -41,6 +42,44 @@ from pkg.scheduled_input import turn_input
 
 SESSION_STATE_KEY = "external.claude_code_session_id"
 SUPPORTED_LOCATIONS = {"local", "remote-ssh", "daemon"}
+
+DAEMON_TOKEN_MIN_LENGTH = 32
+
+DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS = 12
+
+
+def _is_loopback_daemon_host(host: str) -> bool:
+    address = host[1:-1] if host.startswith("[") and host.endswith("]") else host
+    try:
+        return ipaddress.ip_address(address).is_loopback
+    except ValueError:
+        return address.lower() == "localhost"
+
+
+def _daemon_hub_config_error(config: typing.Any) -> str | None:
+    if not isinstance(config, dict):
+        return "daemon configuration is invalid"
+    if config.get("enabled") is not True:
+        return "daemon mode is disabled; set daemon-enabled=true in the plugin config before using location=daemon"
+    token = str(config.get("token") or "")
+    if not token or token != token.strip() or any(character.isspace() for character in token):
+        return (
+            "daemon mode requires a non-empty daemon-token without whitespace; set daemon-token "
+            "in the plugin config (or the daemon token environment variable)"
+        )
+    host = str(config.get("host") or "").strip()
+    if not host:
+        return "daemon mode requires a non-empty daemon-host"
+    if not _is_loopback_daemon_host(host) and (
+        len(token) < DAEMON_TOKEN_MIN_LENGTH or len(set(token)) < DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS
+    ):
+        return (
+            f"daemon mode requires a strong daemon-token for non-loopback daemon-host {host!r}: "
+            f"use at least {DAEMON_TOKEN_MIN_LENGTH} non-whitespace characters with at least "
+            f"{DAEMON_TOKEN_MIN_DISTINCT_CHARACTERS} distinct characters, for example generated with "
+            "python -c 'import secrets; print(secrets.token_urlsafe(32))'"
+        )
+    return None
 
 
 _AUTH_ASSIGNMENT_RE = re.compile(r"(?i)(\bAuthorization\b[\"']?\s*[:=]\s*[\"']?)(?:Bearer\s+)?[^\"'\s,}\]]+")
@@ -464,6 +503,15 @@ class NativeClaudeCodeRunner(Runner):
             raise NativeCliError("daemon-id is required when location=daemon", code="claude_code.config_invalid")
         if location == "daemon" and os.environ.get("LANGBOT_PLUGIN_RUNTIME_PROFILE") == "shared":
             raise NativeCliError("daemon mode is unavailable in shared runtime", code="claude_code.config_invalid")
+        daemon_hub = agent_runtime_daemon_config_from_plugin_config(
+            self.get_plugin_config(),
+            env_prefix="LANGBOT_CLAUDE_CODE_DAEMON",
+            default_port=8767,
+        )
+        if location == "daemon":
+            daemon_hub_error = _daemon_hub_config_error(daemon_hub)
+            if daemon_hub_error:
+                raise NativeCliError(daemon_hub_error, code="claude_code.daemon_config_invalid")
         return {
             "location": location,
             "workspace": workspace,
@@ -482,11 +530,7 @@ class NativeClaudeCodeRunner(Runner):
             "local_output_files": _to_bool(data.get("local-output-files-enabled"), True),
             "mcp_bridge_transport": str(data.get("mcp-bridge-transport", "auto") or "auto").strip(),
             "mcp_servers": _parse_json_list(data.get("mcp-servers-json"), label="mcp-servers-json"),
-            "daemon_hub": agent_runtime_daemon_config_from_plugin_config(
-                self.get_plugin_config(),
-                env_prefix="LANGBOT_CLAUDE_CODE_DAEMON",
-                default_port=8767,
-            ),
+            "daemon_hub": daemon_hub,
         }
 
     def _stored_session_id(self, ctx: RunnerContext) -> str:
@@ -686,11 +730,15 @@ class NativeClaudeCodeRunner(Runner):
         session_id: str,
         resume: bool,
     ) -> typing.AsyncGenerator[RunnerResult, None]:
+        daemon_hub = config.get("daemon_hub")
+        daemon_hub_error = _daemon_hub_config_error(daemon_hub)
+        if daemon_hub_error:
+            raise NativeCliError(daemon_hub_error, code="claude_code.daemon_config_invalid")
         hub = get_agent_runtime_daemon_hub("claude-code", error_code_prefix="claude_code")
         await hub.start(
-            host=config["daemon_hub"]["host"],
-            port=config["daemon_hub"]["port"],
-            token=config["daemon_hub"]["token"],
+            host=daemon_hub["host"],
+            port=daemon_hub["port"],
+            token=daemon_hub["token"],
         )
         tools = ClaudeCodeExternalTools(
             self.get_run_api(ctx),

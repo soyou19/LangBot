@@ -25,17 +25,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: early
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: 69552f2328b330ebfc338352f81f2d61c5ba4cb3
           path: ttl
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - run: |
           docker pull python:3.12-alpine
           for arm in ttl early; do (cd "$arm" && uv sync --dev --frozen --python 3.12); done
@@ -53,7 +53,7 @@ jobs:
           rc=0
           for pid in "${pids[@]}"; do wait "$pid" || rc=1; done
           exit "$rc"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: box-lifecycle-http-${{ github.run_attempt }}
@@ -67,17 +67,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: candidate
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: 96871c4257dae40a375e08d90040e6c7ae44464e
           path: initial
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - name: Run the same capture and restore instrument on both revisions
         run: |
           docker pull python:3.12-alpine
@@ -90,7 +90,7 @@ jobs:
                   --junitxml="$RUNNER_TEMP/$arm.xml"
              .venv/bin/python tools/verify_junit.py "$RUNNER_TEMP/$arm.xml")
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: box-checkpoint-cost-${{ github.run_attempt }}

@@ -41,6 +41,8 @@ uvx langbot@latest
 git pull
 ```
 
+执行升级命令前，请确认 `docker/.env` 中已设置 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` 和 `LANGBOT_BOX_CONTROL_TOKEN`，两者各使用一个不同的、至少 32 位且不含空白的随机值。缺少任一令牌或值为空时 Compose 会拒绝启动；此前没有该文件的已有部署请先创建（[Docker 部署](/zh/deploy/langbot/docker)）。
+
 并在 `docker/` 目录下执行：
 
 ```bash

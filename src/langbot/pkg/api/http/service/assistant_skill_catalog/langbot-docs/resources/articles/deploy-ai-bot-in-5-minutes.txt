@@ -56,6 +56,10 @@ LangBot's Local Agent isn't just a chat wrapper — it's a full agent runtime:
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker
+
+# Generate the two shared control tokens required by docker-compose.yaml
+printf 'LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 That's it. LangBot is now running at `http://localhost:5300`.
@@ -109,6 +113,10 @@ LangBot is built for production:
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker
+
+# Generate the two shared control tokens required by docker-compose.yaml
+printf 'LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+printf 'LANGBOT_BOX_CONTROL_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 Your AI bot empire starts with one command.

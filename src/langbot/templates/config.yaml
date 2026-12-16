@@ -203,7 +203,9 @@ database:
         host: '127.0.0.1'
         port: 5432
         user: 'postgres'
-        password: 'postgres'
+        # No default password is shipped. Set a strong password (or `url` above)
+        # before switching `database.use` from sqlite to postgresql.
+        password: ''
         database: 'postgres'
         # Omit both for OSS 20 + 0 or Cloud 10 + 10. Connections open on demand.
         # Setting just one keeps the other at 10. To retain fewer idle connections:
@@ -260,7 +262,8 @@ vdb:
         port: 5433
         database: 'langbot'
         user: 'postgres'
-        password: 'postgres'
+        # No default password is shipped. Provide credentials before enabling pgvector.
+        password: ''
     valkey_search:
         host: 'localhost'
         port: 6379            # integration tests use 6380 -> valkey/valkey-bundle:9.1.0
@@ -490,9 +493,10 @@ box:
     opensandbox:
         allow_writable_rootfs: false  # Required unless the selected profile already permits it.
     runtime:
-        # LANGBOT_BOX_CONTROL_TOKEN is optional for OSS external WebSocket
-        # runtimes. To protect an exposed endpoint, set the same strong secret
-        # in both LangBot and Box. Keep it out of this config file.
+        # LANGBOT_BOX_CONTROL_TOKEN is required for non-loopback external
+        # WebSocket runtimes; tokenless access is limited to loopback. Set the
+        # same strong secret (at least 32 non-whitespace characters) in both
+        # LangBot and Box. Keep it out of this config file.
         endpoint: ''  # External Box Runtime base URL, e.g. 'ws://127.0.0.1:5410'. Leave empty for local auto-managed runtime.
     limits:
         max_sessions: 64

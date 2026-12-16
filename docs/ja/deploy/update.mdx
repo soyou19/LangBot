@@ -41,6 +41,8 @@ LangBotをクローンしたディレクトリで実行してください:
 git pull
 ```
 
+アップグレードコマンドを実行する前に、`docker/.env` に `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` と `LANGBOT_BOX_CONTROL_TOKEN` が設定されていることを確認してください。それぞれ異なる 32 文字以上の空白を含まないランダム値が必要です。どちらかが未設定または空の場合 Compose は起動を拒否するため、このファイルがない既存のデプロイは先に作成してください（[Docker デプロイ](/ja/deploy/langbot/docker)）。
+
 `docker/`ディレクトリで実行してください:
 
 ```bash

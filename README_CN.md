@@ -88,6 +88,8 @@ irm https://langbot.app/install.ps1 | iex
 
 ### Docker Compose
 
+首次启动前，请在 `LangBot/docker/.env` 中设置 `LANGBOT_PLUGIN_RUNTIME_CONTROL_TOKEN` 和 `LANGBOT_BOX_CONTROL_TOKEN`，各使用一个不同的、至少 32 位且不含空白的随机值（[Docker 部署](https://langbot.app/docs/zh/deploy/langbot/docker)）。
+
 ```bash
 git clone https://github.com/langbot-app/LangBot
 cd LangBot/docker

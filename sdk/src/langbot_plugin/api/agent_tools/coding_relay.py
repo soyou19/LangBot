@@ -31,6 +31,8 @@ from langbot_plugin.api.agent_tools.daemon import (
     AgentRuntimeDaemonError,
     LocalMCPProxy as LocalMCPProxy,
     agent_runtime_daemon_config_from_plugin_config,
+    agent_runtime_daemon_hub_binding_error,
+    agent_runtime_daemon_hub_config_error,
     handle_agent_runtime_mcp_payload,
 )
 from langbot_plugin.api.agent_tools.mcp_protocol import jsonrpc_error
@@ -105,7 +107,14 @@ class AgentRuntimeDaemonHub:
         return AgentRuntimeDaemonError(message, code=f"{self.error_code_prefix}.{code}")
 
     async def start(self, *, host: str, port: int, token: str = "") -> None:
+        host = str(host or "").strip()
+        token = str(token or "")
         async with self._start_lock:
+            binding_error = agent_runtime_daemon_hub_binding_error(
+                host=host, token=token
+            )
+            if binding_error is not None:
+                raise self._error(binding_error, "daemon_config_invalid")
             if os.environ.get("LANGBOT_PLUGIN_RUNTIME_PROFILE") == "shared":
                 if len(token) < 32 or len(set(token)) < 12 or token.strip() != token:
                     raise self._error(
@@ -134,6 +143,11 @@ class AgentRuntimeDaemonHub:
 
     async def ensure_started_from_config(self, config):
         conf = agent_runtime_daemon_config_from_plugin_config(config)
+        if conf["enabled"] is not True:
+            return
+        config_error = agent_runtime_daemon_hub_config_error(conf)
+        if config_error is not None:
+            raise self._error(config_error, "daemon_config_invalid")
         await self.start(host=conf["host"], port=conf["port"], token=conf["token"])
 
     async def stop(self) -> None:
@@ -283,7 +297,7 @@ class AgentRuntimeDaemonHub:
                     code=1008, reason="daemon_id required (max 128 characters)"
                 )
                 return
-            if self.token and not hmac.compare_digest(
+            if not self.token or not hmac.compare_digest(
                 str(hello.get("token") or ""), self.token
             ):
                 await websocket.close(code=1008, reason="invalid token")

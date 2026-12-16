@@ -2,7 +2,6 @@ import base64
 import typing
 import io
 from urllib.parse import urlparse, parse_qs
-import ssl
 
 import aiohttp
 
@@ -11,9 +10,6 @@ import PIL.Image
 
 import asyncio
 
-_INSECURE_SSL_CONTEXT = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-_INSECURE_SSL_CONTEXT.check_hostname = False
-_INSECURE_SSL_CONTEXT.verify_mode = ssl.CERT_NONE
 DEFAULT_BASE64_MEDIA_LIMIT = 10 * 1024 * 1024
 
 
@@ -246,7 +242,6 @@ async def get_qq_image_bytes(image_url: str, query: dict = {}) -> tuple[bytes, s
     async with session.get(
         image_url,
         params=query,
-        ssl=_INSECURE_SSL_CONTEXT,
         timeout=aiohttp.ClientTimeout(total=30.0),
     ) as resp:
         resp.raise_for_status()
