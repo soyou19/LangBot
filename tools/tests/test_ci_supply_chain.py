@@ -25,11 +25,6 @@ SENSITIVE_WORKFLOWS = (
     'run-tests.yml',
 )
 
-UV_FNOS_SHA256 = {
-    'x86_64': 'ec7a99cd05e0cd7f80243f135ce1361c76835cb0ee60055d14d20eba8eba1460',
-    'aarch64': 'c36fe17937ff6bd16dc42fc13854b5465999fcab2efe0af559381e945e3c6001',
-}
-FNPACK_SHA256 = '54b97fa7b70968c4d05c79840f5daeff508957d0bb2062fdb0376d00d9615c93'
 NSJAIL_COMMIT = 'f78475530b46d0186111a9096b30725f816b55fe'
 
 
@@ -192,23 +187,20 @@ class ActionPinningTests(unittest.TestCase):
                         self.fail(f'unexpected Dependabot ecosystem: {ecosystem}')
                     self.assertTrue(matched, f'{directory} has no manifest for {ecosystem}')
 
-    def test_fnos_uv_downloads_are_verified_against_official_checksums(self):
-        script = (ROOT / 'packaging/fnos/build.sh').read_text(encoding='utf-8')
-        self.assertIn('UV_VERSION="0.12.9"', script)
-        for arch, sha256 in UV_FNOS_SHA256.items():
-            self.assertRegex(
-                script,
-                rf'\s+{re.escape(arch)}\)\s+uv_sha256="{sha256}"\s+;;',
-                f'missing official uv checksum for {arch}',
-            )
-        self.assertIn('echo "${uv_sha256}  ${tmp}/uv.tar.gz" | sha256sum -c -', script)
+    def test_fnos_uv_download_uses_uv_lock_hash(self):
+        script = (ROOT / 'packaging/fnos/build.py').read_text(encoding='utf-8')
+        self.assertIn('def download(url, digest):', script)
+        self.assertIn('hashlib.sha256(data).hexdigest() != digest', script)
+        self.assertIn("download(wheel['url'], wheel['hash'].removeprefix('sha256:'))", script)
 
-    def test_fnos_fnpack_download_is_verified(self):
+    def test_fnos_fnpack_and_workflow_downloads_are_pinned(self):
+        script = (ROOT / 'packaging/fnos/build.py').read_text(encoding='utf-8')
+        self.assertIn("'x86_64': ('amd64', 'f1c8579c161b4dea79cbe193343a32a52b238a77312c73ade7672880408a0269')", script)
+        self.assertIn("'aarch64': ('arm', '443a8020576e415f753f1e9ef672ab168b00c9de8530f50d25fd8707797190ce')", script)
+        self.assertIn("download(f'https://static2.fnnas.com/fnpack/fnpack-1.3.4-linux-{host}', digest)", script)
         workflow = (GITHUB / 'workflows/build-fnos-fpk.yaml').read_text(encoding='utf-8')
-        self.assertIn(f'FNPACK_SHA256={FNPACK_SHA256}', workflow)
-        self.assertIn('https://static2.fnnas.com/fnpack/fnpack-1.2.3-linux-amd64', workflow)
-        self.assertIn('echo "${FNPACK_SHA256}  /usr/local/bin/fnpack" | sha256sum -c -', workflow)
-        self.assertIn('pip install pillow==13.0.0', workflow)
+        self.assertIn('python -m pip install Pillow==13.0.0 PyYAML packaging', workflow)
+        self.assertIn('sha256sum -c *.sha256', workflow)
 
     def test_dockerfile_build_inputs_are_pinned(self):
         dockerfile = (ROOT / 'Dockerfile').read_text(encoding='utf-8')

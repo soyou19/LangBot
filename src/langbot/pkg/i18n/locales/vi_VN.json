@@ -223,5 +223,8 @@
   "Resumed {count} reminder(s)": "Đã tiếp tục {count} lời nhắc",
   "You can only manage reminders you set yourself": "Bạn chỉ có thể quản lý lời nhắc do chính bạn đặt",
   "No such reminder in this chat": "Không có lời nhắc này trong cuộc trò chuyện",
-  "Usage: {command} [list | cancel <id|all> | off | on]": "Cách dùng: {command} [list | cancel <id|all> | off | on]"
+  "Usage: {command} [list | cancel <id|all> | off | on]": "Cách dùng: {command} [list | cancel <id|all> | off | on]",
+  "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.": "Không thể xác nhận hỗ trợ tìm kiếm chỉ bằng văn bản. Hãy kiểm tra plugin LangRAG đã cài đặt và thử lại.",
+  "Full-text knowledge bases require SQLite with FTS5 support.": "Cơ sở tri thức tìm kiếm toàn văn cần SQLite hỗ trợ FTS5.",
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "Đã tắt lưu trữ vectơ. Hãy bật cơ sở dữ liệu vectơ hoặc để trống mô hình nhúng."
 }

@@ -223,5 +223,8 @@
   "Resumed {count} reminder(s)": "{count} lembrete(s) retomado(s)",
   "You can only manage reminders you set yourself": "Você só pode gerenciar os lembretes que você mesmo criou",
   "No such reminder in this chat": "Esse lembrete não existe neste chat",
-  "Usage: {command} [list | cancel <id|all> | off | on]": "Uso: {command} [list | cancel <id|all> | off | on]"
+  "Usage: {command} [list | cancel <id|all> | off | on]": "Uso: {command} [list | cancel <id|all> | off | on]",
+  "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.": "Não foi possível confirmar o suporte à busca somente por texto. Verifique o plugin LangRAG instalado e tente novamente.",
+  "Full-text knowledge bases require SQLite with FTS5 support.": "As bases de conhecimento de texto completo exigem SQLite com suporte a FTS5.",
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "O armazenamento vetorial está desativado. Ative um banco de dados vetorial ou deixe o modelo de embedding vazio."
 }

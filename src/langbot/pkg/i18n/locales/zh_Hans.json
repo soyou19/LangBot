@@ -223,5 +223,8 @@
   "Resumed {count} reminder(s)": "已恢复 {count} 条提醒",
   "You can only manage reminders you set yourself": "你只能管理自己设置的提醒",
   "No such reminder in this chat": "本会话没有这条提醒",
-  "Usage: {command} [list | cancel <id|all> | off | on]": "用法：{command} [list | cancel <编号|all> | off | on]"
+  "Usage: {command} [list | cancel <id|all> | off | on]": "用法：{command} [list | cancel <编号|all> | off | on]",
+  "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.": "无法确认是否支持纯全文检索，请检查已安装的 LangRAG 插件后重试。",
+  "Full-text knowledge bases require SQLite with FTS5 support.": "创建全文知识库需要支持 FTS5 的 SQLite。",
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "已停用向量存储。请启用向量库，或将嵌入模型留空。"
 }

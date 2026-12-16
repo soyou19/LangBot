@@ -223,5 +223,8 @@
   "Resumed {count} reminder(s)": "Возобновлено напоминаний: {count}",
   "You can only manage reminders you set yourself": "Вы можете управлять только своими напоминаниями",
   "No such reminder in this chat": "В этом чате нет такого напоминания",
-  "Usage: {command} [list | cancel <id|all> | off | on]": "Использование: {command} [list | cancel <id|all> | off | on]"
+  "Usage: {command} [list | cancel <id|all> | off | on]": "Использование: {command} [list | cancel <id|all> | off | on]",
+  "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.": "Не удалось подтвердить поддержку полнотекстового поиска без векторов. Проверьте установленный плагин LangRAG и повторите попытку.",
+  "Full-text knowledge bases require SQLite with FTS5 support.": "Для полнотекстовых баз знаний требуется SQLite с поддержкой FTS5.",
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "Векторное хранилище отключено. Включите векторную базу данных или оставьте поле модели эмбеддингов пустым."
 }

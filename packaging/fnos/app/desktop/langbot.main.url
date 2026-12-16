@@ -1,7 +1,7 @@
 {
     "title": "公安监管智能体",
     "icon": "images/icon-256.png",
-    "type": "iframe",
+    "type": "url",
     "protocol": "http",
     "port": "${wizard_port}",
     "url": "/",

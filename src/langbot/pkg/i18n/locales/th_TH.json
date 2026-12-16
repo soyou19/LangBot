@@ -223,5 +223,8 @@
   "Resumed {count} reminder(s)": "เปิดการเตือนอีกครั้ง {count} รายการ",
   "You can only manage reminders you set yourself": "คุณจัดการได้เฉพาะการเตือนที่คุณตั้งไว้เอง",
   "No such reminder in this chat": "ไม่พบการเตือนนี้ในแชตนี้",
-  "Usage: {command} [list | cancel <id|all> | off | on]": "วิธีใช้: {command} [list | cancel <id|all> | off | on]"
+  "Usage: {command} [list | cancel <id|all> | off | on]": "วิธีใช้: {command} [list | cancel <id|all> | off | on]",
+  "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.": "ไม่สามารถยืนยันการรองรับการค้นหาด้วยข้อความเพียงอย่างเดียวได้ โปรดตรวจสอบปลั๊กอิน LangRAG ที่ติดตั้งแล้วลองอีกครั้ง",
+  "Full-text knowledge bases require SQLite with FTS5 support.": "ฐานความรู้แบบค้นหาข้อความต้องใช้ SQLite ที่รองรับ FTS5",
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "ปิดใช้งานพื้นที่จัดเก็บเวกเตอร์อยู่ โปรดเปิดใช้ฐานข้อมูลเวกเตอร์หรือเว้นช่องโมเดลฝังตัวไว้"
 }

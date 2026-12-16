@@ -223,5 +223,8 @@
   "Resumed {count} reminder(s)": "Resumed {count} reminder(s)",
   "You can only manage reminders you set yourself": "You can only manage reminders you set yourself",
   "No such reminder in this chat": "No such reminder in this chat",
-  "Usage: {command} [list | cancel <id|all> | off | on]": "Usage: {command} [list | cancel <id|all> | off | on]"
+  "Usage: {command} [list | cancel <id|all> | off | on]": "Usage: {command} [list | cancel <id|all> | off | on]",
+  "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.": "Cannot confirm text-only support. Check the installed LangRAG plugin and retry.",
+  "Full-text knowledge bases require SQLite with FTS5 support.": "Full-text knowledge bases require SQLite with FTS5 support.",
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "Vector storage is disabled. Enable a vector database or leave the embedding model empty."
 }
